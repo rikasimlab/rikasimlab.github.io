@@ -1,0 +1,1745 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>総まとめ（入試形式）｜中1 理科 大地の成り立ちと変化</title>
+<meta name="description" content="入試形式の大問5つで「大地の成り立ちと変化」の単元全体を確かめる。図・表・グラフの読み取り、計算、理由を選ぶ問題。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu1-daichi/matome.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中1 理科 大地の成り立ちと変化">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="総まとめ（入試形式）｜中1 理科 大地の成り立ちと変化">
+<meta property="og:description" content="入試形式の大問5つで「大地の成り立ちと変化」の単元全体を確かめる。図・表・グラフの読み取り、計算、理由を選ぶ問題。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu1-daichi/matome.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu1-daichi/ogp/matome.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 単元の総まとめ。上に表題枠と得点表、下に入試形式の大問 5 つ（文章 → 図 → 表 → 小問）を全幅で縦に並べる（気象の総まとめと同じ型） */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --isobar: #8a96a3;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --glow: #f2c230;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --cell: #f3f5f7;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --isobar: #5d6c7b;
+      --warm: #ff7d52; --cool: #63a6ff; --glow: #ffd75e; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --isobar: #5d6c7b;
+    --warm: #ff7d52; --cool: #63a6ff; --glow: #ffd75e; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 960px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 56px;
+    display: flex; flex-direction: column; gap: 22px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  /* 表題枠：天気図の凡例枠に見立てた墨線の枠（目次・章ページと同じ形） */
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  /* 得点表：上に太罫、行は細罫 */
+  table.board { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.board th, table.board td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
+  table.board th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.board td.n, table.board td.s { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.board td.n { width: 2.4em; font-weight: 600; }
+  table.board td.s { text-align: right; width: 5em; }
+  table.board a { color: var(--focus); text-decoration: none; }
+  table.board a:hover { text-decoration: underline; }
+  table.board tr.total td { font-weight: 700; border-bottom: 0; }
+  .boardfoot { display: flex; justify-content: flex-end; margin-top: 6px; }
+
+  /* 大問 */
+  section.daimon { border-top: 2px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 12px; }
+  section.daimon > h2 { margin: 0; font-size: clamp(19px, 2.6vw, 23px); font-weight: 700; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .55em; }
+  section.daimon > h2 .num { font-family: var(--font-num); font-weight: 600; color: var(--muted); }
+  section.daimon > h2 small { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .lead { margin: 0; max-width: 62em; font-size: 15px; }
+  figure.fig { margin: 0; background: var(--panel); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  figcaption { font-size: 13px; font-weight: 700; }
+  figcaption span { font-weight: 400; color: var(--muted); margin-left: .6em; }
+  canvas { display: block; width: 100%; height: auto; }
+  .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .maps > div { min-width: 0; }
+  .fig2 { max-width: 560px; }
+  .tables { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .tblwrap { max-width: 100%; overflow-x: auto; }
+  .tblwrap p { margin: 0 0 4px; font-size: 13px; font-weight: 700; }
+  table.qt { border-collapse: collapse; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.qt th, table.qt td { border-bottom: 1px solid var(--line); padding: 4px 7px; text-align: center; white-space: nowrap; }
+  table.qt th { color: var(--muted); font-weight: 600; }
+  table.qt td { font-variant-numeric: tabular-nums; }
+  table.qt th.corner { text-align: left; font-weight: 500; font-size: 12px; }
+  table.qt tr > th:first-child { text-align: left; }
+
+  /* 小問 */
+  ol.qs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .sq { display: flex; flex-direction: column; gap: 8px; }
+  .q { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.55; max-width: 62em; }
+  .q .qn { font-family: var(--font-num); font-weight: 600; margin-right: .4em; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.45; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:hover:not(:disabled) { border-color: var(--ink); }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--ink); background: var(--cell); box-shadow: inset 0 0 0 1px var(--ink); }
+  .choices button[data-mark="ng"] { border-color: var(--ink); border-style: dashed; background: var(--panel); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .choices.long { grid-template-columns: 1fr; }
+  .explain { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 14px; display: grid; gap: 6px; max-width: 62em; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--ink); }
+  .verdict.ng { color: var(--ink); }
+  .model { border-left: 3px solid var(--ink); padding-left: 10px; }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .dfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
+  .dfoot a { color: var(--focus); }
+  .dfoot .score { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+  .dfoot .retry { margin-left: auto; }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (max-width: 640px) {
+    table.qt { font-size: 12px; }
+    table.qt th, table.qt td { padding: 4px 4px; }
+    table.qt th.corner { white-space: normal; }
+    .maps { grid-template-columns: 1fr; }
+    .choices { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .choices button, .qbtn { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+    table.board a, .dfoot a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+  }
+  .figm { max-width: 440px; }
+  .figg { max-width: 560px; }
+  .figw { max-width: 100%; }
+  .tblwrap .hl, table.qt .hl { outline: 3px dashed var(--focus); outline-offset: -2px; background: color-mix(in srgb, var(--focus) 12%, transparent); }
+  table.qt td.hl, table.qt th.hl { outline-offset: -3px; }
+  table.qt tr.hl > * { background: color-mix(in srgb, var(--focus) 12%, transparent); border-top: 2px dashed var(--focus); border-bottom: 2px dashed var(--focus); }
+  table.qt tr.hl { outline: 0; }
+  table.qt sub, table.qt sup, .q sub, .q sup, .choices sub, .choices sup, .explain sub, .explain sup, .lead sub, .lead sup { font-size: .72em; line-height: 0; }
+  .n, table.qt td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  .cartouche p { margin: 0 0 6px; }
+
+  .tblwrap { min-width:0; width:100%; }
+  table.qt { width:100%; table-layout:fixed; }
+  table.qt th, table.qt td { white-space:normal; overflow-wrap:anywhere; }
+  table.qt td { font-family:var(--font-body); }
+  .numtable td { font-family:var(--font-num); white-space:nowrap; }
+  .numtable th.corner { width:10em; }
+  .texttable td, .texttable th { text-align:left; }
+  .texttable td { font-family:var(--font-body); }
+  @media (max-width:640px) {
+    figure.fig { padding:8px; }
+    .numtable th.corner { width:7.2em; }
+    .numtable th, .numtable td { padding:5px 2px; }
+    .texttable { font-size:12px; }
+    .texttable th, .texttable td { padding:5px 4px; }
+  }
+</style>
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><p>中1 大地の成り立ちと変化</p><h1>総まとめ（入試形式）</h1></div>
+    <div class="intro"><h2>入試の大問 5 つで、単元全体を確かめる</h2><p>高校入試と同じ「文章・図・表・小問」の形。小問は、用語 → 図や表の読み取り → 計算 → 理由の順に難しくなる。選ぶとすぐに正誤と考え方が出る。理由を書く問題は選択式にして、記述で答えるときの模範解答をつけた。図と表の数値は、どれも各章と同じモデルで計算している。</p></div>
+  </header>
+
+  <section aria-label="得点">
+    <table class="board" id="board"></table>
+    <div class="boardfoot"><button type="button" class="qbtn" id="retry-all">すべてやり直す</button></div>
+  </section>
+
+  <main id="daimon"></main>
+
+  <footer>波の速さ・距離・時刻・標高・深さ・層の厚さは教材の設定。震源はごく浅く、地点の標高はすべて等しく、波の速さは一定とした。実際は、地下のつくりによって速さが一定とは限らない。緊急地震速報は各地に瞬時に伝わるとしたもので、実際のしくみのすべてではない。地震計の記録のふれの大きさは模式。鉱物の粒・火成岩のつくり・ミョウバンの結晶の図は模式図。岩石と地層の模様・塗りは区別のための約束で、実物の色や粒の数を表していない。地層はどこも同じ厚さで同じ向きに同じ傾きで広がるとしたのは教材の約束。図は教材の図で、教科書や入試の図とは形が違うことがある。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（大地の成り立ちと変化）", "./"], ["1 火山と火成岩", "kazan.html"], ["2 地震", "jishin.html"], ["3 地層と堆積岩・化石", "chiso.html"], ["4 地層の読み取り", "yomitori.html"]];
+</script>
+<script id="volcano-model">
+'use strict';
+window.VolcanoModel=(()=>{
+const D={
+ "VISC_ORDER": [
+  "low",
+  "mid",
+  "high"
+ ],
+ "TONE": {
+  "low": "#4b5057",
+  "mid": "#8d9299",
+  "high": "#e4e1d9"
+ },
+ "VISC": {
+  "low": {
+   "label": "小さい",
+   "shape": "傾斜がゆるやかな形",
+   "eruption": "おだやか",
+   "color": "黒っぽい",
+   "example": "マウナケア（アメリカ合衆国、ハワイ）",
+   "reach": 0.85,
+   "plume": 46,
+   "bombs": 2,
+   "tone": "#4b5057"
+  },
+  "mid": {
+   "label": "中間",
+   "shape": "円すいの形",
+   "eruption": "中間",
+   "color": "中間",
+   "example": "桜島（鹿児島県）",
+   "reach": 0.45,
+   "plume": 96,
+   "bombs": 4,
+   "tone": "#8d9299"
+  },
+  "high": {
+   "label": "大きい",
+   "shape": "ドーム状の形（盛り上がった形）",
+   "eruption": "激しい（爆発的）",
+   "color": "白っぽい",
+   "example": "昭和新山。雲仙普賢岳（長崎県）の火口にできたドーム状の形",
+   "reach": 0,
+   "plume": 125,
+   "bombs": 6,
+   "tone": "#e4e1d9"
+  }
+ },
+ "EJECTA": [
+  {
+   "id": "lava",
+   "name": "溶岩",
+   "text": "マグマが火口から流れ出たもの。液体の状態のものも、地表で固まったものも溶岩という。"
+  },
+  {
+   "id": "bomb",
+   "name": "火山弾",
+   "text": "ふき飛ばされた溶岩が、空気中で冷えて固まったもの。"
+  },
+  {
+   "id": "lapilli",
+   "name": "火山れき",
+   "text": "火山灰より粒が大きい噴出物。"
+  },
+  {
+   "id": "ash",
+   "name": "火山灰",
+   "text": "直径が 2 mm 以下の粒。"
+  },
+  {
+   "id": "gas",
+   "name": "火山ガス",
+   "text": "気体。おもな成分は水蒸気で、ほかに二酸化炭素や二酸化硫黄などもふくまれる。"
+  },
+  {
+   "id": "pumice",
+   "name": "軽石",
+   "text": "マグマから気体の成分がぬけ出したあとが、穴として残っているもの。"
+  }
+ ],
+ "MINERAL_ORDER": [
+  "quartz",
+  "feldspar",
+  "biotite",
+  "amphibole",
+  "pyroxene",
+  "olivine",
+  "magnetite"
+ ],
+ "MINERALS": {
+  "quartz": {
+   "name": "セキエイ",
+   "kanji": "石英",
+   "type": "colorless",
+   "color": "無色、白色",
+   "cleavage": "不規則に割れる"
+  },
+  "feldspar": {
+   "name": "チョウ石",
+   "kanji": "長石",
+   "type": "colorless",
+   "color": "白色、灰色、うす桃色",
+   "cleavage": "決まった方向に割れる"
+  },
+  "biotite": {
+   "name": "クロウンモ",
+   "kanji": "黒雲母",
+   "type": "colored",
+   "color": "黒色、黒褐色",
+   "cleavage": "決まった方向にうすくはがれる"
+  },
+  "amphibole": {
+   "name": "カクセン石",
+   "kanji": "角閃石",
+   "type": "colored",
+   "color": "黒色、黒緑色、黒褐色",
+   "cleavage": "細長い柱状に割れやすい"
+  },
+  "pyroxene": {
+   "name": "キ石",
+   "kanji": "輝石",
+   "type": "colored",
+   "color": "黒色、黒緑色、黒褐色",
+   "cleavage": "柱状に割れやすい"
+  },
+  "olivine": {
+   "name": "カンラン石",
+   "kanji": "",
+   "type": "colored",
+   "color": "うす緑色、黄褐色、茶褐色",
+   "cleavage": "不規則に割れる"
+  },
+  "magnetite": {
+   "name": "磁鉄鉱",
+   "kanji": "",
+   "type": "colored",
+   "color": "黒色",
+   "cleavage": "磁石につく"
+  }
+ },
+ "ASH_RATIO": {
+  "high": [
+   14,
+   6
+  ],
+  "mid": [
+   10,
+   10
+  ],
+  "low": [
+   6,
+   14
+  ]
+ },
+ "COOL": {
+  "fast": {
+   "label": "地表や地表付近で、短い間に冷える",
+   "place": "地表や地表付近",
+   "speed": "短い間に",
+   "kind": "volcanic",
+   "texture": "porphyritic"
+  },
+  "slow": {
+   "label": "地下深くで、長い時間をかけて冷える",
+   "place": "地下深く",
+   "speed": "長い時間をかけて",
+   "kind": "plutonic",
+   "texture": "equigranular"
+  }
+ },
+ "ROCKS": {
+  "rhyolite": {
+   "name": "流紋岩",
+   "visc": "high",
+   "cool": "fast"
+  },
+  "granite": {
+   "name": "花こう岩",
+   "visc": "high",
+   "cool": "slow"
+  },
+  "andesite": {
+   "name": "安山岩",
+   "visc": "mid",
+   "cool": "fast"
+  },
+  "diorite": {
+   "name": "せん緑岩",
+   "visc": "mid",
+   "cool": "slow"
+  },
+  "basalt": {
+   "name": "玄武岩",
+   "visc": "low",
+   "cool": "fast"
+  },
+  "gabbro": {
+   "name": "斑れい岩",
+   "visc": "low",
+   "cool": "slow"
+  }
+ },
+ "TEXTURE": {
+  "porphyritic": {
+   "name": "斑状組織",
+   "description": "形がわからないほどの小さな粒（石基）の間に、比較的大きな鉱物（斑晶）が散らばっているつくり。"
+  },
+  "equigranular": {
+   "name": "等粒状組織",
+   "description": "同じくらいの大きさの鉱物が組み合っているつくり。"
+  }
+ },
+ "ROCK_MINERALS": {
+  "andesite": "安山岩には、キ石・カクセン石・チョウ石の斑晶が見られる。",
+  "granite": "花こう岩は、セキエイ・チョウ石・クロウンモなどでできている。"
+ },
+ "WASH": {
+  "steps": [
+   "蒸発皿に少量の火山灰を入れる。",
+   "水を加えて、指先で軽くおし洗いし、にごった水を流す。水がきれいになるまでくり返す。",
+   "残った粒をペトリ皿に移して、乾燥させる。",
+   "双眼実体顕微鏡で、粒の色や形を観察する。"
+  ],
+  "reason": "粒をばらばらにし、小さな泥などを取り除いて、観察しやすくするため。"
+ },
+ "ALUM": {
+  "frames": [
+   "ミョウバンの飽和水溶液を 2 つのペトリ皿 A・B に入れ、湯につけたままゆっくり冷やす。",
+   "結晶が出てきたら、A は氷水につけて急に冷やす。B は湯につけたまま、ゆっくり冷やす。",
+   "できた結晶"
+  ],
+  "results": [
+   "A：斑状組織に似たつくり",
+   "B：等粒状組織に似たつくり"
+  ],
+  "note": "急に冷やすと、そのあとにできる結晶は大きな結晶にならない。ゆっくり冷やすと、結晶はじゅうぶんに成長して大きくなる。A のつくりは火山岩の斑状組織に、B のつくりは深成岩の等粒状組織に似ている。"
+ },
+ "INITIAL": {
+  "mode": "volcano",
+  "visc": "mid",
+  "p": 1,
+  "mineral": "quartz",
+  "cool": "fast"
+ },
+ "volcanoDescriptions": {
+  "low": "マグマのねばりけが小さいと、溶岩は広い範囲にうすく広がりやすい。おだやかな噴火になりやすく、傾斜がゆるやかな形の火山ができやすい。溶岩や火山灰は、一般に黒っぽい。",
+  "mid": "マグマのねばりけが中間だと、噴火がくり返され、溶岩と火山れき・火山灰が交互に積み重なって、円すいの形の火山ができやすい。噴火のようすや、溶岩や火山灰の色は、ねばりけが小さいときと大きいときの中間。",
+  "high": "マグマのねばりけが大きいと、溶岩は流れにくく、火口の近くに盛り上がる。激しい（爆発的な）噴火になりやすく、ドーム状の形（盛り上がった形）の火山ができやすい。溶岩や火山灰は、一般に白っぽい。"
+ },
+ "ruleTexts": {
+  "volcano": [
+   "地下で岩石の一部がとけて液体になっているものを、マグマという。地下のマグマだまりにあるマグマが地表にふき出す現象を、噴火という。",
+   "噴火のときに火口からふき出したものを、火山噴出物という。溶岩・火山弾・火山れき・火山灰・火山ガス・軽石などがある。",
+   "火山の形や噴火のようすは、マグマのねばりけによってちがう。",
+   "マグマのねばりけが小さいと、傾斜がゆるやかな形になりやすく、噴火はおだやかで、溶岩や火山灰は一般に黒っぽい。ねばりけが大きいと、ドーム状の形（盛り上がった形）になりやすく、噴火は激しく、溶岩や火山灰は一般に白っぽい。"
+  ],
+  "ash": [
+   "火山灰の中に見られる、規則正しい形の粒を鉱物という。鉱物は、マグマが冷えて固まるときにできた結晶。",
+   "鉱物は、白っぽい無色鉱物と、黒っぽい有色鉱物に分けられる。",
+   "無色鉱物はセキエイ・チョウ石。有色鉱物はクロウンモ・カクセン石・キ石・カンラン石・磁鉄鉱。",
+   "一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多く白っぽい。ねばりけが小さいマグマからできる火山灰は、有色鉱物が多く黒っぽい。"
+  ],
+  "rock": [
+   "マグマが冷えて固まった岩石を、火成岩という。",
+   "火山岩は、マグマが地表や地表付近で、短い間に冷えて固まった岩石。つくりは斑状組織。",
+   "深成岩は、マグマが地下深くで、長い時間をかけて冷えて固まった岩石。つくりは等粒状組織。",
+   "岩石が黒っぽい場合は有色鉱物の割合が多く、白っぽい場合は無色鉱物の割合が多い。"
+  ]
+ },
+ "volcanoWhy": {
+  "low": "ねばりけが小さい溶岩は、うすく広がりやすい。溶岩などが広い範囲にうすく重なるので、傾斜がゆるやかな形になりやすい。",
+  "mid": "噴火がくり返され、溶岩と火山れき・火山灰が交互に積み重なるので、円すいの形になりやすい。",
+  "high": "ねばりけが大きいマグマは流れにくく、火口の近くにたまりやすい。火山ガスなどの圧力が大きくなり、激しい噴火が起こる。"
+ },
+ "volcanoWhyCommon": "一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多いので白っぽい。ねばりけが小さいマグマからできる火山灰は、有色鉱物が多いので黒っぽい。",
+ "ashWhy": [
+  "火山灰の色がちがうのは、ふくまれる鉱物の割合がちがうから。有色鉱物の割合が大きいと黒っぽく、無色鉱物の割合が大きいと白っぽく見える。",
+  "火山灰を観察する前におし洗いをするのは、粒をばらばらにし、小さな泥などを取り除いて、観察しやすくするため。"
+ ],
+ "coolNotes": {
+  "fast": "マグマが地表や地表付近で急に冷えると、大きな結晶になれず、石基の間に斑晶が散らばったつくりになる。",
+  "slow": "マグマが地下深くで長い時間をかけて冷えると、それぞれの結晶がじゅうぶんに成長し、同じくらいの大きさの鉱物が組み合ったつくりになる。"
+ },
+ "rockColorSentences": {
+  "high": "有色鉱物が少なく、白っぽい。",
+  "mid": "色は、白っぽい岩石と黒っぽい岩石の中間。",
+  "low": "有色鉱物が多く、黒っぽい。"
+ },
+ "notes": {
+  "note-magma": "地下で岩石の一部がとけて液体になっているものを、マグマという。地下のマグマだまりにあるマグマが地表にふき出す現象を噴火といい、噴火のときに火口からふき出したものを火山噴出物という。",
+  "note-visc": "表は、できやすい形と一般的な傾向を表している。",
+  "note-dome": "ねばりけが大きいマグマでは、溶岩が火口で固まって、ドーム状の地形ができることがある。",
+  "note-wash": "② でおし洗いをするのは、粒をばらばらにし、小さな泥などを取り除いて、観察しやすくするため。",
+  "note-mineral": "火山灰の中に見られる、規則正しい形の粒を鉱物という。鉱物は、マグマが冷えて固まるときにできた結晶。",
+  "note-color": "一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多く白っぽい。ねばりけが小さいマグマからできる火山灰は、有色鉱物が多く黒っぽい。",
+  "note-igneous": "マグマが冷えて固まった岩石を、火成岩という。",
+  "note-texture": "斑状組織は、形がわからないほどの小さな粒（石基）の間に、比較的大きな鉱物（斑晶）が散らばっているつくり。等粒状組織は、同じくらいの大きさの鉱物が組み合っているつくり。",
+  "note-example": "安山岩には、キ石・カクセン石・チョウ石の斑晶が見られる。花こう岩は、セキエイ・チョウ石・クロウンモなどでできている。",
+  "note-tone": "岩石が黒っぽい場合は有色鉱物の割合が多く、白っぽい場合は無色鉱物の割合が多い。",
+  "note-alum": "急に冷やすと、そのあとにできる結晶は大きな結晶にならない。ゆっくり冷やすと、結晶はじゅうぶんに成長して大きくなる。A のつくりは火山岩の斑状組織に、B のつくりは深成岩の等粒状組織に似ている。",
+  "footer": [
+   "火山の断面は模式図で、大きさ・高さ・地下の深さは実際の長さを表していない。3 つの形は、同じ大きさの図にそろえてかいた。",
+   "火山の形や噴火のようすは、できやすい形と一般的な傾向を 3 つに分けて表した。ねばりけが大きいマグマでできるドーム状の地形は、火口にできる小さな地形のこともある。",
+   "「噴火させる」の動きは、実際よりずっと速い。溶岩の流れる長さ・噴煙の高さ・ふき飛ぶ粒の数は、ちがいを見せるためのめやす。",
+   "物の色（溶岩・火山灰・鉱物・岩石）は区別のための約束で、実物の色を正確に表していない。",
+   "顕微鏡の視野の粒は、無色鉱物と有色鉱物の 2 つに分けてかいた。粒の数はめやす。",
+   "鉱物の粒の形は、色と割れ方の言葉をもとにした模式図で、実物の形を正確に表していない。",
+   "火成岩のつくりの図は模式図。鉱物の割合は、代表的な岩石のおおまかな傾向で、すべての岩石に当てはまるわけではない。",
+   "「火成岩」のモードの火山の断面は、冷える場所を示すための図で、ねばりけによらず同じ形にかいた。"
+  ]
+ },
+ "COPY": {
+  "modes": {
+   "volcano": "マグマと火山",
+   "ash": "火山灰と鉱物",
+   "rock": "火成岩"
+  },
+  "unit": "中1 大地の成り立ちと変化",
+  "chapter": "1章 火山と火成岩",
+  "heading": "マグマのねばりけと火山・火山灰と鉱物・火成岩のつくり",
+  "intro": [
+   "火山の形や噴火のようす、溶岩や火山灰の色は、地下のマグマのねばりけによってちがう。",
+   "マグマが冷えて固まった岩石を火成岩という。火成岩のつくりは、マグマの冷え方によってちがう。"
+  ],
+  "nav": [
+   [
+    "./",
+    "← 目次"
+   ],
+   [
+    "",
+    "1 火山と火成岩"
+   ],
+   [
+    "jishin.html",
+    "2 地震"
+   ],
+   [
+    "chiso.html",
+    "3 地層と堆積岩・化石"
+   ],
+   [
+    "yomitori.html",
+    "4 地層の読み取り"
+   ]
+  ],
+  "labels": {
+   "visc": "マグマのねばりけ",
+   "mineral": "鉱物",
+   "cool": "冷え方",
+   "record": "記録",
+   "state": "いまのようす",
+   "rules": "決まり",
+   "why": "なぜ",
+   "colorless": "無色鉱物",
+   "colored": "有色鉱物",
+   "volcanic": "火山岩",
+   "plutonic": "深成岩",
+   "shape": "火山の形",
+   "eruption": "噴火のようす",
+   "color": "溶岩や火山灰の色",
+   "type": "分類",
+   "mineralColor": "色",
+   "cleavage": "割れ方など",
+   "rock": "岩石",
+   "kind": "種類",
+   "place": "冷えた場所と冷え方",
+   "texture": "つくり",
+   "ash": "火山灰",
+   "count": "無色鉱物と有色鉱物の数（めやす）",
+   "overall": "全体の色",
+   "selected": "選んだ鉱物"
+  },
+  "buttons": {
+   "erupt": "噴火させる",
+   "before": "噴火の前を見る",
+   "after": "噴火のあとを見る"
+  },
+  "mainTitles": {
+   "volcano": "マグマと火山",
+   "ash": "火山灰と鉱物",
+   "rock": "火成岩"
+  },
+  "subTitles": {
+   "volcano": "マグマのねばりけと火山の形",
+   "ash": "選んだ鉱物",
+   "rock": "岩石のつくり（ルーペで見た模式図）"
+  },
+  "subNotes": {
+   "volcano": "表しているのは、できやすい形と一般的な傾向。",
+   "ash": "粒の形と色は、色と割れ方の言葉をもとにした模式図。"
+  },
+  "viewTitle": "双眼実体顕微鏡で見た火山灰（模式図）",
+  "legend": [
+   "白っぽい粒：無色鉱物",
+   "黒っぽい粒：有色鉱物"
+  ],
+  "magma": [
+   "マグマだまり",
+   "マグマ",
+   "火口"
+  ],
+  "shapes": [
+   "傾斜がゆるやかな形",
+   "円すいの形",
+   "ドーム状の形"
+  ],
+  "arrows": [
+   "マグマのねばりけ　小さい ←→ 大きい",
+   "噴火のようす　おだやか ←→ 激しい（爆発的）",
+   "溶岩や火山灰の色　黒っぽい ←→ 白っぽい"
+  ],
+  "coolTitle": "マグマが冷える場所",
+  "places": [
+   "地表や地表付近 → 火山岩",
+   "地下深く → 深成岩"
+  ],
+  "columns": [
+   "火山岩（斑状組織）",
+   "深成岩（等粒状組織）"
+  ],
+  "axis": [
+   "白っぽい",
+   "ねばりけ 大きい",
+   "黒っぽい",
+   "ねばりけ 小さい"
+  ],
+  "lensLabels": [
+   "斑晶（比較的大きな鉱物）",
+   "石基（形がわからないほどの小さな粒）",
+   "同じくらいの大きさの鉱物が組み合っている"
+  ],
+  "water": [
+   "氷水",
+   "湯"
+  ],
+  "alumTitle": "ミョウバンで確かめる実験",
+  "rockColors": {
+   "high": "白っぽい（有色鉱物が少ない）",
+   "mid": "中間",
+   "low": "黒っぽい（有色鉱物が多い）"
+  },
+  "referenceTitles": [
+   "火山噴出物",
+   "マグマのねばりけと火山",
+   "火山灰の観察のしかた",
+   "鉱物",
+   "火成岩"
+  ],
+  "headers": [
+   [
+    "名前",
+    "内容"
+   ],
+   [
+    "マグマのねばりけ",
+    "火山の形",
+    "噴火のようす",
+    "溶岩や火山灰の色",
+    "火山の例"
+   ],
+   [
+    "順",
+    "すること"
+   ],
+   [
+    "分類",
+    "鉱物",
+    "色",
+    "割れ方など"
+   ],
+   [
+    "マグマのねばりけ",
+    "火山岩（斑状組織）地表や地表付近で、短い間に冷えて固まる",
+    "深成岩（等粒状組織）地下深くで、長い時間をかけて冷えて固まる",
+    "色"
+   ]
+  ]
+ }
+};
+const {VISC,MINERALS,ROCKS,COOL,COPY}=D;
+function rockOf(visc,cool){return Object.keys(ROCKS).find(k=>ROCKS[k].visc===visc&&ROCKS[k].cool===cool);}
+function ashColor(visc){return visc==='mid'?'中間の色':VISC[visc].color;}
+function situation(s){if(s.mode==='volcano')return D.volcanoDescriptions[s.visc];if(s.mode==='ash'){const m=MINERALS[s.mineral];return `${m.name}は${COPY.labels[m.type]}。色は${m.color}。${m.cleavage}。`;}
+const id=rockOf(s.visc,s.cool),r=ROCKS[id],c=COOL[s.cool];return `${r.name}は${COPY.labels[c.kind]}。マグマが${c.place}で、${c.speed}冷えて固まってできた。つくりは${D.TEXTURE[c.texture].name}。`+D.rockColorSentences[s.visc]+(D.ROCK_MINERALS[id]||'');}
+function rules(mode){return D.ruleTexts[mode].slice();}
+function why(s){return s.mode==='volcano'?[D.volcanoWhy[s.visc],D.volcanoWhyCommon]:s.mode==='ash'?D.ashWhy.slice():[D.coolNotes[s.cool]];}
+function subNote(s){return s.mode==='rock'?D.coolNotes[s.cool]:COPY.subNotes[s.mode];}
+function ashSummary(visc){return '火山灰は'+ashColor(visc);}
+function lensTitle(visc,cool){return ROCKS[rockOf(visc,cool)].name+'のつくり';}
+function counts(visc){const a=D.ASH_RATIO[visc];return `無色鉱物 ${a[0]} 個・有色鉱物 ${a[1]} 個`;}
+function stateRows(s){const L=COPY.labels,v=VISC[s.visc],m=MINERALS[s.mineral],r=ROCKS[rockOf(s.visc,s.cool)],c=COOL[s.cool];
+if(s.mode==='volcano')return [[L.visc,v.label],[L.shape,v.shape],[L.eruption,v.eruption],[L.color,v.color]];
+if(s.mode==='ash')return [[L.visc,v.label],[L.count,counts(s.visc)],[L.overall,ashColor(s.visc)],[L.mineral,m.name],[L.type,L[m.type]],[L.mineralColor,m.color],[L.cleavage,m.cleavage]];
+return [[L.rock,r.name],[L.kind,L[c.kind]],[L.place,c.label],[L.texture,D.TEXTURE[c.texture].name],[L.mineralColor,COPY.rockColors[s.visc]]];}
+return Object.freeze({...D,rockOf,ashColor,situation,rules,why,subNote,counts,stateRows,ashSummary,lensTitle});})();
+</script>
+<script id="quake-model">
+(function(){
+'use strict';
+const SETS={'6-3':{p:6,s:3,unit:12,eewAfter:7,max:40},'5-3':{p:5,s:3,unit:15,eewAfter:8,max:50},'7-3.5':{p:7,s:3.5,unit:14,eewAfter:7,max:40}};
+const ORIGIN=9*3600+15*60+50, IDS=['A','B','C'];
+const POINTS=[];
+for(let n=1;n<=10;n++)POINTS.push([n,0],[-n,0],[0,n],[0,-n]);
+for(const [x,y] of [[3,4],[4,3],[6,8],[8,6]])for(const sx of [-1,1])for(const sy of [-1,1])POINTS.push([sx*x,sy*y]);
+const ticks=pt=>Math.round(Math.sqrt(pt[0]*pt[0]+pt[1]*pt[1]));
+const dist=(pt,v)=>ticks(pt)*SETS[v].unit;
+function arrive(pt,v){const n=ticks(pt),z=SETS[v],tP=n*(z.unit/z.p),tS=n*(v==='5-3'?5:4);return {n,d:n*z.unit,tP,tS,dur:tS-tP};}
+const eewTime=v=>SETS[v].unit/SETS[v].p+5;
+for(const v of Object.keys(SETS))if(eewTime(v)!==SETS[v].eewAfter)throw Error('速報の設定が一致しません');
+function eewLead(pt,v){const seconds=arrive(pt,v).tS-eewTime(v);return {lead:seconds>0?seconds:null,late:seconds<=0};}
+function clock(sec){return `${Math.floor(sec/3600)}時${Math.floor(sec/60)%60}分${String(sec%60).padStart(2,'0')}秒`;}
+const radius=(t,v)=>({p:SETS[v].p*t,s:SETS[v].s*t});
+function stateAt(pt,v,t){const a=arrive(pt,v);return t<a.tP?'none':t<a.tS?'p':'s';}
+function speedFrom(a,b,v){const aa=arrive(a,v),bb=arrive(b,v);if(aa.d===bb.d)return null;return {p:(bb.d-aa.d)/(bb.tP-aa.tP),s:(bb.d-aa.d)/(bb.tS-aa.tS)};}
+const fmt=n=>Number(n.toFixed(1)).toString();
+function situation(s){if(s.t===0)return '地震が発生した瞬間。震源から P 波と S 波が同時に出る。';const r=radius(s.t,s.v);return `地震が発生してから ${s.t} 秒後（${clock(ORIGIN+s.t)}）。P 波は震源から ${fmt(r.p)} km、S 波は ${fmt(r.s)} km のところまで届いた。`;}
+function steps(s){const z=SETS[s.v],a=arrive(s.obs.A,s.v),out=[];let pair=null;
+for(const [x,y] of [['A','B'],['A','C'],['B','C']])if(dist(s.obs[x],s.v)!==dist(s.obs[y],s.v)){pair=[arrive(s.obs[x],s.v),arrive(s.obs[y],s.v)].sort((a,b)=>a.d-b.d);break;}
+if(pair){const [near,far]=pair;for(const [name,key,speed] of [['P','tP',z.p],['S','tS',z.s]])out.push(`${name} 波の速さ ＝（${far.d} − ${near.d}）÷（${far[key]} − ${near[key]}）＝ ${speed} km/s`);}else out.push('距離のちがう 2 地点があると、速さを求められる。');
+out.push(`発生時刻 ＝ A に P 波が届いた時刻 − ${a.d} ÷ ${z.p} ＝ ${clock(ORIGIN+a.tP)} − ${a.tP} 秒 ＝ ${clock(ORIGIN)}`);
+out.push(`初期微動継続時間 ＝ S 波が届いた時刻 − P 波が届いた時刻 ＝ ${clock(ORIGIN+a.tS)} − ${clock(ORIGIN+a.tP)} ＝ ${a.dur} 秒`);
+if(s.eew==='on'){const now=arrive(s.obs[s.sel],s.v),at=eewTime(s.v),lead=eewLead(s.obs[s.sel],s.v);out.push(`速報の時刻 ＝ 発生 ＋ ${z.unit} ÷ ${z.p} ＋ 5 ＝ 発生の ${at} 秒後`);out.push(`速報から S 波まで ＝ ${now.tS} − ${at} ＝ ${now.tS-at} 秒`+(lead.late?'（S 波の方が先に届く）':''));}return out;}
+const rules=v=>[
+'P 波は S 波より速く伝わる。そのため、初めに小さなゆれ（初期微動）が、あとから大きなゆれ（主要動）が始まる。',
+'震源からの距離が大きいほど、P 波・S 波が届くまでの時間は長い。',
+`初期微動継続時間は、震源からの距離が大きいほど長い。この図では距離に比例し、1 目盛り（${SETS[v].unit} km）ごとに 2 秒長くなる。`,
+'波の速さ ＝ 2 地点の震源からの距離の差 ÷ 波が届いた時刻の差。',
+'緊急地震速報は、震源に近い地震計で P 波を観測して、S 波が届く前に知らせる。震源に近い所では、S 波が速報より先に届くことがある。'];
+const WHY=[
+'P 波と S 波は震源から同時に出るが、P 波の方が速い。遠くへ行くほど 2 つの波の届く時刻の差が開くので、初期微動継続時間は長くなる。',
+'緊急地震速報が S 波より先に届くのは、P 波を観測してすぐに計算して知らせ、その知らせが地震の波より速く伝わるから。速報を出すまでに時間がかかるので、震源に近い所には間に合わないことがある。'];
+const why=eew=>eew==='on'?[WHY[1],WHY[0]]:[...WHY];
+function nextOnRay(pt,dir){const n=ticks(pt),same=POINTS.filter(q=>q[0]*pt[1]===q[1]*pt[0]&&q[0]*pt[0]+q[1]*pt[1]>0).sort((a,b)=>ticks(a)-ticks(b));const i=same.findIndex(q=>ticks(q)===n);return same[i+(dir<0?-1:1)]?.slice()||null;}
+const initial=()=>({v:'6-3',sel:'A',obs:{A:[-2,0],B:[0,-4],C:[3,4]},t:10,eew:'off'});
+const samePoint=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+function moveTarget(s,dir){const q=nextOnRay(s.obs[s.sel],dir);return q&&!IDS.some(id=>id!==s.sel&&samePoint(q,s.obs[id]))?q:null;}
+const stateNames={none:'まだゆれていない',p:'初期微動',s:'主要動'};
+const speedLabel=v=>`P 波 ${SETS[v].p} km/s・S 波 ${SETS[v].s} km/s`;
+const arrivalLabel=t=>`${clock(ORIGIN+t)}（${t} 秒後）`;
+const leadLabel=(pt,v)=>{const a=eewLead(pt,v);return a.late?'間に合わない':`${a.lead} 秒後`;};
+const scaleLabel=v=>`1 目盛り ＝ ${SETS[v].unit} km`;
+const alertLabel=v=>`緊急地震速報 ${clock(ORIGIN+eewTime(v))}`;
+const record=s=>IDS.map(id=>{const a=arrive(s.obs[id],s.v);return {id,...a,state:stateAt(s.obs[id],s.v,s.t),cells:[id,String(a.d),arrivalLabel(a.tP),arrivalLabel(a.tS),String(a.dur),stateNames[stateAt(s.obs[id],s.v,s.t)],...(s.eew==='on'?[leadLabel(s.obs[id],s.v)]:[])]};});
+const COPY={
+intro:['地震が起こると、震源から P 波と S 波が同時に出て伝わる。P 波が届くと初期微動、S 波が届くと主要動が始まる。','P 波は S 波より速いので、震源からの距離が大きいほど、P 波が届いてから S 波が届くまでの時間（初期微動継続時間）は長くなる。'],
+views:{graph:'距離と時間のグラフ',seis:'地震計の記録'},
+subNotes:{graph:'直線の傾きが大きいほど、波が速い。',seis:'ふれの大きさは模式で、震度を表していない。'},
+headers:['観測点','震源からの距離〔km〕','P 波が届いた時刻','S 波が届いた時刻','初期微動継続時間〔s〕','いまのゆれ','速報から S 波まで'],
+planned:'届く時刻は、波の速さから計算した値。',
+axisTime:'地震が発生してからの時間〔s〕',axisDistance:'震源からの距離〔km〕',
+station:'速報に使う地震計',epicenter:'震央',pWave:'P 波',sWave:'S 波',alert:'速報',
+waveRows:[['row-pwave','初期微動','P 波','初めに伝わる小さなゆれ。P 波は速く伝わる。'],['row-swave','主要動','S 波','あとから伝わる大きなゆれ。S 波はおそく伝わる。'],['row-dur','初期微動継続時間','—','P 波が届いてから S 波が届くまでの時間。']],
+scaleRows:[['row-shindo','震度','ある地点のゆれの大きさ。震度計で観測し、0・1・2・3・4・5弱・5強・6弱・6強・7 の 10 階級で表す。1 つの地震でも、観測した地点によって異なる。'],['row-mag','マグニチュード（M）','地震そのものの規模。1 つの地震に 1 つの値。M が 1 大きいと、地震で出されるエネルギーは約 32 倍、2 大きいと 1000 倍になる。']],
+plateRows:[['row-ocean','海洋プレート（海のプレート）','太平洋プレート・フィリピン海プレート'],['row-land','大陸プレート（陸のプレート）','北アメリカプレート・ユーラシアプレート']],
+whereRows:[['row-trench','海溝付近のプレートの境界で起こる地震','海洋プレートが沈みこむと、大陸プレートのふちが引きずられて変形する。たえきれなくなると反発し、境目の岩石が破壊されて地震が起こる。'],['row-inland','陸の浅いところで起こる地震','陸のプレートの内部で、活断層が再びずれて、比較的浅い所で地震が起こる。']],
+notes:{
+'note-source':'震源は、地下の地震が発生した場所。震央は、震源の真上の地表の地点。震源からの距離（震源距離）は、観測地点から震源までの距離。',
+'note-ground':'震源からの距離がほぼ同じでも、地盤のちがいによってゆれの大きさ（震度）が変わることがある。',
+'note-seismo':'地面がゆれると、記録紙は地面とともに動くが、おもりと針はほとんど動かない。そのため、記録紙にゆれが記録される。',
+'note-plate':'日本付近では、海洋プレートが大陸プレートの下に沈みこんでいる。',
+'note-fault':'活断層は、近年に活動した証拠があり、今後も動く可能性がある断層。',
+'tsunami-text':'海底の地形が急に動くと、海水がもち上げられ、そのかたまりがまわりへ広がって陸へ押し寄せる。これが津波である。'},
+footer:['この図では、震源はごく浅いとし、平面図の震央からの距離を震源からの距離とみなす。地点の標高はすべて等しく、P 波・S 波はそれぞれ一定の速さで伝わるとする。実際は、地下のつくりによって速さが一定とは限らない。','波の速さの 3 組と 1 目盛りの距離は、この教材の設定。','緊急地震速報は、震源から 1 目盛りの地震計が P 波を観測した 5 秒後に発表し、各地に瞬時に伝わるとする。実際の速報のしくみのすべてではない。','地震計の記録のふれの大きさは模式で、震度を表していない。','「動かす」では、実際より速く時間が進む。'],
+seismo:['台','ばね','おもり','針','記録紙のドラム'],
+plate:['日本海','日本列島','太平洋','太平洋プレート（海洋プレート）','北アメリカプレート（大陸プレート）','海溝','沈みこむ']
+};
+// ふれの大きさは模式。決まった関数を使い、地点間で振幅を変えない。
+function trace(pt,v,t){const a=arrive(pt,v);if(t<a.tP)return 0;const major=t>=a.tS,elapsed=t-(major?a.tS:a.tP);return (major?17/(1+elapsed*.055):4)*(Math.sin(elapsed*17)+.45*Math.sin(elapsed*31))/1.45;}
+window.QuakeModel={SETS,ORIGIN,POINTS,IDS,ticks,dist,arrive,eewTime,eewLead,clock,radius,stateAt,speedFrom,situation,steps,rules,why,nextOnRay,initial,samePoint,moveTarget,stateNames,speedLabel,arrivalLabel,leadLabel,scaleLabel,alertLabel,record,COPY,trace};
+})();
+
+</script>
+<script id="strata-model">(function(){
+'use strict';
+const DATA={"ROCKS":{"gravel":{"name":"れき岩","sediment":"れき","source":"れき（粒の直径が 2 mm 以上）","feature":"丸みを帯びた粒が多い。","rank":3},"sand":{"name":"砂岩","sediment":"砂","source":"砂（粒の直径が約 0.06 mm（1/16 mm）〜2 mm）","feature":"肉眼でも砂の粒が見える。丸みを帯びた粒が多い。","rank":2},"mud":{"name":"泥岩","sediment":"泥","source":"泥（粒の直径が約 0.06 mm（1/16 mm）以下）","feature":"肉眼では粒はわからない。","rank":1},"lime":{"name":"石灰岩","sediment":null,"source":"生物の死がいなど（貝殻やサンゴなど）","feature":"うすい塩酸をかけると二酸化炭素が発生する。くぎで引っかくと傷がつく。","rank":null},"chert":{"name":"チャート","sediment":null,"source":"生物の死がいなど（放散虫の殻など）","feature":"うすい塩酸をかけても変化がない。かたく、くぎで引っかいても傷がつかない。","rank":null},"tuff":{"name":"凝灰岩","sediment":"火山灰","source":"火山灰など","feature":"角ばった粒を多くふくむ。","rank":null}},"FOSSILS":{"sango":{"name":"サンゴ","type":"facies","env":"あたたかくて浅い海"},"shijimi":{"name":"シジミ","type":"facies","env":"河口や湖"},"asari":{"name":"アサリ","type":"facies","env":"浅い海"},"sanyochu":{"name":"サンヨウチュウ","type":"index","kanji":"三葉虫","era":"paleozoic"},"fuzurina":{"name":"フズリナ","type":"index","era":"paleozoic"},"ammonite":{"name":"アンモナイト","type":"index","era":"mesozoic"},"kyoryu":{"name":"恐竜","type":"index","era":"mesozoic"},"bikaria":{"name":"ビカリア","type":"index","era":"cenozoic"},"naumann":{"name":"ナウマンゾウ","type":"index","era":"cenozoic"}},"ERAS":{"paleozoic":"古生代","mesozoic":"中生代","cenozoic":"新生代"},"ERA_BOUNDARY":"約 6600 万年前","TESTS":{"look":{"label":"粒を見る","heading":"粒のようす（模式図）","results":{"gravel":"—","sand":"—","mud":"—","lime":"—","chert":"—","tuff":"—"},"descriptions":{"gravel":"れき岩：れき（粒の直径が 2 mm 以上）が固まってできた。丸みを帯びた粒が多い。","sand":"砂岩：砂（粒の直径が約 0.06 mm（1/16 mm）〜2 mm）が固まってできた。肉眼でも砂の粒が見える。丸みを帯びた粒が多い。","mud":"泥岩：泥（粒の直径が約 0.06 mm（1/16 mm）以下）が固まってできた。肉眼では粒はわからない。","lime":"石灰岩：生物の死がいなど（貝殻やサンゴなど）でできている。","chert":"チャート：生物の死がいなど（放散虫の殻など）でできている。かたい。","tuff":"凝灰岩：火山灰などが固まってできた。角ばった粒を多くふくむ。"}},"acid":{"label":"うすい塩酸をかける","heading":"うすい塩酸をかける","results":{"lime":"二酸化炭素が発生する","chert":"変化がない"},"descriptions":{"lime":"石灰岩にうすい塩酸をかけると、二酸化炭素が発生する。","chert":"チャートにうすい塩酸をかけても、変化がない。"}},"nail":{"label":"くぎで引っかく","heading":"くぎで引っかく","results":{"lime":"傷がつく","chert":"傷がつかない"},"descriptions":{"lime":"石灰岩をくぎで引っかくと、傷がつく。","chert":"チャートはかたく、くぎで引っかいても傷がつかない。"}}},"COPY":{"modes":{"deposit":"地層のでき方","rock":"堆積岩","fossil":"化石"},"intro":["流れる水が運んだれき・砂・泥は、粒の大きさによって積もる場所がちがう。積もったものは、長い年月の間に固まって堆積岩になる。","地層にふくまれる粒や化石から、その地層が堆積した当時の環境や年代を知ることができる。"],"rules":{"deposit":["流れる水は、岩石をけずり（侵食）、けずった土砂を運ぶ（運搬）。運ばれた土砂は、海や湖の底に積もる（堆積）。","一般に、河口に近い順に れき → 砂 → 泥 が堆積する。粒が小さいほど、沖合まで運ばれる。","一般に、地層は上に積み重なっていくので、下の層ほど古く、上の層ほど新しい。","火山灰は広い範囲に積もる。火山灰などが固まると、凝灰岩になる。"],"rock":["堆積岩は、積もったものが長い年月の間に固まってできた岩石。","れき岩・砂岩・泥岩は、粒の大きさで区別する。","石灰岩にうすい塩酸をかけると二酸化炭素が発生し、チャートは変化がない。","凝灰岩は、火山灰などが固まってできた。凝灰岩の層があると、その層が積もったころ火山の噴火があったことがわかる。"],"fossil":["示相化石：地層が堆積した当時の環境を知る手がかりになる化石。","示準化石：地層が堆積した年代を知る手がかりになる化石。","地質年代は、古い順に 古生代 → 中生代 → 新生代。"]},"why":{"deposit":["大きな粒ほど速く沈むので、れきは河口の近くに積もる。泥などの小さな粒はなかなか沈まないので、沖合まで運ばれてから積もる。","同じ場所でも、海の深さ（河口からの距離）が変わると、積もる粒の大きさが変わる。だから、重なった層の粒の大きさの変わり方から、海の深さの変化が読める。"],"rock":["れき岩や砂岩の粒の多くが丸みを帯びているのは、流れる水に運ばれる間にぶつかり合って、角がけずられたから。"],"index":["示準化石に適しているのは、短い期間に栄えて絶滅した生物で、広い範囲にすんでいて、多数発見されるものの化石。"]},"notes":{"note-land":"V 字谷は、流れる水が山を侵食してできた地形。扇状地は、山地から運ばれた土砂が、山を出たところに堆積してできた地形。三角州は、土砂が河口から海や湖に広がって堆積してできることがある地形。","note-layer":"一般に、地層は上に積み重なっていくので、下の層ほど古く、上の層ほど新しい。","note-rock":"堆積岩は、積もった土砂などが、上に積もったものの重さでおし固められ、長い年月の間に粒の間の水がぬけて、粒どうしがくっついてできた岩石。","note-round":"れき岩や砂岩の粒の多くが丸みを帯びているのは、流れる水に運ばれる間にぶつかり合って、角がけずられたから。","note-fossil":"化石は、堆積した当時の生物の死がいや生活したあとなどが残ったもの。","note-facies":"示相化石は、地層が堆積した当時の環境を知る手がかりになる化石。サンゴやシジミのように、すんでいる環境が明らかな生物の化石が使われる。","note-index":"示準化石は、地層が堆積した年代を知る手がかりになる化石。短い期間に栄えて絶滅した生物で、広い範囲にすんでいて、多数発見されるものの化石が適している。","note-era":"地質年代は、古い順に 古生代・中生代・新生代。中生代と新生代の境は約 6600 万年前。"},"footer":["断面図の河口からの距離・海の深さ・層の厚さは模式で、実際の長さを表していない。地点 X の層の厚さはどれも同じにしてある。","れき・砂・泥が積もる場所は、一般的な傾向を 3 つに分けて表した。泥は、河口から遠い沖合のほか、湖などの底にも積もる。","海の深さ（河口からの距離）が変わる原因は、この図では扱わない。","岩石と堆積物の模様と塗りの色は区別のための約束で、実物の色や粒の数を表していない。","粒のようすの図は模式図。れきと砂の境の 2 mm だけ、目盛りの線で示した。","うすい塩酸とくぎの結果は、石灰岩とチャートについてだけ示した。","地質年代の帯の幅は、年数の長さを表していない。化石は名前の札で表し、形はかいていない。","「土砂を流す」「火山灰が降る」の動きは、実際よりずっと速い。"],"flow":[["row-weather","① 風化","岩石が、気温の変化や雨水などのはたらきで、長い年月の間にくずれて粒になっていくこと。"],["row-erosion","② 侵食","流れる水が、岩石をけずったり、岩石の一部をとかしたりするはたらき。"],["row-carry","③ 運搬","流れる水が、土砂を運ぶはたらき。"],["row-deposit","④ 堆積","土砂が積もること。"]],"depositDescriptions":{"shallow":"地点 X は、いま浅い（河口に近い）所にある。土砂を流すと、地点 X にはれきが積もる。","mid":"地点 X は、いま中くらいの深さの所にある。土砂を流すと、地点 X には砂が積もる。","deep":"地点 X は、いま深い（河口から遠い）所にある。土砂を流すと、地点 X には泥が積もる。"},"subTitles":{"deposit":"水に入れた土砂の沈み方","rock":"堆積岩のでき方","fossil":"示相化石と示準化石"},"subNotes":{"deposit":"大きな粒ほど速く沈む。土砂を 1 度流してできた 1 つの層の中では、下の部分に大きな粒、上の部分に小さな粒がある。","rock":"堆積岩は、積もったものが長い年月の間に固まってできた岩石。","fossil":"化石は、堆積した当時の生物の死がいや生活したあとなどが残ったもの。"},"actions":{"btn-flow":"土砂を流す","btn-ash":"火山灰が降る","btn-undo":"1 つもどす","btn-clear":"層をすべて消す","btn-reset":"はじめに戻す"},"labels":{"sea":"地点 X の海の深さ","rock":"岩石","test":"調べ方","facies":"示相化石","index":"示準化石","record":"記録","now":"いまのようす","column":"地点 X の地層","reading":"読み取り","rules":"決まり","why":"なぜ","layerOrder":"上の層ほど新しい。","empty":"まだ層がない。","emptyCanvas":"まだ層がない","limit":"層は 6 つまで。","testNote":"うすい塩酸とくぎは、石灰岩とチャートを区別するときに使う。","flowTitle":"地層ができるまで","fossilTitle":"化石と地質年代"},"headers":{"layer":["下から","積もったもの","固まると","積もったときの地点 X"],"flow":["はたらき","内容"],"rock":["岩石","模様","もとになったもの","特徴と見分け方"],"fossil":["種類","化石","わかること"],"rockState":["岩石","もとになったもの","特徴","調べた結果"],"fossilState":["化石","種類","わかること"]},"diagram":{"new":"新しい","old":"古い","mouth":"河口","surface":"海面","point":"地点 X","sizeMark":"2 mm","lake":"湖","shallow":"浅い海","warm":"あたたかい","outcrop":"地層","eraArrow":"年代がわかる","envArrow":"当時の環境がわかる","depositFrames":["水と土砂を入れてふる","置く","しばらくあと"],"graded":"下ほど粒が大きい","rockFrames":["積もる","固まる","堆積岩"],"compact":"上に積もったものの重さでおし固められ、粒の間の水がぬける","compactAsh":"おし固められる","compactBio":"長い年月の間に固まる","bio":"生物の死がいなどが積もる","fossilRows":{"facies":["化石","その生物がすむ環境","地層が堆積した当時の環境"],"index":["化石","その生物が栄えた年代","地層が堆積した年代"]}}}};
+const {ROCKS,FOSSILS,ERAS,ERA_BOUNDARY,TESTS,COPY}=DATA;
+const ROCK_ORDER=Object.keys(ROCKS);
+const COLORS={ROCK_INK:'#2b3138',gravel:'#ddd2bf',sand:'#ece2bf',mud:'#cfd3d6',tuff:'#eeeae0',ash:'#eeeae0',lime:'#e4e8ea',chert:'#dccfc8',soil:'#e9e4da'};
+const SEA={shallow:{label:'浅い（河口に近い）',kind:'gravel'},mid:{label:'中くらい',kind:'sand'},deep:{label:'深い（河口から遠い）',kind:'mud'}};
+const MAX_LAYERS=6;
+const INITIAL={mode:'deposit',sea:'shallow',layers:[{kind:'mud',sea:'deep'},{kind:'sand',sea:'mid'},{kind:'gravel',sea:'shallow'}],rock:'gravel',test:'look',fossil:'sango'};
+const GEO={x0:130,y0:150,slope:.42,right:600,pointX:400,seaY:{shallow:238,mid:208,deep:178},bands:[90,170],narrowScale:.7};
+const zoneAt=dx=>dx<90?'gravel':dx<170?'sand':'mud';
+const mouthAt=sea=>GEO.x0+(GEO.seaY[sea]-GEO.y0)/GEO.slope;
+const bottomAt=x=>GEO.y0+(x-GEO.x0)*GEO.slope;
+const addFlow=(layers,sea)=>layers.length>=MAX_LAYERS?layers:layers.concat({kind:SEA[sea].kind,sea});
+const addAsh=(layers,sea)=>layers.length>=MAX_LAYERS?layers:layers.concat({kind:'ash',sea});
+const sediment=kind=>kind==='ash'?ROCKS.tuff.sediment:ROCKS[kind].sediment;
+const layerRows=layers=>layers.map((l,i)=>({number:i+1,kind:l.kind,cells:[String(i+1),sediment(l.kind),ROCKS[l.kind==='ash'?'tuff':l.kind].name,l.kind==='ash'?'—':SEA[l.sea].label]})).reverse();
+const readingCopy={few:'土砂の層が 2 つ以上重なると、粒の大きさの変わり方から、海の深さの変化が読める。',up:'上の層ほど粒が大きいので、海の深さはしだいに浅くなったと考えられる。',down:'上の層ほど粒が小さいので、海の深さはしだいに深くなったと考えられる。',same:'粒の大きさが変わらないので、海の深さは変わらなかったと考えられる。',ash:'火山灰の層があるので、この層が積もったころ、火山の噴火があったことがわかる。',pair:{up:'粒が大きくなった → 海は浅くなった（河口に近くなった）。',down:'粒が小さくなった → 海は深くなった（河口から遠くなった）。',same:'粒の大きさは同じ → 海の深さは変わらなかった。'}};
+function reading(layers){
+ const soil=layers.filter(l=>l.kind!=='ash'),pairs=[];
+ for(let i=1;i<soil.length;i++){const lower=soil[i-1].kind,upper=soil[i].kind,d=ROCKS[upper].rank-ROCKS[lower].rank,dir=d>0?'up':d<0?'down':'same';pairs.push({lower,upper,dir,text:`${sediment(lower)}の層の上に${sediment(upper)}の層：${readingCopy.pair[dir]}`});}
+ let summary=readingCopy.few;
+ if(pairs.length){if(pairs.every(p=>p.dir===pairs[0].dir))summary=readingCopy[pairs[0].dir];else{const dirs=[];for(const p of pairs)if(p.dir!=='same'&&p.dir!==dirs.at(-1))dirs.push(p.dir);summary='海の深さは、'+dirs.map(d=>d==='up'?'浅く':'深く').join('なったあと、')+'なったと考えられる。';}}
+ const ash=layers.some(l=>l.kind==='ash');return {pairs,summary,ash,ashText:ash?readingCopy.ash:''};
+}
+const allowed=(rock,test)=>!!ROCKS[rock]&&(test==='look'||(['lime','chert'].includes(rock)&&['acid','nail'].includes(test)));
+function situation(s){
+ if(s.mode==='deposit')return COPY.depositDescriptions[s.sea]+(s.layers.length>=MAX_LAYERS?COPY.labels.limit:'');
+ if(s.mode==='rock')return TESTS[s.test].descriptions[s.rock];
+ const f=FOSSILS[s.fossil];return f.type==='facies'?`${f.name}は${f.env}にすむ。${f.name}の化石をふくむ地層が堆積した当時、そこは${f.env}だったと考えられる。`:`${f.name}は${ERAS[f.era]}の示準化石。${f.name}の化石をふくむ地層は、${ERAS[f.era]}に堆積したと考えられる。`;
+}
+const rules=mode=>COPY.rules[mode];
+function why(s){if(s.mode!=='fossil')return COPY.why[s.mode];const f=FOSSILS[s.fossil];return f.type==='index'?COPY.why.index:[`${f.name}がすむ環境は${f.env}とわかっている。だから、その化石をふくむ地層が堆積した当時の環境も、${f.env}だったと考えられる。`];}
+const fossilValue=f=>f.type==='facies'?f.env:ERAS[f.era];
+const fossilRow=key=>FOSSILS[key].type==='facies'?'row-'+key:'row-'+({paleozoic:'paleo',mesozoic:'meso',cenozoic:'ceno'}[FOSSILS[key].era]);
+function fossilRows(){return [...Object.entries(FOSSILS).filter(([,f])=>f.type==='facies').map(([key,f])=>['row-'+key,COPY.labels.facies,f.name,f.env]),...Object.entries(ERAS).map(([key,era])=>[fossilRow(Object.keys(FOSSILS).find(k=>FOSSILS[k].era===key)),COPY.labels.index,Object.values(FOSSILS).filter(f=>f.era===key).map(f=>f.name+(f.kanji?'（'+f.kanji+'）':'')).join('・'),era])];}
+function fossilWords(key){const f=FOSSILS[key],v=fossilValue(f);return [f.name+'の化石',v,f.type==='facies'?'当時は'+v:v+'に堆積'];}
+function formation(rock){const r=ROCKS[rock],d=COPY.diagram;return [r.sediment?(rock==='tuff'?r.source:r.sediment)+'が積もる':d.bio,r.rank?d.compact:rock==='tuff'?d.compactAsh:d.compactBio,r.name];}
+window.StrataModel={ROCKS,ROCK_ORDER,COLORS,SEA,MAX_LAYERS,INITIAL,GEO,zoneAt,mouthAt,bottomAt,addFlow,addAsh,layerRows,reading,readingCopy,TESTS,allowed,FOSSILS,ERAS,ERA_BOUNDARY,situation,rules,why,notes:COPY.notes,COPY,sediment,fossilValue,fossilRow,fossilRows,fossilWords,formation};
+})();
+</script>
+<script id="read-model">(function(){
+'use strict';
+const POINTS={A:{u:0,v:0},B:{u:1,v:0},C:{u:0,v:1},D:{u:1,v:1}},GROUND={A:56,B:54,C:54,D:52},CONTOURS=[50,52,54,56,58],BORE=10,SOIL=1,KEY_THICKNESS=1;
+const DIPS={flat:'水平',n:'北へ低くなる',e:'東へ低くなる',s:'南へ低くなる',w:'西へ低くなる'};
+const TOPS={flat:[49,49,49,49],n:[48,48,50,50],e:[50,48,50,48],s:[50,50,48,48],w:[48,50,48,50]},IDS=Object.keys(POINTS);
+const SEQS={up:{label:'上の層ほど粒が大きい',bands:[{kind:'gravel',lo:3,hi:Infinity},{kind:'sand',lo:0,hi:3},{kind:'tuff',lo:-1,hi:0,key:true},{kind:'mud',lo:-Infinity,hi:-1}]},down:{label:'上の層ほど粒が小さい',bands:[{kind:'mud',lo:0,hi:Infinity},{kind:'tuff',lo:-1,hi:0,key:true},{kind:'sand',lo:-4,hi:-1},{kind:'gravel',lo:-Infinity,hi:-4}]}};
+const ROCKS={soil:'表土',gravel:'れき岩',sand:'砂岩',mud:'泥岩',tuff:'凝灰岩'};
+const INITIAL={dip:'flat',seq:'up',align:'depth',bored:false};
+function height(u,v){return 56-2*u-2*v+0.5*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);}
+function keyTop(point,dip){return TOPS[dip][IDS.indexOf(point)];}
+function keyDepth(point,dip){return GROUND[point]-keyTop(point,dip);}
+function column(point,dip,seq){
+ const g=GROUND[point],d=keyDepth(point,dip),layers=[{kind:'soil',top:0,bottom:SOIL,key:false,elevTop:g,elevBottom:g-SOIL}];
+ for(const b of SEQS[seq].bands){const top=Math.max(SOIL,d-b.hi),bottom=Math.min(BORE,d-b.lo);if(bottom>top)layers.push({kind:b.kind,top,bottom,key:!!b.key,elevTop:g-top,elevBottom:g-bottom});}return layers;
+}
+const COPY={
+ "title": "地層の読み取り｜中1 大地の成り立ちと変化",
+ "unit": "中1 大地の成り立ちと変化",
+ "chapter": "4章 地層の読み取り",
+ "heading": "柱状図・かぎ層・地層の広がり",
+ "intro": [
+  "はなれた地点の地層は、かぎ層（鍵層）を目印にして、標高をそろえてくらべる。",
+  "層の境の標高は、地表の標高から、地表からの深さを引くと求められる。"
+ ],
+ "nav": [
+  "← 目次",
+  "1 火山と火成岩",
+  "2 地震",
+  "3 地層と堆積岩・化石",
+  "4 地層の読み取り"
+ ],
+ "labels": {
+  "dip": "地層の広がり",
+  "seq": "地層の重なり",
+  "reset": "はじめに戻す",
+  "promise": "この図の約束",
+  "align": "ならべ方",
+  "bore": "地点 D をボーリング調査する",
+  "record": "記録",
+  "now": "いまのようす",
+  "steps": "求め方",
+  "reading": "読み取り",
+  "rules": "決まり",
+  "why": "なぜ",
+  "keyWhy": "なぜ凝灰岩の層を目印にするのか",
+  "terms": "地層を調べる方法とことば",
+  "how": "柱状図をくらべる手順",
+  "deform": "大地の変動"
+ },
+ "controlHint": "地層の広がりや重なりを変えると、地点 D はまだ調べていない状態に戻る。",
+ "promiseHint": "この図では、次のようになっているとする。",
+ "promiseBase": [
+  "地点 A・B・C・D は正方形の頂点にあり、A の真東に B、A の真南に C、B の真南に D がある。",
+  "地層の上下の入れ替わり（逆転）はなく、折れ曲がりや断層もない。",
+  "凝灰岩の層は 1 つだけで、同じ時期に堆積した。れき岩・砂岩・泥岩の層は、海底で堆積した。"
+ ],
+ "promiseFlat": "地層はどこも同じ厚さで、水平に広がっている。",
+ "promiseDip": "地層はどこも同じ厚さで、同じ向きに同じ傾きで広がっている。",
+ "mapNote": "注記の「上面」は、凝灰岩の層の上面の標高（地表の標高 − 地表からの深さ）。",
+ "mainCaption": "地点 A〜D の柱状図",
+ "mainNotes": {
+  "depth": "地表をそろえてならべた図。凝灰岩の層の上面までの深さを読む。",
+  "elev": "地表の標高に合わせて、柱状図を上下にずらした図。点線は、地点 A の凝灰岩の層の上面の高さ。"
+ },
+ "tableHeads": [
+  "地点",
+  "地表の標高",
+  "凝灰岩の層の上面の深さ",
+  "上面の標高"
+ ],
+ "stepOne": "凝灰岩の層の上面の標高を求める（地表の標高 − 地表からの深さ）。",
+ "stepQuestion": "地点 D では、凝灰岩の層の上面は地表から何 m の深さにあるだろうか。①・② から考えて、「地点 D をボーリング調査する」で確かめる。",
+ "readings": {
+  "up": [
+   "下の層ほど古い。下から 泥岩 → 凝灰岩 → 砂岩 → れき岩 の順に堆積した。",
+   "泥岩 → 砂岩 → れき岩 と、上の層ほど粒が大きいので、海の深さはしだいに浅くなったと考えられる。",
+   "凝灰岩の層があるので、この層が堆積したころ、火山の噴火があったことがわかる。"
+  ],
+  "down": [
+   "下の層ほど古い。下から れき岩 → 砂岩 → 凝灰岩 → 泥岩 の順に堆積した。",
+   "れき岩 → 砂岩 → 泥岩 と、上の層ほど粒が小さいので、海の深さはしだいに深くなったと考えられる。",
+   "凝灰岩の層があるので、この層が堆積したころ、火山の噴火があったことがわかる。"
+  ]
+ },
+ "rules": [
+  "層の境の標高 ＝ 地表の標高 − 地表からの深さ。",
+  "はなれた地点の地層は、かぎ層の標高でくらべる。地表からの深さが同じでも、地表の標高がちがえば、層のある高さはちがう。",
+  "地層の上下の入れ替わりがなければ、下の層ほど古い。"
+ ],
+ "keyWhy": "火山の噴火で出た火山灰は、広い範囲に積もる。そのため、火山灰の層や、それが固まった凝灰岩の層は、はなれた地点の地層が同じ時期に堆積したことを知る目印になる。このような層をかぎ層という。",
+ "terms": [
+  [
+   "term-outcrop",
+   "露頭",
+   "地層が地表に現れているところ。"
+  ],
+  [
+   "term-boring",
+   "ボーリング調査",
+   "地面から地下にパイプをさし、地層の試料を取り出す調査。1 つの地点の真下の地層がわかる。"
+  ],
+  [
+   "term-column",
+   "柱状図",
+   "地層の重なりを柱のように表した図。"
+  ],
+  [
+   "term-key",
+   "かぎ層",
+   "はなれた地点の地層が同じ時期に堆積したことを知る目印になる層。火山灰の層や、特徴的な化石や岩石をふくむ層など。"
+  ]
+ ],
+ "noteTerms": "いくつかの地点の柱状図をくらべると、地層の広がりを知ることができる。",
+ "how": [
+  [
+   "how-1",
+   "① 約束を読む",
+   "地層の上下の入れ替わりや断層がないか、かぎ層は 1 つか、地層は水平か傾いているかを、問題の文で確かめる。"
+  ],
+  [
+   "how-2",
+   "② かぎ層を見つける",
+   "どの柱状図にもある凝灰岩の層などに目をつける。上の面でくらべるか、下の面でくらべるかを決める。"
+  ],
+  [
+   "how-3",
+   "③ 標高になおす",
+   "層の境の標高 ＝ 地表の標高 − 地表からの深さ。"
+  ],
+  [
+   "how-4",
+   "④ 標高をくらべる",
+   "2 つの地点で同じなら、その向きには傾いていない。ちがえば、低い方へ傾いている。"
+  ]
+ ],
+ "deform": [
+  [
+   "row-fault",
+   "断層",
+   "地層に押す力や引く力がはたらいてできる、地層のずれ。"
+  ],
+  [
+   "row-fold",
+   "しゅう曲",
+   "地層に押す力がはたらいて、波打つように曲がったもの。"
+  ],
+  [
+   "row-uplift",
+   "隆起",
+   "大地がもち上がること。"
+  ],
+  [
+   "row-subside",
+   "沈降",
+   "大地が沈むこと。"
+  ]
+ ],
+ "noteDeform1": "海底で堆積した地層が、陸上や高い山で見られることがある。これは、地層に長い間大きな力がはたらき続けて、大地が隆起したからである。ヒマラヤ山脈は、以前は海底であった地層が押し上げられてできた。",
+ "noteDeform2": "断層やしゅう曲があると、地層のある高さがそこで変わる。柱状図をくらべるときに「折れ曲がりや断層はない」と約束するのは、このためである。",
+ "footer": [
+  "地表の標高、層の深さと厚さ、傾きの大きさは、この図のための設定である。",
+  "層の境の標高を「地表の標高 − 地表からの深さ」で求めるのは、図と約束から計算する方法を整理したものである。",
+  "岩石の塗りの色は区別のための約束で、実物の色ではない。",
+  "いちばん上の表土は、地層の読み取りには使わない。"
+ ],
+ "diagram": {
+  "north": "北",
+  "horizontal": "水平",
+  "direction": "低くなる向き",
+  "unknown": "？",
+  "unbored": "まだ調べていない",
+  "guide": "A の上面",
+  "depthAxis": "地表からの深さ〔m〕",
+  "elevAxis": "標高〔m〕",
+  "keyLegend": "凝灰岩（かぎ層）",
+  "deformTitles": [
+   "断層",
+   "しゅう曲",
+   "隆起と沈降"
+  ],
+  "force": "押す力",
+  "original": "もとの高さ",
+  "uplift": "隆起",
+  "subside": "沈降"
+ },
+ "aligns": {
+  "depth": "地表をそろえる",
+  "elev": "標高でそろえる"
+ },
+ "refHeads": {
+  "terms": [
+   "ことば",
+   "意味"
+  ],
+  "how": [
+   "手順",
+   "すること"
+  ],
+  "deform": [
+   "ことば",
+   "意味"
+  ]
+ }
+};
+function promises(dip){return [...COPY.promiseBase,dip==='flat'?COPY.promiseFlat:COPY.promiseDip];}
+function rows(s){return IDS.map(p=>({id:'row-'+p,cells:[p,`${GROUND[p]} m`,p==='D'&&!s.bored?'？':`${keyDepth(p,s.dip)} m`,p==='D'&&!s.bored?'？':`${GROUND[p]} − ${keyDepth(p,s.dip)} ＝ ${keyTop(p,s.dip)} m`]}));}
+function steps(s){
+ const t=p=>keyTop(p,s.dip),d=p=>keyDepth(p,s.dip),diff=Math.max(t('A'),t('B'),t('C'))-Math.min(t('A'),t('B'),t('C'));
+ const one=[COPY.stepOne,...IDS.slice(0,3).map(p=>`${p}：${GROUND[p]} − ${d(p)} ＝ ${t(p)} m`)];
+ let two;
+ if(s.dip==='flat')two=[`A・B・C のどれも ${t('A')} m で同じ → 凝灰岩の層は水平に広がっている。`];
+ else if(s.dip==='e'||s.dip==='w')two=[`南北にならぶ A と C は ${t('A')} m で同じ → 南北には傾いていない。`,`東西にならぶ A と B は、${s.dip==='e'?'東の B':'西の A'} の方が ${diff} m 低い → ${s.dip==='e'?'東':'西'}へ低くなるように傾いている。`];
+ else two=[`東西にならぶ A と B は ${t('A')} m で同じ → 東西には傾いていない。`,`南北にならぶ A と C は、${s.dip==='s'?'南の C':'北の A'} の方が ${diff} m 低い → ${s.dip==='s'?'南':'北'}へ低くなるように傾いている。`];
+ let three=COPY.stepQuestion;
+ if(s.bored){const end=`地表の標高は ${GROUND.D} m なので、深さは ${GROUND.D} − ${t('D')} ＝ ${d('D')} m。`;if(s.dip==='flat')three=`地点 D でも上面の標高は ${t('D')} m。`+end;
+ else{const east=s.dip==='e'||s.dip==='w',p=east?'C':'B',higher=t('D')>t(p);three=`D は ${p} の真${east?'東':'南'}にあるので、上面は ${p} より ${Math.abs(t('D')-t(p))} m ${higher?'高い':'低い'} ${t('D')} m。`+end;}}
+ return [one,two,[three]];
+}
+function why(s){const d=p=>keyDepth(p,s.dip),t=p=>keyTop(p,s.dip);
+ if(s.dip==='flat')return `凝灰岩の層の上面の深さは、A が ${d('A')} m、B と C が ${d('B')} m でちがう。これは地表の標高がちがうからで、標高になおすとどれも ${t('A')} m になる。深さがちがっても、層が傾いているとはかぎらない。`;
+ if(s.dip==='e'||s.dip==='s'){const p=s.dip==='e'?'B':'C';return `A と ${p} は、凝灰岩の層の上面の深さがどちらも ${d('A')} m で同じである。しかし地表の標高は A が ${GROUND.A} m、${p} が ${GROUND[p]} m なので、上面の標高は ${t('A')} m と ${t(p)} m でちがう。深さが同じでも、層が水平とはかぎらない。`;}
+ const p=s.dip==='w'?'B':'C',same=s.dip==='w'?'C':'B';return `地表からの深さだけをくらべると、A ${d('A')} m・B ${d('B')} m・C ${d('C')} m とばらばらに見える。標高になおすと A ${t('A')} m・B ${t('B')} m・C ${t('C')} m で、A と ${same} が同じ、${p} だけが ${t(p)-t('A')} m 高いとわかる。`;
+}
+function reading(seq){return COPY.readings[seq].slice();}
+function change(s,key,value){if(key==='reset')return {...INITIAL};if(key==='bored')return {...s,bored:true};return {...s,[key]:value,...((key==='dip'||key==='seq')&&s[key]!==value?{bored:false}:{})};}
+function mapCaption(){return `等高線の地図と調べた地点（上が北。等高線は ${CONTOURS[1]-CONTOURS[0]} m ごと）`;}
+function thicknessNote(){return `凝灰岩の層の厚さは、どの地点でも ${KEY_THICKNESS} m。`;}
+function mapNote(p,s){return `上面 ${p==='D'&&!s.bored?'？':keyTop(p,s.dip)+' m'}`;}
+function groundLabel(p){return `標高 ${GROUND[p]} m`;}
+/* Marching squares on the same grid used by the map and topology checks. */
+function contours(){const nx=120,ny=96,u0=-1,u1=2,v0=-.65,v1=1.75,grid=[];
+ for(let j=0;j<=ny;j++){const row=[];for(let i=0;i<=nx;i++){const u=u0+(u1-u0)*i/nx,v=v0+(v1-v0)*j/ny;row.push({u,v,z:height(u,v)});}grid.push(row);}
+ return CONTOURS.map(level=>{const nodes=new Map(),edges=[];
+ const node=p=>{const id=p.map(n=>n.toFixed(8)).join(',');if(!nodes.has(id))nodes.set(id,{p,edges:[]});return id;};
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+ const q=[grid[j][i],grid[j][i+1],grid[j+1][i+1],grid[j+1][i]],hits=[];
+ for(let k=0;k<4;k++){const a=q[k],b=q[(k+1)%4];if((a.z>=level)===(b.z>=level))continue;const f=(level-a.z)/(b.z-a.z);hits.push([a.u+f*(b.u-a.u),a.v+f*(b.v-a.v)]);}
+ if(hits.length===2){const a=node(hits[0]),b=node(hits[1]);if(a!==b){const index=edges.length;edges.push({a,b});nodes.get(a).edges.push(index);nodes.get(b).edges.push(index);}}
+ }
+ const used=new Set(),lines=[];
+ function trace(start){const pts=[],ids=[],first=start;let id=start;for(;;){pts.push(nodes.get(id).p);ids.push(id);const e=nodes.get(id).edges.find(n=>!used.has(n));if(e===undefined)break;used.add(e);id=edges[e].a===id?edges[e].b:edges[e].a;if(id===first){pts.push(nodes.get(id).p);break;}}return pts;}
+ for(const [id,n] of nodes)if(n.edges.length===1&&n.edges.some(e=>!used.has(e)))lines.push(trace(id));
+ for(const [id,n] of nodes)if(n.edges.some(e=>!used.has(e)))lines.push(trace(id));
+ return {level,lines};});
+}
+window.ReadModel={POINTS,IDS,GROUND,CONTOURS,BORE,SOIL,KEY_THICKNESS,DIPS,SEQS,ROCKS,INITIAL,COPY,height,keyTop,keyDepth,column,promises,rows,steps,why,reading,change,mapCaption,thicknessNote,mapNote,groundLabel,contours};
+})();
+</script>
+<script id="matome-main">
+(() => {
+'use strict';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const NAV=window.UNIT_NAV;
+const CH=Object.fromEntries(NAV.slice(1).map(([label,href])=>[label[0],[label.slice(2),href]]));
+  const TEXT_MIN = 11, NARROW = 440, NARROW4 = 600;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, t, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(t).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const L = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < L - 8 || x > R + 8) return null;
+      return w > R - L ? x + L - left : x + Math.max(0, L - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const L = logicalW(), w = cv.clientWidth || L; k = Math.min(2, Math.max(1, TEXT_MIN * L / (11 * w))); ctx.kScale = k; ctx.logicalWidth = L; };
+    update(); return update;
+  }
+
+function text(c,s,x,y,size=13,align='center',col=css('--ink'),num=false){
+ s=String(s);c.textBaseline='middle';c.fillStyle=col;
+ if(num||!/\d/.test(s)){c.font=`500 ${size}px ${css(num?'--font-num':'--font-body')}`;c.textAlign=align;c.fillText(s,x,y);return;}
+ const runs=s.split(/(\d+(?:\.\d+)?)/).filter(Boolean).map(s=>{const font=`500 ${size}px ${css(/^\d/.test(s)?'--font-num':'--font-body')}`;c.font=font;return {s,font,w:c.measureText(s).width};});
+ const width=runs.reduce((a,r)=>a+r.w,0);let at=x-(align==='center'?width/2:align==='right'?width:0);at=Math.max(4,Math.min(at,(c.logicalWidth||Infinity)-4-width));c.textAlign='left';
+ for(const r of runs){c.font=r.font;c.fillText(r.s,at,y);at+=r.w;}
+}
+function line(c,x,y,xx,yy){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
+function wrap(c,s,x,y,width,size=12){c.font=`500 ${size}px ${css('--font-body')}`;let row='',n=0;const lh=size*(c.kScale||1)*1.6;for(const ch of s){if(c.measureText(row+ch).width>width&&row&&!'。、）」'.includes(ch)){text(c,row,x,y+n*lh,size);n++;row='';}row+=ch;}if(row)text(c,row,x,y+n++*lh,size);return n*lh;}
+const V=window.VolcanoModel,Q=window.QuakeModel,S=window.StrataModel,R=window.ReadModel;
+const ROCK_INK=S.COLORS.ROCK_INK,KEYS=['ア','イ','ウ','エ'];
+const fixtureResults=[];
+function fixture(name,a,b){const ok=JSON.stringify(a)===JSON.stringify(b);fixtureResults.push({name,ok});if(!ok)console.error('モデルと仕様の不一致',name,a,b);}
+const quakeA=Q.arrive([3,0],'7-3.5'),quakeB=Q.arrive([5,0],'7-3.5');
+const station=Q.arrive([2,0],'6-3'),sixty=Q.arrive([5,0],'6-3'),quakeE=Q.arrive([8,0],'6-3');
+const ORIGIN=15*3600+42*60+20,alertTime=station.d/Q.SETS['6-3'].p+5;
+const GROUND={A:70,B:66,C:68,D:64},DEPTH={A:9,B:7,C:7};
+const TOP=Object.fromEntries(Object.entries(DEPTH).map(([p,d])=>[p,GROUND[p]-d]));
+TOP.D=TOP.B+(TOP.C-TOP.A);
+const depthD=GROUND.D-TOP.D;
+const terrain=(u,v)=>70-4*u-2*v+.5*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
+const rockName=(visc,cool)=>V.ROCKS[V.rockOf(visc,cool)].name;
+const layersEDC=['gravel','sand','mud'].map(kind=>({kind})),reading=S.reading(layersEDC);
+fixture('火山灰の粒',V.ASH_RATIO.high,[14,6]);
+for(const [id,type,color,cleavage]of [['feldspar','colorless','白色、灰色、うす桃色','決まった方向に割れる'],['amphibole','colored','黒色、黒緑色、黒褐色','細長い柱状に割れやすい'],['quartz','colorless','無色、白色','不規則に割れる'],['biotite','colored','黒色、黒褐色','決まった方向にうすくはがれる']])fixture('鉱物 '+id,[V.MINERALS[id].type,V.MINERALS[id].color,V.MINERALS[id].cleavage],[type,color,cleavage]);
+fixture('チョウ石',V.MINERALS.feldspar.cleavage,'決まった方向に割れる');
+fixture('カクセン石',V.MINERALS.amphibole.cleavage,'細長い柱状に割れやすい');
+fixture('火山の形',[V.VISC.high.shape,V.VISC.low.shape],['ドーム状の形（盛り上がった形）','傾斜がゆるやかな形']);
+fixture('白っぽい火成岩',[rockName('high','slow'),rockName('high','fast')],['花こう岩','流紋岩']);
+fixture('冷え方',[V.COOL.slow.label,V.COOL.fast.label],['地下深くで、長い時間をかけて冷える','地表や地表付近で、短い間に冷える']);
+fixture('つくり',[V.TEXTURE.porphyritic.name,V.TEXTURE.equigranular.name],['斑状組織','等粒状組織']);
+fixture('花こう岩の鉱物',V.ROCK_MINERALS.granite,'花こう岩は、セキエイ・チョウ石・クロウンモなどでできている。');
+fixture('ミョウバン',V.ALUM.results,['A：斑状組織に似たつくり','B：等粒状組織に似たつくり']);
+for(const [v,expected]of [['7-3.5',[7,3.5,14]],['6-3',[6,3,12]]])fixture('波の設定 '+v,[Q.SETS[v].p,Q.SETS[v].s,Q.SETS[v].unit],expected);
+for(const [label,a,expected]of [['A',quakeA,[42,6,12,6]],['B',quakeB,[70,10,20,10]],['地震計',station,[24,4,8,4]],['60 km',sixty,[60,10,20,10]],['E',quakeE,[96,16,32,16]]])fixture('到着 '+label,[a.d,a.tP,a.tS,a.dur],expected);
+fixture('到着時刻',[quakeA.tP,quakeA.tS,quakeB.tP,quakeB.tS].map(t=>Q.clock(ORIGIN+t)),['15時42分26秒','15時42分32秒','15時42分30秒','15時42分40秒']);
+fixture('速報',[alertTime,quakeE.tS-alertTime],[9,23]);
+fixture('4枚のプレート',Q.COPY.plateRows.map(row=>row[2]),['太平洋プレート・フィリピン海プレート','北アメリカプレート・ユーラシアプレート']);
+fixture('化石の種類',[S.FOSSILS.ammonite.type,S.FOSSILS.sango.type],['index','facies']);
+fixture('化石の対応',['ammonite','sango','shijimi','sanyochu','fuzurina','bikaria','naumann'].map(id=>S.fossilValue(S.FOSSILS[id])),['中生代','あたたかくて浅い海','河口や湖','古生代','古生代','新生代','新生代']);
+fixture('粒と深さ',reading.pairs.map(p=>p.dir),['down','down']);
+fixture('読み取りの文',S.readingCopy.pair.down,'粒が小さくなった → 海は深くなった（河口から遠くなった）。');
+fixture('凝灰岩',S.COPY.rules.rock[3].startsWith('凝灰岩は、火山灰などが固まってできた。'),true);
+fixture('境の標高',Object.values(TOP),[61,59,61,59]);
+fixture('Dの深さ',depthD,5);
+fixture('かぎ層の厚さ',R.KEY_THICKNESS,1);
+fixture('4地点の等高線',Object.values(R.POINTS).map(({u,v})=>terrain(u,v)),Object.values(GROUND));
+fixture('標高の式',R.COPY.stepOne.includes('地表の標高')&&R.COPY.stepOne.includes('地表からの深さ'),true);
+fixture('傾いた地層の約束',R.COPY.promiseDip,'地層はどこも同じ厚さで、同じ向きに同じ傾きで広がっている。');
+fixture('かぎ層の定義',R.COPY.keyWhy.endsWith('このような層をかぎ層という。'),true);
+const SPEC=[
+  {
+    "title": "火山と火成岩",
+    "ch": [
+      1
+    ],
+    "qs": [
+      {
+        "q": "図2 の岩石 P のようなつくりの名前と、a の部分（比較的大きな鉱物）の名前の組み合わせはどれか。",
+        "choices": [
+          "斑状組織・石基",
+          "斑状組織・斑晶",
+          "等粒状組織・石基",
+          "等粒状組織・斑晶"
+        ],
+        "explain": "岩石 P は、形がわからないほどの小さな粒（石基）の間に、比較的大きな鉱物（斑晶）が散らばっている。このつくりを斑状組織という。岩石 Q のように、同じくらいの大きさの鉱物が組み合っているつくりは等粒状組織。"
+      },
+      {
+        "q": "表1 の鉱物 X・Y の名前の組み合わせはどれか。",
+        "choices": [
+          "X：セキエイ／Y：カクセン石",
+          "X：セキエイ／Y：クロウンモ",
+          "X：チョウ石／Y：クロウンモ",
+          "X：チョウ石／Y：カクセン石"
+        ],
+        "explain": "無色鉱物はセキエイとチョウ石。決まった方向に割れるのはチョウ石で、セキエイは不規則に割れる。有色鉱物のうち、細長い柱状に割れやすいのはカクセン石で、クロウンモは決まった方向にうすくはがれる。"
+      },
+      {
+        "q": "観察1 の火山灰をふき出した火山の、マグマのねばりけと火山の形について、一般にいえることはどれか。",
+        "choices": [
+          "ねばりけが大きく、ドーム状の形（盛り上がった形）の火山になりやすい",
+          "ねばりけが大きく、傾斜がゆるやかな形の火山になりやすい",
+          "ねばりけが小さく、ドーム状の形（盛り上がった形）の火山になりやすい",
+          "ねばりけが小さく、傾斜がゆるやかな形の火山になりやすい"
+        ],
+        "explain": "一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多く白っぽい。マグマのねばりけが大きいと、溶岩は流れにくく、火口の近くに盛り上がるので、ドーム状の形（盛り上がった形）の火山ができやすい。ねばりけが小さいと、傾斜がゆるやかな形になりやすく、火山灰は一般に黒っぽい。"
+      },
+      {
+        "q": "図2 の岩石 Q は全体に白っぽく、セキエイ・チョウ石・クロウンモなどでできていた。岩石 Q の名前と、でき方の組み合わせはどれか。",
+        "choices": [
+          "流紋岩・マグマが地表や地表付近で、短い間に冷えて固まった",
+          "流紋岩・マグマが地下深くで、長い時間をかけて冷えて固まった",
+          "花こう岩・マグマが地下深くで、長い時間をかけて冷えて固まった",
+          "花こう岩・マグマが地表や地表付近で、短い間に冷えて固まった"
+        ],
+        "explain": "岩石 Q は、同じくらいの大きさの鉱物が組み合っている等粒状組織なので、マグマが地下深くで長い時間をかけて冷えて固まった深成岩。深成岩のうち、無色鉱物の割合が多く白っぽいのは花こう岩。流紋岩は白っぽい火山岩で、つくりは斑状組織。"
+      },
+      {
+        "q": "実験で、ペトリ皿 A のミョウバンは、図2 の岩石 P に似たつくりになった。このつくりのうち、小さな結晶の部分ができたのはなぜか。",
+        "choices": [
+          "氷水につけたとき、先にできていた大きな結晶がくだけたから",
+          "氷水につけて急に冷やしたので、そのあとにできた結晶が大きく成長できなかったから",
+          "湯につけている間は、結晶がまったくできなかったから",
+          "氷水につけると、ミョウバンが水にとけやすくなったから"
+        ],
+        "explain": "急に冷やすと、そのあとにできる結晶は大きな結晶にならない。ゆっくり冷やすと、結晶はじゅうぶんに成長して大きくなる。A では、湯の中でゆっくり冷やした間にできた結晶が大きくなり、氷水で急に冷やしたあとにできた結晶は小さいままになった。A のつくりは火山岩の斑状組織に、B のつくりは深成岩の等粒状組織に似ている。",
+        "model": "氷水につけて急に冷やしたので、そのあとにできた結晶が大きく成長できなかったから。"
+      }
+    ],
+    "lead": "〔観察1〕ある火山の火山灰を蒸発皿に少量とり、水を加えて指先で軽くおし洗いし、にごった水を流した。水がきれいになるまでこれをくり返し、残った粒をペトリ皿に移して乾燥させ、双眼実体顕微鏡で観察した。図1 は、そのスケッチである。白っぽい粒（無色鉱物）が多く、黒っぽい粒（有色鉱物）は少なかった。表1 は、見られた鉱物のうちの 2 種類 X・Y の特徴である。〔観察2〕2 種類の火成岩 P・Q の表面を観察した。図2 は、そのスケッチである。〔実験〕図3 のように、ミョウバンの飽和水溶液を 2 つのペトリ皿 A・B に入れ、どちらも湯につけたままゆっくり冷やした。結晶が出てきたところで、A だけを氷水につけて急に冷やし、B は湯につけたままゆっくり冷やした。"
+  },
+  {
+    "title": "地震のゆれと波の伝わり方",
+    "ch": [
+      2
+    ],
+    "qs": [
+      {
+        "q": "図1 の X は、はじめの小さなゆれである。X の名前と、X を伝える波の組み合わせはどれか。",
+        "choices": [
+          "初期微動・P 波",
+          "初期微動・S 波",
+          "主要動・P 波",
+          "主要動・S 波"
+        ],
+        "explain": "P 波は S 波より速く伝わる。そのため、初めに小さなゆれ（初期微動）が、あとから大きなゆれ（主要動）が始まる。初期微動を伝えるのが P 波、主要動を伝えるのが S 波。"
+      },
+      {
+        "q": "図1 から、地点 B の初期微動継続時間は何秒か。",
+        "choices": [
+          "4 秒",
+          "6 秒",
+          "8 秒",
+          "10 秒"
+        ],
+        "explain": "初期微動継続時間は、P 波が届いてから S 波が届くまでの時間。地点 B では、15時42分30秒に初期微動が、15時42分40秒に主要動が始まったので、40 − 30 ＝ 10 秒。地点 A は 32 − 26 ＝ 6 秒。"
+      },
+      {
+        "q": "P 波の伝わる速さは何 km/s か。",
+        "choices": [
+          "3.5 km/s",
+          "7 km/s",
+          "10.5 km/s",
+          "17.5 km/s"
+        ],
+        "explain": "P 波は、地点 A（震源から 42 km）に 15時42分26秒、地点 B（震源から 70 km）に 15時42分30秒に届いた。距離の差 70 − 42 ＝ 28 km を 4 秒で伝わったので、28 ÷ 4 ＝ 7 km/s。3.5 km/s は S 波の速さ（28 ÷ 8）。"
+      },
+      {
+        "q": "この地震が発生した時刻は、何時何分何秒か。",
+        "choices": [
+          "15時42分14秒",
+          "15時42分16秒",
+          "15時42分20秒",
+          "15時42分22秒"
+        ],
+        "explain": "P 波の速さは 7 km/s なので、震源から 42 km の地点 A に届くまでに 42 ÷ 7 ＝ 6 秒かかる。地点 A に P 波が届いたのは 15時42分26秒なので、地震が発生したのはその 6 秒前の 15時42分20秒。S 波（3.5 km/s）で確かめると、42 ÷ 3.5 ＝ 12 秒、15時42分32秒 − 12 秒 ＝ 15時42分20秒。"
+      },
+      {
+        "q": "地点 B の初期微動継続時間は、地点 A より長い。震源からの距離が大きい地点ほど、初期微動継続時間が長くなるのはなぜか。",
+        "choices": [
+          "P 波と S 波は震源から同時に出るが、P 波の方が速いので、遠くへ行くほど 2 つの波の届く時刻の差が開くから",
+          "震源から遠い地点ほど、P 波の伝わる速さがおそくなるから",
+          "S 波は、P 波よりおくれて震源を出るから",
+          "震源から遠い地点ほど、S 波の伝わる速さが速くなるから"
+        ],
+        "explain": "P 波と S 波は震源から同時に出るが、P 波の方が速い。遠くへ行くほど 2 つの波の届く時刻の差が開くので、初期微動継続時間は長くなる。P 波・S 波の速さは、それぞれ一定とする。",
+        "model": "P 波と S 波は震源から同時に出るが、P 波の方が速いので、震源から遠いほど 2 つの波が届く時刻の差が大きくなるから。"
+      }
+    ],
+    "lead": "ある地震のゆれを、地点 A と地点 B の地震計で記録した。図1 は、その記録である。横軸は時刻を表し、1 目盛りは 1 秒である。地点 A は震源から 42 km、地点 B は震源から 70 km のところにある。ただし、震源はごく浅く、地点の標高はすべて等しく、P 波と S 波はそれぞれ一定の速さで伝わるものとする。"
+  },
+  {
+    "title": "緊急地震速報とプレート",
+    "ch": [
+      2
+    ],
+    "qs": [
+      {
+        "q": "図1 で沈みこんでいるプレート X は、海洋プレートと大陸プレートのどちらか。また、日本付近にある 4 枚のプレートのうち、X と同じ種類のプレートの組み合わせはどれか。",
+        "choices": [
+          "大陸プレート・太平洋プレートとフィリピン海プレート",
+          "大陸プレート・北アメリカプレートとユーラシアプレート",
+          "海洋プレート・北アメリカプレートとユーラシアプレート",
+          "海洋プレート・太平洋プレートとフィリピン海プレート"
+        ],
+        "explain": "日本付近では、海洋プレート（海のプレート）が大陸プレート（陸のプレート）の下に沈みこんでいる。日本付近の 4 枚のプレートのうち、海洋プレートは太平洋プレートとフィリピン海プレート、大陸プレートは北アメリカプレートとユーラシアプレート。"
+      },
+      {
+        "q": "図2 から、震源から 60 km の地点の初期微動継続時間は何秒か。",
+        "choices": [
+          "10 秒",
+          "15 秒",
+          "20 秒",
+          "30 秒"
+        ],
+        "explain": "図2 で、震源からの距離が 60 km のところを横に見る。P 波は 10 秒後、S 波は 20 秒後に届くので、初期微動継続時間は 20 − 10 ＝ 10 秒。グラフでは、P 波の直線から S 波の直線までの横の幅に当たる。"
+      },
+      {
+        "q": "緊急地震速報が発表されたのは、地震が発生してから何秒後か。",
+        "choices": [
+          "4 秒後",
+          "5 秒後",
+          "9 秒後",
+          "13 秒後"
+        ],
+        "explain": "図2 から、P 波の速さは 60 ÷ 10 ＝ 6 km/s。震源から 24 km の地震計に P 波が届くのは、24 ÷ 6 ＝ 4 秒後。緊急地震速報はその 5 秒後に発表されたので、4 ＋ 5 ＝ 9 秒後。"
+      },
+      {
+        "q": "この地震で、地点 E の初期微動継続時間は 16 秒だった。地点 E で、緊急地震速報を受けてから主要動が始まるまでの時間は何秒か。",
+        "choices": [
+          "7 秒",
+          "23 秒",
+          "27 秒",
+          "32 秒"
+        ],
+        "explain": "図2 から、震源から 60 km の地点の初期微動継続時間は 10 秒。初期微動継続時間は震源からの距離に比例するので、地点 E は震源から 60 × 16 ÷ 10 ＝ 96 km。S 波の速さは 60 ÷ 20 ＝ 3 km/s なので、地点 E に S 波が届くのは 96 ÷ 3 ＝ 32 秒後。緊急地震速報は 9 秒後に発表されたので、32 − 9 ＝ 23 秒。7 秒は、速報から P 波が届くまでの時間（16 − 9）。"
+      },
+      {
+        "q": "緊急地震速報によって、主要動が始まる前に、ゆれにそなえることができる場合があるのはなぜか。",
+        "choices": [
+          "S 波は P 波より速く伝わるので、S 波を観測してから知らせても間に合うから",
+          "地震が発生する前に、発生する時刻を予測して知らせているから",
+          "緊急地震速報が発表されると、S 波の伝わる速さがおそくなるから",
+          "P 波は S 波より速く伝わるので、震源に近い地震計で P 波を観測してすぐに知らせると、S 波が届く前に知らせることができるから"
+        ],
+        "explain": "緊急地震速報は、震源に近い地震計で P 波を観測して、S 波が届く前に知らせる。P 波は S 波より速く伝わり、速報の知らせは地震の波より速く伝わるからである。ただし、速報を出すまでに時間がかかるので、震源に近い所には間に合わないことがある。",
+        "model": "P 波は S 波より速く伝わるので、震源に近い地震計で P 波を観測してすぐに知らせると、S 波が届く前に知らせることができるから。"
+      }
+    ],
+    "lead": "図1 は、日本付近のプレートと、地震の起こる所を模式的に表した断面図である。プレート X は、プレート Y の下に沈みこんでいる。図2 は、ある地震について、震源からの距離と、地震が発生してから P 波・S 波が届くまでの時間の関係を表したグラフである。この地震では、震源から 24 km のところにある地震計が P 波を観測し、その 5 秒後に緊急地震速報が発表された。ただし、震源はごく浅く、地点の標高はすべて等しく、P 波と S 波はそれぞれ一定の速さで伝わり、緊急地震速報は、発表されると各地に瞬時に伝わるものとする。"
+  },
+  {
+    "title": "地層と堆積岩・化石",
+    "ch": [
+      3
+    ],
+    "qs": [
+      {
+        "q": "アンモナイトの化石のように、地層が堆積した年代を知る手がかりになる化石と、サンゴの化石のように、地層が堆積した当時の環境を知る手がかりになる化石を、それぞれ何というか。",
+        "choices": [
+          "年代：示相化石／環境：示準化石",
+          "年代：示相化石／環境：示相化石",
+          "年代：示準化石／環境：示相化石",
+          "年代：示準化石／環境：示準化石"
+        ],
+        "explain": "地層が堆積した年代を知る手がかりになる化石を示準化石、地層が堆積した当時の環境を知る手がかりになる化石を示相化石という。示準化石には、短い期間に栄えて絶滅し、広い範囲にすんでいた生物の化石が適している。"
+      },
+      {
+        "q": "層 B の凝灰岩について、正しく述べたものはどれか。",
+        "choices": [
+          "火山灰などが固まってできた岩石で、層 B が堆積したころ、火山の噴火があったことがわかる",
+          "マグマが地表や地表付近で、短い間に冷えて固まった岩石で、つくりは斑状組織である",
+          "マグマが地下深くで、長い時間をかけて冷えて固まった岩石で、つくりは等粒状組織である",
+          "れきが固まってできた岩石で、粒の多くは丸みを帯びている"
+        ],
+        "explain": "凝灰岩は、火山灰などが固まってできた堆積岩。凝灰岩の層があるので、この層が積もったころ、火山の噴火があったことがわかる。イは火山岩、ウは深成岩（どちらもマグマが冷えて固まった火成岩）、エはれき岩の説明。"
+      },
+      {
+        "q": "層 E・D・C が堆積した間に、この場所の海の深さは、どのように変わったと考えられるか。",
+        "choices": [
+          "粒がしだいに大きくなっているので、しだいに浅くなった",
+          "粒がしだいに大きくなっているので、しだいに深くなった",
+          "粒がしだいに小さくなっているので、しだいに浅くなった",
+          "粒がしだいに小さくなっているので、しだいに深くなった"
+        ],
+        "explain": "地層の上下の入れ替わりがないので、下の層ほど古く、れき岩（E）→ 砂岩（D）→ 泥岩（C）の順に堆積した。上の層ほど粒が小さい。一般に、河口に近い順に れき → 砂 → 泥 が堆積するので、海の深さはしだいに深くなった（河口から遠くなった）と考えられる。"
+      },
+      {
+        "q": "層 C が堆積した地質年代と、層 A が堆積したころのこの場所の環境の組み合わせはどれか。",
+        "choices": [
+          "古生代・あたたかくて浅い海",
+          "中生代・あたたかくて浅い海",
+          "中生代・河口や湖",
+          "新生代・河口や湖"
+        ],
+        "explain": "アンモナイトは中生代の示準化石なので、層 C が堆積したのは中生代。サンゴはあたたかくて浅い海にすむので、層 A が堆積したころ、この場所はあたたかくて浅い海だったと考えられる。古生代の示準化石にはサンヨウチュウやフズリナ、新生代にはビカリアやナウマンゾウがある。河口や湖を示す示相化石はシジミ。"
+      },
+      {
+        "q": "層 C の泥岩は、層 E のれき岩より、河口から遠い沖合で堆積したと考えられる。泥が、れきより河口から遠くまで運ばれるのはなぜか。",
+        "choices": [
+          "泥は粒が大きく、速く沈むので、沖合まで運ばれるから",
+          "泥は、深い海の底でしかできないから",
+          "泥は粒が小さく、なかなか沈まないので、沖合まで運ばれるから",
+          "れきは、流れる水に運ばれる間に、すべて水にとけてしまうから"
+        ],
+        "explain": "大きな粒ほど速く沈み、泥などの小さな粒はなかなか沈まない。そのため、一般に、河口に近い順に れき → 砂 → 泥 が堆積し、粒が小さいほど沖合まで運ばれる。",
+        "model": "泥は、れきより粒が小さく、なかなか沈まないので、河口から遠い沖合まで運ばれるから。"
+      }
+    ],
+    "lead": "図1 は、あるがけに見られた地層（露頭）のスケッチである。層 A〜E は、どれも海底で堆積したものである。層 C の泥岩からはアンモナイトの化石が、層 A の砂岩からはサンゴの化石が見つかった。ただし、この地層では、地層の上下の入れ替わり（逆転）はなく、折れ曲がりや断層もないものとする。"
+  },
+  {
+    "title": "地層の読み取り",
+    "ch": [
+      4
+    ],
+    "qs": [
+      {
+        "q": "図2 の凝灰岩の層のように、はなれた地点の地層が同じ時期に堆積したことを知る目印になる層を何というか。",
+        "choices": [
+          "露頭",
+          "柱状図",
+          "断層",
+          "かぎ層"
+        ],
+        "explain": "火山の噴火で出た火山灰は、広い範囲に積もる。そのため、火山灰の層や、それが固まった凝灰岩の層は、はなれた地点の地層が同じ時期に堆積したことを知る目印になる。このような層をかぎ層という。"
+      },
+      {
+        "q": "地点 A・B・C の凝灰岩の層の上面の標高をくらべたものとして、正しいものはどれか。",
+        "choices": [
+          "A・B・C はどれも等しい",
+          "B と C は等しく、A はそれより低い",
+          "A と C は等しく、B はそれより低い",
+          "A がいちばん高く、次に C が高く、B がいちばん低い"
+        ],
+        "explain": "層の境の標高 ＝ 地表の標高 − 地表からの深さ。A は 70 − 9 ＝ 61 m、B は 66 − 7 ＝ 59 m、C は 68 − 7 ＝ 61 m。B と C は、上面の深さが同じ 7 m でも、地表の標高がちがうので、上面の標高はちがう。"
+      },
+      {
+        "q": "この地域の地層は、どの方位に向かって低くなっているか。",
+        "choices": [
+          "東",
+          "西",
+          "南",
+          "北"
+        ],
+        "explain": "凝灰岩の層の上面の標高は、A と C が 61 m で等しいので、地層は南北の方向には傾いていない。A の真東にある B は 59 m で、A より 2 m 低い。地層は東に向かって低くなっている。"
+      },
+      {
+        "q": "地点 D でボーリング調査を行うと、凝灰岩の層の上面は、地表から何 m の深さにあるか。",
+        "choices": [
+          "3 m",
+          "5 m",
+          "7 m",
+          "9 m"
+        ],
+        "explain": "地層は南北の方向には傾いていないので、B の真南にある D の凝灰岩の層の上面の標高は、B と同じ 59 m。D の地表の標高は 64 m なので、64 − 59 ＝ 5 m。3 m は上面の標高を A・C と同じ 61 m としたとき、7 m は B・C と同じ深さとしたときの値。"
+      },
+      {
+        "q": "地点 D の凝灰岩の層の上面の標高は、地点 B と同じであると考えられる。その理由はどれか。",
+        "choices": [
+          "B と D は、地表の標高がどちらも A より低いから",
+          "B と C で上面の深さが等しいことから、地層は水平に広がっているとわかるから",
+          "D は、4 つの地点のうち、地表の標高がいちばん低いから",
+          "A と C で上面の標高が等しいことから、地層は南北の方向には傾いていないとわかり、D は B の真南にあるから"
+        ],
+        "explain": "地層はどこも同じ厚さで、同じ向きに同じ傾きで広がっている。A と C の上面の標高がどちらも 61 m なので、南北の方向には傾いていない。だから、B の真南にある D でも、上面の標高は B と同じ 59 m になる。B と C は上面の深さが同じでも、標高は 59 m と 61 m でちがうので、地層は水平ではない。",
+        "model": "A と C で凝灰岩の層の上面の標高が等しいので、地層は南北の方向には傾いていない。D は B の真南にあるので、上面の標高は B と同じになるから。"
+      }
+    ],
+    "lead": "図1 は、ある地域の地形を等高線で表した地図で、数値は標高〔m〕を示している。地点 A〜D は、地図上で正方形の頂点にあり、A の真東に B、A の真南に C、B の真南に D がある。図2 は、地点 A・B・C でボーリング調査を行ってつくった柱状図である。ただし、この地域では、地層はどこも同じ厚さで、同じ向きに同じ傾きで広がっていて、地層の上下の入れ替わり（逆転）や断層はなく、凝灰岩の層は 1 つしかないものとする。"
+  }
+];
+const positions=['イエアウイ','アエイウア','エアウイエ','ウアエイウ','エウアイエ'];
+const expectedAnswers=[
+ [V.TEXTURE.porphyritic.name+'・斑晶',`X：${V.MINERALS.feldspar.name}／Y：${V.MINERALS.amphibole.name}`,`ねばりけが大きく、${V.VISC.high.shape}の火山になりやすい`,`${rockName('high','slow')}・マグマが${V.COOL.slow.place}で、${V.COOL.slow.speed}冷えて固まった`,V.ALUM.note.startsWith('急に冷やすと、そのあとにできる結晶は大きな結晶にならない。')?SPEC[0].qs[4].choices[1]:''],
+ [Q.COPY.waveRows[0][1]+'・'+Q.COPY.waveRows[0][2],quakeB.dur+' 秒',(quakeB.d-quakeA.d)/(quakeB.tP-quakeA.tP)+' km/s',Q.clock(ORIGIN+quakeA.tP-quakeA.d/Q.SETS['7-3.5'].p),Q.SETS['7-3.5'].p>Q.SETS['7-3.5'].s&&quakeB.dur>quakeA.dur?SPEC[1].qs[4].choices[0]:''],
+ ['海洋プレート・'+Q.COPY.plateRows[0][2].replace('・','と'),sixty.dur+' 秒',alertTime+' 秒後',quakeE.tS-alertTime+' 秒',Q.SETS['6-3'].p>Q.SETS['6-3'].s&&quakeE.tS>alertTime?SPEC[2].qs[4].choices[3]:''],
+ [`年代：${S.COPY.labels.index}／環境：${S.COPY.labels.facies}`,S.ROCKS.tuff.source+'が固まってできた岩石で、層 B が堆積したころ、火山の噴火があったことがわかる',reading.pairs.every(p=>p.dir==='down')?'粒がしだいに小さくなっているので、しだいに深くなった':'',S.fossilValue(S.FOSSILS.ammonite)+'・'+S.FOSSILS.sango.env,S.COPY.why.deposit[0].includes('小さな粒はなかなか沈まない')?SPEC[3].qs[4].choices[2]:''],
+ ['かぎ層',TOP.A===TOP.C&&TOP.B<TOP.A?'A と C は等しく、B はそれより低い':'',TOP.A===TOP.C&&TOP.B<TOP.A?'東':'',depthD+' m',TOP.A===TOP.C&&TOP.D===TOP.B?SPEC[4].qs[4].choices[3]:'']
+];
+const put=(ok,wrong,pos)=>{const a=[...wrong];a.splice(pos,0,ok);if(new Set(a).size!==4)console.error('選択肢が重複',a);return a;};
+const numText=s=>s.split(/(<[^>]*>)/g).map(t=>t.startsWith('<')?t:t.replace(/\d+(?:\.\d+)?(?:\s(?:km\/s|km|m|s))?/g,'<span class="n">$&</span>')).join('');
+const fig=(id,no,cap,label,cls='')=>`<figure class="fig ${cls}"><figcaption>図${no}<span>${cap}</span></figcaption><canvas id="${id}" width="760" height="540" role="img" aria-label="${label}"></canvas></figure>`;
+const table=(id,cap,body)=>`<div class="tblwrap" id="${id}"><p>${cap}</p><table class="qt texttable">${body}</table></div>`;
+const t1=()=>table('t1','表1　鉱物の特徴',`<tr><th scope="col" style="width:15%">鉱物</th><th scope="col" style="width:30%">色</th><th scope="col">割れ方</th></tr>`+['feldspar','amphibole'].map((id,i)=>`<tr><th scope="row">${'XY'[i]}</th><td>${V.MINERALS[id].color}</td><td>${V.MINERALS[id].cleavage}</td></tr>`).join(''));
+const figures=[
+ fig('g1a',1,'火山灰の粒','双眼実体顕微鏡の視野。白っぽい粒と黒っぽい粒','figm')+fig('g1b',2,'火成岩のスケッチ','岩石 P と岩石 Q。P に引き出し線 a・b')+fig('g1c',3,'ミョウバンの実験','① 湯でゆっくり冷やす。② A だけ氷水に移す。③ できた結晶 A・B'),
+ fig('g2a',1,'地震計の記録','上は地点 A、下は地点 B。横軸は15時42分15秒から15時42分50秒。1 目盛りは 1 秒。A の小さなゆれに X、大きなゆれに Y'),
+ fig('g3a',1,'プレートの断面','プレート X がプレート Y の下に沈みこむ。海と陸、震源の位置を示す ×')+fig('g3b',2,'距離と時間のグラフ','P 波は破線、S 波は実線。横軸は時間、縦軸は震源からの距離'),
+ fig('g4a',1,'がけの地層','上から表土、層 A・B・C・D・E。層 A にサンゴの化石、層 C にアンモナイトの化石の札'),
+ fig('g5a',1,'等高線の地図','標高の等高線は 62 m から 72 m まで 2 m ごと。地点 A・B・C・D と北の印')+fig('g5b',2,'柱状図','地点 A・B・C の地表をそろえた柱状図。地表からの深さを 0 m から 12 m まで示す')
+];
+const focuses=[
+ [['g1b','a'],['el','t1'],['g1a','view'],['g1b','Q'],['g1c','A23']],
+ [['g2a','AX'],['g2a','BX'],['g2a','starts'],['g2a','startA'],['g2a','bothX']],
+ [['g3a','X'],['g3b','at60'],['g3b','pLine'],['g3b','sLine'],['g3b','both']],
+ [['g4a','fossils'],['g4a','B'],['g4a','EDC'],['g4a','fossils'],['g4a','CE']],
+ [['g5b','keys'],['g5a','ABC'],['g5a','ABC'],['g5a','BD'],['g5a','ACBD']]
+];
+const alsoFocus={'4:1':[['g5b','keys']]};
+const DAIMON=SPEC.map((d,i)=>({...d,figs:figures[i],tables:i===0?t1:()=>'',qs:d.qs.map((q,j)=>{
+ const answer=KEYS.indexOf(positions[i][j]),ok=expectedAnswers[i][j];
+ fixture('大問'+(i+1)+'問'+(j+1)+' 正解の文',ok,q.choices[answer]);
+ return {...q,answer,choices:put(ok,q.choices.filter((_,k)=>k!==answer),answer),focus:focuses[i][j],...(alsoFocus[i+':'+j]?{alsoFocus:alsoFocus[i+':'+j]}:{})};})}));
+
+function polygon(c,pts,fill,stroke=ROCK_INK){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.stroke();}
+function rawWidth(c,w){const d=typeof CanvasRenderingContext2D!=='undefined'&&Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'lineWidth');if(d)d.set.call(c,w);else c.lineWidth=w;}
+// Reusable patterns: no text, random generator, browser layout, or theme-dependent material colors.
+function drawIgneous(c,texture,visc,x,y,w,h,opt={}){
+ const s=opt.s||1,grains=[];c.save();c.beginPath();if(opt.round)c.arc(x+w/2,y+h/2,Math.min(w,h)/2,0,Math.PI*2);else c.rect(x,y,w,h);c.clip();rawWidth(c,.65*s);
+ const W=w/s,H=h/s,P=pts=>pts.map(([a,b])=>[x+a*s,y+b*s]);
+ if(texture==='porphyritic'){
+ c.fillStyle={high:'#d9d6ce',mid:'#9a9ea3',low:'#565b61'}[visc];c.fillRect(x,y,w,h);c.fillStyle=ROCK_INK;
+ for(let j=0;j<=H/5;j++)for(let i=0;i<=W/5;i++){c.beginPath();c.arc(x+(i*5+(j%2)*2.5)*s,y+j*5*s,.45*s,0,Math.PI*2);c.fill();}
+ const seeds=[[14,14,12],[49,17,16],[83,13,10],[28,49,18],[70,48,14]],dark={high:1,mid:2,low:4}[visc];
+ for(let by=0;by<H;by+=70)for(let bx=0;bx<W;bx+=100)seeds.forEach(([a,b,d],i)=>{
+ const X=bx+a,Y=by+b,pts=P([[X-d/2,Y-d*.32],[X+d*.17,Y-d/2],[X+d/2,Y-d*.14],[X+d*.36,Y+d/2],[X-d*.32,Y+d*.4]]),colored=i<dark;
+ polygon(c,pts,colored?'#26292c':'#f1eee8');grains.push({colored,points:pts,x:x+(X-d/2)*s,y:y+(Y-d/2)*s,w:d*s,h:d*s});});
+ }else{
+ const step=16,dark={high:3,mid:8,low:13}[visc],vertex=(i,j)=>[i*step+((i*7+j*11)%5-2)*.45,j*step+((i*13+j*3)%5-2)*.45];
+ for(let j=-1;j<=Math.ceil(H/step);j++)for(let i=-1;i<=Math.ceil(W/step);i++){
+ const rank=((i+100)*7+(j+100)*11)%20,colored=rank<dark,pts=P([vertex(i,j),vertex(i+1,j),vertex(i+1,j+1),vertex(i,j+1)]);
+ polygon(c,pts,colored?'#26292c':(i+j)%2?'#f1eee8':'#d8d5cf');grains.push({colored,points:pts,i,j});}
+ }c.restore();return grains;
+}
+function drawRockFill(c,kind,x,y,w,h,opt={}){
+ const colors=window.StrataModel.COLORS,s=opt.s||1,k=kind==='ash'?'tuff':kind;
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=colors[k];c.fillRect(x,y,w,h);c.translate(x,y);c.scale(s,s);
+ c.strokeStyle=colors.ROCK_INK;c.fillStyle=colors.ROCK_INK;
+ // Bypass fitCanvas's text-related stroke enlargement for the reusable patterns.
+ const proto=typeof CanvasRenderingContext2D==='undefined'?null:CanvasRenderingContext2D.prototype;
+ const ld=proto&&Object.getOwnPropertyDescriptor(proto,'lineWidth');
+ if(ld)ld.set.call(c,1);else c.lineWidth=1;
+ const W=w/s,H=h/s;
+ if(k==='gravel'||k==='sand'||k==='mud'||k==='tuff'){
+ const [dx,dy]=({gravel:[12,10],sand:[7,6],mud:[11,6],tuff:[12,9]})[k];
+ for(let row=0,Y=2;Y<H+dy;row++,Y+=dy){for(let col=-1,X=(row%2)*dx/2-dx+3;X<W+dx;col++,X+=dx){
+ c.beginPath();
+ if(k==='gravel'){c.arc(X,Y,(row+col)%2===0?3.2:2.4,0,Math.PI*2);c.fillStyle='#f7f4ec';c.fill();c.stroke();}
+ if(k==='sand'){c.arc(X,Y,.9,0,Math.PI*2);c.fill();}
+ if(k==='mud'){c.moveTo(X,Y);c.lineTo(X+6,Y);c.stroke();}
+ if(k==='tuff'){c.moveTo(X,Y);c.lineTo(X+2.5,Y+4);c.lineTo(X+5,Y);c.stroke();}
+ }}
+ }else if(k==='lime'){
+ for(let row=0,Y=2;Y<H+8;row++,Y+=8){c.beginPath();c.moveTo(0,Y);c.lineTo(W,Y);c.stroke();for(let X=(row%2)*8;X<W;X+=16){c.beginPath();c.moveTo(X,Y);c.lineTo(X,Y+8);c.stroke();}}
+ }else if(k==='chert'){
+ for(let X=-H;X<W+H;X+=7){c.beginPath();c.moveTo(X,H);c.lineTo(X+H,0);c.stroke();}
+ }
+ c.restore();
+}
+function drawBore(c,layers,x,yTop,w,pxPerM,opt={}){
+ const parts=[],ink=opt.ink||window.StrataModel.COLORS.ROCK_INK;
+ for(const layer of layers){const r={x,y:yTop+layer.top*pxPerM,w,h:(layer.bottom-layer.top)*pxPerM,kind:layer.kind,key:layer.key};drawRockFill(c,layer.kind,r.x,r.y,r.w,r.h,opt);c.save();c.strokeStyle=ink;c.lineWidth=1;c.strokeRect(r.x,r.y,r.w,r.h);c.restore();parts.push(r);}
+ for(const r of parts.filter(r=>r.key)){c.save();c.strokeStyle=ink;const proto=typeof CanvasRenderingContext2D==='undefined'?null:CanvasRenderingContext2D.prototype,ld=proto&&Object.getOwnPropertyDescriptor(proto,'lineWidth');if(ld)ld.set.call(c,2.5);else c.lineWidth=2.5;c.strokeRect(r.x,r.y,r.w,r.h);c.restore();}return parts;
+}
+function summaryContours(){const nx=120,ny=96,u0=-1,u1=2,v0=-.65,v1=1.75,grid=[];
+ for(let j=0;j<=ny;j++){const row=[];for(let i=0;i<=nx;i++){const u=u0+(u1-u0)*i/nx,v=v0+(v1-v0)*j/ny;row.push({u,v,z:terrain(u,v)});}grid.push(row);}
+ return [62,64,66,68,70,72].map(level=>{const nodes=new Map(),edges=[];
+ const node=p=>{const id=p.map(n=>n.toFixed(8)).join(',');if(!nodes.has(id))nodes.set(id,{p,edges:[]});return id;};
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+ const q=[grid[j][i],grid[j][i+1],grid[j+1][i+1],grid[j+1][i]],hits=[];
+ for(let k=0;k<4;k++){const a=q[k],b=q[(k+1)%4];if((a.z>=level)===(b.z>=level))continue;const f=(level-a.z)/(b.z-a.z);hits.push([a.u+f*(b.u-a.u),a.v+f*(b.v-a.v)]);}
+ if(hits.length===2){const a=node(hits[0]),b=node(hits[1]);if(a!==b){const index=edges.length;edges.push({a,b});nodes.get(a).edges.push(index);nodes.get(b).edges.push(index);}}
+ }
+ const used=new Set(),lines=[];
+ function trace(start){const pts=[],ids=[],first=start;let id=start;for(;;){pts.push(nodes.get(id).p);ids.push(id);const e=nodes.get(id).edges.find(n=>!used.has(n));if(e===undefined)break;used.add(e);id=edges[e].a===id?edges[e].b:edges[e].a;if(id===first){pts.push(nodes.get(id).p);break;}}return pts;}
+ for(const [id,n] of nodes)if(n.edges.length===1&&n.edges.some(e=>!used.has(e)))lines.push(trace(id));
+ for(const [id,n] of nodes)if(n.edges.some(e=>!used.has(e)))lines.push(trace(id));
+ return {level,lines};});
+}
+// 章の固定模様と計算を用いた静止図。部品の座標は focus と検証で共用する。
+const GEOMETRY={};
+function ink(c,width=1.5,color=css('--ink')){c.strokeStyle=color;c.lineWidth=width;}
+function box(c,x,y,w,h,fill=null){if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h);}c.strokeRect(x,y,w,h);}
+function circle(c,x,y,r,fill=null){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function ellipse(c,x,y,rx,ry,fill=null){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function path(c,points,close=false,fill=null){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function arrow(c,x,y,xx,yy){line(c,x,y,xx,yy);const a=Math.atan2(yy-y,xx-x);line(c,xx,yy,xx-9*Math.cos(a-.45),yy-9*Math.sin(a-.45));line(c,xx,yy,xx-9*Math.cos(a+.45),yy-9*Math.sin(a+.45));}
+function cross(c,x,y){line(c,x-6,y-6,x+6,y+6);line(c,x-6,y+6,x+6,y-6);}
+function rect(x,y,w,h){return {x,y,w,h};}
+function drawAsh(c,W,H){
+ const cx=W/2,cy=145;ink(c,1.5);circle(c,cx,cy,125,'#fbfaf7');
+ // kazan の ash モードと同じ位置・頂点・固定色。種類は描き分けない。
+ const positions=[[-55,-87],[-8,-94],[43,-87],[-86,-48],[-40,-49],[8,-51],[62,-45],[91,-9],[-95,-3],[-53,-5],[-9,-6],[37,-4],[-79,42],[-32,40],[14,42],[65,39],[-49,82],[-3,87],[40,82],[0,-70]];
+ positions.forEach(([dx,dy],i)=>{const d=14+(i*7)%13,X=cx+dx,Y=cy+dy,pts=[[-.5,-.18],[-.23,-.5],[.34,-.39],[.5,.1],[.12,.5],[-.4,.31]].map(([a,b],j)=>[X+a*d+(j===2?i%3:0),Y+b*d]);ink(c,.8,ROCK_INK);polygon(c,pts,i<V.ASH_RATIO.high[0]?'#f1eee8':'#26292c');});
+ GEOMETRY.g1a={view:rect(cx-129,cy-129,258,258)};
+}
+function drawRocks(c,W,H){
+ const narrow=W<560,R0=112,centers=narrow?[[W/2,155],[W/2,515]]:[[W/4,155],[W*3/4,155]];
+ centers.forEach(([x,y],i)=>{text(c,'岩石 '+(i?'Q':'P'),x,y-139,15);drawIgneous(c,i?'equigranular':'porphyritic',i?'high':'mid',x-R0,y-R0,R0*2,R0*2,{s:2,round:true});ink(c);circle(c,x,y,R0);});
+ const [cx,cy]=centers[0],a=[cx-R0+98,cy-R0+174],b=[cx-R0+192,cy-R0+126],right=narrow?W-32:W/2-32;
+ ink(c,1);path(c,[a,[32,290],[32,306]]);path(c,[b,[right,310],[right,327]]);text(c,'a',32,321,15);text(c,'b',right,343,15);
+ GEOMETRY.g1b={a:rect(a[0]-17,a[1]-17,34,34),b:rect(b[0]-8,b[1]-8,16,16),Q:rect(centers[1][0]-R0-4,centers[1][1]-R0-4,R0*2+8,R0*2+8)};
+}
+function drawAlum(c,W,H){
+ const narrow=W<560;
+ // dish / bath の形と結晶の固定配置は kazan の drawAlum の写し。
+ const diamond=(x,y,r)=>{rawWidth(c,.8);polygon(c,[[x,y-r],[x+r*.7,y],[x,y+r],[x-r*.7,y]],'#f1eee8');};
+ function dish(x,y,r,kind){ink(c,1);circle(c,x,y,r,'#fbfaf7');if(kind==='A'){for(const [dx,dy] of [[-12,-7],[10,9]])diamond(x+dx,y+dy,7);for(let i=0;i<18;i++){const a=i*2.399,rr=12+(i%3)*7;diamond(x+Math.cos(a)*rr,y+Math.sin(a)*rr,2.5);}}else if(kind==='B'){for(const [dx,dy] of [[-16,-15],[6,-18],[20,0],[6,18],[-16,14],[-4,0]])diamond(x+dx,y+dy,9);}else{diamond(x-9,y,6);diamond(x+9,y+4,6);}}
+ function bath(x,y,label,ice=false){ink(c,1);box(c,x-43,y-20,86,65);line(c,x-40,y+7,x+40,y+7);ellipse(c,x,y,30,8,'#fbfaf7');diamond(x-10,y,5);diamond(x+8,y+2,5);if(ice)for(const dx of [-25,0,25]){ink(c,1,ROCK_INK);box(c,x+dx-6,y+20,12,12,'#f1eee8');}text(c,label,x,y+59,11);}
+ const parts=[];
+ for(let i=0;i<3;i++){
+  const x=narrow?12:12+i*250,y=narrow?12+i*215:12,bw=narrow?W-24:236;
+  ink(c,1,css('--line'));if(i)line(c,narrow?12:x-8,narrow?y-10:12,narrow?W-12:x-8,narrow?y-10:H-12);
+  const used=wrap(c,'①②③'[i]+' '+V.ALUM.frames[i],x+bw/2,y+9,bw-12,11),yy=y+Math.max(109,used+48);
+  if(i<2){bath(x+bw*.26,yy,V.COPY.water[i===1?0:1],i===1);bath(x+bw*.74,yy,V.COPY.water[1]);text(c,'A',x+bw*.26,yy-36,12);text(c,'B',x+bw*.74,yy-36,12);}
+  else for(let j=0;j<2;j++){const X=x+bw*(j?.74:.26);dish(X,yy,39,j?'B':'A');text(c,j?'B':'A',X,yy-55,13);}
+  if(i>0)parts.push(rect(x+bw*.26-49,yy-45,98,111));
+ }
+ GEOMETRY.g1c={A23:parts};
+}
+function drawSeis(c,W,H){
+ const narrow=W<560,L=narrow?35:65,R0=18,T=42,B=282,pw=W-L-R0,X=s=>L+(s-15)*pw/35;
+ text(c,'地点 A　'+quakeA.d+' km',L,18,12,'left');text(c,'地点 B　'+quakeB.d+' km',L,169,12,'left');
+ ink(c,.6,css('--line'));
+ for(let sec=15;sec<=50;sec++){line(c,X(sec),T,X(sec),145);line(c,X(sec),193,X(sec),B);const yy=B+25+((sec/5-3)%(narrow?4:2))*(narrow?24:27);if(sec%5===0)text(c,Q.clock(15*3600+42*60+sec),X(sec),yy,11,'center',css('--muted'));}
+ const out={};
+ for(const [i,pt]of [[0,[3,0]],[1,[5,0]]]){
+  const a=i?quakeB:quakeA,y=i?226:98;
+  ink(c,.6,css('--line'));line(c,L,y,W-R0,y);ink(c,1.2);c.beginPath();
+  const samples=35*36;for(let j=0;j<=samples;j++){const sec=15+35*j/samples,yy=y-Q.trace(pt,'7-3.5',sec-20);j?c.lineTo(X(sec),yy):c.moveTo(X(sec),yy);}c.stroke();
+  out[i?'BX':'AX']=rect(X(20+a.tP)-3,y-25,X(20+a.tS)-X(20+a.tP)+6,50);
+  out[i?'startB':'startA']=rect(X(20+a.tP)-5,y-28,10,56);
+  if(!i){mapLabel(c,'X',(X(26)+X(32))/2,y-36,14);mapLabel(c,'Y',(X(32)+X(50))/2,y-36,14);}
+ }
+ text(c,'時刻（1 目盛りは 1 秒）',W/2,H-19,12);
+ out.starts=[out.startA,out.startB];out.bothX=[out.AX,out.BX];GEOMETRY.g2a=out;
+}
+function drawPlate(c,w,h){
+ const X=q=>q*w;ink(c,1.2);
+ // jishin の drawPlate と同じ断面の頂点。
+ const sea=128;line(c,12,sea,w-12,sea);path(c,[[12,153],[X(.30),153],[X(.36),106],[X(.41),98],[X(.48),145],[X(.65),172],[X(.73),155],[w-12,155]]);
+ path(c,[[w-12,155],[X(.73),155],[X(.65),172],[X(.51),222],[X(.30),290],[X(.18),320],[X(.23),342],[X(.35),312],[X(.56),245],[X(.69),195],[X(.76),183],[w-12,183]],true,css('--line'));
+ text(c,'海',X(.86),85,13);text(c,'陸',X(.41),65,13);
+ arrow(c,X(.61),211,X(.40),281);
+ text(c,'プレート Y',X(.24),193,13);text(c,'プレート X',X(.79),246,13);line(c,X(.79),229,X(.80),182);
+ ink(c,2);cross(c,X(.39),142);cross(c,X(.56),204);
+ GEOMETRY.g3a={X:rect(X(.72),147,X(.27)-8,107)};
+}
+function drawTravel(c,W,H){
+ const L=55,R0=35,T=74,B=H-76,pw=W-L-R0,ph=B-T,X=t=>L+pw*t/40,Y=d=>B-ph*d/120;
+ ink(c,.6,css('--line'));
+ for(let t=0;t<=40;t+=5){line(c,X(t),T,X(t),B);text(c,t,X(t),B+20,11,'center',css('--muted'),true);}
+ for(let d=0;d<=120;d+=20){line(c,L,Y(d),W-R0,Y(d));text(c,d,L-9,Y(d),11,'right',css('--muted'),true);}
+ ink(c);line(c,L,T,L,B);line(c,L,B,W-R0,B);
+ text(c,Q.COPY.axisDistance,W/2,18,12);text(c,Q.COPY.axisTime,W/2,H-20,11);
+ const out={};
+ for(const [key,col,dash]of [['p','--cool',[7,5]],['s','--warm',[]]]){const end=120/Q.SETS['6-3'][key];ink(c,2,css(col));c.setLineDash(dash);line(c,X(0),B,X(end),T);c.setLineDash([]);text(c,key==='p'?'P 波':'S 波',X(end),T-22,13,'center',css(col));out[key+'Line']=rect(L-4,T-5,X(end)-L+8,ph+10);}
+ out.at60=[rect(X(sixty.tP)-7,Y(60)-7,14,14),rect(X(sixty.tS)-7,Y(60)-7,14,14),rect(X(sixty.tP),Y(60)-4,X(sixty.tS)-X(sixty.tP),8)];
+ out.both=rect(L-5,T-5,pw+10,ph+10);GEOMETRY.g3b=out;
+}
+const rockKinds=['gravel','sand','mud','tuff','soil'];
+function legend(c,W,y){
+ const narrow=W<560,cols=narrow?3:5,step=narrow?(W-20)/3:(W-20)/5;
+ rockKinds.forEach((kind,i)=>{const x=10+(i%cols)*step,Y=y+Math.floor(i/cols)*33;drawRockFill(c,kind,x,Y-9,26,18);ink(c,kind==='tuff'?2.5:1,ROCK_INK);box(c,x,Y-9,26,18);text(c,kind==='soil'?'表土':S.ROCKS[kind].name,x+33,Y,11,'left');});
+}
+function fossilTag(c,s,x,y){c.font=`500 12px ${css('--font-body')}`;const w=c.measureText(s).width+16,h=28*(c.kScale||1);c.fillStyle=css('--map');c.fillRect(x-w/2,y-h/2,w,h);ink(c,1);c.strokeRect(x-w/2,y-h/2,w,h);text(c,s,x,y,12);return rect(x-w/2-3,y-h/2-3,w+6,h+6);}
+function drawOutcrop(c,W,H){
+ const x=42,w=W-56,heights=[28,72,30,76,72,78],kinds=['soil','sand','tuff','mud','sand','gravel'];let y=18;const out={};
+ kinds.forEach((kind,i)=>{const h=heights[i];drawRockFill(c,kind,x,y,w,h);ink(c,kind==='tuff'?2.5:1,ROCK_INK);box(c,x,y,w,h);if(i){text(c,'ABCDE'[i-1],22,y+h/2,15);out['ABCDE'[i-1]]=rect(x,y,w,h);}y+=h;});
+ out.tagA=fossilTag(c,'サンゴの化石',x+w*.58,out.A.y+out.A.h/2);out.tagC=fossilTag(c,'アンモナイトの化石',x+w*.58,out.C.y+out.C.h/2);
+ out.fossils=[out.tagA,out.tagC];out.EDC=[out.E,out.D,out.C];out.CE=[out.C,out.E];legend(c,W,420);GEOMETRY.g4a=out;
+}
+const contourData=summaryContours();
+function overlaps(a,b,pad=0){return a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.h+pad&&a.y+a.h+pad>b.y;}
+function mapLabel(c,s,x,y,size=12,num=false){
+ c.font=`500 ${size}px ${css(num?'--font-num':'--font-body')}`;const w=c.measureText(s).width,h=size*(c.kScale||1)*1.3,r=rect(x-w/2,y-h/2,w,h);
+ c.fillStyle=css('--map');c.fillRect(r.x-3,r.y-2,r.w+6,r.h+4);text(c,s,x,y,size,'center',css('--ink'),num);return r;
+}
+function drawMap(c,W,H){
+ const scale=(W-32)/3,X=u=>16+(u+1)*scale,Y=v=>55+(v+.65)*scale,out={},protect=[];
+ for(const contour of contourData)for(const pts of contour.lines){ink(c,1,css('--isobar'));path(c,pts.map(([u,v])=>[X(u),Y(v)]));}
+ ink(c,1,css('--line'));c.setLineDash([4,5]);box(c,X(0),Y(0),scale,scale);c.setLineDash([]);
+ for(const [p,{u,v}]of Object.entries(R.POINTS)){
+  ink(c);circle(c,X(u),Y(v),4,css('--ink'));const name=mapLabel(c,p,X(u)+(u?21:-21),Y(v),15);out[p]=rect(Math.min(name.x,X(u)-6)-3,Y(v)-15,Math.abs(name.x-X(u))+name.w+12,30);protect.push(out[p]);
+ }
+ ink(c);arrow(c,W-33,63,W-33,29);const north=mapLabel(c,'北',W-33,14,12);protect.push(rect(W-50,2,40,67));
+ for(const contour of contourData){
+  const s=contour.level+' m';c.font=`500 12px ${css('--font-num')}`;const w=c.measureText(s).width,h=12*(c.kScale||1)*1.3;
+  const candidates=contour.lines.flat().map(([u,v])=>({x:X(u),y:Y(v)})).filter(p=>p.x>w/2+10&&p.x<W-10-w/2&&p.y>h/2+12&&p.y<H-12-h/2).map(p=>({...p,r:rect(p.x-w/2,p.y-h/2,w,h),score:Math.min(p.x,W-p.x,p.y-55,H-p.y)})).filter(p=>!protect.some(r=>overlaps(p.r,r,13))).sort((a,b)=>a.score-b.score);
+  if(!candidates.length)throw Error('等高線の値を置けません '+contour.level);const p=candidates[0],r=mapLabel(c,s,p.x,p.y,12,true);protect.push(r);out['contour'+contour.level]=r;
+ }
+ out.ABC=[out.A,out.B,out.C];out.BD=[out.B,out.D];out.ACBD=[out.A,out.C,out.B,out.D];GEOMETRY.g5a=out;
+}
+function boreLayers(p){const d=DEPTH[p],k=R.KEY_THICKNESS;return [{kind:'soil',top:0,bottom:1},{kind:'mud',top:1,bottom:d},{kind:'tuff',top:d,bottom:d+k,key:true},{kind:'sand',top:d+k,bottom:Math.min(12,d+k+2)},...(d+k+2<12?[{kind:'gravel',top:d+k+2,bottom:12}]:[])];}
+function drawBores(c,W,H){
+ const narrow=W<560,x0=narrow?78:140,cw=narrow?52:92,gap=narrow?47:112,base=68,scale=24,out={};
+ text(c,'地表からの深さ〔m〕',9,16,12,'left');
+ ink(c,1,css('--muted'));line(c,49,base,49,base+12*scale);
+ for(let d=0;d<=12;d++){const y=base+d*scale;ink(c,.6,css('--line'));line(c,49,y,W-15,y);ink(c,1,css('--muted'));line(c,44,y,49,y);if(d%2===0)text(c,d,37,y,12,'right',css('--muted'),true);}
+ for(const [i,p]of ['A','B','C'].entries()){const x=x0+i*(cw+gap);text(c,p,x+cw/2,base-25,15);const parts=drawBore(c,boreLayers(p),x,base,cw,scale);out[p]=rect(x,base,cw,12*scale);out['key'+p]=parts.find(r=>r.key);}
+ out.keys=['A','B','C'].map(p=>out['key'+p]);legend(c,W,404);GEOMETRY.g5b=out;
+}
+const FIGS={},FIG_DEFS={
+ g1a:{lw:cv=>cv.clientWidth<560?340:420,lh:()=>290,draw:drawAsh},
+ g1b:{lw:cv=>cv.clientWidth<560?380:760,lh:cv=>cv.clientWidth<560?650:365,draw:drawRocks},
+ g1c:{lw:cv=>cv.clientWidth<560?420:760,lh:cv=>cv.clientWidth<560?665:290,draw:drawAlum},
+ g2a:{lw:cv=>cv.clientWidth<560?420:760,lh:cv=>cv.clientWidth<560?425:380,draw:drawSeis},
+ g3a:{lw:cv=>cv.clientWidth<560?380:760,lh:()=>360,draw:drawPlate},
+ g3b:{lw:cv=>cv.clientWidth<560?380:760,lh:()=>420,draw:drawTravel},
+ g4a:{lw:cv=>cv.clientWidth<560?420:760,lh:cv=>cv.clientWidth<560?475:450,draw:drawOutcrop},
+ g5a:{lw:cv=>cv.clientWidth<560?380:600,lh:cv=>cv.clientWidth<560?390:540,draw:drawMap},
+ g5b:{lw:cv=>cv.clientWidth<560?380:760,lh:()=>460,draw:drawBores}
+};
+function hlRect(c,x,y,w,h){c.save();c.strokeStyle=css('--focus');c.fillStyle=css('--focus');c.lineWidth=3;c.setLineDash([8,6]);c.globalAlpha=.12;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeRect(x,y,w,h);c.restore();}
+function markBox(c,b){if(!b)throw Error('focusの部品がありません');if(Array.isArray(b))b.forEach(r=>markBox(c,r));else hlRect(c,b.x,b.y,b.w,b.h);}
+const FOCUS=Object.fromEntries(Object.keys(FIG_DEFS).map(id=>[id,{}]));
+for(const f of [...focuses.flat(),...Object.values(alsoFocus).flat()])if(f[0]!=='el')FOCUS[f[0]][f[1]]=c=>markBox(c,GEOMETRY[f[0]][f[1]]);
+function setupFigs(){for(const [id,d]of Object.entries(FIG_DEFS)){const cv=document.getElementById(id),ctx=cv.getContext('2d');FIGS[id]={cv,ctx,...d,fit:fitCanvas(cv,ctx,()=>d.lw(cv))};}}
+function renderFig(id){const f=FIGS[id],W=f.lw(f.cv),H=f.lh(f.cv),cw=Math.round(W*2),ch=Math.round(H*2);if(f.cv.width!==cw)f.cv.width=cw;if(f.cv.height!==ch)f.cv.height=ch;f.fit();f.ctx.setTransform(2,0,0,2,0,0);f.ctx.clearRect(0,0,W,H);f.draw(f.ctx,W,H);for(const target of focus?[focus,...(focus.also||[])]:[])if(target.fig===id)FOCUS[id][target.key](f.ctx,W,H);}
+const renderAllFigs=()=>Object.keys(FIGS).forEach(renderFig);
+let focus=null;
+
+// ---------- 描画とふるまい（電流の総まとめと同じ） ----------
+  const picked = DAIMON.map(d => d.qs.map(() => null));
+  const root = document.getElementById('daimon'), board = document.getElementById('board');
+  const chLink = (n) => { const [name, href] = CH[n]; return `<a href="${href}">${n}章「${name}」</a>`; };
+  root.innerHTML = DAIMON.map((d, i) => `<section class="daimon" id="d${i + 1}" aria-labelledby="d${i + 1}-h">
+    <h2 id="d${i + 1}-h"><span class="num">大問${i + 1}</span>${d.title}<small>${d.ch.map(n => n + '章').join('・')}</small></h2>
+    <p class="lead">${numText(d.lead)}</p>${d.figs}${d.tables() ? `<div class="tables">${d.tables()}</div>` : ''}
+    <ol class="qs" data-d="${i}"></ol>
+    <div class="dfoot"><span>得点 <span class="score" id="s${i}"></span></span><span>動かして確かめる → ${d.ch.map(chLink).join('・')}</span><button type="button" class="qbtn retry" data-retry="${i}">やり直す</button></div>
+  </section>`).join('');
+
+  function renderQs(i) {
+    const d = DAIMON[i], el = root.querySelector(`ol.qs[data-d="${i}"]`);
+    el.innerHTML = d.qs.map((q, j) => {
+      const p = picked[i][j], long = q.choices.some(c => c.length > 22);
+      const choices = q.choices.map((c, k) => { const mark = p === null ? '' : k === q.answer ? 'ok' : k === p ? 'ng' : ''; return `<button type="button" data-pick="${i}:${j}:${k}" data-mark="${mark}"${p === null ? '' : ' disabled'}>${q.noKey ? '' : `<span class="k">${KEYS[k]}</span>`}<span>${numText(c)}</span></button>`; }).join('');
+      const ex = p === null ? '' : `<div class="explain"><div class="verdict ${p === q.answer ? 'ok' : 'ng'}">${p === q.answer ? '正解' : `ちがう。正解は ${q.noKey ? q.choices[q.answer] : KEYS[q.answer]}`}</div><div><strong>考え方：</strong>${numText(q.explain)}</div>${q.model ? `<div class="model"><strong>記述で答えるなら：</strong>${numText(q.model)}</div>` : ''}${q.focus ? `<button type="button" class="qbtn focus" data-focus="${i}:${j}">${q.focus[0] === 'el' ? '表で確かめる' : '図で確かめる'}</button>` : ''}</div>`;
+      return `<li class="sq"><div class="q"><span class="qn">(${j + 1})</span>${numText(q.q)}</div><div class="choices${long ? ' long' : ''}" role="group" aria-label="(${j + 1}) の選択肢">${choices}</div>${ex}</li>`;
+    }).join('');
+  }
+  const scoreOf = (i) => picked[i].filter((p, j) => p === DAIMON[i].qs[j].answer).length;
+  function renderBoard() {
+    const total = DAIMON.reduce((s, d, i) => s + scoreOf(i), 0), n = DAIMON.reduce((s, d) => s + d.qs.length, 0);
+    board.innerHTML = `<tr><th>大問</th><th>内容</th><th style="text-align:right">得点</th></tr>` +
+      DAIMON.map((d, i) => `<tr><td class="n">${i + 1}</td><td><a href="#d${i + 1}">${d.title}</a></td><td class="s">${scoreOf(i)} / ${d.qs.length}</td></tr>`).join('') +
+      `<tr class="total"><td></td><td>合計</td><td class="s">${total} / ${n}</td></tr>`;
+    DAIMON.forEach((d, i) => { document.getElementById('s' + i).textContent = `${scoreOf(i)} / ${d.qs.length}（${picked[i].filter(p => p !== null).length} 問解答）`; });
+  }
+  function clearFocus(i) {
+    if (!focus || (i !== undefined && focus.d !== i)) return;
+    const old=focus;focus=null;for(const f of [old,...(old.also||[])]){
+    if (f.fig === 'el') { const e = document.getElementById(f.key); if (e) { e.classList.remove('hl'); const linked = document.getElementById(e.dataset.hlWith); if (linked) linked.classList.remove('hl'); } } else renderFig(f.fig); }
+  }
+  root.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.pick) { const [i, j, k] = b.dataset.pick.split(':').map(Number); picked[i][j] = k; renderQs(i); renderBoard(); }
+    else if (b.dataset.retry !== undefined) { const i = +b.dataset.retry; picked[i] = picked[i].map(() => null); clearFocus(i); renderQs(i); renderBoard(); }
+    else if (b.dataset.focus) {
+      const [i, j] = b.dataset.focus.split(':').map(Number), [fig, key] = DAIMON[i].qs[j].focus;
+      clearFocus();
+      focus = { fig, key, d: i, also:(DAIMON[i].qs[j].alsoFocus||[]).map(([fig,key])=>({fig,key})) };
+      for(const related of focus.also){if(related.fig==='el'){const e=document.getElementById(related.key);e.classList.add('hl');const linked=document.getElementById(e.dataset.hlWith);if(linked)linked.classList.add('hl');}else renderFig(related.fig);}
+      let target;
+      if (fig === 'el') { target = document.getElementById(key); target.classList.add('hl'); const linked = document.getElementById(target.dataset.hlWith); if (linked) linked.classList.add('hl'); }
+      else { renderFig(fig); target = FIGS[fig].cv; }
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    }
+  });
+  document.getElementById('retry-all').addEventListener('click', () => { picked.forEach((p, i) => { picked[i] = p.map(() => null); renderQs(i); }); clearFocus(); renderBoard(); });
+
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href]) => href ? `<a href="${href}">${label}</a>` : `<span>${label}</span>`).join('');
+  DAIMON.forEach((d, i) => renderQs(i));
+  renderBoard();
+  setupFigs();
+  renderAllFigs();
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAllFigs(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAllFigs);
+  if (document.fonts) document.fonts.ready.then(renderAllFigs);
+})();
+
+
+</script>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

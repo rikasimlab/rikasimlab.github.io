@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>火山と火成岩｜中1 理科 大地の成り立ちと変化</title>
+<meta name="description" content="マグマのねばりけと火山の形・噴火のようす・火山灰の色、火山灰の中の鉱物、火山岩と深成岩のつくり。中1理科「大地の成り立ちと変化」1章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu1-daichi/kazan.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中1 理科 大地の成り立ちと変化">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="火山と火成岩｜中1 理科 大地の成り立ちと変化">
+<meta property="og:description" content="マグマのねばりけと火山の形・噴火のようす・火山灰の色、火山灰の中の鉱物、火山岩と深成岩のつくり。中1理科「大地の成り立ちと変化」1章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu1-daichi/kazan.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu1-daichi/ogp/kazan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root { --paper:#eef1f4;--map:#f7f9fa;--panel:#ffffff;--ink:#17202a;--muted:#5f6b78;--line:#cfd6dd;--focus:#2a5d8f;--cell:#e1e9f0;
+
+--warm:#d6451e;--cool:#1f63b3;
+--font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; }
+* { box-sizing:border-box; } body { margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6; }
+.app { max-width:1120px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px; }
+nav.crumbs {display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;} a {color:var(--focus);} nav.crumbs a {text-decoration:none;} .todo,.hint {color:var(--muted);}
+header {display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;} .cartouche {max-width:100%;padding:12px 16px;background:var(--panel);border:1.5px solid var(--ink);}
+.cartouche h1 {margin:0;font-size:clamp(21px,2.8vw,28px);line-height:1.4;} .cartouche p {margin:4px 0 0;font-size:13px;color:var(--muted);} .intro {flex:1 1 330px;min-width:0;} h2 {margin:0 0 8px;font-size:20px;} .intro p {margin:0;color:var(--muted);font-size:14px;} h3 {font-size:14px;margin:0 0 6px;}
+p {margin:0 0 8px;} .num {font-family:var(--font-num);font-variant-numeric:tabular-nums;} sub {line-height:0;}
+.controls {padding:12px 16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px;} .seg,.actions {display:flex;flex-wrap:wrap;gap:6px;}
+button {font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:34px;padding:5px 12px;cursor:pointer;max-width:100%;}
+button[aria-pressed="true"] {border-color:var(--focus);background:var(--cell);font-weight:700;} button:focus-visible,a:focus-visible {outline:2px solid var(--focus);outline-offset:2px;} button:disabled {opacity:.4;cursor:default;} .go {border:2px solid var(--ink);font-weight:700;}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;}.panel {background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0;} figure {margin:0;} figcaption {font-weight:700;font-size:14px;margin-bottom:8px;} figcaption span {font-weight:400;color:var(--muted);} canvas {display:block;width:100%;height:auto;} .wide {grid-column:1/-1;}
+.hint {font-size:13px;} .tw {overflow-x:auto;max-width:100%;} table.rt {width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:14px;} table.rt th,table.rt td {padding:8px;border-bottom:1px solid var(--line);text-align:left;} table.rt thead th {font-size:12px;color:var(--muted);} .on {background:var(--cell);font-weight:700;} .tabs {display:flex;border-bottom:1px solid var(--line);margin-bottom:12px;} .tabs button {border:0;border-bottom:2px solid var(--ink);font-weight:700;} .tabpanel {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;} .rules,.why {font-size:14px;} .why {border-left:3px solid var(--focus);padding-left:12px;} .why strong {display:block;}
+
+.grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
+@media(pointer: coarse){button,nav.crumbs a,[role="tab"],input[type=range]{min-height:44px;min-width:44px;}nav.crumbs a{display:inline-flex;align-items:center;}.step{width:44px;}}
+@media(prefers-reduced-motion: reduce){*{scroll-behavior:auto;}}
+/* 図 2 枚を左の列に縦に積み、記録（あとで問題）タブを右の aside に置く。気象・化学変化と同じく、問題を開いたとき図と並んで見えるように。 */
+.figs{display:grid;gap:16px;align-content:start;min-width:0;}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);}}
+.reference {min-width:0;} .reference h2 {margin:12px 0 8px;} .reference p {font-size:14px;margin-top:10px;}
+#main-description {font-size:14px;margin-top:12px;} #reading {font-size:14px;} #reading p {padding-block:5px;}
+[data-for] {min-width:0;} .controls [data-for] {display:grid;gap:10px;} #layer-table {min-width:550px;} #rock-table {min-width:660px;} #fossil-table {min-width:540px;}
+.rock-tile {width:56px;height:28px;border:0;max-width:none;margin:0;} canvas{-webkit-tap-highlight-color:transparent;} #rock-table th:first-child {width:7em;} #rock-table th:nth-child(2),#rock-table th:nth-child(3) {width:32%;}
+#rock-state th,#fossil-state th {width:7em;} #rock-state td,#fossil-state td {overflow-wrap:anywhere;}
+#rec-state {color:var(--focus);font-size:14px;} footer {font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+[hidden] {display:none!important;} @media(max-width:560px) {.app{padding-inline:12px;}.panel{padding:8px;}.controls{padding:12px;}table.rt{font-size:13px;}table.rt th,table.rt td{padding:6px 4px;}}
+
+#visc-table{min-width:740px}#mineral-table{min-width:590px}#rock-table{min-width:700px}#ejecta-list{display:flex;flex-wrap:wrap;gap:5px 15px;padding:0;list-style:none;font-size:13px;margin:10px 0} .mineral-groups{display:grid;gap:8px}.group-label{font-size:13px;font-weight:700;margin-bottom:5px}.state-table th{width:40%}.state-table td{overflow-wrap:anywhere}.controls button{white-space:normal;text-align:left}.reference .on{font-weight:700} #main{cursor:default}
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--focus-soft); border-color: var(--focus); color: var(--ink); }
+  .dot.ng { background: var(--cell); border-color: var(--ink); color: var(--ink); }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--focus); background: var(--focus-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--ink); background: var(--cell); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--focus); }
+  .verdict.ng { color: var(--ink); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+
+:root {--focus-soft:rgba(42,93,143,.12);}
+@media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) {--focus-soft:rgba(127,179,255,.12);}}
+:root[data-theme="dark"] {--focus-soft:rgba(127,179,255,.12);}
+.dot {min-width:28px;min-height:28px;}
+.choices button > span:last-child {min-width:0;overflow-wrap:anywhere;}
+.choices button:disabled {opacity:1;}
+.levels {gap:12px;flex-wrap:wrap;}
+@media(pointer: coarse) {.dot {width:44px;height:44px;}.choices button,.qbtn,.levels button {min-height:44px;}.tabs button {min-height:44px;padding-inline:16px;}}
+.tabs button[aria-selected="false"] {border-bottom-color:transparent;color:var(--muted);}
+
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .qt td { font-family: var(--font-body); }
+.qt {table-layout:fixed;overflow-wrap:anywhere;} .qt th:first-child {width:3em;}
+</style></head><body><div class="app">
+<nav class="crumbs" aria-label="章"><a href="./">← 目次</a><span aria-current="page">1 火山と火成岩</span><a href="jishin.html">2 地震</a><a href="chiso.html">3 地層と堆積岩・化石</a><a href="yomitori.html">4 地層の読み取り</a></nav>
+<header><div class="cartouche"><p>中1 大地の成り立ちと変化</p><h1>1章 火山と火成岩</h1></div><div class="intro"><h2>マグマのねばりけと火山・火山灰と鉱物・火成岩のつくり</h2><p>火山の形や噴火のようす、溶岩や火山灰の色は、地下のマグマのねばりけによってちがう。</p><p>マグマが冷えて固まった岩石を火成岩という。火成岩のつくりは、マグマの冷え方によってちがう。</p></div></header>
+<section class="controls" aria-label="操作">
+<div class="seg"><button type="button" data-mode="volcano" aria-pressed="true">マグマと火山</button><button type="button" data-mode="ash" aria-pressed="false">火山灰と鉱物</button><button type="button" data-mode="rock" aria-pressed="false">火成岩</button></div>
+<div><h3>マグマのねばりけ</h3><div class="seg"><button type="button" data-visc="low" aria-pressed="false">小さい</button><button type="button" data-visc="mid" aria-pressed="true">中間</button><button type="button" data-visc="high" aria-pressed="false">大きい</button></div></div>
+<div data-for="volcano"><div class="actions"><button class="go" id="btn-erupt" type="button">噴火させる</button></div></div>
+<div data-for="ash" hidden><div class="mineral-groups">
+<div><div class="group-label">無色鉱物</div><div class="seg"><button type="button" data-mineral="quartz" aria-pressed="true">セキエイ</button><button type="button" data-mineral="feldspar" aria-pressed="false">チョウ石</button></div></div>
+<div><div class="group-label">有色鉱物</div><div class="seg"><button type="button" data-mineral="biotite" aria-pressed="false">クロウンモ</button><button type="button" data-mineral="amphibole" aria-pressed="false">カクセン石</button><button type="button" data-mineral="pyroxene" aria-pressed="false">キ石</button><button type="button" data-mineral="olivine" aria-pressed="false">カンラン石</button><button type="button" data-mineral="magnetite" aria-pressed="false">磁鉄鉱</button></div></div>
+</div></div><div data-for="rock" hidden><h3>冷え方</h3><div class="seg"><button type="button" data-cool="fast" aria-pressed="true">地表や地表付近で、短い間に冷える</button><button type="button" data-cool="slow" aria-pressed="false">地下深くで、長い時間をかけて冷える</button></div></div></section>
+<main class="grid"><div class="figs"><figure class="panel"><figcaption id="main-title"></figcaption><canvas id="main" width="760" height="400" aria-label="マグマと火山"></canvas><ul id="ejecta-list" hidden></ul><p id="main-description"></p></figure><figure class="panel"><figcaption id="sub-title"></figcaption><canvas id="sub" width="480" height="360" aria-label="マグマのねばりけと火山の形"></canvas><p class="hint" id="sub-note"></p></figure></div><aside class="panel"><div class="tabs" role="tablist" aria-label="記録"><button id="tab-rec" role="tab" aria-selected="true" aria-controls="panel-rec">記録</button><button id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">問題</button></div><div id="panel-rec" class="tabpanel" role="tabpanel" aria-labelledby="tab-rec"><section><h3>いまのようす</h3>
+<div data-for="volcano"><div class="tw"><table class="rt state-table" id="volcano-state"><tbody></tbody></table></div></div>
+<div data-for="ash" hidden><div class="tw"><table class="rt state-table" id="ash-state"><tbody></tbody></table></div></div>
+<div data-for="rock" hidden><div class="tw"><table class="rt state-table" id="rock-state"><tbody></tbody></table></div></div>
+</section><section class="rules"><h3>決まり</h3><div id="rules-text"></div></section><section class="why"><h3>なぜ</h3><div id="why-text"></div></section></div><div id="panel-quiz" class="tabpanel quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div></aside></main>
+<section class="reference" id="ejecta-reference"><h2>火山噴出物</h2><div class="tw" tabindex="0" role="region" aria-label="火山噴出物"><table class="rt" id="ejecta-table"><thead><tr><th scope="col">名前</th><th scope="col">内容</th></tr></thead><tbody>
+<tr id="row-lava"><th scope=row>溶岩</th><td>マグマが火口から流れ出たもの。液体の状態のものも、地表で固まったものも溶岩という。</td></tr>
+<tr id="row-bomb"><th scope=row>火山弾</th><td>ふき飛ばされた溶岩が、空気中で冷えて固まったもの。</td></tr>
+<tr id="row-lapilli"><th scope=row>火山れき</th><td>火山灰より粒が大きい噴出物。</td></tr>
+<tr id="row-ash"><th scope=row>火山灰</th><td>直径が 2 mm 以下の粒。</td></tr>
+<tr id="row-gas"><th scope=row>火山ガス</th><td>気体。おもな成分は水蒸気で、ほかに二酸化炭素や二酸化硫黄などもふくまれる。</td></tr>
+<tr id="row-pumice"><th scope=row>軽石</th><td>マグマから気体の成分がぬけ出したあとが、穴として残っているもの。</td></tr>
+</tbody></table></div><p id="note-magma">地下で岩石の一部がとけて液体になっているものを、マグマという。地下のマグマだまりにあるマグマが地表にふき出す現象を噴火といい、噴火のときに火口からふき出したものを火山噴出物という。地下のマグマには、水や二酸化炭素などの気体になる成分がとけこんでいて、マグマが上昇するにつれて気泡となって出てくる。</p></section>
+<section class="reference" id="visc-reference"><h2>マグマのねばりけと火山</h2><div class="tw" tabindex="0" role="region" aria-label="マグマのねばりけと火山"><table class="rt" id="visc-table"><thead><tr><th scope="col">マグマのねばりけ</th><th scope="col">火山の形</th><th scope="col">噴火のようす</th><th scope="col">溶岩や火山灰の色</th><th scope="col">火山の例</th></tr></thead><tbody>
+<tr id="row-low"><th scope=row>小さい</th><td>傾斜がゆるやかな形</td><td>おだやか</td><td>黒っぽい</td><td>マウナケア（アメリカ合衆国、ハワイ）</td></tr>
+<tr id="row-mid"><th scope=row>中間</th><td>円すいの形</td><td>中間</td><td>中間</td><td>桜島（鹿児島県）</td></tr>
+<tr id="row-high"><th scope=row>大きい</th><td>ドーム状の形（盛り上がった形）</td><td>激しい（爆発的）</td><td>白っぽい</td><td>昭和新山。雲仙普賢岳（長崎県）の火口にできたドーム状の形</td></tr>
+</tbody></table></div><p id="note-visc">表は、できやすい形と一般的な傾向を表している。</p><p id="note-dome">ねばりけが大きいマグマでは、溶岩が火口で固まって、ドーム状の地形ができることがある。</p></section>
+<section class="reference" id="wash-reference"><h2>火山灰の観察のしかた</h2><div class="tw" tabindex="0" role="region" aria-label="火山灰の観察のしかた"><table class="rt" id="wash-table"><thead><tr><th scope="col">順</th><th scope="col">すること</th></tr></thead><tbody>
+<tr id="step-1"><th scope=row>①</th><td>蒸発皿に少量の火山灰を入れる。</td></tr>
+<tr id="step-2"><th scope=row>②</th><td>水を加えて、指先で軽くおし洗いし、にごった水を流す。水がきれいになるまでくり返す。</td></tr>
+<tr id="step-3"><th scope=row>③</th><td>残った粒をペトリ皿に移して、乾燥させる。</td></tr>
+<tr id="step-4"><th scope=row>④</th><td>双眼実体顕微鏡で、粒の色や形を観察する。</td></tr>
+</tbody></table></div><p id="note-wash">② でおし洗いをするのは、粒をばらばらにし、小さな泥などを取り除いて、観察しやすくするため。</p></section>
+<section class="reference" id="mineral-reference"><h2>鉱物</h2><div class="tw" tabindex="0" role="region" aria-label="鉱物"><table class="rt" id="mineral-table"><thead><tr><th scope="col">分類</th><th scope="col">鉱物</th><th scope="col">色</th><th scope="col">割れ方など</th></tr></thead><tbody>
+<tr id="row-quartz"><th scope=row>無色鉱物</th><td>セキエイ（石英）</td><td>無色、白色</td><td>不規則に割れる</td></tr>
+<tr id="row-feldspar"><th scope=row>無色鉱物</th><td>チョウ石（長石）</td><td>白色、灰色、うす桃色</td><td>決まった方向に割れる</td></tr>
+<tr id="row-biotite"><th scope=row>有色鉱物</th><td>クロウンモ（黒雲母）</td><td>黒色、黒褐色</td><td>決まった方向にうすくはがれる</td></tr>
+<tr id="row-amphibole"><th scope=row>有色鉱物</th><td>カクセン石（角閃石）</td><td>黒色、黒緑色、黒褐色</td><td>細長い柱状に割れやすい</td></tr>
+<tr id="row-pyroxene"><th scope=row>有色鉱物</th><td>キ石（輝石）</td><td>黒色、黒緑色、黒褐色</td><td>柱状に割れやすい</td></tr>
+<tr id="row-olivine"><th scope=row>有色鉱物</th><td>カンラン石</td><td>うす緑色、黄褐色、茶褐色</td><td>不規則に割れる</td></tr>
+<tr id="row-magnetite"><th scope=row>有色鉱物</th><td>磁鉄鉱</td><td>黒色</td><td>磁石につく</td></tr>
+</tbody></table></div><p id="note-mineral">火山灰の中に見られる、規則正しい形の粒を鉱物という。鉱物は、マグマが冷えて固まるときにできた結晶。</p><p id="note-color">一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多く白っぽい。ねばりけが小さいマグマからできる火山灰は、有色鉱物が多く黒っぽい。</p></section>
+<section class="reference" id="rock-reference"><h2>火成岩</h2><div class="tw" tabindex="0" role="region" aria-label="火成岩"><table class="rt" id="rock-table"><thead><tr><th scope="col">マグマのねばりけ</th><th scope="col">火山岩（斑状組織）<br>地表や地表付近で、短い間に冷えて固まる</th><th scope="col">深成岩（等粒状組織）<br>地下深くで、長い時間をかけて冷えて固まる</th><th scope="col">色</th></tr></thead><tbody>
+<tr id="rk-high"><th scope=row>大きい</th><td id="cell-rhyolite">流紋岩</td><td id="cell-granite">花こう岩</td><td>白っぽい（有色鉱物が少ない）</td></tr>
+<tr id="rk-mid"><th scope=row>中間</th><td id="cell-andesite">安山岩</td><td id="cell-diorite">せん緑岩</td><td>中間</td></tr>
+<tr id="rk-low"><th scope=row>小さい</th><td id="cell-basalt">玄武岩</td><td id="cell-gabbro">斑れい岩</td><td>黒っぽい（有色鉱物が多い）</td></tr>
+</tbody></table></div><p id="note-igneous">マグマが冷えて固まった岩石を、火成岩という。</p><p id="note-texture">斑状組織は、形がわからないほどの小さな粒（石基）の間に、比較的大きな鉱物（斑晶）が散らばっているつくり。等粒状組織は、同じくらいの大きさの鉱物が組み合っているつくり。</p><p id="note-example">安山岩には、キ石・カクセン石・チョウ石の斑晶が見られる。花こう岩は、セキエイ・チョウ石・クロウンモなどでできている。</p><p id="note-tone">岩石が黒っぽい場合は有色鉱物の割合が多く、白っぽい場合は無色鉱物の割合が多い。</p></section>
+<section class="reference"><h2>ミョウバンで確かめる実験</h2><canvas id="alum-diagram" width="760" height="300" aria-label="ミョウバンで確かめる実験"></canvas><p id="note-alum">急に冷やすと、そのあとにできる結晶は大きな結晶にならない。ゆっくり冷やすと、結晶はじゅうぶんに成長して大きくなる。A のつくりは火山岩の斑状組織に、B のつくりは深成岩の等粒状組織に似ている。</p></section><footer id="footer-notes"><p>火山の断面は模式図で、大きさ・高さ・地下の深さは実際の長さを表していない。3 つの形は、同じ大きさの図にそろえてかいた。</p><p>火山の形や噴火のようすは、できやすい形と一般的な傾向を 3 つに分けて表した。ねばりけが大きいマグマでできるドーム状の地形は、火口にできる小さな地形のこともある。</p><p>「噴火させる」の動きは、実際よりずっと速い。溶岩の流れる長さ・噴煙の高さ・ふき飛ぶ粒の数は、ちがいを見せるためのめやす。</p><p>物の色（溶岩・火山灰・鉱物・岩石）は区別のための約束で、実物の色を正確に表していない。</p><p>顕微鏡の視野の粒は、無色鉱物と有色鉱物の 2 つに分けてかいた。粒の数はめやす。</p><p>鉱物の粒の形は、色と割れ方の言葉をもとにした模式図で、実物の形を正確に表していない。</p><p>火成岩のつくりの図は模式図。鉱物の割合は、代表的な岩石のおおまかな傾向で、すべての岩石に当てはまるわけではない。</p><p>「火成岩」のモードの火山の断面は、冷える場所を示すための図で、ねばりけによらず同じ形にかいた。</p></footer></div>
+<script id="volcano-model">
+'use strict';
+window.VolcanoModel=(()=>{
+const D={
+ "VISC_ORDER": [
+  "low",
+  "mid",
+  "high"
+ ],
+ "TONE": {
+  "low": "#4b5057",
+  "mid": "#8d9299",
+  "high": "#e4e1d9"
+ },
+ "VISC": {
+  "low": {
+   "label": "小さい",
+   "shape": "傾斜がゆるやかな形",
+   "eruption": "おだやか",
+   "color": "黒っぽい",
+   "example": "マウナケア（アメリカ合衆国、ハワイ）",
+   "reach": 0.85,
+   "plume": 46,
+   "bombs": 2,
+   "tone": "#4b5057"
+  },
+  "mid": {
+   "label": "中間",
+   "shape": "円すいの形",
+   "eruption": "中間",
+   "color": "中間",
+   "example": "桜島（鹿児島県）",
+   "reach": 0.45,
+   "plume": 96,
+   "bombs": 4,
+   "tone": "#8d9299"
+  },
+  "high": {
+   "label": "大きい",
+   "shape": "ドーム状の形（盛り上がった形）",
+   "eruption": "激しい（爆発的）",
+   "color": "白っぽい",
+   "example": "昭和新山。雲仙普賢岳（長崎県）の火口にできたドーム状の形",
+   "reach": 0,
+   "plume": 125,
+   "bombs": 6,
+   "tone": "#e4e1d9"
+  }
+ },
+ "EJECTA": [
+  {
+   "id": "lava",
+   "name": "溶岩",
+   "text": "マグマが火口から流れ出たもの。液体の状態のものも、地表で固まったものも溶岩という。"
+  },
+  {
+   "id": "bomb",
+   "name": "火山弾",
+   "text": "ふき飛ばされた溶岩が、空気中で冷えて固まったもの。"
+  },
+  {
+   "id": "lapilli",
+   "name": "火山れき",
+   "text": "火山灰より粒が大きい噴出物。"
+  },
+  {
+   "id": "ash",
+   "name": "火山灰",
+   "text": "直径が 2 mm 以下の粒。"
+  },
+  {
+   "id": "gas",
+   "name": "火山ガス",
+   "text": "気体。おもな成分は水蒸気で、ほかに二酸化炭素や二酸化硫黄などもふくまれる。"
+  },
+  {
+   "id": "pumice",
+   "name": "軽石",
+   "text": "マグマから気体の成分がぬけ出したあとが、穴として残っているもの。"
+  }
+ ],
+ "MINERAL_ORDER": [
+  "quartz",
+  "feldspar",
+  "biotite",
+  "amphibole",
+  "pyroxene",
+  "olivine",
+  "magnetite"
+ ],
+ "MINERALS": {
+  "quartz": {
+   "name": "セキエイ",
+   "kanji": "石英",
+   "type": "colorless",
+   "color": "無色、白色",
+   "cleavage": "不規則に割れる"
+  },
+  "feldspar": {
+   "name": "チョウ石",
+   "kanji": "長石",
+   "type": "colorless",
+   "color": "白色、灰色、うす桃色",
+   "cleavage": "決まった方向に割れる"
+  },
+  "biotite": {
+   "name": "クロウンモ",
+   "kanji": "黒雲母",
+   "type": "colored",
+   "color": "黒色、黒褐色",
+   "cleavage": "決まった方向にうすくはがれる"
+  },
+  "amphibole": {
+   "name": "カクセン石",
+   "kanji": "角閃石",
+   "type": "colored",
+   "color": "黒色、黒緑色、黒褐色",
+   "cleavage": "細長い柱状に割れやすい"
+  },
+  "pyroxene": {
+   "name": "キ石",
+   "kanji": "輝石",
+   "type": "colored",
+   "color": "黒色、黒緑色、黒褐色",
+   "cleavage": "柱状に割れやすい"
+  },
+  "olivine": {
+   "name": "カンラン石",
+   "kanji": "",
+   "type": "colored",
+   "color": "うす緑色、黄褐色、茶褐色",
+   "cleavage": "不規則に割れる"
+  },
+  "magnetite": {
+   "name": "磁鉄鉱",
+   "kanji": "",
+   "type": "colored",
+   "color": "黒色",
+   "cleavage": "磁石につく"
+  }
+ },
+ "ASH_RATIO": {
+  "high": [
+   14,
+   6
+  ],
+  "mid": [
+   10,
+   10
+  ],
+  "low": [
+   6,
+   14
+  ]
+ },
+ "COOL": {
+  "fast": {
+   "label": "地表や地表付近で、短い間に冷える",
+   "place": "地表や地表付近",
+   "speed": "短い間に",
+   "kind": "volcanic",
+   "texture": "porphyritic"
+  },
+  "slow": {
+   "label": "地下深くで、長い時間をかけて冷える",
+   "place": "地下深く",
+   "speed": "長い時間をかけて",
+   "kind": "plutonic",
+   "texture": "equigranular"
+  }
+ },
+ "ROCKS": {
+  "rhyolite": {
+   "name": "流紋岩",
+   "visc": "high",
+   "cool": "fast"
+  },
+  "granite": {
+   "name": "花こう岩",
+   "visc": "high",
+   "cool": "slow"
+  },
+  "andesite": {
+   "name": "安山岩",
+   "visc": "mid",
+   "cool": "fast"
+  },
+  "diorite": {
+   "name": "せん緑岩",
+   "visc": "mid",
+   "cool": "slow"
+  },
+  "basalt": {
+   "name": "玄武岩",
+   "visc": "low",
+   "cool": "fast"
+  },
+  "gabbro": {
+   "name": "斑れい岩",
+   "visc": "low",
+   "cool": "slow"
+  }
+ },
+ "TEXTURE": {
+  "porphyritic": {
+   "name": "斑状組織",
+   "description": "形がわからないほどの小さな粒（石基）の間に、比較的大きな鉱物（斑晶）が散らばっているつくり。"
+  },
+  "equigranular": {
+   "name": "等粒状組織",
+   "description": "同じくらいの大きさの鉱物が組み合っているつくり。"
+  }
+ },
+ "ROCK_MINERALS": {
+  "andesite": "安山岩には、キ石・カクセン石・チョウ石の斑晶が見られる。",
+  "granite": "花こう岩は、セキエイ・チョウ石・クロウンモなどでできている。"
+ },
+ "WASH": {
+  "steps": [
+   "蒸発皿に少量の火山灰を入れる。",
+   "水を加えて、指先で軽くおし洗いし、にごった水を流す。水がきれいになるまでくり返す。",
+   "残った粒をペトリ皿に移して、乾燥させる。",
+   "双眼実体顕微鏡で、粒の色や形を観察する。"
+  ],
+  "reason": "粒をばらばらにし、小さな泥などを取り除いて、観察しやすくするため。"
+ },
+ "ALUM": {
+  "frames": [
+   "ミョウバンの飽和水溶液を 2 つのペトリ皿 A・B に入れ、湯につけたままゆっくり冷やす。",
+   "結晶が出てきたら、A は氷水につけて急に冷やす。B は湯につけたまま、ゆっくり冷やす。",
+   "できた結晶"
+  ],
+  "results": [
+   "A：斑状組織に似たつくり",
+   "B：等粒状組織に似たつくり"
+  ],
+  "note": "急に冷やすと、そのあとにできる結晶は大きな結晶にならない。ゆっくり冷やすと、結晶はじゅうぶんに成長して大きくなる。A のつくりは火山岩の斑状組織に、B のつくりは深成岩の等粒状組織に似ている。"
+ },
+ "INITIAL": {
+  "mode": "volcano",
+  "visc": "mid",
+  "p": 1,
+  "mineral": "quartz",
+  "cool": "fast"
+ },
+ "volcanoDescriptions": {
+  "low": "マグマのねばりけが小さいと、溶岩は広い範囲にうすく広がりやすい。おだやかな噴火になりやすく、傾斜がゆるやかな形の火山ができやすい。溶岩や火山灰は、一般に黒っぽい。",
+  "mid": "マグマのねばりけが中間だと、噴火がくり返され、溶岩と火山れき・火山灰が交互に積み重なって、円すいの形の火山ができやすい。噴火のようすや、溶岩や火山灰の色は、ねばりけが小さいときと大きいときの中間。",
+  "high": "マグマのねばりけが大きいと、溶岩は流れにくく、火口の近くに盛り上がる。激しい（爆発的な）噴火になりやすく、ドーム状の形（盛り上がった形）の火山ができやすい。溶岩や火山灰は、一般に白っぽい。"
+ },
+ "ruleTexts": {
+  "volcano": [
+   "地下で岩石の一部がとけて液体になっているものを、マグマという。地下のマグマだまりにあるマグマが地表にふき出す現象を、噴火という。",
+   "噴火のときに火口からふき出したものを、火山噴出物という。溶岩・火山弾・火山れき・火山灰・火山ガス・軽石などがある。",
+   "火山の形や噴火のようすは、マグマのねばりけによってちがう。",
+   "マグマのねばりけが小さいと、傾斜がゆるやかな形になりやすく、噴火はおだやかで、溶岩や火山灰は一般に黒っぽい。ねばりけが大きいと、ドーム状の形（盛り上がった形）になりやすく、噴火は激しく、溶岩や火山灰は一般に白っぽい。"
+  ],
+  "ash": [
+   "火山灰の中に見られる、規則正しい形の粒を鉱物という。鉱物は、マグマが冷えて固まるときにできた結晶。",
+   "鉱物は、白っぽい無色鉱物と、黒っぽい有色鉱物に分けられる。",
+   "無色鉱物はセキエイ・チョウ石。有色鉱物はクロウンモ・カクセン石・キ石・カンラン石・磁鉄鉱。",
+   "一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多く白っぽい。ねばりけが小さいマグマからできる火山灰は、有色鉱物が多く黒っぽい。"
+  ],
+  "rock": [
+   "マグマが冷えて固まった岩石を、火成岩という。",
+   "火山岩は、マグマが地表や地表付近で、短い間に冷えて固まった岩石。つくりは斑状組織。",
+   "深成岩は、マグマが地下深くで、長い時間をかけて冷えて固まった岩石。つくりは等粒状組織。",
+   "岩石が黒っぽい場合は有色鉱物の割合が多く、白っぽい場合は無色鉱物の割合が多い。"
+  ]
+ },
+ "volcanoWhy": {
+  "low": "ねばりけが小さい溶岩は、うすく広がりやすい。溶岩などが広い範囲にうすく重なるので、傾斜がゆるやかな形になりやすい。",
+  "mid": "噴火がくり返され、溶岩と火山れき・火山灰が交互に積み重なるので、円すいの形になりやすい。",
+  "high": "ねばりけが大きいマグマは流れにくく、火口の近くにたまりやすい。火山ガスなどの圧力が大きくなり、激しい噴火が起こる。"
+ },
+ "volcanoWhyCommon": "一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多いので白っぽい。ねばりけが小さいマグマからできる火山灰は、有色鉱物が多いので黒っぽい。",
+ "ashWhy": [
+  "火山灰の色がちがうのは、ふくまれる鉱物の割合がちがうから。有色鉱物の割合が大きいと黒っぽく、無色鉱物の割合が大きいと白っぽく見える。",
+  "火山灰を観察する前におし洗いをするのは、粒をばらばらにし、小さな泥などを取り除いて、観察しやすくするため。"
+ ],
+ "coolNotes": {
+  "fast": "マグマが地表や地表付近で急に冷えると、大きな結晶になれず、石基の間に斑晶が散らばったつくりになる。",
+  "slow": "マグマが地下深くで長い時間をかけて冷えると、それぞれの結晶がじゅうぶんに成長し、同じくらいの大きさの鉱物が組み合ったつくりになる。"
+ },
+ "rockColorSentences": {
+  "high": "有色鉱物が少なく、白っぽい。",
+  "mid": "色は、白っぽい岩石と黒っぽい岩石の中間。",
+  "low": "有色鉱物が多く、黒っぽい。"
+ },
+ "notes": {
+  "note-magma": "地下で岩石の一部がとけて液体になっているものを、マグマという。地下のマグマだまりにあるマグマが地表にふき出す現象を噴火といい、噴火のときに火口からふき出したものを火山噴出物という。地下のマグマには、水や二酸化炭素などの気体になる成分がとけこんでいて、マグマが上昇するにつれて気泡となって出てくる。",
+  "note-visc": "表は、できやすい形と一般的な傾向を表している。",
+  "note-dome": "ねばりけが大きいマグマでは、溶岩が火口で固まって、ドーム状の地形ができることがある。",
+  "note-wash": "② でおし洗いをするのは、粒をばらばらにし、小さな泥などを取り除いて、観察しやすくするため。",
+  "note-mineral": "火山灰の中に見られる、規則正しい形の粒を鉱物という。鉱物は、マグマが冷えて固まるときにできた結晶。",
+  "note-color": "一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多く白っぽい。ねばりけが小さいマグマからできる火山灰は、有色鉱物が多く黒っぽい。",
+  "note-igneous": "マグマが冷えて固まった岩石を、火成岩という。",
+  "note-texture": "斑状組織は、形がわからないほどの小さな粒（石基）の間に、比較的大きな鉱物（斑晶）が散らばっているつくり。等粒状組織は、同じくらいの大きさの鉱物が組み合っているつくり。",
+  "note-example": "安山岩には、キ石・カクセン石・チョウ石の斑晶が見られる。花こう岩は、セキエイ・チョウ石・クロウンモなどでできている。",
+  "note-tone": "岩石が黒っぽい場合は有色鉱物の割合が多く、白っぽい場合は無色鉱物の割合が多い。",
+  "note-alum": "急に冷やすと、そのあとにできる結晶は大きな結晶にならない。ゆっくり冷やすと、結晶はじゅうぶんに成長して大きくなる。A のつくりは火山岩の斑状組織に、B のつくりは深成岩の等粒状組織に似ている。",
+  "footer": [
+   "火山の断面は模式図で、大きさ・高さ・地下の深さは実際の長さを表していない。3 つの形は、同じ大きさの図にそろえてかいた。",
+   "火山の形や噴火のようすは、できやすい形と一般的な傾向を 3 つに分けて表した。ねばりけが大きいマグマでできるドーム状の地形は、火口にできる小さな地形のこともある。",
+   "「噴火させる」の動きは、実際よりずっと速い。溶岩の流れる長さ・噴煙の高さ・ふき飛ぶ粒の数は、ちがいを見せるためのめやす。",
+   "物の色（溶岩・火山灰・鉱物・岩石）は区別のための約束で、実物の色を正確に表していない。",
+   "顕微鏡の視野の粒は、無色鉱物と有色鉱物の 2 つに分けてかいた。粒の数はめやす。",
+   "鉱物の粒の形は、色と割れ方の言葉をもとにした模式図で、実物の形を正確に表していない。",
+   "火成岩のつくりの図は模式図。鉱物の割合は、代表的な岩石のおおまかな傾向で、すべての岩石に当てはまるわけではない。",
+   "「火成岩」のモードの火山の断面は、冷える場所を示すための図で、ねばりけによらず同じ形にかいた。"
+  ]
+ },
+ "COPY": {
+  "modes": {
+   "volcano": "マグマと火山",
+   "ash": "火山灰と鉱物",
+   "rock": "火成岩"
+  },
+  "unit": "中1 大地の成り立ちと変化",
+  "chapter": "1章 火山と火成岩",
+  "heading": "マグマのねばりけと火山・火山灰と鉱物・火成岩のつくり",
+  "intro": [
+   "火山の形や噴火のようす、溶岩や火山灰の色は、地下のマグマのねばりけによってちがう。",
+   "マグマが冷えて固まった岩石を火成岩という。火成岩のつくりは、マグマの冷え方によってちがう。"
+  ],
+  "nav": [
+   [
+    "./",
+    "← 目次"
+   ],
+   [
+    "",
+    "1 火山と火成岩"
+   ],
+   [
+    "jishin.html",
+    "2 地震"
+   ],
+   [
+    "chiso.html",
+    "3 地層と堆積岩・化石"
+   ],
+   [
+    "yomitori.html",
+    "4 地層の読み取り"
+   ]
+  ],
+  "labels": {
+   "visc": "マグマのねばりけ",
+   "mineral": "鉱物",
+   "cool": "冷え方",
+   "record": "記録",
+   "state": "いまのようす",
+   "rules": "決まり",
+   "why": "なぜ",
+   "colorless": "無色鉱物",
+   "colored": "有色鉱物",
+   "volcanic": "火山岩",
+   "plutonic": "深成岩",
+   "shape": "火山の形",
+   "eruption": "噴火のようす",
+   "color": "溶岩や火山灰の色",
+   "type": "分類",
+   "mineralColor": "色",
+   "cleavage": "割れ方など",
+   "rock": "岩石",
+   "kind": "種類",
+   "place": "冷えた場所と冷え方",
+   "texture": "つくり",
+   "ash": "火山灰",
+   "count": "無色鉱物と有色鉱物の数（めやす）",
+   "overall": "全体の色",
+   "selected": "選んだ鉱物"
+  },
+  "buttons": {
+   "erupt": "噴火させる",
+   "before": "噴火の前を見る",
+   "after": "噴火のあとを見る"
+  },
+  "mainTitles": {
+   "volcano": "マグマと火山",
+   "ash": "火山灰と鉱物",
+   "rock": "火成岩"
+  },
+  "subTitles": {
+   "volcano": "マグマのねばりけと火山の形",
+   "ash": "選んだ鉱物",
+   "rock": "岩石のつくり（ルーペで見た模式図）"
+  },
+  "subNotes": {
+   "volcano": "表しているのは、できやすい形と一般的な傾向。",
+   "ash": "粒の形と色は、色と割れ方の言葉をもとにした模式図。"
+  },
+  "viewTitle": "双眼実体顕微鏡で見た火山灰（模式図）",
+  "legend": [
+   "白っぽい粒：無色鉱物",
+   "黒っぽい粒：有色鉱物"
+  ],
+  "magma": [
+   "マグマだまり",
+   "マグマ",
+   "火口"
+  ],
+  "shapes": [
+   "傾斜がゆるやかな形",
+   "円すいの形",
+   "ドーム状の形"
+  ],
+  "arrows": [
+   "マグマのねばりけ　小さい ←→ 大きい",
+   "噴火のようす　おだやか ←→ 激しい（爆発的）",
+   "溶岩や火山灰の色　黒っぽい ←→ 白っぽい"
+  ],
+  "coolTitle": "マグマが冷える場所",
+  "places": [
+   "地表や地表付近 → 火山岩",
+   "地下深く → 深成岩"
+  ],
+  "columns": [
+   "火山岩（斑状組織）",
+   "深成岩（等粒状組織）"
+  ],
+  "axis": [
+   "白っぽい",
+   "ねばりけ 大きい",
+   "黒っぽい",
+   "ねばりけ 小さい"
+  ],
+  "lensLabels": [
+   "斑晶（比較的大きな鉱物）",
+   "石基（形がわからないほどの小さな粒）",
+   "同じくらいの大きさの鉱物が組み合っている"
+  ],
+  "water": [
+   "氷水",
+   "湯"
+  ],
+  "alumTitle": "ミョウバンで確かめる実験",
+  "rockColors": {
+   "high": "白っぽい（有色鉱物が少ない）",
+   "mid": "中間",
+   "low": "黒っぽい（有色鉱物が多い）"
+  },
+  "referenceTitles": [
+   "火山噴出物",
+   "マグマのねばりけと火山",
+   "火山灰の観察のしかた",
+   "鉱物",
+   "火成岩"
+  ],
+  "headers": [
+   [
+    "名前",
+    "内容"
+   ],
+   [
+    "マグマのねばりけ",
+    "火山の形",
+    "噴火のようす",
+    "溶岩や火山灰の色",
+    "火山の例"
+   ],
+   [
+    "順",
+    "すること"
+   ],
+   [
+    "分類",
+    "鉱物",
+    "色",
+    "割れ方など"
+   ],
+   [
+    "マグマのねばりけ",
+    "火山岩（斑状組織）地表や地表付近で、短い間に冷えて固まる",
+    "深成岩（等粒状組織）地下深くで、長い時間をかけて冷えて固まる",
+    "色"
+   ]
+  ]
+ }
+};
+const {VISC,MINERALS,ROCKS,COOL,COPY}=D;
+function rockOf(visc,cool){return Object.keys(ROCKS).find(k=>ROCKS[k].visc===visc&&ROCKS[k].cool===cool);}
+function ashColor(visc){return visc==='mid'?'中間の色':VISC[visc].color;}
+function situation(s){if(s.mode==='volcano')return D.volcanoDescriptions[s.visc];if(s.mode==='ash'){const m=MINERALS[s.mineral];return `${m.name}は${COPY.labels[m.type]}。色は${m.color}。${m.cleavage}。`;}
+const id=rockOf(s.visc,s.cool),r=ROCKS[id],c=COOL[s.cool];return `${r.name}は${COPY.labels[c.kind]}。マグマが${c.place}で、${c.speed}冷えて固まってできた。つくりは${D.TEXTURE[c.texture].name}。`+D.rockColorSentences[s.visc]+(D.ROCK_MINERALS[id]||'');}
+function rules(mode){return D.ruleTexts[mode].slice();}
+function why(s){return s.mode==='volcano'?[D.volcanoWhy[s.visc],D.volcanoWhyCommon]:s.mode==='ash'?D.ashWhy.slice():[D.coolNotes[s.cool]];}
+function subNote(s){return s.mode==='rock'?D.coolNotes[s.cool]:COPY.subNotes[s.mode];}
+function ashSummary(visc){return '火山灰は'+ashColor(visc);}
+function lensTitle(visc,cool){return ROCKS[rockOf(visc,cool)].name+'のつくり';}
+function counts(visc){const a=D.ASH_RATIO[visc];return `無色鉱物 ${a[0]} 個・有色鉱物 ${a[1]} 個`;}
+function stateRows(s){const L=COPY.labels,v=VISC[s.visc],m=MINERALS[s.mineral],r=ROCKS[rockOf(s.visc,s.cool)],c=COOL[s.cool];
+if(s.mode==='volcano')return [[L.visc,v.label],[L.shape,v.shape],[L.eruption,v.eruption],[L.color,v.color]];
+if(s.mode==='ash')return [[L.visc,v.label],[L.count,counts(s.visc)],[L.overall,ashColor(s.visc)],[L.mineral,m.name],[L.type,L[m.type]],[L.mineralColor,m.color],[L.cleavage,m.cleavage]];
+return [[L.rock,r.name],[L.kind,L[c.kind]],[L.place,c.label],[L.texture,D.TEXTURE[c.texture].name],[L.mineralColor,COPY.rockColors[s.visc]]];}
+return Object.freeze({...D,rockOf,ashColor,situation,rules,why,subNote,counts,stateRows,ashSummary,lensTitle});})();
+</script>
+<script id="volcano-view">'use strict';
+const M=window.VolcanoModel,ROCK_INK='#2b3138',TEXT_MIN=11;
+const $=id=>document.getElementById(id),css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const MATERIAL={quartz:'#f1eee8',feldspar:'#ece4dc',biotite:'#26292c',amphibole:'#2c342e',pyroxene:'#2c342e',olivine:'#b9c08a',magnetite:'#26292c'};
+function polygon(c,pts,fill,stroke=ROCK_INK){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.stroke();}
+function rawWidth(c,w){const d=typeof CanvasRenderingContext2D!=='undefined'&&Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'lineWidth');if(d)d.set.call(c,w);else c.lineWidth=w;}
+// Reusable patterns: no text, random generator, browser layout, or theme-dependent material colors.
+function drawIgneous(c,texture,visc,x,y,w,h,opt={}){
+ const s=opt.s||1,grains=[];c.save();c.beginPath();if(opt.round)c.arc(x+w/2,y+h/2,Math.min(w,h)/2,0,Math.PI*2);else c.rect(x,y,w,h);c.clip();rawWidth(c,.65*s);
+ const W=w/s,H=h/s,P=pts=>pts.map(([a,b])=>[x+a*s,y+b*s]);
+ if(texture==='porphyritic'){
+ c.fillStyle={high:'#d9d6ce',mid:'#9a9ea3',low:'#565b61'}[visc];c.fillRect(x,y,w,h);c.fillStyle=ROCK_INK;
+ for(let j=0;j<=H/5;j++)for(let i=0;i<=W/5;i++){c.beginPath();c.arc(x+(i*5+(j%2)*2.5)*s,y+j*5*s,.45*s,0,Math.PI*2);c.fill();}
+ const seeds=[[14,14,12],[49,17,16],[83,13,10],[28,49,18],[70,48,14]],dark={high:1,mid:2,low:4}[visc];
+ for(let by=0;by<H;by+=70)for(let bx=0;bx<W;bx+=100)seeds.forEach(([a,b,d],i)=>{
+ const X=bx+a,Y=by+b,pts=P([[X-d/2,Y-d*.32],[X+d*.17,Y-d/2],[X+d/2,Y-d*.14],[X+d*.36,Y+d/2],[X-d*.32,Y+d*.4]]),colored=i<dark;
+ polygon(c,pts,colored?'#26292c':'#f1eee8');grains.push({colored,points:pts,x:x+(X-d/2)*s,y:y+(Y-d/2)*s,w:d*s,h:d*s});});
+ }else{
+ const step=16,dark={high:3,mid:8,low:13}[visc],vertex=(i,j)=>[i*step+((i*7+j*11)%5-2)*.45,j*step+((i*13+j*3)%5-2)*.45];
+ for(let j=-1;j<=Math.ceil(H/step);j++)for(let i=-1;i<=Math.ceil(W/step);i++){
+ const rank=((i+100)*7+(j+100)*11)%20,colored=rank<dark,pts=P([vertex(i,j),vertex(i+1,j),vertex(i+1,j+1),vertex(i,j+1)]);
+ polygon(c,pts,colored?'#26292c':(i+j)%2?'#f1eee8':'#d8d5cf');grains.push({colored,points:pts,i,j});}
+ }c.restore();return grains;
+}
+function drawMineral(c,id,x,y,size){
+ c.save();rawWidth(c,.9);const p=pts=>polygon(c,pts.map(([a,b])=>[x+a*size,y+b*size]),MATERIAL[id]);
+ if(id==='quartz')p([[-.42,-.23],[-.14,-.47],[.33,-.32],[.46,.03],[.09,.42],[-.36,.27]]);
+ if(id==='feldspar'){p([[-.45,-.3],[.31,-.3],[.45,.3],[-.31,.3]]);c.strokeStyle=ROCK_INK;for(const t of [-.1,.1]){c.beginPath();c.moveTo(x+(-.38+t*.2)*size,y+t*size);c.lineTo(x+(.38+t*.2)*size,y+t*size);c.stroke();}}
+ if(id==='biotite')for(let i=2;i>=0;i--){let q=i*.09;p([[-.44+q,-.22+q],[.21+q,-.22+q],[.37+q,.04+q],[-.28+q,.04+q]]);}
+ if(id==='amphibole')p([[-.125,-.5],[.125,-.5],[.125,.5],[-.125,.5]]);
+ if(id==='pyroxene')p([[-.25,-.5],[.25,-.5],[.25,.5],[-.25,.5]]);
+ if(id==='olivine')p([[-.29,-.17],[.08,-.33],[.34,-.05],[.16,.29],[-.25,.2]]);
+ if(id==='magnetite'){
+ for(const [a,b] of [[-.40,-.20],[-.27,-.20],[.185,-.20]])p([[a,b],[a+.13,b],[a+.13,b+.13],[a,b+.13]]);
+ c.strokeStyle=ROCK_INK;rawWidth(c,Math.max(2,size*.045));c.beginPath();c.moveTo(x-.33*size,y-.07*size);c.lineTo(x-.33*size,y+.21*size);c.quadraticCurveTo(x-.04*size,y+.59*size,x+.25*size,y+.21*size);c.lineTo(x+.25*size,y-.07*size);c.stroke();
+ }c.restore();
+}
+function text(c,s,x,y,size=13,align='center',color=css('--ink'),bold=false){c.font=`${bold?700:500} ${size}px ${css('--font-body')}`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(String(s),x,y);}
+function wrap(c,s,x,y,width,size=12,color=css('--ink'),bold=false){c.font=`${bold?700:500} ${size}px ${css('--font-body')}`;let row='',n=0;const lh=size*(c.kScale||1)*1.6;for(const ch of s){if(c.measureText(row+ch).width>width&&row&&!'。、）」'.includes(ch)){text(c,row,x,y+n*lh,size,'center',color,bold);n++;row='';}row+=ch;}if(row)text(c,row,x,y+n++*lh,size,'center',color,bold);return n*lh;}
+function ink(c,width=1,color=css('--ink')){c.strokeStyle=color;c.lineWidth=width;}
+function line(c,x,y,X,Y){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();}
+function box(c,x,y,w,h,fill){if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h);}c.strokeRect(x,y,w,h);}
+function circle(c,x,y,r,fill){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function ellipse(c,x,y,rx,ry,fill){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function arrow(c,x,y,X,Y,both=false){line(c,x,y,X,Y);const a=Math.atan2(Y-y,X-x),tip=(xx,yy,aa)=>{line(c,xx,yy,xx-6*Math.cos(aa-.5),yy-6*Math.sin(aa-.5));line(c,xx,yy,xx-6*Math.cos(aa+.5),yy-6*Math.sin(aa+.5));};tip(X,Y,a);if(both)tip(x,y,a+Math.PI);}
+function mountainPoint(visc,t,g,side=1){const f=visc==='low'?t:visc==='mid'?(1-Math.pow(1-t,2)):1-Math.sqrt(Math.max(0,1-t*t));return [g.cx+side*(12*g.s+(g.half-12*g.s)*t),g.base-g.height+g.height*f];}
+function mountainPath(c,visc,g){c.beginPath();let p=mountainPoint(visc,1,g,-1);c.moveTo(...p);for(let j=20;j>=0;j--)c.lineTo(...mountainPoint(visc,j/20,g,-1));c.lineTo(g.cx,g.base-g.height+8*g.s);for(let j=0;j<=20;j++)c.lineTo(...mountainPoint(visc,j/20,g,1));c.closePath();}
+function drawVolcano(c,visc,p,geo,opt={}){
+ const g={cx:380,base:300,half:{low:330,mid:210,high:120}[visc],height:{low:64,mid:150,high:120}[visc],s:1,...geo},v=M.VISC[visc],top=g.base-g.height,parts={},rect=(k,x,y,w,h)=>parts[k]={x,y,w,h};
+ if(!opt.shapeOnly){ink(c,1);c.fillStyle=css('--line');c.fillRect(opt.left||0,g.base,opt.width||760,100*g.s);line(c,opt.left||0,g.base,(opt.left||0)+(opt.width||760),g.base);}
+ mountainPath(c,visc,g);c.fillStyle=v.tone;c.fill();ink(c,1.5);c.stroke();rect('mountain',g.cx-g.half,top,g.half*2,g.height);rect('crater',g.cx-12*g.s,top,24*g.s,8*g.s);
+ if(visc!=='high'){c.save();mountainPath(c,visc,g);c.clip();ink(c,.7,ROCK_INK);const n=visc==='low'?3:4;for(let j=1;j<=n;j++){c.beginPath();for(let k=0;k<=40;k++){const t=Math.abs(k-20)/20,[x,y]=mountainPoint(visc,t,g,k<20?-1:1),Y=y+j*8*g.s;k?c.lineTo(x,Y):c.moveTo(x,Y);}c.stroke();}c.restore();}
+ if(opt.shapeOnly)return parts;
+ const chamberY=g.base+68*g.s,rise=Math.min(1,p/.25),conduitTop=chamberY-(chamberY-top)*rise;
+ ink(c,1);c.fillStyle=css('--warm');c.fillRect(g.cx-6*g.s,conduitTop,12*g.s,chamberY-conduitTop);ellipse(c,g.cx,chamberY,45*g.s,10*g.s,css('--warm'));rect('conduit',g.cx-6*g.s,top,12*g.s,chamberY-top);rect('chamber',g.cx-45*g.s,chamberY-10*g.s,90*g.s,20*g.s);
+ const q=Math.max(0,(p-.25)/.75),targets={};
+ if(q>0){
+ // One compound cloud outline; no internal outlines, so a single plume reads as a whole.
+ const H=v.plume*g.s*q,W={low:40,mid:70,high:110}[visc]*g.s*q,cy=top-H*.58;
+ if(!opt.section){c.beginPath();c.moveTo(g.cx-5*g.s,top);c.bezierCurveTo(g.cx-W*.2,cy+H*.35,g.cx-W*.66,cy+H*.25,g.cx-W*.43,cy-H*.04);c.bezierCurveTo(g.cx-W*.75,cy-H*.31,g.cx-W*.2,cy-H*.55,g.cx,top-H);c.bezierCurveTo(g.cx+W*.4,top-H-H*.05,g.cx+W*.75,cy-H*.1,g.cx+W*.42,cy+H*.1);c.bezierCurveTo(g.cx+W*.6,cy+H*.35,g.cx+8*g.s,cy+H*.48,g.cx+5*g.s,top);c.closePath();c.fillStyle=v.tone;c.fill();ink(c,.7,ROCK_INK);c.stroke();rect('plume',g.cx-W*.65,top-H*1.05,W*1.3,H*1.05);}
+ if(visc==='high'){c.beginPath();c.ellipse(g.cx,top,17*g.s*q,12*g.s*q,0,Math.PI,Math.PI*2);c.closePath();c.fillStyle=css('--warm');c.fill();targets.lava=[g.cx+12*g.s,top-6*g.s];}
+ else{ink(c,(visc==='low'?5:7)*g.s,css('--warm'));c.lineCap='round';for(const side of [-1,1]){c.beginPath();for(let j=0;j<=30;j++){const pt=mountainPoint(visc,v.reach*q*j/30,g,side);j?c.lineTo(...pt):c.moveTo(...pt);}c.stroke();}c.lineCap='butt';targets.lava=mountainPoint(visc,v.reach*.7*q,g,1);}
+ rect('lava',g.cx-g.half*v.reach*q-17*g.s,top-24*g.s,g.half*v.reach*q*2+34*g.s,g.height*v.reach*q+24*g.s);
+ for(let i=0;i<(opt.section?0:v.bombs);i++){const side=i%2?-1:1,dist=(38+i*11)*g.s,t=q,X=g.cx+side*dist*t,Y=top+(18+i*5)*g.s*t-(42+i*5)*g.s*4*t*(1-t),r=(i===0?5:3)*g.s;ink(c,.7,ROCK_INK);polygon(c,[[X-r,Y-r*.6],[X+r*.6,Y-r],[X+r,Y+r*.5],[X-r*.4,Y+r]],v.tone);if(i<2)targets[i===0?'bomb':'lapilli']=[X,Y];}
+ targets.ash=[g.cx-W*.35,top-H*.65];targets.gas=[g.cx+W*.2,top-H];
+ }else{rect('lava',g.cx-17*g.s,top-24*g.s,34*g.s,24*g.s);rect('plume',g.cx-30*g.s,top-v.plume*g.s,60*g.s,v.plume*g.s);}
+ for(const id of ['lava','bomb','lapilli','ash','gas']){const t=targets[id]||[g.cx,top];rect('ej-'+id,t[0]-6*g.s,t[1]-6*g.s,12*g.s,12*g.s);}
+ return parts;
+}
+// PATTERN_FUNCTIONS_END
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+// 表示の原文だけを退避する。毎回戻してから、その状態の hide を掛ける。
+let hide=new Set(),focus=null;
+const masked=new Map(),hiddenFooters=new Map();
+function mask(el){if(!el)return;if(!masked.has(el))masked.set(el,el.innerHTML);el.textContent='？';}
+function restoreHidden(){for(const [el,html] of masked)el.innerHTML=html;masked.clear();for(const [el,value] of hiddenFooters)el.hidden=value;hiddenFooters.clear();}
+function applyHidden(){
+ if(hide.has('desc'))mask($('main-description'));
+ if(hide.has('sub')||hide.has('label')&&state.mode==='rock')mask($('sub-note'));
+ if(hide.has('kind'))document.querySelectorAll('.group-label').forEach(mask);
+ if(hide.has('ejecta'))$('ejecta-list').querySelectorAll('li').forEach((el,i)=>{if(!masked.has(el))masked.set(el,el.innerHTML);el.textContent='①②③④⑤'[i]+' ？';});
+ if(hide.has('ref')){
+  document.querySelectorAll('.intro p').forEach(mask);
+  for(const id of ['ejecta-table','visc-table','wash-table','mineral-table','rock-table'])$(id).querySelectorAll('tbody td').forEach(mask);
+  const heads=$('rock-table').querySelectorAll('thead th');mask(heads[1]);mask(heads[2]);
+  for(const id of ['note-magma','note-visc','note-dome','note-wash','note-mineral','note-color','note-igneous','note-texture','note-example','note-tone','note-alum'])mask($(id));
+  const p=$('footer-notes').querySelectorAll('p')[1];hiddenFooters.set(p,p.hidden);p.hidden=true;
+ }
+}
+function focusBox(c,b){const pad=b.w<=12||b.h<=12?6:0,x=b.x-pad,y=b.y-pad,w=b.w+pad*2,h=b.h+pad*2;c.save();c.globalAlpha=.12;c.fillStyle=css('--focus');c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=css('--focus');c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x,y,w,h);c.restore();}
+function drawFocus(c,kind){for(const name of focus?.[kind]||[]){const b=(kind==='sub'?subParts:mainParts)[name];if(b&&b.visible!==false)focusBox(c,b);}}
+function clearFocus(){focus=null;document.querySelectorAll('.hl').forEach(el=>{el.classList.remove('hl');if(el.getAttribute('class')==='')el.removeAttribute('class');});}
+function applySetup(s={}){
+ cancelAnimationFrame(animation);animation=0;playing=false;
+ const {hide:nextHide=[],...values}=s;Object.assign(state,M.INITIAL,values);hide=new Set(nextHide);render();
+}
+
+const state={...M.INITIAL};let playing=false,mainParts={},subParts={};const canvases={};
+for(const id of ['main','sub','alum-diagram']){const cv=$(id),c=cv.getContext('2d'),a={cv,c,w:cv.width,h:cv.height};a.fit=fitCanvas(cv,c,()=>a.w);canvases[id]=a;}
+function prepare(id,w,h){const a=canvases[id],dpr=Math.min(3,devicePixelRatio||1);a.w=w;a.h=h;a.cv.width=Math.round(w*dpr);a.cv.height=Math.round(h*dpr);a.cv.dataset.logicalWidth=w;a.cv.dataset.logicalHeight=h;a.c.setTransform(dpr,0,0,dpr,0,0);a.fit();a.c.fillStyle=css('--map');a.c.fillRect(0,0,w,h);a.c.setLineDash([]);a.c.lineWidth=1;return a.c;}
+function part(key,x,y,w,h,sub=false){(sub?subParts:mainParts)[key]={x,y,w,h};}
+function tile(c,id,x,y,w,h,selected,draw,label){ink(c,selected?3:1,css(selected?'--focus':'--ink'));box(c,x,y,w,h,'#fbfaf7');draw();wrap(c,label,x+w/2,y+h-22,w-6,11,ROCK_INK,selected);part('tile-'+id,x,y,w,h);}
+function drawMain(){const narrow=$('main').clientWidth<560,w=narrow?420:760,h=narrow&&state.mode!=='volcano'?640:400,c=prepare('main',w,h);mainParts={};const L=M.COPY.labels,v=M.VISC[state.visc];
+ if(state.mode==='volcano'){
+ const s=w/760,base=narrow?280:300,g={cx:w/2,base,half:{low:330,mid:210,high:120}[state.visc]*s,height:{low:64,mid:150,high:120}[state.visc]*s,s};mainParts=drawVolcano(c,state.visc,state.p,g,{width:w});text(c,L.visc+'：'+(hide.has('pick')?'？':v.label),16,22,12,'left');
+ const top=base-g.height;ink(c,1);text(c,M.COPY.magma[0],w*.72,base+75*s,12);line(c,w*.62,base+71*s,w/2+35*s,base+68*s);{const cy=base+68*s;if(cy-(cy-top)*Math.min(1,state.p/.25)<=base+28*s){text(c,M.COPY.magma[1],w*.30,base+28*s,12);line(c,w*.39,base+28*s,w/2,base+28*s);}}text(c,M.COPY.magma[2],w/2+60*s,top-16*s,12);line(c,w/2+45*s,top-12*s,w/2+10*s,top+2*s);
+ if(state.p===1){const spots=narrow?[[328,257],[322,170],[98,190],[115,99],[300,80]]:[[640,265],[635,190],[120,192],[140,83],[565,45]];
+ M.EJECTA.slice(0,5).forEach((e,i)=>{const a=mainParts['ej-'+e.id],tx=a.x+a.w/2,ty=a.y+a.h/2,[x,y]=spots[i];ink(c,1);c.setLineDash(e.id==='gas'?[3,4]:[]);if(e.id==='gas')arrow(c,x,y+8,tx,ty);else line(c,x,y+8,tx,ty);c.setLineDash([]);if(narrow){ink(c,1);circle(c,x,y,11,css('--map'));text(c,i+1,x,y,11);}else text(c,hide.has('ejecta')?'？':e.name,x,y,12);});}
+ $('ejecta-list').hidden=!narrow||state.p!==1;
+ }else if(state.mode==='ash'){
+ const cx=narrow?210:175,cy=160;wrap(c,M.COPY.viewTitle,cx,20,narrow?390:315,12);ink(c,1.5);circle(c,cx,cy,125,'#fbfaf7');part('view',cx-125,cy-125,250,250);
+ // Fixed rows and irregular vertices keep the 20 grains in the same locations for every state.
+ const positions=[[-55,-87],[-8,-94],[43,-87],[-86,-48],[-40,-49],[8,-51],[62,-45],[91,-9],[-95,-3],[-53,-5],[-9,-6],[37,-4],[-79,42],[-32,40],[14,42],[65,39],[-49,82],[-3,87],[40,82],[0,-70]];
+ positions.forEach(([dx,dy],i)=>{const d=14+(i*7)%13,X=cx+dx,Y=cy+dy,pts=[[-.5,-.18],[-.23,-.5],[.34,-.39],[.5,.1],[.12,.5],[-.4,.31]].map(([a,b],j)=>[X+a*d+(j===2?i%3:0),Y+b*d]);ink(c,.8,ROCK_INK);polygon(c,pts,i<M.ASH_RATIO[state.visc][0]?'#f1eee8':'#26292c');});
+ const yy=305;text(c,hide.has('kind')?'？':M.counts(state.visc),cx,yy,12);part('count',cx-150,yy-12,300,25);ink(c,1);box(c,cx-105,yy+20,40,18,M.TONE[state.visc]);text(c,M.ashSummary(state.visc),cx-52,yy+29,12,'left');part('swatch',cx-105,yy+20,225,20);
+ M.COPY.legend.forEach((t,i)=>text(c,hide.has('kind')?['白っぽい粒：？','黒っぽい粒：？'][i]:t,cx,yy+57+i*23,12,'center',css('--ink'),!hide.has('kind')&&!hide.has('pick')&&M.MINERALS[state.mineral].type===(i?'colored':'colorless')));part('legend',cx-150,yy+44,300,48);
+ const X=narrow?11:360,Y=narrow?417:44,tw=narrow?76:70,gap=narrow?3:7;for(const [gi,ids] of [M.MINERAL_ORDER.slice(0,2),M.MINERAL_ORDER.slice(2)].entries()){
+ const y=Y+gi*(narrow?112:166);text(c,hide.has('kind')?'？':L[gi?'colored':'colorless'],X,y,12,'left',css('--ink'),true);
+ ids.forEach((id,i)=>{const x=X+i*(tw+gap);tile(c,id,x,y+15,tw,84,!hide.has('pick')&&id===state.mineral,()=>hide.has('tile')?text(c,'？',x+tw/2,y+42,24,'center',ROCK_INK):drawMineral(c,id,x+tw/2,y+42,32),M.MINERALS[id].name);});}
+ }else{
+ const sx=narrow?72:10,sy=narrow?26:38,sw=narrow?276:288;wrap(c,M.COPY.coolTitle,sx+sw/2,16,sw,12);const gs=.37,base=sy+138,g={cx:sx+sw/2,base,half:210*gs,height:150*gs,s:gs};drawVolcano(c,'mid',1,g,{width:sw,left:sx,section:true});part('section',sx,sy,sw,186);
+ for(const [i,id] of ['surface','deep'].entries()){const y=i?base+16:base-65,x=sx+24,bw=sw-48;ink(c,(!hide.has('pick')&&state.cool===(i?'slow':'fast'))?2.5:1,css((!hide.has('pick')&&state.cool===(i?'slow':'fast'))?'--focus':'--muted'));c.setLineDash([5,4]);box(c,x,y,bw,i?36:48);c.setLineDash([]);part('place-'+id,x,y,bw,i?36:48);wrap(c,hide.has('class')?[M.COOL.fast.place+' → ？',M.COOL.slow.place+' → ？'][i]:M.COPY.places[i],sx+sw/2,i?base+67:sy+26,sw,11,css((!hide.has('pick')&&state.cool===(i?'slow':'fast'))?'--focus':'--muted'),(!hide.has('pick')&&state.cool===(i?'slow':'fast')));}
+ const tx=narrow?100:425,ty=narrow?300:76,tw=narrow?148:150,th=96,gap=8;
+ M.COPY.columns.forEach((t,i)=>wrap(c,hide.has('class')?'？':t,tx+i*(tw+gap)+tw/2,ty-40,tw,11,css('--ink'),true));
+ for(const [i,visc] of ['high','mid','low'].entries())for(const [j,cool] of ['fast','slow'].entries()){const id=M.rockOf(visc,cool),x=tx+j*(tw+gap),y=ty+i*(th+8);tile(c,id,x,y,tw,th,!hide.has('pick')&&id===M.rockOf(state.visc,state.cool),()=>drawIgneous(c,M.COOL[cool].texture,visc,x+5,y+5,tw-10,58),hide.has('rockname')?'？':M.ROCKS[id].name);}
+ const ax=narrow?46:368;ink(c,1);arrow(c,ax,ty+72,ax,ty+218,true);if(hide.has('class')){text(c,'？',ax,ty+30,16);text(c,'？',ax,ty+272,16);}else{wrap(c,M.COPY.axis[0],ax,ty+8,84,11);M.COPY.axis[1].split(' ').forEach((t,k)=>text(c,t,ax,ty+30+k*15,11));wrap(c,M.COPY.axis[2],ax,ty+249,84,11);M.COPY.axis[3].split(' ').forEach((t,k)=>text(c,t,ax,ty+272+k*15,11));}part('axis',ax-44,ty,88,304);
+ }
+ $('main').style.cursor=state.mode==='volcano'?'default':'pointer';drawFocus(c,'parts');
+}
+function drawSub(){const w=$('sub').clientWidth<440?340:480,h=360,c=prepare('sub',w,h),L=M.COPY.labels;subParts={all:{x:0,y:0,w,h}};if(hide.has('sub')){text(c,'？',w/2,h/2,32);drawFocus(c,'sub');return;}
+ if(state.mode==='volcano'){
+ const bw=(w-24)/3;M.VISC_ORDER.forEach((v,i)=>{const x=12+i*bw,g={cx:x+bw/2,base:122,half:{low:330,mid:210,high:120}[v]*(bw-12)/660,height:{low:64,mid:150,high:120}[v]*(bw-12)/660,s:(bw-12)/660};ink(c,(!hide.has('pick')&&state.visc===v)?3:1,css((!hide.has('pick')&&state.visc===v)?'--focus':'--line'));box(c,x+2,12,bw-4,175,(!hide.has('pick')&&state.visc===v)?css('--cell'):css('--map'));text(c,M.VISC[v].label,x+bw/2,32,12,'center',css('--ink'),(!hide.has('pick')&&state.visc===v));drawVolcano(c,v,0,g,{shapeOnly:true});wrap(c,M.COPY.shapes[i],x+bw/2,143,bw-10,11);part('shape-'+v,x+2,12,bw-4,175,true);});
+ M.COPY.arrows.forEach((t,i)=>{wrap(c,t,w/2,212+i*49,w-24,11);part('arrow-'+['visc','eruption','color'][i],10,198+i*49,w-20,46,true);});
+ }else if(state.mode==='ash'){
+ const m=M.MINERALS[state.mineral];ink(c,1);box(c,w===340?8:25,32,150,160,'#fbfaf7');drawMineral(c,state.mineral,w===340?66:102,112,150);part('grain',w===340?8:25,32,150,160,true);
+ const x=w===340?244:335,ww=w===340?178:230;let y=34;for(const [label,val] of [[L.type,hide.has('kind')?'？':L[m.type]],[L.mineralColor,m.color],[L.cleavage,m.cleavage]]){y+=wrap(c,label+'｜'+val,x,y,ww,11)+12;}part('facts',w===340?154:220,18,ww,205,true);
+ const rows=[M.MINERAL_ORDER.slice(0,2),M.MINERAL_ORDER.slice(2)];rows.forEach((ids,ri)=>{const yy=247+ri*55;text(c,hide.has('kind')?'？':L[ri?'colored':'colorless'],12,yy,11,'left',css('--muted'));let xx=ri?8:105,by=yy+(ri?25:0);ids.forEach(id=>{const label=M.MINERALS[id].name; c.font=`500 11px ${css('--font-body')}`;const ww=c.measureText(label).width+10;if(xx+ww>w-5){xx=8;by+=23;}if(id===state.mineral){c.fillStyle=css('--cell');c.fillRect(xx,by-10,ww,21);}text(c,label,xx+5,by,11,'left',css('--ink'),id===state.mineral);xx+=ww;});});part('names',8,235,w-16,120,true);
+ }else{
+ const id=M.rockOf(state.visc,state.cool),r=M.ROCKS[id],texture=M.COOL[state.cool].texture,cx=w/2,cy=157,R=120;
+ text(c,hide.has('rockname')?'？のつくり':M.lensTitle(state.visc,state.cool),cx,16,13,'center',css('--ink'),true);drawIgneous(c,texture,state.visc,cx-R,cy-R,R*2,R*2,{s:2,round:true});ink(c,1.5);circle(c,cx,cy,R);part('lens',cx-R,cy-R,R*2,R*2,true);
+ if(state.cool==='fast'){
+ // Point to a visible, unclipped phenocryst from the fixed seed array.
+ const a=[cx-R+98,cy-R+34],b=[cx-R+100,cy-R+112];ink(c,1);line(c,...a,18,291);line(c,...b,w-18,313);text(c,hide.has('label')?'？':M.COPY.lensLabels[0],22,291,11,'left');text(c,hide.has('label')?'？':M.COPY.lensLabels[1],w-22,313,11,'right');part('phenocryst',a[0]-12,a[1]-12,24,24,true);part('groundmass',b[0]-5,b[1]-5,10,10,true);
+ }else{ink(c,1);line(c,cx+65,cy+45,w-18,294);text(c,hide.has('label')?'？':M.COPY.lensLabels[2],w-22,294,11,'right');part('phenocryst',cx-R,cy-R,R*2,R*2,true);part('groundmass',cx-R,cy-R,R*2,R*2,true);subParts.phenocryst.visible=false;subParts.groundmass.visible=false;}
+ text(c,hide.has('label')?'？':M.TEXTURE[texture].name,cx,345,13,'center',css('--ink'),true);part('texture-name',cx-90,333,180,25,true);
+ }
+ drawFocus(c,'sub');
+}
+function drawAlum(opt={}){const cv=opt.canvas||$('alum-diagram'),narrow=opt.narrow??(cv.clientWidth<560),w=narrow?420:760,h=narrow?520:300,c=opt.c||prepare('alum-diagram',w,h),C=M.COPY;
+ const diamond=(x,y,r)=>{rawWidth(c,.8);polygon(c,[[x,y-r],[x+r*.7,y],[x,y+r],[x-r*.7,y]],'#f1eee8');};
+ function dish(x,y,r,kind){ink(c,1);circle(c,x,y,r,'#fbfaf7');if(kind==='A'){for(const [dx,dy] of [[-12,-7],[10,9]])diamond(x+dx,y+dy,7);for(let i=0;i<18;i++){const a=i*2.399,rr=12+(i%3)*7;diamond(x+Math.cos(a)*rr,y+Math.sin(a)*rr,2.5);}}else if(kind==='B'){for(const [dx,dy] of [[-16,-15],[6,-18],[20,0],[6,18],[-16,14],[-4,0]])diamond(x+dx,y+dy,9);}else{diamond(x-9,y,6);diamond(x+9,y+4,6);}}
+ function bath(x,y,label,ice=false){ink(c,1);box(c,x-43,y-20,86,65);line(c,x-40,y+7,x+40,y+7);ellipse(c,x,y,30,8,'#fbfaf7');diamond(x-10,y,5);diamond(x+8,y+2,5);if(ice)for(const dx of [-25,0,25]){ink(c,1,ROCK_INK);box(c,x+dx-6,y+20,12,12,'#f1eee8');}text(c,label,x,y+59,11);}
+ for(let i=0;i<3;i++){const x=narrow?12:12+i*250,y=narrow?12+i*170:12,bw=narrow?396:236;ink(c,1,css('--line'));if(i)line(c,narrow?12:x-8,narrow?y-10:12,narrow?w-12:x-8,narrow?y-10:h-12);const used=wrap(c,'①②③'[i]+' '+M.ALUM.frames[i],x+bw/2,y+8,bw-12,11);const yy=y+(narrow?(i===2?70:96):148);
+ if(i===0){bath(x+bw*.28,yy,C.water[1]);bath(x+bw*.72,yy,C.water[1]);text(c,'A',x+bw*.28,yy-32,12);text(c,'B',x+bw*.72,yy-32,12);}
+ if(i===1){bath(x+bw*.28,yy,C.water[0],true);bath(x+bw*.72,yy,C.water[1]);text(c,'A',x+bw*.28,yy-32,12);text(c,'B',x+bw*.72,yy-32,12);}
+ if(i===2){if(!opt.canvas&&!opt.c&&hide.has('ref')){text(c,'？',x+bw/2,yy,30);continue;}for(let j=0;j<2;j++){const X=x+bw*(j?.74:.26);dish(X,yy,39,j?'B':'A');wrap(c,M.ALUM.results[j],X,yy+57,bw/2-12,11);}}
+ }return {w,h};}
+function render(){restoreHidden();const C=M.COPY;
+ document.querySelectorAll('[data-for]').forEach(e=>e.hidden=e.dataset.for!==state.mode);
+ for(const key of ['mode','visc','mineral','cool'])document.querySelectorAll(`button[data-${key}]`).forEach(b=>{b.setAttribute('aria-pressed',String(!(hide.has('pick')&&key!=='mode')&&b.dataset[key]===state[key]));b.disabled=playing;});
+ $('btn-erupt').disabled=playing;$('btn-erupt').textContent=motion.matches?C.buttons[state.p===1?'before':'after']:C.buttons.erupt;
+ $('main-title').textContent=C.mainTitles[state.mode];$('sub-title').textContent=C.subTitles[state.mode];$('main').setAttribute('aria-label',C.mainTitles[state.mode]);$('sub').setAttribute('aria-label',C.subTitles[state.mode]);
+ $('main-description').textContent=M.situation(state);$('sub-note').textContent=M.subNote(state);
+ const paras=(id,arr)=>{$(id).replaceChildren(...arr.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));};paras('rules-text',M.rules(state.mode));paras('why-text',M.why(state));
+ const body=$(state.mode+'-state').tBodies[0];body.replaceChildren(...M.stateRows(state).map(([a,b])=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=a;td.textContent=b;tr.append(th,td);return tr;}));
+ document.querySelectorAll('.reference .on').forEach(e=>e.classList.remove('on'));if(!hide.has('ref')){$('row-'+state.visc).classList.add('on');if(state.mode==='volcano')M.EJECTA.forEach(e=>$('row-'+e.id).classList.add('on'));if(state.mode==='ash'){$('row-'+state.mineral).classList.add('on');M.WASH.steps.forEach((_,i)=>$('step-'+(i+1)).classList.add('on'));}if(state.mode==='rock')$('cell-'+M.rockOf(state.visc,state.cool)).classList.add('on');}
+ for(const [key,value] of Object.entries({...state,rock:M.rockOf(state.visc,state.cool),playing}))$('main').dataset[key]=String(value);
+ $('ejecta-list').hidden=true;drawMain();drawSub();drawAlum();applyHidden();
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');let animation=0;
+function erupt(){if(playing)return;if(motion.matches){state.p=state.p===1?0:1;render();return;}state.p=0;playing=true;render();const start=performance.now();function frame(t){state.p=Math.min(1,(t-start)/2400);if(state.p===1){playing=false;render();return;}for(const k of ['p','playing'])$('main').dataset[k]=String(k==='p'?state.p:playing);drawMain();animation=requestAnimationFrame(frame);}animation=requestAnimationFrame(frame);}
+for(const key of ['mode','visc','mineral','cool'])document.querySelectorAll(`button[data-${key}]`).forEach(b=>b.addEventListener('click',()=>{if(playing)return;state[key]=b.dataset[key];if(key==='visc')state.p=1;render();}));
+$('btn-erupt').addEventListener('click',erupt);
+$('main').addEventListener('click',e=>{if(playing||state.mode==='volcano')return;const r=$('main').getBoundingClientRect(),a=canvases.main,x=(e.clientX-r.left)*a.w/r.width,y=(e.clientY-r.top)*a.h/r.height;for(const [key,p] of Object.entries(mainParts))if(key.startsWith('tile-')&&x>=p.x&&x<=p.x+p.w&&y>=p.y&&y<=p.y+p.h){const id=key.slice(5);if(state.mode==='ash')state.mineral=id;else{state.visc=M.ROCKS[id].visc;state.cool=M.ROCKS[id].cool;state.p=1;}render();break;}});
+$('ejecta-list').replaceChildren(...M.EJECTA.slice(0,5).map((e,i)=>{const li=document.createElement('li');li.textContent='①②③④⑤'[i]+' '+e.name;return li;}));
+motion.addEventListener('change',()=>{if(motion.matches&&playing){cancelAnimationFrame(animation);playing=false;state.p=1;}render();});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);window.addEventListener('resize',render);new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function createQuiz(M){
+ const {VISC:V,MINERALS:N,COOL:C,ROCKS:R,TEXTURE:T,COPY,WASH,ALUM}=M,L=COPY.labels,list=[];
+ const positions={easy:[1,0,2,3,1,0,2],std:[2,3,0,1,3,0,2],hard:[1,3,2,0,1,3,2]};
+ const check=(ok,label)=>{if(!ok)console.error('問題の前提がずれています：'+label);};
+ const only=(xs,p,label)=>{const a=xs.filter(p);check(a.length===1,label+'（正解は1つ）');return a[0];};
+ const mineral=ids=>ids.map(id=>N[id].name),rock=ids=>ids.map(id=>R[id].name),ejecta=id=>M.EJECTA.find(e=>e.id===id);
+ const make=(place,speed)=>`マグマが${place}で、${speed}冷えて固まる。`;
+ const texture=c=>T[C[c].texture].name,kind=c=>L[C[c].kind];
+ function add(level,setup,q,choices,valid,explain,focus,reveal){
+  const answer=valid.indexOf(true),i=list.filter(q=>q.level===level).length;
+  check(choices.length===4&&valid.filter(Boolean).length===1,q+'（正解は1つ）');
+  check(new Set(choices).size===4,q+'（選択肢の重なり）');check(answer===positions[level][i],q+'（正解の位置）');
+  list.push({level,setup,q,choices,answer,explain,focus,...(reveal?{reveal}:{})});
+ }
+ const mk=(level,setup,q,choices,correct,explain,focus,reveal)=>add(level,setup,q,choices,choices.map(c=>c===correct),explain,focus,reveal);
+ check(ejecta('lava').text.startsWith('マグマが火口から流れ出たもの。'),'溶岩の定義');
+ mk('easy',{hide:['ejecta','ref']},'マグマが火口から流れ出たものを何というか。液体の状態のものも、地表で固まったものもふくむ。',
+ ['ash','lava','gas','pumice'].map(id=>ejecta(id).name),ejecta('lava').name,
+ '図で、火口から山の斜面へ流れ出ているものが溶岩。液体の状態のものも、地表で固まったものも溶岩という。',
+ {parts:['lava','ej-lava'],el:['row-lava']},{hide:[]});
+ mk('easy',{hide:['sub','desc','ref']},'マグマのねばりけが大きいとき、できやすい火山の形はどれか。',
+ [V.high.shape,V.mid.shape,V.low.shape,'火山の形は、マグマのねばりけによって変わらない。'],V.high.shape,
+ `ねばりけが大きいと、溶岩は流れにくく、火口の近くに盛り上がるので、${V.high.shape}になりやすい。`,
+ {parts:['mountain'],sub:['shape-high'],el:['row-high']},{visc:'high',hide:[]});
+ {const ids=['amphibole','biotite','feldspar','olivine'];add('easy',{mode:'ash',hide:['kind','desc','sub','ref']},'次の鉱物のうち、無色鉱物はどれか。',mineral(ids),ids.map(id=>N[id].type==='colorless'),
+ M.rules('ash')[1]+M.rules('ash')[2],{parts:['tile-feldspar'],sub:['facts'],el:['row-feldspar']},{mode:'ash',mineral:'feldspar',hide:[]});}
+ {const id=only(M.MINERAL_ORDER,id=>N[id].cleavage==='磁石につく','磁石につく鉱物');mk('easy',{mode:'ash',hide:['tile','desc','sub','ref']},'次の鉱物のうち、磁石につくものはどれか。',mineral(['quartz','olivine','biotite','magnetite']),N[id].name,
+ `${N[id].name}は${N[id].color}の${L[N[id].type]}で、${N[id].cleavage}。`,{parts:['tile-magnetite'],sub:['grain','facts'],el:['row-magnetite']},{mode:'ash',mineral:'magnetite',hide:[]});}
+ {const c=C[only(Object.keys(C),id=>C[id].kind==='plutonic','深成岩の冷え方')];mk('easy',{mode:'rock',hide:['class','desc','ref']},'深成岩のでき方として正しいものはどれか。',
+ [[C.fast.place,C.fast.speed],[C.slow.place,C.slow.speed],[C.fast.place,C.slow.speed],[C.slow.place,C.fast.speed]].map(a=>make(...a)),make(c.place,c.speed),
+ M.rules('rock')[2]+M.rules('rock')[1],{parts:['place-deep','tile-diorite'],el:['rk-mid']},{mode:'rock',cool:'slow',hide:[]});}
+ {const d=T.porphyritic.description;check(d.includes('小さな粒（石基）')&&d.includes('大きな鉱物（斑晶）'),'石基と斑晶');const small=d.match(/小さな粒（([^）]+)）/)?.[1],large=d.match(/大きな鉱物（([^）]+)）/)?.[1];
+ mk('easy',{mode:'rock',hide:['label','desc','ref']},'火山岩をルーペで観察すると、形がわからないほどの小さな粒の間に、比較的大きな鉱物が散らばっていた。この小さな粒の部分を何というか。',
+ [small,large,T.porphyritic.name,T.equigranular.name],small,
+ `形がわからないほどの小さな粒の部分が${small}、比較的大きな鉱物が${large}。このつくりを${T.porphyritic.name}という。`,{sub:['groundmass','lens'],el:['note-texture']},{mode:'rock',hide:[]});}
+ {const ids=['granite','diorite','andesite','gabbro'];add('easy',{mode:'rock',visc:'high',cool:'slow',hide:['class','label','desc','ref']},'次の火成岩のうち、火山岩はどれか。',rock(ids),ids.map(id=>C[R[id].cool].kind==='volcanic'),
+ `火山岩は${rock(['rhyolite','andesite','basalt']).join('・')}。${rock(['granite','diorite','gabbro']).join('・')}は深成岩。`,{parts:['tile-andesite','place-surface'],el:['cell-andesite']},{mode:'rock',visc:'mid',cool:'fast',hide:[]});}
+ const eruption=(v,e)=>`ねばりけ：${v}／噴火：${e}`;
+ mk('std',{visc:'low',hide:['pick','desc','sub','ref']},'図は、ある火山の断面の模式図で、傾斜がゆるやかな形をしている。一般に、この火山をつくったマグマのねばりけと、噴火のようすの組み合わせとして正しいものはどれか。',
+ [[V.high.label,V.low.eruption],[V.high.label,V.high.eruption],[V.low.label,V.low.eruption],[V.low.label,V.high.eruption]].map(a=>eruption(...a)),eruption(V.low.label,V.low.eruption),
+ 'ねばりけが小さいと、溶岩は広い範囲にうすく広がりやすく、傾斜がゆるやかな形になりやすい。噴火はおだやかになりやすい。',{parts:['mountain','lava'],sub:['shape-low','arrow-eruption'],el:['row-low']},{visc:'low',hide:[]});
+ {const keys={low:'P',mid:'Q',high:'R'},order=M.VISC_ORDER.slice().reverse().map(id=>keys[id]).join(' → ');check(M.VISC_ORDER.join(',')==='low,mid,high','ねばりけの順');
+ mk('std',{hide:['sub','desc','ref']},`火山の形 P・Q・R を、できやすいときのマグマのねばりけが大きいものから順に並べたものはどれか。<br>P ${V.low.shape}　Q ${V.mid.shape}　R ${V.high.shape}`,
+ ['P → Q → R','Q → R → P','R → P → Q','R → Q → P'],order,
+ `ねばりけが大きいと${V.high.shape}、中間だと${V.mid.shape}、小さいと${V.low.shape}になりやすい。`,{sub:['shape-low','shape-mid','shape-high','arrow-visc'],el:['visc-table']},{hide:[]});}
+ {const combo=(a,b)=>`鉱物：${a}／色：${b}`;check(M.ASH_RATIO.high[0]>M.ASH_RATIO.high[1]&&V.high.color==='白っぽい','白っぽい火山灰');
+ mk('std',{visc:'high',hide:['desc','sub','ref']},'図は、ねばりけが大きいマグマがつくる火山の模式図である。一般に、この火山からふき出す火山灰に多くふくまれる鉱物と、火山灰の色の組み合わせとして正しいものはどれか。',
+ [[L.colorless,V.high.color],[L.colorless,V.low.color],[L.colored,V.high.color],[L.colored,V.low.color]].map(a=>combo(...a)),combo(L[M.ASH_RATIO.high[0]>M.ASH_RATIO.high[1]?'colorless':'colored'],V.high.color),
+ '一般に、ねばりけが大きいマグマからできる火山灰は、無色鉱物が多く白っぽい。',{parts:['view','count','swatch'],el:['note-color']},{mode:'ash',visc:'high',hide:[]});}
+ {const identify=id=>only(M.MINERAL_ORDER,k=>N[k].color===N[id].color&&N[k].cleavage===N[id].cleavage,'色と割れ方 '+id),pair=(x,y)=>`X：${N[x].name}／Y：${N[y].name}`;
+ const table='<table class="qt"><thead><tr><th scope="col">鉱物</th><th scope="col">色</th><th scope="col">割れ方など</th></tr></thead><tbody>'+['quartz','biotite'].map((id,i)=>`<tr><th scope="row">${i?'Y':'X'}</th><td>${N[id].color}</td><td>${N[id].cleavage}</td></tr>`).join('')+'</tbody></table>';
+ mk('std',{mode:'ash',mineral:'olivine',hide:['tile','desc','sub','ref']},'火山灰にふくまれる 2 種類の鉱物 X・Y を観察して、表にまとめた。X・Y の組み合わせとして正しいものはどれか。'+table,
+ [['feldspar','biotite'],['quartz','biotite'],['quartz','amphibole'],['feldspar','amphibole']].map(a=>pair(...a)),pair(identify('quartz'),identify('biotite')),
+ `${N.quartz.color}で${N.quartz.cleavage}のは${N.quartz.name}（${N.feldspar.name}は${N.feldspar.cleavage}）。${N.biotite.color}で${N.biotite.cleavage}のは${N.biotite.name}。`,{parts:['tile-quartz','tile-biotite'],sub:['facts'],el:['row-quartz','row-biotite']},{mode:'ash',mineral:'biotite',hide:[]});}
+ {const combo=(t,p)=>`つくり：${t}／場所：${p}`;
+ mk('std',{mode:'rock',hide:['pick','rockname','label','class','desc','ref']},'「岩石のつくり」の図は、ある火成岩をルーペで観察したようすの模式図である。この岩石のつくりの名前と、マグマが冷えて固まった場所の組み合わせとして正しいものはどれか。',
+ [[texture('slow'),C.fast.place],[texture('slow'),C.slow.place],[texture('fast'),C.slow.place],[texture('fast'),C.fast.place]].map(a=>combo(...a)),combo(texture('fast'),C.fast.place),
+ `小さな粒（石基）の間に比較的大きな鉱物（斑晶）が散らばっているので${texture('fast')}。`+M.rules('rock')[1],{parts:['place-surface'],sub:['lens','texture-name'],el:['note-texture']},{mode:'rock',hide:[]});}
+ {const combo=(k,t,c)=>`種類：${k}／つくり：${t}／色：${c}`,r=R.granite;
+ mk('std',{mode:'rock',hide:['rockname','class','desc','ref']},'花こう岩について、岩石の種類・つくり・色の組み合わせとして正しいものはどれか。',
+ [[kind('slow'),texture('slow'),V.high.color],[kind('slow'),texture('fast'),V.low.color],[kind('fast'),texture('fast'),V.high.color],[kind('fast'),texture('slow'),V.low.color]].map(a=>combo(...a)),combo(kind(r.cool),texture(r.cool),V[r.visc].color),
+ '花こう岩は、ねばりけが大きいマグマが地下深くで長い時間をかけて冷えて固まった深成岩。つくりは等粒状組織で、有色鉱物が少なく白っぽい。',{parts:['tile-granite','place-deep'],sub:['lens'],el:['cell-granite']},{mode:'rock',visc:'high',cool:'slow',hide:[]});}
+ mk('std',{mode:'rock',hide:['rockname','desc','ref']},'ねばりけが小さいマグマが、地表や地表付近で短い間に冷えて固まると、黒っぽい火成岩ができる。この岩石はどれか。',
+ rock(['rhyolite','gabbro','basalt','granite']),R[M.rockOf('low','fast')].name,
+ `地表や地表付近で短い間に冷えて固まるのは火山岩（${rock(['rhyolite','andesite','basalt']).join('・')}）。そのうち、ねばりけが小さいマグマからできる黒っぽい岩石が${R[M.rockOf('low','fast')].name}。`,{parts:['tile-basalt'],el:['cell-basalt']},{mode:'rock',visc:'low',cool:'fast',hide:[]});
+ {const why=M.why({mode:'volcano',visc:'high'})[0],valid=['流れにくく','火口の近くにたまりやすい','火山ガスなどの圧力が大きくなり'].every(t=>why.includes(t));check(valid,'激しい噴火の理由');
+ const reason='マグマが流れにくく、火口の近くにたまりやすいので、火山ガスなどの圧力が大きくなるから。';
+ add('hard',{visc:'high',hide:['desc','ref']},'マグマのねばりけが大きい火山で、激しい（爆発的な）噴火が起こりやすいのはなぜか。',
+ ['溶岩が、広い範囲にうすく広がりやすいから。',reason,'火山灰に、有色鉱物が多くふくまれるから。','マグマが、地下深くで長い時間をかけて冷えるから。'],[false,valid,false,false],
+ why+'<br>記述で答えるなら：ねばりけが大きい'+reason.replace(/^マグマが/,'マグマは'),{parts:['crater','plume'],el:['row-high']},{visc:'high',hide:[]});}
+ mk('hard',{mode:'ash',hide:['ref']},'火山灰を双眼実体顕微鏡で観察する前に、蒸発皿に入れた火山灰に水を加えて、指先で軽くおし洗いし、にごった水を流した。これを、水がきれいになるまでくり返した。この操作を行う理由として正しいものはどれか。',
+ ['鉱物を水にとかして、取り出すため。','鉱物の粒をすりつぶして、細かくするため。','火山灰を冷やして、固めるため。',WASH.reason],WASH.reason,
+ WASH.reason+'<br>記述で答えるなら：'+WASH.reason,{el:['step-2','note-wash']},{mode:'ash',hide:[]});
+ {const id=only(M.MINERAL_ORDER,id=>N[id].cleavage==='細長い柱状に割れやすい','細長い柱状'),n=N[id];check(n.type==='colored','細長い柱状の分類');
+ mk('hard',{mode:'ash',hide:['tile','desc','sub','ref']},'火山灰を観察すると、黒っぽく、細長い柱状に割れやすい鉱物が見られた。この鉱物はどれか。',
+ mineral(['pyroxene','biotite','amphibole','olivine']),n.name,
+ `${n.name}は${n.color}の${L[n.type]}で、${n.cleavage}。${N.pyroxene.name}も黒っぽいが、割れ方は「${N.pyroxene.cleavage}」で「細長い」ではない。${N.biotite.name}は${N.biotite.cleavage}、${N.olivine.name}は${N.olivine.cleavage}。`,{parts:['tile-amphibole'],sub:['grain','facts'],el:['row-amphibole']},{mode:'ash',mineral:'amphibole',hide:[]});}
+ {const combo=(k,v)=>`理由：${k}の割合が大きい／ねばりけ：${v}`;check(M.ASH_RATIO.low[1]>M.ASH_RATIO.low[0]&&V.low.color==='黒っぽい'&&M.why({mode:'ash'})[0].includes('有色鉱物の割合が大きいと黒っぽく'),'黒っぽい火山灰');
+ mk('hard',{mode:'ash',visc:'low',hide:['pick','kind','desc','sub','ref']},'図は、ある火山の火山灰を双眼実体顕微鏡で見た模式図で、火山灰は全体に黒っぽい。黒っぽく見える理由と、一般に、この火山灰をふき出した火山のマグマのねばりけの組み合わせとして正しいものはどれか。',
+ [[L.colored,V.low.label],[L.colored,V.high.label],[L.colorless,V.low.label],[L.colorless,V.high.label]].map(a=>combo(...a)),combo(L[M.ASH_RATIO.low[1]>M.ASH_RATIO.low[0]?'colored':'colorless'],V.low.label),
+ '図の粒は黒っぽい粒（有色鉱物）の方が多い。有色鉱物の割合が大きいと黒っぽく見える。一般に、ねばりけが小さいマグマからできる火山灰は、有色鉱物が多く黒っぽい。<br>記述で答えるなら（理由）：有色鉱物の割合が大きいから。',{parts:['view','count','swatch'],el:['note-color','row-low']},{mode:'ash',visc:'low',hide:[]});}
+ {const combo=(k,t)=>`岩石：${k}／つくり：${t}`;check(ALUM.results[0].startsWith('A：')&&ALUM.results[0].includes(T.porphyritic.name)&&C.fast.texture==='porphyritic'&&C.fast.kind==='volcanic','ミョウバン A');
+ mk('hard',{mode:'rock',cool:'slow',hide:['class','label','desc','ref']},'ミョウバンの飽和水溶液を 2 つのペトリ皿 A・B に入れ、どちらも湯につけたままゆっくり冷やした。結晶が出てきたあと、A は氷水につけて急に冷やし、B は湯につけたままゆっくり冷やした。A にできた結晶のつくりは、どの種類の火成岩に見られる、何というつくりに似ているか。組み合わせとして正しいものはどれか。',
+ [[kind('slow'),texture('fast')],[kind('fast'),texture('fast')],[kind('fast'),texture('slow')],[kind('slow'),texture('slow')]].map(a=>combo(...a)),combo(kind('fast'),texture('fast')),
+ ALUM.note+M.rules('rock')[1],{el:['alum-diagram','note-alum']},{mode:'rock',cool:'fast',hide:[]});}
+ {const why=M.why({mode:'rock',cool:'slow'})[0],valid=['地下深くで長い時間をかけて冷える','それぞれの結晶がじゅうぶんに成長'].every(t=>why.includes(t));check(valid,'深成岩のつくりの理由');const reason='マグマが地下深くで長い時間をかけて冷え、それぞれの結晶がじゅうぶんに成長したから。';
+ add('hard',{mode:'rock',visc:'high',cool:'slow',hide:['label','desc','ref']},'深成岩は、同じくらいの大きさの鉱物が組み合ったつくりをしている。このようなつくりになる理由として正しいものはどれか。',
+ ['マグマが地表や地表付近で急に冷え、大きな結晶になれなかったから。','マグマのねばりけが大きく、火口の近くにたまったから。','有色鉱物の割合が多いから。',reason],[false,false,false,valid],
+ why+'<br>記述で答えるなら：'+reason,{parts:['place-deep'],sub:['lens'],el:['note-texture']},{mode:'rock',visc:'high',cool:'slow',hide:[]});}
+ {check(COPY.rockColors.low.startsWith('黒っぽい')&&C.slow.texture==='equigranular','黒っぽい深成岩');const combo=(v,id)=>`ねばりけ：${V[v].label}／名前：${R[id].name}`;
+ const pairs=[['high','granite'],['low','basalt'],['low','gabbro'],['high','rhyolite']];
+ add('hard',{mode:'rock',hide:['rockname','class','desc','ref']},'ある火成岩 X は、全体に黒っぽく、同じくらいの大きさの鉱物が組み合ったつくりをしていた。一般に、X のもとになったマグマのねばりけと、X の名前の組み合わせとして正しいものはどれか。',
+ pairs.map(a=>combo(...a)),pairs.map(([v,id])=>v==='low'&&id===M.rockOf('low','slow')),
+ '同じくらいの大きさの鉱物が組み合ったつくり（等粒状組織）なので深成岩。黒っぽい岩石は有色鉱物の割合が多く、ねばりけが小さいマグマからできる。ねばりけが小さいマグマからできる深成岩は斑れい岩。',{parts:['tile-gabbro','axis'],sub:['lens'],el:['cell-gabbro','rk-low']},{mode:'rock',visc:'low',cool:'slow',hide:[]});}
+ return list;
+}
+const QUIZ=createQuiz(M),KEYS=['ア','イ','ウ','エ'];
+
+const LEVELS=[['easy','イージー','用語・鉱物と岩石の名前・でき方（入試の小問1〜2の型）'],['std','スタンダード','図と表の読み取り・ねばりけと形や色の組み合わせ（入試の標準的な小問の型）'],['hard','ハード','理由・観察や実験の結果から決める・2 段で考える（正答率が下がる小問の型）']];
+  const txt=v=>typeof v==='function'?v():v;
+  const quizEl=$('panel-quiz');
+  const quiz={level:'easy',i:{easy:0,std:0,hard:0},picked:QUIZ.map(()=>null)};
+  const levelList=()=>QUIZ.map((q,k)=>[q,k]).filter(([q])=>q.level===quiz.level);
+  const currentQ=()=>levelList()[quiz.i[quiz.level]];
+  const motionQ=matchMedia('(prefers-reduced-motion: reduce)');
+  function showFocus(q){
+    clearFocus();const reveal=q.reveal||{};
+    applySetup({...q.setup,...reveal,hide:reveal.hide||[]});
+    focus=q.focus;render();(focus.el||[]).forEach(id=>$(id)?.classList.add('hl'));
+    const to=focus.parts?.length?'main':focus.sub?.length?'sub':focus.el?.[0];
+    if(to)$(to).scrollIntoView({behavior:motionQ.matches?'auto':'smooth',block:'center'});
+  }
+  function renderQuiz(){
+    const list=levelList(),n=list.length,i=quiz.i[quiz.level],[q,qi]=list[i],picked=quiz.picked[qi];
+    const answered=list.filter(([,k])=>quiz.picked[k]!==null).length,correct=list.filter(([qq,k])=>quiz.picked[k]===qq.answer).length;
+    const levels=LEVELS.map(([id,name])=>{const c=QUIZ.filter((qq,k)=>qq.level===id&&quiz.picked[k]===qq.answer).length,m=QUIZ.filter(qq=>qq.level===id).length;return `<button type="button" role="tab" data-level="${id}" aria-selected="${id===quiz.level}">${name}<small>${c}/${m}</small></button>`;}).join('');
+    const dots=list.map(([qq,k],j)=>{const p=quiz.picked[k],cls=p===null?'':p===qq.answer?'ok':'ng';return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j===i}" aria-label="問${j+1}">${j+1}</button>`;}).join('');
+    const choices=q.choices.map((c,k)=>{const mark=picked===null?'':k===q.answer?'ok':k===picked?'ng':'';return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked===null?'':' disabled'}${q.pics?` aria-label="${KEYS[k]} のグラフ"`:''}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`;}).join('');
+    const explain=picked===null?'':`<div class="explain"><div class="verdict ${picked===q.answer?'ok':'ng'}">${picked===q.answer?'正解':`不正解。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML=`<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l=>l[0]===quiz.level)[2]}</p><div class="qnav"><span>問 ${i+1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices${q.pics?' pics':''}">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i===0?' disabled':''}>← 前</button><button type="button" class="qbtn" data-step="1"${i===n-1?' disabled':''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered?'':' disabled'}>やり直す</button></div>`;
+  }
+  function goQuestion(j){const list=levelList();quiz.i[quiz.level]=Math.max(0,Math.min(list.length-1,j));clearFocus();applySetup(currentQ()[0].setup);renderQuiz();}
+  quizEl.addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(d.pick!==undefined){quiz.picked[currentQ()[1]]=+d.pick;renderQuiz();}
+    else if(d.level){quiz.level=d.level;goQuestion(quiz.i[quiz.level]);}
+    else if(d.go!==undefined)goQuestion(+d.go);
+    else if(d.step!==undefined)goQuestion(quiz.i[quiz.level]+ +d.step);
+    else if(d.retry){levelList().forEach(([,k])=>{quiz.picked[k]=null;});goQuestion(0);}
+    else if(d.focus)showFocus(currentQ()[0]);
+  });
+  // タブ。問題を開く前の作図の状態は取っておき、「記録」に戻したら元に戻す
+  let saved=null;
+  const tabs=[['tab-rec','panel-rec'],['tab-quiz','panel-quiz']];
+  tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>{
+    tabs.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',String(t2===t));$(p2).hidden=p2!==p;});
+    if(p==='panel-quiz'){if(!saved)saved=JSON.parse(JSON.stringify(state));goQuestion(quiz.i[quiz.level]);}
+    else{clearFocus();if(saved){applySetup(saved);saved=null;}else{hide=new Set();render();}}
+  }));
+
+
+window.VolcanoView={quizState:()=>JSON.parse(JSON.stringify({hide:[...hide],focus,level:quiz.level,index:quiz.i[quiz.level]})),snapshot:()=>({...state,rock:M.rockOf(state.visc,state.cool),playing,mainParts:structuredClone(mainParts),subParts:structuredClone(subParts),logical:Object.fromEntries(Object.entries(canvases).map(([k,a])=>[k,{w:a.w,h:a.h}]))})};
+render();renderQuiz();if(document.fonts)document.fonts.ready.then(render);
+</script></body></html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

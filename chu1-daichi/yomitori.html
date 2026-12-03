@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>地層の読み取り｜中1 理科 大地の成り立ちと変化</title>
+<meta name="description" content="等高線の地図と柱状図から凝灰岩の層の標高をそろえ、地層の傾きと地点の深さを求める。断層・しゅう曲・隆起。中1理科「大地の成り立ちと変化」4章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu1-daichi/yomitori.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中1 理科 大地の成り立ちと変化">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="地層の読み取り｜中1 理科 大地の成り立ちと変化">
+<meta property="og:description" content="等高線の地図と柱状図から凝灰岩の層の標高をそろえ、地層の傾きと地点の深さを求める。断層・しゅう曲・隆起。中1理科「大地の成り立ちと変化」4章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu1-daichi/yomitori.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu1-daichi/ogp/yomitori.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root { --paper:#eef1f4;--map:#f7f9fa;--panel:#ffffff;--ink:#17202a;--muted:#5f6b78;--line:#cfd6dd;--focus:#2a5d8f;--cell:#e1e9f0;
+
+--warm:#d6451e;--cool:#1f63b3;
+--font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; }
+* { box-sizing:border-box; } body { margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6; }
+.app { max-width:1120px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px; }
+nav.crumbs {display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;} a {color:var(--focus);} nav.crumbs a {text-decoration:none;} .todo,.hint {color:var(--muted);}
+header {display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;} .cartouche {max-width:100%;padding:12px 16px;background:var(--panel);border:1.5px solid var(--ink);}
+.cartouche h1 {margin:0;font-size:clamp(21px,2.8vw,28px);line-height:1.4;} .cartouche p {margin:4px 0 0;font-size:13px;color:var(--muted);} .intro {flex:1 1 330px;min-width:0;} h2 {margin:0 0 8px;font-size:20px;} .intro p {margin:0;color:var(--muted);font-size:14px;} h3 {font-size:14px;margin:0 0 6px;}
+p {margin:0 0 8px;} .num {font-family:var(--font-num);font-variant-numeric:tabular-nums;} sub {line-height:0;}
+.controls {padding:12px 16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px;} .seg,.actions {display:flex;flex-wrap:wrap;gap:6px;}
+button {font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:34px;padding:5px 12px;cursor:pointer;max-width:100%;}
+button[aria-pressed="true"] {border-color:var(--focus);background:var(--cell);font-weight:700;} button:focus-visible,a:focus-visible {outline:2px solid var(--focus);outline-offset:2px;} button:disabled {opacity:.4;cursor:default;} .go {border:2px solid var(--ink);font-weight:700;}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;}.panel {background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0;} figure {margin:0;} figcaption {font-weight:700;font-size:14px;margin-bottom:8px;} figcaption span {font-weight:400;color:var(--muted);} canvas {display:block;width:100%;height:auto;} .wide {grid-column:1/-1;}
+.hint {font-size:13px;} .tw {overflow-x:auto;max-width:100%;} table.rt {width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:14px;} table.rt th,table.rt td {padding:8px;border-bottom:1px solid var(--line);text-align:left;} table.rt thead th {font-size:12px;color:var(--muted);} .on {background:var(--cell);font-weight:700;} .tabs {display:flex;border-bottom:1px solid var(--line);margin-bottom:12px;} .tabs button {border:0;border-bottom:2px solid var(--ink);font-weight:700;} .tabpanel {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;} .rules,.why {font-size:14px;} .why {border-left:3px solid var(--focus);padding-left:12px;} .why strong {display:block;}
+
+.grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
+@media(pointer: coarse){button,nav.crumbs a,[role="tab"],input[type=range]{min-height:44px;min-width:44px;}nav.crumbs a{display:inline-flex;align-items:center;}.step{width:44px;}}
+@media(prefers-reduced-motion: reduce){*{scroll-behavior:auto;}}
+/* 図 2 枚を左の列に縦に積み、記録（あとで問題）タブを右の aside に置く。気象・化学変化と同じく、問題を開いたとき図と並んで見えるように。 */
+.figs{display:grid;gap:16px;align-content:start;min-width:0;}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);}}
+.reference {min-width:0;} .reference h2 {margin:12px 0 8px;} .reference p {font-size:14px;margin-top:10px;}
+footer {font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+:root{--isobar:#8a96a3;} @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--isobar:#5d6c7b;}} :root[data-theme="dark"]{--isobar:#5d6c7b;}
+#promise{border:1px solid var(--ink);padding:12px 16px;font-size:14px;} #promise .promise-head{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline;} #promise p:last-child{margin:0;}
+#main-panel{border-top:3px solid var(--ink);} .figure-controls{display:grid;gap:8px;margin-bottom:14px;} .figure-controls h3{margin:0;}
+#rec-table{min-width:470px;} #rec-table th:first-child{min-width:3em;} #rec-table td{white-space:nowrap;} #rec-steps{list-style:none;padding:0;margin:0;} #rec-steps li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:6px;margin-bottom:12px;} #panel-rec{font-size:14px;}
+.reference table th:first-child{width:12em;} .reference th,.reference td{vertical-align:top;} [hidden]{display:none!important;}
+@media(max-width:560px){.app{padding-inline:12px;}.panel{padding:8px;}.controls{padding:12px;}table.rt{font-size:13px;}table.rt th,table.rt td{padding:6px 4px;}.reference table th:first-child{width:7em;}}
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--focus-soft); border-color: var(--focus); color: var(--ink); }
+  .dot.ng { background: var(--cell); border-color: var(--ink); color: var(--ink); }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--focus); background: var(--focus-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--ink); background: var(--cell); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--focus); }
+  .verdict.ng { color: var(--ink); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+
+:root {--focus-soft:rgba(42,93,143,.12);}
+@media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) {--focus-soft:rgba(127,179,255,.12);}}
+:root[data-theme="dark"] {--focus-soft:rgba(127,179,255,.12);}
+.dot {min-width:28px;min-height:28px;}
+.choices button > span:last-child {min-width:0;overflow-wrap:anywhere;}
+.choices button:disabled {opacity:1;}
+.levels {gap:12px;flex-wrap:wrap;}
+@media(pointer: coarse) {.dot {width:44px;height:44px;}.choices button,.qbtn,.levels button {min-height:44px;}.tabs button {min-height:44px;padding-inline:16px;}}
+.tabs button[aria-selected="false"] {border-bottom-color:transparent;color:var(--muted);}
+
+  .freq { margin: 0 0 -8px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .fnote { margin: 0; font-size: 11px; color: var(--muted); }
+</style></head><body><div class="app">
+<nav class="crumbs" aria-label="章の一覧" id="nav"></nav>
+<header><div class="cartouche"><p id="unit"></p><h1 id="chapter"></h1></div><div class="intro"><h2 id="heading"></h2><div id="intro-text"></div></div></header>
+<section class="controls" aria-label="地層の設定"><div><h3 data-label="dip"></h3><div class="seg" id="dips"></div></div><div><h3 data-label="seq"></h3><div class="seg" id="seqs"></div></div><div class="actions"><button id="btn-reset" data-label="reset"></button></div><p class="hint" id="control-hint"></p></section>
+<section id="promise"><div class="promise-head"><h3 data-label="promise"></h3><p class="hint" id="promise-hint"></p></div><div id="promise-lines"></div></section>
+<main class="grid"><div class="figs">
+<figure class="panel" id="map-panel"><figcaption id="map-caption"></figcaption><canvas id="map" width="600" height="480" role="img" aria-labelledby="map-caption" aria-describedby="map-note"></canvas><p class="hint" id="map-note"></p></figure>
+<section class="panel" id="main-panel"><div class="figure-controls"><h3 data-label="align"></h3><div class="seg" id="aligns"></div><div class="actions"><button id="btn-bore" class="go" data-label="bore" aria-pressed="false"></button></div></div><figure><figcaption id="main-caption"></figcaption><canvas id="main" width="760" height="470" role="img" aria-labelledby="main-caption" aria-describedby="main-note"></canvas></figure><p class="hint" id="main-note" aria-live="polite"></p></section>
+</div><aside class="panel" id="rec-aside"><div class="tabs" role="tablist" aria-label="学習の記録"><button id="tab-rec" role="tab" aria-selected="true" aria-controls="panel-rec" data-label="record"></button><button id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">問題</button></div><div id="panel-rec" class="tabpanel" role="tabpanel" aria-labelledby="tab-rec">
+<section><h3 data-label="now"></h3><div class="tw" tabindex="0" role="region" aria-label="いまのようす"><table class="rt" id="rec-table"><thead></thead><tbody></tbody></table></div><p class="hint" id="thickness-note"></p></section>
+<section><h3 data-label="steps"></h3><ol id="rec-steps"></ol></section><section><h3 data-label="reading"></h3><div id="rec-read"></div></section>
+<section class="rules"><h3 data-label="rules"></h3><div id="rules-text"></div></section><section><h3 data-label="why"></h3><div class="why" id="why-text"></div></section>
+</div><div id="panel-quiz" class="tabpanel quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div></aside></main>
+<section class="reference" id="terms-reference"><h2 data-label="terms"></h2><div class="tw" tabindex="0" role="region" aria-label="地層を調べる方法とことば"><table class="rt" id="terms-table"><thead></thead><tbody></tbody></table></div><p id="note-terms"></p></section>
+<section class="reference" id="how-reference"><h2 data-label="how"></h2><div class="tw" tabindex="0" role="region" aria-label="柱状図をくらべる手順"><table class="rt" id="how-table"><thead></thead><tbody></tbody></table></div></section>
+<section class="reference" id="deform-reference"><h2 data-label="deform"></h2><canvas id="deform" width="760" height="220" role="img" aria-label="断層・しゅう曲・隆起と沈降"></canvas><div class="tw" tabindex="0" role="region" aria-label="大地の変動"><table class="rt" id="deform-table"><thead></thead><tbody></tbody></table></div><p id="note-deform-1"></p><p id="note-deform-2"></p></section>
+<footer id="footer-notes"></footer></div>
+<script id="strata-colors">window.StrataModel={COLORS:{ROCK_INK:'#2b3138',gravel:'#ddd2bf',sand:'#ece2bf',mud:'#cfd3d6',tuff:'#eeeae0',ash:'#eeeae0',lime:'#e4e8ea',chert:'#dccfc8',soil:'#e9e4da'}};</script>
+<script id="read-model">(function(){
+'use strict';
+const POINTS={A:{u:0,v:0},B:{u:1,v:0},C:{u:0,v:1},D:{u:1,v:1}},GROUND={A:56,B:54,C:54,D:52},CONTOURS=[50,52,54,56,58],BORE=10,SOIL=1,KEY_THICKNESS=1;
+const DIPS={flat:'水平',n:'北へ低くなる',e:'東へ低くなる',s:'南へ低くなる',w:'西へ低くなる'};
+const TOPS={flat:[49,49,49,49],n:[48,48,50,50],e:[50,48,50,48],s:[50,50,48,48],w:[48,50,48,50]},IDS=Object.keys(POINTS);
+const SEQS={up:{label:'上の層ほど粒が大きい',bands:[{kind:'gravel',lo:3,hi:Infinity},{kind:'sand',lo:0,hi:3},{kind:'tuff',lo:-1,hi:0,key:true},{kind:'mud',lo:-Infinity,hi:-1}]},down:{label:'上の層ほど粒が小さい',bands:[{kind:'mud',lo:0,hi:Infinity},{kind:'tuff',lo:-1,hi:0,key:true},{kind:'sand',lo:-4,hi:-1},{kind:'gravel',lo:-Infinity,hi:-4}]}};
+const ROCKS={soil:'表土',gravel:'れき岩',sand:'砂岩',mud:'泥岩',tuff:'凝灰岩'};
+const INITIAL={dip:'flat',seq:'up',align:'depth',bored:false};
+function height(u,v){return 56-2*u-2*v+0.5*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);}
+function keyTop(point,dip){return TOPS[dip][IDS.indexOf(point)];}
+function keyDepth(point,dip){return GROUND[point]-keyTop(point,dip);}
+function column(point,dip,seq){
+ const g=GROUND[point],d=keyDepth(point,dip),layers=[{kind:'soil',top:0,bottom:SOIL,key:false,elevTop:g,elevBottom:g-SOIL}];
+ for(const b of SEQS[seq].bands){const top=Math.max(SOIL,d-b.hi),bottom=Math.min(BORE,d-b.lo);if(bottom>top)layers.push({kind:b.kind,top,bottom,key:!!b.key,elevTop:g-top,elevBottom:g-bottom});}return layers;
+}
+const COPY={
+ "title": "地層の読み取り｜中1 大地の成り立ちと変化",
+ "unit": "中1 大地の成り立ちと変化",
+ "chapter": "4章 地層の読み取り",
+ "heading": "柱状図・かぎ層・地層の広がり",
+ "intro": [
+  "はなれた地点の地層は、かぎ層（鍵層）を目印にして、標高をそろえてくらべる。",
+  "層の境の標高は、地表の標高から、地表からの深さを引くと求められる。"
+ ],
+ "nav": [
+  "← 目次",
+  "1 火山と火成岩",
+  "2 地震",
+  "3 地層と堆積岩・化石",
+  "4 地層の読み取り"
+ ],
+ "labels": {
+  "dip": "地層の広がり",
+  "seq": "地層の重なり",
+  "reset": "はじめに戻す",
+  "promise": "この図の約束",
+  "align": "ならべ方",
+  "bore": "地点 D をボーリング調査する",
+  "record": "記録",
+  "now": "いまのようす",
+  "steps": "求め方",
+  "reading": "読み取り",
+  "rules": "決まり",
+  "why": "なぜ",
+  "keyWhy": "なぜ凝灰岩の層を目印にするのか",
+  "terms": "地層を調べる方法とことば",
+  "how": "柱状図をくらべる手順",
+  "deform": "大地の変動"
+ },
+ "controlHint": "地層の広がりや重なりを変えると、地点 D はまだ調べていない状態に戻る。",
+ "promiseHint": "この図では、次のようになっているとする。",
+ "promiseBase": [
+  "地点 A・B・C・D は正方形の頂点にあり、A の真東に B、A の真南に C、B の真南に D がある。",
+  "地層の上下の入れ替わり（逆転）はなく、折れ曲がりや断層もない。",
+  "凝灰岩の層は 1 つだけで、同じ時期に堆積した。れき岩・砂岩・泥岩の層は、海底で堆積した。"
+ ],
+ "promiseFlat": "地層はどこも同じ厚さで、水平に広がっている。",
+ "promiseDip": "地層はどこも同じ厚さで、同じ向きに同じ傾きで広がっている。",
+ "mapNote": "注記の「上面」は、凝灰岩の層の上面の標高（地表の標高 − 地表からの深さ）。",
+ "mainCaption": "地点 A〜D の柱状図",
+ "mainNotes": {
+  "depth": "地表をそろえてならべた図。凝灰岩の層の上面までの深さを読む。",
+  "elev": "地表の標高に合わせて、柱状図を上下にずらした図。点線は、地点 A の凝灰岩の層の上面の高さ。"
+ },
+ "tableHeads": [
+  "地点",
+  "地表の標高",
+  "凝灰岩の層の上面の深さ",
+  "上面の標高"
+ ],
+ "stepOne": "凝灰岩の層の上面の標高を求める（地表の標高 − 地表からの深さ）。",
+ "stepQuestion": "地点 D では、凝灰岩の層の上面は地表から何 m の深さにあるだろうか。①・② から考えて、「地点 D をボーリング調査する」で確かめる。",
+ "readings": {
+  "up": [
+   "下の層ほど古い。下から 泥岩 → 凝灰岩 → 砂岩 → れき岩 の順に堆積した。",
+   "泥岩 → 砂岩 → れき岩 と、上の層ほど粒が大きいので、海の深さはしだいに浅くなったと考えられる。",
+   "凝灰岩の層があるので、この層が堆積したころ、火山の噴火があったことがわかる。"
+  ],
+  "down": [
+   "下の層ほど古い。下から れき岩 → 砂岩 → 凝灰岩 → 泥岩 の順に堆積した。",
+   "れき岩 → 砂岩 → 泥岩 と、上の層ほど粒が小さいので、海の深さはしだいに深くなったと考えられる。",
+   "凝灰岩の層があるので、この層が堆積したころ、火山の噴火があったことがわかる。"
+  ]
+ },
+ "rules": [
+  "層の境の標高 ＝ 地表の標高 − 地表からの深さ。",
+  "はなれた地点の地層は、かぎ層の標高でくらべる。地表からの深さが同じでも、地表の標高がちがえば、層のある高さはちがう。",
+  "地層の上下の入れ替わりがなければ、下の層ほど古い。"
+ ],
+ "keyWhy": "火山の噴火で出た火山灰は、広い範囲に積もる。そのため、火山灰の層や、それが固まった凝灰岩の層は、はなれた地点の地層が同じ時期に堆積したことを知る目印になる。このような層をかぎ層という。",
+ "terms": [
+  [
+   "term-outcrop",
+   "露頭",
+   "地層が地表に現れているところ。"
+  ],
+  [
+   "term-boring",
+   "ボーリング調査",
+   "地面から地下にパイプをさし、地層の試料を取り出す調査。1 つの地点の真下の地層がわかる。"
+  ],
+  [
+   "term-column",
+   "柱状図",
+   "地層の重なりを柱のように表した図。"
+  ],
+  [
+   "term-key",
+   "かぎ層",
+   "はなれた地点の地層が同じ時期に堆積したことを知る目印になる層。火山灰の層や、特徴的な化石や岩石をふくむ層など。"
+  ]
+ ],
+ "noteTerms": "いくつかの地点の柱状図をくらべると、地層の広がりを知ることができる。",
+ "how": [
+  [
+   "how-1",
+   "① 約束を読む",
+   "地層の上下の入れ替わりや断層がないか、かぎ層は 1 つか、地層は水平か傾いているかを、問題の文で確かめる。"
+  ],
+  [
+   "how-2",
+   "② かぎ層を見つける",
+   "どの柱状図にもある凝灰岩の層などに目をつける。上の面でくらべるか、下の面でくらべるかを決める。"
+  ],
+  [
+   "how-3",
+   "③ 標高になおす",
+   "層の境の標高 ＝ 地表の標高 − 地表からの深さ。"
+  ],
+  [
+   "how-4",
+   "④ 標高をくらべる",
+   "2 つの地点で同じなら、その向きには傾いていない。ちがえば、低い方へ傾いている。"
+  ]
+ ],
+ "deform": [
+  [
+   "row-fault",
+   "断層",
+   "地層に押す力や引く力がはたらいてできる、地層のずれ。"
+  ],
+  [
+   "row-fold",
+   "しゅう曲",
+   "地層に押す力がはたらいて、波打つように曲がったもの。"
+  ],
+  [
+   "row-uplift",
+   "隆起",
+   "大地がもち上がること。"
+  ],
+  [
+   "row-subside",
+   "沈降",
+   "大地が沈むこと。"
+  ]
+ ],
+ "noteDeform1": "海底で堆積した地層が、陸上や高い山で見られることがある。これは、地層に長い間大きな力がはたらき続けて、大地が隆起したからである。ヒマラヤ山脈は、大陸プレートどうしが衝突し、以前は海底であった地層が押し上げられてできた。",
+ "noteDeform2": "断層やしゅう曲があると、地層のある高さがそこで変わる。柱状図をくらべるときに「折れ曲がりや断層はない」と約束するのは、このためである。",
+ "footer": [
+  "地表の標高、層の深さと厚さ、傾きの大きさは、この図のための設定である。",
+  "層の境の標高を「地表の標高 − 地表からの深さ」で求めるのは、図と約束から計算する方法を整理したものである。",
+  "岩石の塗りの色は区別のための約束で、実物の色ではない。",
+  "いちばん上の表土は、地層の読み取りには使わない。"
+ ],
+ "diagram": {
+  "north": "北",
+  "horizontal": "水平",
+  "direction": "低くなる向き",
+  "unknown": "？",
+  "unbored": "まだ調べていない",
+  "guide": "A の上面",
+  "depthAxis": "地表からの深さ〔m〕",
+  "elevAxis": "標高〔m〕",
+  "keyLegend": "凝灰岩（かぎ層）",
+  "deformTitles": [
+   "断層",
+   "しゅう曲",
+   "隆起と沈降"
+  ],
+  "force": "押す力",
+  "original": "もとの高さ",
+  "uplift": "隆起",
+  "subside": "沈降"
+ },
+ "aligns": {
+  "depth": "地表をそろえる",
+  "elev": "標高でそろえる"
+ },
+ "refHeads": {
+  "terms": [
+   "ことば",
+   "意味"
+  ],
+  "how": [
+   "手順",
+   "すること"
+  ],
+  "deform": [
+   "ことば",
+   "意味"
+  ]
+ }
+};
+function promises(dip){return [...COPY.promiseBase,dip==='flat'?COPY.promiseFlat:COPY.promiseDip];}
+function rows(s){return IDS.map(p=>({id:'row-'+p,cells:[p,`${GROUND[p]} m`,p==='D'&&!s.bored?'？':`${keyDepth(p,s.dip)} m`,p==='D'&&!s.bored?'？':`${GROUND[p]} − ${keyDepth(p,s.dip)} ＝ ${keyTop(p,s.dip)} m`]}));}
+function steps(s){
+ const t=p=>keyTop(p,s.dip),d=p=>keyDepth(p,s.dip),diff=Math.max(t('A'),t('B'),t('C'))-Math.min(t('A'),t('B'),t('C'));
+ const one=[COPY.stepOne,...IDS.slice(0,3).map(p=>`${p}：${GROUND[p]} − ${d(p)} ＝ ${t(p)} m`)];
+ let two;
+ if(s.dip==='flat')two=[`A・B・C のどれも ${t('A')} m で同じ → 凝灰岩の層は水平に広がっている。`];
+ else if(s.dip==='e'||s.dip==='w')two=[`南北にならぶ A と C は ${t('A')} m で同じ → 南北には傾いていない。`,`東西にならぶ A と B は、${s.dip==='e'?'東の B':'西の A'} の方が ${diff} m 低い → ${s.dip==='e'?'東':'西'}へ低くなるように傾いている。`];
+ else two=[`東西にならぶ A と B は ${t('A')} m で同じ → 東西には傾いていない。`,`南北にならぶ A と C は、${s.dip==='s'?'南の C':'北の A'} の方が ${diff} m 低い → ${s.dip==='s'?'南':'北'}へ低くなるように傾いている。`];
+ let three=COPY.stepQuestion;
+ if(s.bored){const end=`地表の標高は ${GROUND.D} m なので、深さは ${GROUND.D} − ${t('D')} ＝ ${d('D')} m。`;if(s.dip==='flat')three=`地点 D でも上面の標高は ${t('D')} m。`+end;
+ else{const east=s.dip==='e'||s.dip==='w',p=east?'C':'B',higher=t('D')>t(p);three=`D は ${p} の真${east?'東':'南'}にあるので、上面は ${p} より ${Math.abs(t('D')-t(p))} m ${higher?'高い':'低い'} ${t('D')} m。`+end;}}
+ return [one,two,[three]];
+}
+function why(s){const d=p=>keyDepth(p,s.dip),t=p=>keyTop(p,s.dip);
+ if(s.dip==='flat')return `凝灰岩の層の上面の深さは、A が ${d('A')} m、B と C が ${d('B')} m でちがう。これは地表の標高がちがうからで、標高になおすとどれも ${t('A')} m になる。深さがちがっても、層が傾いているとはかぎらない。`;
+ if(s.dip==='e'||s.dip==='s'){const p=s.dip==='e'?'B':'C';return `A と ${p} は、凝灰岩の層の上面の深さがどちらも ${d('A')} m で同じである。しかし地表の標高は A が ${GROUND.A} m、${p} が ${GROUND[p]} m なので、上面の標高は ${t('A')} m と ${t(p)} m でちがう。深さが同じでも、層が水平とはかぎらない。`;}
+ const p=s.dip==='w'?'B':'C',same=s.dip==='w'?'C':'B';return `地表からの深さだけをくらべると、A ${d('A')} m・B ${d('B')} m・C ${d('C')} m とばらばらに見える。標高になおすと A ${t('A')} m・B ${t('B')} m・C ${t('C')} m で、A と ${same} が同じ、${p} だけが ${t(p)-t('A')} m 高いとわかる。`;
+}
+function reading(seq){return COPY.readings[seq].slice();}
+function change(s,key,value){if(key==='reset')return {...INITIAL};if(key==='bored')return {...s,bored:true};return {...s,[key]:value,...((key==='dip'||key==='seq')&&s[key]!==value?{bored:false}:{})};}
+function mapCaption(){return `等高線の地図と調べた地点（上が北。等高線は ${CONTOURS[1]-CONTOURS[0]} m ごと）`;}
+function thicknessNote(){return `凝灰岩の層の厚さは、どの地点でも ${KEY_THICKNESS} m。`;}
+function mapNote(p,s){return `上面 ${p==='D'&&!s.bored?'？':keyTop(p,s.dip)+' m'}`;}
+function groundLabel(p){return `標高 ${GROUND[p]} m`;}
+/* Marching squares on the same grid used by the map and topology checks. */
+function contours(){const nx=120,ny=96,u0=-1,u1=2,v0=-.65,v1=1.75,grid=[];
+ for(let j=0;j<=ny;j++){const row=[];for(let i=0;i<=nx;i++){const u=u0+(u1-u0)*i/nx,v=v0+(v1-v0)*j/ny;row.push({u,v,z:height(u,v)});}grid.push(row);}
+ return CONTOURS.map(level=>{const nodes=new Map(),edges=[];
+ const node=p=>{const id=p.map(n=>n.toFixed(8)).join(',');if(!nodes.has(id))nodes.set(id,{p,edges:[]});return id;};
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+ const q=[grid[j][i],grid[j][i+1],grid[j+1][i+1],grid[j+1][i]],hits=[];
+ for(let k=0;k<4;k++){const a=q[k],b=q[(k+1)%4];if((a.z>=level)===(b.z>=level))continue;const f=(level-a.z)/(b.z-a.z);hits.push([a.u+f*(b.u-a.u),a.v+f*(b.v-a.v)]);}
+ if(hits.length===2){const a=node(hits[0]),b=node(hits[1]);if(a!==b){const index=edges.length;edges.push({a,b});nodes.get(a).edges.push(index);nodes.get(b).edges.push(index);}}
+ }
+ const used=new Set(),lines=[];
+ function trace(start){const pts=[],ids=[],first=start;let id=start;for(;;){pts.push(nodes.get(id).p);ids.push(id);const e=nodes.get(id).edges.find(n=>!used.has(n));if(e===undefined)break;used.add(e);id=edges[e].a===id?edges[e].b:edges[e].a;if(id===first){pts.push(nodes.get(id).p);break;}}return pts;}
+ for(const [id,n] of nodes)if(n.edges.length===1&&n.edges.some(e=>!used.has(e)))lines.push(trace(id));
+ for(const [id,n] of nodes)if(n.edges.some(e=>!used.has(e)))lines.push(trace(id));
+ return {level,lines};});
+}
+window.ReadModel={POINTS,IDS,GROUND,CONTOURS,BORE,SOIL,KEY_THICKNESS,DIPS,SEQS,ROCKS,INITIAL,COPY,height,keyTop,keyDepth,column,promises,rows,steps,why,reading,change,mapCaption,thicknessNote,mapNote,groundLabel,contours};
+})();
+</script>
+<script id="read-view">function drawRockFill(c,kind,x,y,w,h,opt={}){
+ const colors=window.StrataModel.COLORS,s=opt.s||1,k=kind==='ash'?'tuff':kind;
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=colors[k];c.fillRect(x,y,w,h);c.translate(x,y);c.scale(s,s);
+ c.strokeStyle=colors.ROCK_INK;c.fillStyle=colors.ROCK_INK;
+ // Bypass fitCanvas's text-related stroke enlargement for the reusable patterns.
+ const proto=typeof CanvasRenderingContext2D==='undefined'?null:CanvasRenderingContext2D.prototype;
+ const ld=proto&&Object.getOwnPropertyDescriptor(proto,'lineWidth');
+ if(ld)ld.set.call(c,1);else c.lineWidth=1;
+ const W=w/s,H=h/s;
+ if(k==='gravel'||k==='sand'||k==='mud'||k==='tuff'){
+ const [dx,dy]=({gravel:[12,10],sand:[7,6],mud:[11,6],tuff:[12,9]})[k];
+ for(let row=0,Y=2;Y<H+dy;row++,Y+=dy){for(let col=-1,X=(row%2)*dx/2-dx+3;X<W+dx;col++,X+=dx){
+ c.beginPath();
+ if(k==='gravel'){c.arc(X,Y,(row+col)%2===0?3.2:2.4,0,Math.PI*2);c.fillStyle='#f7f4ec';c.fill();c.stroke();}
+ if(k==='sand'){c.arc(X,Y,.9,0,Math.PI*2);c.fill();}
+ if(k==='mud'){c.moveTo(X,Y);c.lineTo(X+6,Y);c.stroke();}
+ if(k==='tuff'){c.moveTo(X,Y);c.lineTo(X+2.5,Y+4);c.lineTo(X+5,Y);c.stroke();}
+ }}
+ }else if(k==='lime'){
+ for(let row=0,Y=2;Y<H+8;row++,Y+=8){c.beginPath();c.moveTo(0,Y);c.lineTo(W,Y);c.stroke();for(let X=(row%2)*8;X<W;X+=16){c.beginPath();c.moveTo(X,Y);c.lineTo(X,Y+8);c.stroke();}}
+ }else if(k==='chert'){
+ for(let X=-H;X<W+H;X+=7){c.beginPath();c.moveTo(X,H);c.lineTo(X+H,0);c.stroke();}
+ }
+ c.restore();
+}
+function drawBore(c,layers,x,yTop,w,pxPerM,opt={}){
+ const parts=[],ink=opt.ink||window.StrataModel.COLORS.ROCK_INK;
+ for(const layer of layers){const r={x,y:yTop+layer.top*pxPerM,w,h:(layer.bottom-layer.top)*pxPerM,kind:layer.kind,key:layer.key};drawRockFill(c,layer.kind,r.x,r.y,r.w,r.h,opt);c.save();c.strokeStyle=ink;c.lineWidth=1;c.strokeRect(r.x,r.y,r.w,r.h);c.restore();parts.push(r);}
+ for(const r of parts.filter(r=>r.key)){c.save();c.strokeStyle=ink;const proto=typeof CanvasRenderingContext2D==='undefined'?null:CanvasRenderingContext2D.prototype,ld=proto&&Object.getOwnPropertyDescriptor(proto,'lineWidth');if(ld)ld.set.call(c,2.5);else c.lineWidth=2.5;c.strokeRect(r.x,r.y,r.w,r.h);c.restore();}return parts;
+}
+(function(){
+'use strict';
+const M=window.ReadModel,C=M.COPY,D=C.diagram,$=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let state={...M.INITIAL},animation=null,raf=0,offsets=[0,0,0,0],mapParts={},mainParts={},hide=new Set(),focus=null;
+const TEXT_MIN=11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+
+const canvases={};for(const id of ['map','main','deform']){const cv=$(id),c=cv.getContext('2d'),a={cv,c,w:cv.width,h:cv.height};a.fit=fitCanvas(cv,c,()=>a.w);canvases[id]=a;}
+function prepare(id,w,h){const a=canvases[id],dpr=Math.min(3,devicePixelRatio||1);a.w=w;a.h=h;a.cv.width=Math.round(w*dpr);a.cv.height=Math.round(h*dpr);a.cv.dataset.logicalWidth=w;a.cv.dataset.logicalHeight=h;a.c.setTransform(dpr,0,0,dpr,0,0);a.fit();a.c.fillStyle=css('--map');a.c.fillRect(0,0,w,h);a.c.setLineDash([]);a.c.lineWidth=1;return a.c;}
+function text(c,s,x,y,size=13,align='center',color=css('--ink'),bold=false){c.font=`${bold?700:500} ${size}px ${css('--font-body')}`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(String(s),x,y);}
+function wrap(c,s,x,y,width,size=12,color=css('--ink'),bold=false){c.font=`${bold?700:500} ${size}px ${css('--font-body')}`;let row='',n=0;const lh=size*(c.kScale||1)*1.6;for(const ch of s){if(c.measureText(row+ch).width>width&&row&&!'。、）」'.includes(ch)){text(c,row,x,y+n*lh,size,'center',color,bold);n++;row='';}row+=ch;}if(row)text(c,row,x,y+n++*lh,size,'center',color,bold);return n*lh;}
+function line(c,x,y,X,Y,color=css('--ink'),width=1,dash=[]){c.save();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();c.restore();}
+function box(c,x,y,w,h,fill,stroke=css('--line'),width=1){c.save();if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h);}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.strokeRect(x,y,w,h);}c.restore();}
+function union(rects){const x=Math.min(...rects.map(r=>r.x)),y=Math.min(...rects.map(r=>r.y));return {x,y,w:Math.max(...rects.map(r=>r.x+r.w))-x,h:Math.max(...rects.map(r=>r.y+r.h))-y};}
+function label(c,s,x,y,size=12,align='center',color=css('--ink'),bold=false,mono=false,bg=false){c.font=`${bold?700:500} ${size}px ${css(mono?'--font-num':'--font-body')}`;const w=c.measureText(s).width,h=size*(c.kScale||1)*1.2;let left=align==='left'?x:align==='right'?x-w:x-w/2;const logical=canvases[Object.keys(canvases).find(id=>canvases[id].c===c)].w;left=Math.max(4,Math.min(logical-4-w,left));const r={x:left,y:y-h/2,w,h,text:s,isText:true};if(bg)box(c,left-3,y-h/2-2,w+6,h+4,css('--map'),null);c.textAlign='left';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,left,y);return r;}
+function overlaps(a,b,pad=0){return a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.h+pad&&a.y+a.h+pad>b.y;}
+function arrow(c,x,y,X,Y,color=css('--focus')){line(c,x,y,X,Y,color,1.8);const a=Math.atan2(Y-y,X-x);line(c,X,Y,X-9*Math.cos(a-.45),Y-9*Math.sin(a-.45),color,1.8);line(c,X,Y,X-9*Math.cos(a+.45),Y-9*Math.sin(a+.45),color,1.8);}
+const contourData=M.contours();
+function drawMap(){const c=prepare('map',600,480);mapParts={};
+ for(const contour of contourData)for(const pts of contour.lines){c.beginPath();pts.forEach(([u,v],i)=>c[i?'lineTo':'moveTo'](200+200*u,130+200*v));c.strokeStyle=css('--isobar');c.lineWidth=1;c.stroke();}
+ const sq={x:200,y:130,w:200,h:200};c.save();c.setLineDash([4,5]);c.strokeStyle=css('--line');c.strokeRect(sq.x,sq.y,sq.w,sq.h);c.restore();mapParts.square=sq;
+ const protectedRects=[];
+ for(const p of M.IDS){const {u,v}=M.POINTS[p],x=200+200*u,y=130+200*v;c.fillStyle=css('--ink');c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fill();const name=label(c,p,x+(u?20:-20),y,15,'center',css('--ink'),true);mapParts[p]={...union([{x:x-5,y:y-5,w:10,h:10},name]),textRects:[name]};protectedRects.push(mapParts[p]);
+ const note=label(c,hide.has('note')?'上面 ？':M.mapNote(p,state),u?412:188,v?370:88,12,u?'left':'right',css('--focus'),false,false,true);mapParts['note'+p]=note;protectedRects.push(note);}
+ box(c,228,170,144,125,css('--map'),null);
+ if(hide.has('dir'))mapParts.center=label(c,D.unknown,300,230,14,'center',css('--focus'),true);
+ else if(state.dip==='flat')mapParts.center=label(c,D.horizontal,300,230,14,'center',css('--focus'),true);
+ else{const vectors={n:[0,-1],e:[1,0],s:[0,1],w:[-1,0]},[dx,dy]=vectors[state.dip];arrow(c,300-dx*40,218-dy*40,300+dx*40,218+dy*40);const t=label(c,D.direction,300,282,11,'center',css('--focus'));mapParts.center={...union([{x:252,y:170,w:96,h:96},t]),textRects:[t]};}
+ protectedRects.push({x:228,y:170,w:144,h:125});
+ arrow(c,554,98,554,48,css('--ink'));const north=label(c,D.north,554,25,13,'center',css('--ink'),true);mapParts.north={...union([north,{x:547,y:48,w:14,h:50}]),textRects:[north]};protectedRects.push(mapParts.north);
+ // Pick actual points on each isoline, near a frame edge, excluding all annotations.
+ for(const contour of contourData){const s=contour.level+' m';c.font=`500 12px ${css('--font-num')}`;const w=c.measureText(s).width,h=12*c.kScale*1.2;const candidates=contour.lines.flat().map(([u,v])=>({x:200+200*u,y:130+200*v})).filter(p=>p.x>w/2+10&&p.x<590-w/2&&p.y>h/2+10&&p.y<470-h/2).map(p=>({...p,r:{x:p.x-w/2,y:p.y-h/2,w,h},score:Math.min(p.x,600-p.x,p.y,480-p.y)})).filter(p=>!protectedRects.some(r=>overlaps(p.r,r,13))).sort((a,b)=>a.score-b.score);
+ if(!candidates.length)throw Error('contour label placement '+contour.level);const q=candidates[0],r=label(c,s,q.x,q.y,12,'center',css('--muted'),false,true,true);mapParts['contour-'+contour.level]=r;protectedRects.push(r);}
+ drawFocus(c,'map');
+}
+function drawMain(){const narrow=$('main').clientWidth<560,w=narrow?420:760,h=470,c=prepare('main',w,h),cw=narrow?46:84,gap=narrow?34:76,x0=narrow?88:110,scale=24,base=70;mainParts={};
+ const axisRects=[];axisRects.push(label(c,state.align==='depth'?D.depthAxis:D.elevAxis,8,13,11,'left',css('--muted')));
+ if(state.align==='depth'){line(c,x0-6,base,x0-6,base+M.BORE*scale,css('--muted'));for(let d=0;d<=M.BORE;d++){const y=base+d*scale;line(c,x0-10,y,x0-6,y,css('--muted'));if(d%2===0)axisRects.push(label(c,String(d),25,y,11,'right',css('--muted'),false,true));}}
+ else for(let e=M.GROUND.A;e>=Math.min(...Object.values(M.GROUND))-M.BORE;e-=2){const y=base+(M.GROUND.A-e)*scale;line(c,x0-6,y,w-5,y,css('--line'));if(e!==M.keyTop('A',state.dip))axisRects.push(label(c,String(e),25,y,11,'right',css('--muted'),false,true));}
+ mainParts.axis={...union(axisRects),textRects:axisRects};
+ if(state.align==='elev'){const y=base+(M.GROUND.A-M.keyTop('A',state.dip))*scale;line(c,4,y,w-4,y,css('--focus'),1,[4,5]);
+ const guideRects=[label(c,D.guide,4,y,11,'left',css('--focus'),false,false,true)];mainParts.guide={x:4,y:y-12,w:w-8,h:24,textRects:guideRects};}
+ for(let i=0;i<4;i++){const p=M.IDS[i],x=x0+i*(cw+gap),y=base+offsets[i];mainParts['col'+p]={x,y,w:cw,h:M.BORE*scale};
+ const head=[label(c,p,x+cw/2,y-36,15,'center',css('--ink'),true),label(c,M.groundLabel(p),x+cw/2,y-14,narrow?11:12,'center',css('--muted'),false,true)];mainParts['head'+p]={...union(head),textRects:head};
+ if(p==='D'&&!state.bored){c.save();c.setLineDash([4,4]);c.strokeStyle=css('--muted');c.strokeRect(x,y,cw,M.BORE*scale);c.restore();const q=label(c,D.unknown,x+cw/2,y+105,20,'center',css('--muted'));const note=[D.unbored.slice(0,2),D.unbored.slice(2,5),D.unbored.slice(5)].map((s,i)=>label(c,s,x+cw/2,y+135+i*18*c.kScale,11,'center',css('--muted')));mainParts['col'+p].textRects=[q,...note];continue;}
+ const layers=M.column(p,state.dip,state.seq),parts=drawBore(c,layers,x,y,cw,scale),key=parts.find(r=>r.key);mainParts['key'+p]=key;
+ line(c,x+cw,key.y,x+cw+5,key.y,css('--focus'));const val=(state.align==='depth'?M.keyDepth(p,state.dip):M.keyTop(p,state.dip))+(narrow&&state.align==='elev'?'':' m');mainParts['value'+p]=label(c,val,x+cw+6,key.y,12,'left',css('--focus'),false,true,true);
+ }
+ const legends=[],names=Object.keys(M.ROCKS);names.forEach((kind,i)=>{const x=narrow?(i<3?8+i*130:8+(i-3)*155):20+i*142,y=narrow?(i<3?432:457):440;drawRockFill(c,kind,x,y-8,28,16);box(c,x,y-8,28,16,null,M.ROCKS[kind]&&window.StrataModel.COLORS.ROCK_INK,kind==='tuff'?2.5:1);const t=label(c,kind==='tuff'?D.keyLegend:M.ROCKS[kind],x+34,y,11,'left');legends.push(t);});mainParts.legend={x:5,y:420,w:w-10,h:50,textRects:legends};
+ for(const key of ['dip','seq','align','bored'])$('main').dataset[key]=String(state[key]);$('main').dataset.key=M.IDS.map(p=>M.keyDepth(p,state.dip)).join(',');
+ drawFocus(c,'main');
+}
+function polygon(c,pts,fill,stroke,width=1){c.save();c.beginPath();pts.forEach(([x,y],i)=>c[i?'lineTo':'moveTo'](x,y));c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=width;c.stroke();c.restore();}
+function drawDeform(){const narrow=$('deform').clientWidth<560,w=narrow?420:760,h=narrow?540:220,c=prepare('deform',w,h),colors=window.StrataModel.COLORS;
+ for(let frame=0;frame<3;frame++){const x=narrow?8:8+frame*252,y=narrow?8+frame*178:8,fw=narrow?404:240,fh=narrow?166:204;box(c,x,y,fw,fh,null,css('--line'));label(c,hide.has('ref')?D.unknown:D.deformTitles[frame],x+fw/2,y+19,14,'center',css('--ink'),true);
+ const left=x+20,right=x+fw-20,top=y+(narrow?65:80),bh=14,mid=(left+right)/2;
+ if(frame===0){for(let j=0;j<4;j++){const yy=top+j*bh,fill=colors[j===1?'tuff':j%2?'mud':'sand'];polygon(c,[[left,yy],[mid+14-j*4,yy],[mid+10-j*4,yy+bh],[left,yy+bh]],fill,colors.ROCK_INK,j===1?2.5:1);polygon(c,[[mid+14-j*4-6,yy+21],[right,yy+21],[right,yy+21+bh],[mid+10-j*4-6,yy+21+bh]],fill,colors.ROCK_INK,j===1?2.5:1);}line(c,mid+18,top-14,mid-12,top+bh*4+35,colors.ROCK_INK,1.5);}
+ else if(frame===1){for(let j=0;j<4;j++){const pts=[];for(let i=0;i<=60;i++){const xx=left+(right-left)*i/60;pts.push([xx,top+j*bh+12*Math.sin(i/60*Math.PI*2)]);}for(let i=60;i>=0;i--){const xx=left+(right-left)*i/60;pts.push([xx,top+(j+1)*bh+12*Math.sin(i/60*Math.PI*2)]);}polygon(c,pts,colors[j===1?'tuff':j%2?'mud':'sand'],colors.ROCK_INK,j===1?2.5:1);}arrow(c,left,y+45,mid-40,y+45,css('--ink'));arrow(c,right,y+45,mid+40,y+45,css('--ink'));label(c,hide.has('ref')?D.unknown:D.force,mid,y+45,11);}
+ else{const original=top+25;line(c,left,original,right,original,css('--muted'),1,[4,4]);label(c,hide.has('ref')?D.unknown:D.original,mid,y+47,11,'center',css('--muted'));const tw=(right-left)*.29,l=left+5,r=right-tw-5;for(let j=0;j<4;j++){box(c,l,original-32+j*9,tw,9,colors[j===1?'tuff':j%2?'mud':'sand'],colors.ROCK_INK,j===1?2.5:1);box(c,r,original+14+j*9,tw,9,colors[j===1?'tuff':j%2?'mud':'sand'],colors.ROCK_INK,j===1?2.5:1);}arrow(c,l+tw+12,original,l+tw+12,original-32,css('--ink'));arrow(c,r-12,original,r-12,original+22,css('--ink'));label(c,hide.has('ref')?D.unknown:D.uplift,l+tw/2,original-46,11);label(c,hide.has('ref')?D.unknown:D.subside,r+tw/2,original+65,11);}
+ }
+}
+function ps(id,items){$(id).replaceChildren(...items.map(s=>{const p=document.createElement('p');p.textContent=s;return p;}));}
+function tableHead(id,items){const tr=document.createElement('tr');for(const s of items){const th=document.createElement('th');th.scope='col';th.textContent=s;tr.append(th);}$(id).tHead.replaceChildren(tr);}
+function tableRows(id,rows){$(id).tBodies[0].replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');tr.id=r.id;for(const [i,s] of r.cells.entries()){const td=document.createElement(i?'td':'th');if(!i)td.scope='row';td.textContent=s;tr.append(td);}return tr;}));}
+function updateDOM(){restoreHidden();for(const key of ['dip','seq','align'])document.querySelectorAll(`[data-${key}]`).forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset[key]===state[key]));});$('btn-bore').setAttribute('aria-pressed',String(state.bored));$('btn-bore').disabled=state.bored;ps('promise-lines',M.promises(state.dip));tableRows('rec-table',M.rows(state));$('row-D').classList.toggle('on',state.bored);$('rec-steps').replaceChildren(...M.steps(state).map((ss,i)=>{const li=document.createElement('li'),n=document.createElement('span'),body=document.createElement('div');n.textContent='①②③'[i];ss.forEach(s=>{const p=document.createElement('p');p.textContent=s;body.append(p);});li.append(n,body);return li;}));ps('rec-read',M.reading(state.seq));ps('why-text',[M.why(state)]);const h=document.createElement('strong');h.textContent=C.labels.keyWhy;const p=document.createElement('p');p.textContent=C.keyWhy;$('why-text').append(h,p);$('main-note').textContent=C.mainNotes[state.align];applyHidden();}
+function targetOffsets(){return M.IDS.map(p=>state.align==='elev'?(M.GROUND.A-M.GROUND[p])*24:0);}
+function sample(now){if(!animation)return;const f=Math.min(1,Math.max(0,(now-animation.start)/600)),ease=f*f*(3-2*f);offsets=animation.from.map((v,i)=>v+(animation.to[i]-v)*ease);if(f===1){offsets=animation.to.slice();animation=null;}}
+function tick(now){sample(now);drawMain();if(animation)raf=requestAnimationFrame(tick);else raf=0;}
+function change(key,value){const now=performance.now();sample(now);const prev=state.align;state=M.change(state,key,value);if(prev!==state.align){cancelAnimationFrame(raf);const to=targetOffsets();if(motion.matches){offsets=to;animation=null;raf=0;}else{animation={from:offsets.slice(),to,start:now};raf=requestAnimationFrame(tick);}}
+ updateDOM();drawMap();drawMain();}
+function buttons(id,key,obj){for(const [value,name] of Object.entries(obj)){const b=document.createElement('button');b.dataset[key]=value;b.textContent=name;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>change(key,value));$(id).append(b);}}
+function init(){document.title=C.title;for(const key of ['unit','chapter','heading'])$(key).textContent=C[key];const routes=['./','kazan.html','jishin.html','chiso.html',null];C.nav.forEach((s,i)=>{const el=document.createElement(routes[i]?'a':'span');el.textContent=s;if(routes[i])el.href=routes[i];if(i===4)el.setAttribute('aria-current','page');$('nav').append(el);});document.querySelectorAll('[data-label]').forEach(el=>el.textContent=C.labels[el.dataset.label]);ps('intro-text',C.intro);ps('rules-text',C.rules);ps('footer-notes',C.footer);
+ for(const [id,s] of Object.entries({'control-hint':C.controlHint,'promise-hint':C.promiseHint,'map-caption':M.mapCaption(),'map-note':C.mapNote,'main-caption':C.mainCaption,'thickness-note':M.thicknessNote(),'note-terms':C.noteTerms,'note-deform-1':C.noteDeform1,'note-deform-2':C.noteDeform2}))$(id).textContent=s;
+ buttons('dips','dip',M.DIPS);buttons('seqs','seq',Object.fromEntries(Object.entries(M.SEQS).map(([key,s])=>[key,s.label])));buttons('aligns','align',C.aligns);$('btn-reset').addEventListener('click',()=>change('reset'));$('btn-bore').addEventListener('click',()=>change('bored'));tableHead('rec-table',C.tableHeads);for(const key of ['terms','how','deform']){tableHead(key+'-table',C.refHeads[key]);tableRows(key+'-table',C[key].map(([id,...cells])=>({id,cells})));}updateDOM();drawMap();drawMain();drawDeform();}
+// 表示用の HTML だけを退避し、モデルの原文は変えない。
+const masked=new Map(),hiddenFooters=new Map();
+function mask(el){if(!el)return;if(!masked.has(el))masked.set(el,el.innerHTML);el.textContent='？';}
+function restoreHidden(){for(const [el,html] of masked)el.innerHTML=html;masked.clear();for(const [el,value] of hiddenFooters)el.hidden=value;hiddenFooters.clear();}
+function applyHidden(){
+ if(hide.has('pick')){
+  document.querySelectorAll('#dips button, #seqs button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  mask($('promise-lines').querySelectorAll('p')[3]);
+ }
+ if(hide.has('ref')){
+  $('intro-text').querySelectorAll('p').forEach(mask);
+  for(const id of ['terms-table','how-table','deform-table'])$(id).querySelectorAll('tbody td').forEach(mask);
+  for(const id of ['map-note','note-terms','note-deform-1','note-deform-2'])mask($(id));
+  const p=$('footer-notes').querySelectorAll('p')[1];hiddenFooters.set(p,p.hidden);p.hidden=true;
+ }
+}
+function focusBox(c,b){const w=Math.max(12,b.w),h=Math.max(12,b.h),x=b.x-(w-b.w)/2,y=b.y-(h-b.h)/2;c.save();c.globalAlpha=.12;c.fillStyle=css('--focus');c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=css('--focus');c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x,y,w,h);c.restore();}
+function drawFocus(c,kind){for(const name of focus?.[kind]||[]){const b=(kind==='map'?mapParts:mainParts)[name];if(b)focusBox(c,b);}}
+function clearFocus(){focus=null;document.querySelectorAll('.hl').forEach(el=>{el.classList.remove('hl');if(el.getAttribute('class')==='')el.removeAttribute('class');});}
+function applySetup(s={}){
+ cancelAnimationFrame(raf);raf=0;animation=null;
+ const {hide:nextHide=[],...values}=s;state={...M.INITIAL,...values};hide=new Set(nextHide);offsets=targetOffsets();
+ updateDOM();drawMap();drawMain();drawDeform();
+}
+
+function redraw(){drawMap();drawMain();drawDeform();}
+function createQuiz(M){
+ const {GROUND:G,COPY:C,KEY_THICKNESS:T,DIPS,ROCKS}=M,list=[];
+ const top=(p,d='flat')=>M.keyTop(p,d),depth=(p,d='flat')=>M.keyDepth(p,d),metres=n=>`${n} m`;
+ const positions={easy:[1,2,0,3,1,0,3],std:[2,3,0,1,0,3,2],hard:[3,1,0,2,3,1,0]};
+ const check=(ok,label)=>{if(!ok)console.error('問題の前提がずれています：'+label);};
+ const extract=(s,re,label)=>{const m=s.match(re);check(!!m,label);return m?.[1]||'';};
+ const term=id=>C.terms.find(r=>r[0]===id),deform=id=>C.deform.find(r=>r[0]===id);
+ function add(level,setup,q,choices,valid,explain,focus,reveal,freq=true){
+  const answer=valid.indexOf(true),n=list.filter(q=>q.level===level).length;
+  check(choices.length===4&&valid.filter(Boolean).length===1,q+'（正解は1つ）');
+  check(new Set(choices).size===4,q+'（選択肢の重なり）');check(answer===positions[level][n],q+'（正解の位置）');
+  list.push({level,...(freq?{freq:true}:{}),setup,q,choices,answer,explain,focus,...(reveal?{reveal}:{})});
+ }
+ const mk=(level,setup,q,choices,correct,explain,focus,reveal,freq)=>add(level,setup,q,choices,choices.map(c=>c===correct),explain,focus,reveal,freq);
+ const ref={hide:['ref']},blind=dip=>({dip,hide:['note','dir','pick']});
+ const values=(dip)=>['A','B','C'].map(p=>`地点 ${p}（標高 ${G[p]} m）で ${depth(p,dip)} m`).join('、');
+ const equation=(p,d='flat')=>`${G[p]} − ${depth(p,d)} ＝ ${top(p,d)}`;
+ // 案に明記された値・条件は、モデルが変わったときにも黙って通さない。
+ check(M.IDS.map(p=>G[p]).join()==='56,54,54,52'&&T===1,'地表の標高・凝灰岩の厚さ');
+ for(const [d,expected] of Object.entries({flat:[7,5,5,3],e:[6,6,4,4],s:[6,4,6,4],w:[8,4,6,2],n:[8,6,4,2]}))check(M.IDS.map(p=>depth(p,d)).join()===expected.join(),'上面の深さ '+d);
+ mk('easy',ref,'地層が地表に現れているところを何というか。',
+ ['柱状図','露頭','かぎ層','断層'],term('term-outcrop')[1],'下の「地層を調べる方法とことば」の露頭の行を見る。地層が地表に現れているところを露頭という。',{el:['term-outcrop']});
+ const boring=term('term-boring')[2];check(boring.includes('パイプ')&&boring.includes('真下の地層'),'ボーリング調査');
+ mk('easy',ref,'ボーリング調査について説明したものとして正しいものはどれか。',
+ ['地層が地表に現れているところを観察する調査','等高線の地図から、地表の標高を調べる調査','地面から地下にパイプをさして地層の試料を取り出し、その地点の真下の地層を調べる調査','地層の重なりを柱のように表す図をかく調査'],boring.includes('パイプ')&&boring.includes('真下の地層')?'地面から地下にパイプをさして地層の試料を取り出し、その地点の真下の地層を調べる調査':'','下の表のボーリング調査の行と、調べたあとの地点 D の柱状図を見る。パイプで取り出した試料から、その地点の真下の地層がわかる。',{el:['term-boring'],main:['colD']},{bored:true});
+ mk('easy',ref,'地層の上下の入れ替わりがないとき、重なった地層について正しいものはどれか。',
+ ['下の層ほど古い','上の層ほど古い','厚い層ほど古い','粒の大きい層ほど古い'],extract(C.rules[2],/(下の層ほど古い)/,'重なりの決まり'),'地点 A の柱状図を下から上へ見る。地層の上下の入れ替わりがなければ、下の層ほど古い。',{main:['colA']});
+ const ashReason='火山の噴火で出た火山灰は広い範囲に積もるので、同じ時期に堆積したことがわかるから';
+ check(C.keyWhy.includes('広い範囲に積もる')&&C.keyWhy.includes('同じ時期'),'かぎ層の理由');check(new Set(['A','B','C'].map(p=>depth(p))).size>1,'かぎ層の深さは同じでない');
+ mk('easy',ref,'凝灰岩の層が、はなれた地点の地層をくらべるときの目印（かぎ層）になるのはなぜか。',
+ ['凝灰岩は、ほかの岩石よりかたいから','凝灰岩の層は、どの地点でも地表から同じ深さにあるから','凝灰岩は、深い海の底だけで堆積するから',ashReason],C.keyWhy.includes('広い範囲に積もる')&&C.keyWhy.includes('同じ時期')?ashReason:'','地点 A・B・C の柱状図の凝灰岩の層と、下の表のかぎ層の行を見る。火山灰は広い範囲に積もるので、同じ時期に堆積した層をくらべる目印になる。',{main:['keyA','keyB','keyC'],el:['term-key']});
+ const elevationRule=M.IDS.every(p=>G[p]-depth(p)===top(p));check(elevationRule,'標高の引き算');
+ mk('easy',{hide:['ref','note']},'柱状図から、凝灰岩の層の上面の標高を求めるにはどうすればよいか。',
+ ['地表の標高に、地表からの深さを足す','地表の標高から、地表からの深さを引く','地表からの深さから、地表の標高を引く','地表の標高を、地表からの深さでわる'],elevationRule?'地表の標高から、地表からの深さを引く':'',`地点 A の地点名の下の地表の標高と、凝灰岩の層の上面の値、地図の注記を見る。地表の標高から上面までの深さを引く。<br>${equation('A')} m`,{main:['headA','valueA'],map:['noteA']},{align:'elev'});
+ mk('easy',ref,'地層に押す力や引く力がはたらいてできる、地層のずれを何というか。',
+ ['断層','しゅう曲','隆起','沈降'],deform('row-fault')[1],'下の「大地の変動」の断層の行と図を見る。地層に押す力や引く力がはたらいてできる、地層のずれを断層という。',{el:['row-fault','deform']},undefined,false);
+ check(C.noteDeform1.includes('隆起'),'海底の地層と隆起');
+ mk('easy',ref,'海底で堆積した地層が、陸上や高い山で見られることがある。その理由として正しいものはどれか。',
+ ['大地が沈降したから','地層の上下が入れ替わったから','海の水がふえたから','地層に長い間大きな力がはたらき続けて、大地が隆起したから'],extract(C.noteDeform1,/これは、(.*?)である。/,'隆起の理由'),'下の「大地の変動」の隆起の行と、その下の説明を見る。地層に長い間大きな力がはたらき続けて大地が隆起すると、海底で堆積した地層が陸上や高い山で見られる。',{el:['note-deform-1','row-uplift']},undefined,false);
+ mk('std',{},'地点 A の柱状図で、最も古い層はどれか。ただし、地層の上下の入れ替わりはないものとする。',
+ ['れき岩','砂岩','泥岩','凝灰岩'],ROCKS[M.column('A','flat','up').at(-1).kind],'地点 A の柱状図のいちばん下の層を見る。地層の上下の入れ替わりがないので、いちばん下の泥岩の層が最も古い。',{main:['colA']});
+ mk('std',{hide:['note']},`地点 A は地表の標高が ${G.A} m で、凝灰岩の層の上面は地表から ${depth('A')} m の深さにある。凝灰岩の層の上面の標高は何 m か。`,
+ [depth('A'),G.A,G.A+depth('A'),top('A')].map(metres),metres(top('A')),`地点 A の地点名の下の地表の標高と、凝灰岩の層の上面の値を見る。地図の上面の注記とくらべる。<br>${equation('A')} m`,{main:['headA','valueA'],map:['noteA']},{align:'elev'});
+ const deeper=extract(M.reading('down')[1],/(しだいに深くなった)/,'深くなった');
+ mk('std',{seq:'down',hide:['pick']},'地点 A の柱状図で、れき岩・砂岩・泥岩が堆積した間に、海の深さはどのように変わったと考えられるか。',
+ ['しだいに深くなった','しだいに浅くなった','変わらなかった','浅くなったあと、深くなった'],deeper,'地点 A の柱状図を下から上へ見る。れき岩・砂岩・泥岩と、上の層ほど粒が小さいので、海の深さはしだいに深くなったと考えられる。',{main:['colA']});
+ const flatSame=['A','B','C'].every(p=>top(p)===top('A'));check(flatSame,'水平な上面');
+ mk('std',{hide:['note','dir','pick']},`地点 A・B・C の凝灰岩の層の上面は、地表からの深さが A で ${depth('A')} m、B と C で ${depth('B')} m だった。上面の標高をくらべるとどうなるか。`,
+ ['A がいちばん低い','A・B・C のどれも同じ','A がいちばん高い','B と C だけが同じで、A より高い'],flatSame?'A・B・C のどれも同じ':'',`標高でそろえた柱状図の凝灰岩の上面と点線を見る。A・B・C の上面は同じ高さになる。<br>A：${equation('A')} m、B・C：${equation('B')} m`,{main:['keyA','keyB','keyC','guide'],map:['noteA','noteB','noteC']},{align:'elev'});
+ mk('std',{hide:['note']},`この地域の地層は水平に広がっている。地点 D（地表の標高 ${G.D} m）では、凝灰岩の層の上面は地表から何 m の深さにあると考えられるか。`,
+ [depth('D'),depth('B'),depth('A'),top('D')].map(metres),metres(depth('D')),`地点 D の柱状図と地図の注記を見る。水平なので、地点 D でも上面の標高は ${top('D')} m になる。<br>${G.D} − ${top('D')} ＝ ${depth('D')} m`,{main:['colD','valueD'],map:['noteD']},{bored:true});
+ const eastDiff=top('A','e')-top('B','e');check(depth('A','e')===depth('B','e')&&eastDiff===2,'東の深さと標高差');
+ mk('std',blind('e'),`地点 A と、その真東にある地点 B では、凝灰岩の層の上面は、どちらも地表から ${depth('A','e')} m の深さにあった。地表の標高は A が ${G.A} m、B が ${G.B} m である。上面の標高をくらべるとどうなるか。`,
+ ['A と B で同じ',`A の方が ${eastDiff} m 低い`,`B の方が ${eastDiff*2} m 低い`,`B の方が ${eastDiff} m 低い`],eastDiff>0?`B の方が ${eastDiff} m 低い`:'',`標高でそろえた地点 A・B の凝灰岩の上面を、点線とくらべる。B の方が ${eastDiff} m 低い。<br>A：${equation('A','e')} m、B：${equation('B','e')} m`,{main:['keyA','keyB','guide']},{dip:'e',align:'elev'});
+ mk('std',{hide:['note']},`凝灰岩の層の厚さは ${T} m である。地点 A（地表の標高 ${G.A} m、上面の深さ ${depth('A')} m）で、凝灰岩の層の下面の標高は何 m か。`,
+ [depth('A')+T,top('A'),top('A')-T,top('A')+T].map(metres),metres(top('A')-T),`地点 A の凝灰岩の層の上面と下面を見る。下面の標高は、上面の標高から厚さ ${T} m を引く。<br>（${G.A} − ${depth('A')}）− ${T} ＝ ${top('A')-T} m`,{main:['keyA']},{align:'elev'});
+ const south=top('A','s')===top('B','s')&&top('C','s')<top('A','s');check(south,'南へ低い');
+ mk('hard',blind('s'),`地層は、どこも同じ厚さで、同じ向きに同じ傾きで広がっている。凝灰岩の層の上面の深さは、${values('s')} だった。地層はどの向きに低くなるように傾いているか。`,
+ ['n','e','w','s'].map(d=>DIPS[d]),south?DIPS.s:'',`地点 A・C の凝灰岩の上面と地図の向きを見る。A と B は同じ高さで、真南の C が A より低いので、南へ低くなる。<br>A：${equation('A','s')} m、B：${equation('B','s')} m、C：${equation('C','s')} m`,{main:['keyA','keyC'],map:['center']},{dip:'s',align:'elev'});
+ mk('hard',blind('e'),`地層は、どこも同じ厚さで、同じ向きに同じ傾きで広がっている。凝灰岩の層の上面の深さは、${values('e')} だった。地点 D（標高 ${G.D} m）では、凝灰岩の層の上面は地表から何 m の深さにあると考えられるか。`,
+ [G.D-top('C','e'),depth('D','e'),depth('A','e'),depth('A','e')+eastDiff].map(metres),metres(depth('D','e')),`地点 D の柱状図と、地図の C・D を見る。${M.steps({dip:'e',bored:true})[2][0].replace('。地表','。<br>地表')}`,{main:['colD','valueD'],map:['noteD','C','D']},{dip:'e',bored:true});
+ const pairs=[['A','C'],['A','B'],['B','C'],['A','B','C']];
+ add('hard',blind('w'),`凝灰岩の層の上面の深さは、${values('w')} だった。上面の標高が同じになる地点の組み合わせはどれか。`,
+ pairs.map(ps=>ps.join(' と ')),pairs.map(ps=>ps.every(p=>top(p,'w')===top(ps[0],'w'))),`標高でそろえた地点 A・C の凝灰岩の上面と点線を見る。A と C は同じで、B だけが高い。<br>A：${equation('A','w')} m、B：${equation('B','w')} m、C：${equation('C','w')} m`,{main:['keyA','keyC','guide']},{dip:'w',align:'elev'});
+ const shallower=extract(M.reading('up')[1],/(しだいに浅くなった)/,'浅くなった'),eruption=extract(M.reading('up')[2],/(火山の噴火があった)/,'噴火');
+ const combos=[['しだいに深くなった','火山の噴火があった'],['しだいに浅くなった','海がいちばん深かった'],['しだいに浅くなった','火山の噴火があった'],['しだいに深くなった','海がいちばん深かった']];
+ add('hard',{hide:['pick']},'地点 A の柱状図からわかることの組み合わせとして正しいものはどれか。海の深さは、泥岩・砂岩・れき岩が堆積した間の変わり方、凝灰岩の層は、その層が堆積したころのようすとする。',
+ combos.map(([sea,ash])=>`海の深さ：${sea}／凝灰岩の層：${ash}`),combos.map(([sea,ash])=>sea===shallower&&ash===eruption),'地点 A の柱状図を下から上へ見て、泥岩・砂岩・れき岩の順と凝灰岩の層を読む。上の層ほど粒が大きいので海の深さはしだいに浅くなり、凝灰岩の層からは火山の噴火があったことがわかる。',{main:['colA','keyA']});
+ const sameDepth=depth('A','s')===depth('C','s')&&top('A','s')!==top('C','s');check(sameDepth&&M.why({dip:'s'}).includes('深さが同じでも、層が水平とはかぎらない'),'深さが同じでも水平ではない');
+ mk('hard',blind('s'),`地点 A（標高 ${G.A} m）と、その真南にある地点 C（標高 ${G.C} m）では、凝灰岩の層の上面は、どちらも地表から ${depth('A','s')} m の深さにあった。それでも、地層が水平に広がっているとはいえない。その理由として正しいものはどれか。`,
+ ['凝灰岩の層の厚さが、地点によってちがうから','地層の上下が入れ替わっているから','A と C ははなれているので、くらべられないから','地表の標高がちがうので、上面の標高もちがうから'],sameDepth?'地表の標高がちがうので、上面の標高もちがうから':'',`地点 A・C の地点名の下の地表の標高と、凝灰岩の上面の高さをくらべる。<br>A：${equation('A','s')} m、C：${equation('C','s')} m<br>記述で答えるなら：地表の標高がちがうので、深さが同じでも、凝灰岩の層の上面の標高は A が ${top('A','s')} m、C が ${top('C','s')} m でちがうから。`,{main:['headA','headC','keyA','keyC']},{dip:'s',align:'elev'});
+ check(C.noteDeform2.includes('地層のある高さがそこで変わる'),'折れ曲がり・断層を除く理由');
+ mk('hard',ref,'柱状図をくらべるとき、「折れ曲がりや断層はない」と約束するのはなぜか。',
+ ['断層やしゅう曲があると、地層の色が変わるから','断層やしゅう曲があると、地層のある高さがそこで変わるから','断層やしゅう曲があると、凝灰岩の層ができないから','断層やしゅう曲は、海底でしかできないから'],C.noteDeform2.split('。')[0]+'から','下の「大地の変動」の図と説明、「この図の約束」を見る。断層やしゅう曲があると、地層のある高さがそこで変わるため、くらべるときにはそれらがないと約束する。',{el:['note-deform-2','deform','promise-lines']},undefined,false);
+ mk('hard',blind('n'),`地層は、どこも同じ厚さで、同じ向きに同じ傾きで広がっている。凝灰岩の層の上面の深さは、${values('n')} だった。地点 D では、凝灰岩の層の上面の標高は何 m と考えられるか。`,
+ [top('D','n'),top('B','n'),G.D,depth('D','n')].map(metres),metres(top('D','n')),`地点 D の柱状図と、地図の B・D を見る。D は B の真南なので、上面は B より ${top('D','n')-top('B','n')} m 高い。<br>${top('B','n')} ＋ ${top('D','n')-top('B','n')} ＝ ${top('D','n')} m`,{main:['colD','keyD'],map:['noteD','B','D']},{dip:'n',bored:true,align:'elev'});
+ return list;
+}
+const QUIZ=createQuiz(M),KEYS=['ア','イ','ウ','エ'];
+const LEVELS=[['easy','イージー','用語・地層の重なりの決まり・大地の変動（入試の小問1〜2の型）'],['std','スタンダード','柱状図の読み取り・標高を 1 回求める（入試の標準的な小問の型）'],['hard','ハード','標高をそろえて地点 D の深さや傾く向きを求める・理由（正答率が下がる小問の型）']];
+const FREQ_NOTE='<p class="fnote">よく出る：10 都府県の公立高校入試 29 回（2024〜2026 年）のうち 11 回に出た内容（柱状図・露頭の読み取り）</p>';
+  const txt=v=>typeof v==='function'?v():v;
+  const quizEl=$('panel-quiz');
+  const quiz={level:'easy',i:{easy:0,std:0,hard:0},picked:QUIZ.map(()=>null)};
+  const levelList=()=>QUIZ.map((q,k)=>[q,k]).filter(([q])=>q.level===quiz.level);
+  const currentQ=()=>levelList()[quiz.i[quiz.level]];
+  const motionQ=matchMedia('(prefers-reduced-motion: reduce)');
+  function showFocus(q){
+    clearFocus();const reveal=q.reveal||{};
+    applySetup({...q.setup,...reveal,hide:reveal.hide||[]});
+    focus=q.focus;redraw();(focus.el||[]).forEach(id=>$(id)?.classList.add('hl'));
+    const to=focus.main?.length?'main':focus.map?.length?'map':focus.el?.[0];
+    if(to)$(to).scrollIntoView({behavior:motionQ.matches?'auto':'smooth',block:'center'});
+  }
+  function renderQuiz(){
+    const list=levelList(),n=list.length,i=quiz.i[quiz.level],[q,qi]=list[i],picked=quiz.picked[qi];
+    const answered=list.filter(([,k])=>quiz.picked[k]!==null).length,correct=list.filter(([qq,k])=>quiz.picked[k]===qq.answer).length;
+    const levels=LEVELS.map(([id,name])=>{const c=QUIZ.filter((qq,k)=>qq.level===id&&quiz.picked[k]===qq.answer).length,m=QUIZ.filter(qq=>qq.level===id).length;return `<button type="button" role="tab" data-level="${id}" aria-selected="${id===quiz.level}">${name}<small>${c}/${m}</small></button>`;}).join('');
+    const dots=list.map(([qq,k],j)=>{const p=quiz.picked[k],cls=p===null?'':p===qq.answer?'ok':'ng';return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j===i}" aria-label="問${j+1}">${j+1}</button>`;}).join('');
+    const choices=q.choices.map((c,k)=>{const mark=picked===null?'':k===q.answer?'ok':k===picked?'ng':'';return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked===null?'':' disabled'}${q.pics?` aria-label="${KEYS[k]} のグラフ"`:''}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`;}).join('');
+    const explain=picked===null?'':`<div class="explain"><div class="verdict ${picked===q.answer?'ok':'ng'}">${picked===q.answer?'正解':`不正解。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML=`<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l=>l[0]===quiz.level)[2]}</p><div class="qnav"><span>問 ${i+1} / ${n}</span><div class="dots">${dots}</div></div>${q.freq?'<p class="freq">よく出る</p>':''}<div class="q">${txt(q.q)}</div><div class="choices${q.pics?' pics':''}">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i===0?' disabled':''}>← 前</button><button type="button" class="qbtn" data-step="1"${i===n-1?' disabled':''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered?'':' disabled'}>やり直す</button></div>${list.some(([qq])=>qq.freq)?FREQ_NOTE:''}`;
+  }
+  function goQuestion(j){const list=levelList();quiz.i[quiz.level]=Math.max(0,Math.min(list.length-1,j));clearFocus();applySetup(currentQ()[0].setup);renderQuiz();}
+  quizEl.addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(d.pick!==undefined){quiz.picked[currentQ()[1]]=+d.pick;renderQuiz();}
+    else if(d.level){quiz.level=d.level;goQuestion(quiz.i[quiz.level]);}
+    else if(d.go!==undefined)goQuestion(+d.go);
+    else if(d.step!==undefined)goQuestion(quiz.i[quiz.level]+ +d.step);
+    else if(d.retry){levelList().forEach(([,k])=>{quiz.picked[k]=null;});goQuestion(0);}
+    else if(d.focus)showFocus(currentQ()[0]);
+  });
+  // タブ。問題を開く前の作図の状態は取っておき、「記録」に戻したら元に戻す
+  let saved=null;
+  const tabs=[['tab-rec','panel-rec'],['tab-quiz','panel-quiz']];
+  tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>{
+    tabs.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',String(t2===t));$(p2).hidden=p2!==p;});
+    if(p==='panel-quiz'){if(!saved)saved=JSON.parse(JSON.stringify(state));goQuestion(quiz.i[quiz.level]);}
+    else{clearFocus();if(saved){applySetup(saved);saved=null;}else{hide=new Set();updateDOM();redraw();}}
+  }));
+
+window.ReadView={quizState:()=>JSON.parse(JSON.stringify({hide:[...hide],focus,level:quiz.level,index:quiz.i[quiz.level]})),snapshot:()=>JSON.parse(JSON.stringify({...state,playing:!!animation,offsets,mapParts,mainParts,logical:Object.fromEntries(Object.entries(canvases).map(([id,a])=>[id,{w:a.w,h:a.h}]))}))};
+init();renderQuiz();window.addEventListener('resize',redraw);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches&&animation){offsets=targetOffsets();animation=null;cancelAnimationFrame(raf);raf=0;drawMain();}});if(document.fonts)document.fonts.ready.then(redraw);
+})();
+</script>
+</body></html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

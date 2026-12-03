@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>地震｜中1 理科 大地の成り立ちと変化</title>
+<meta name="description" content="震央から広がるP波とS波、初期微動継続時間と震源からの距離、緊急地震速報、プレートと地震の起こる所。中1理科「大地の成り立ちと変化」2章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu1-daichi/jishin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中1 理科 大地の成り立ちと変化">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="地震｜中1 理科 大地の成り立ちと変化">
+<meta property="og:description" content="震央から広がるP波とS波、初期微動継続時間と震源からの距離、緊急地震速報、プレートと地震の起こる所。中1理科「大地の成り立ちと変化」2章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu1-daichi/jishin.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu1-daichi/ogp/jishin.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root { --paper:#eef1f4;--map:#f7f9fa;--panel:#ffffff;--ink:#17202a;--muted:#5f6b78;--line:#cfd6dd;--focus:#2a5d8f;--cell:#e1e9f0;
+
+--warm:#d6451e;--cool:#1f63b3;
+--font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; }
+* { box-sizing:border-box; } body { margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6; }
+.app { max-width:1120px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px; }
+nav.crumbs {display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;} a {color:var(--focus);} nav.crumbs a {text-decoration:none;} .todo,.hint {color:var(--muted);}
+header {display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;} .cartouche {max-width:100%;padding:12px 16px;background:var(--panel);border:1.5px solid var(--ink);}
+.cartouche h1 {margin:0;font-size:clamp(21px,2.8vw,28px);line-height:1.4;} .cartouche p {margin:4px 0 0;font-size:13px;color:var(--muted);} .intro {flex:1 1 330px;min-width:0;} h2 {margin:0 0 8px;font-size:20px;} .intro p {margin:0;color:var(--muted);font-size:14px;} h3 {font-size:14px;margin:0 0 6px;}
+p {margin:0 0 8px;} .num {font-family:var(--font-num);font-variant-numeric:tabular-nums;} sub {line-height:0;}
+.controls {padding:12px 16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px;} .seg,.actions {display:flex;flex-wrap:wrap;gap:6px;}
+button {font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:34px;padding:5px 12px;cursor:pointer;max-width:100%;}
+button[aria-pressed="true"] {border-color:var(--focus);background:var(--cell);font-weight:700;} button:focus-visible,a:focus-visible {outline:2px solid var(--focus);outline-offset:2px;} button:disabled {opacity:.4;cursor:default;} .go {border:2px solid var(--ink);font-weight:700;}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;}.panel {background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0;} figure {margin:0;} figcaption {font-weight:700;font-size:14px;margin-bottom:8px;} figcaption span {font-weight:400;color:var(--muted);} canvas {display:block;width:100%;height:auto;} .wide {grid-column:1/-1;}
+.hint {font-size:13px;} .tw {overflow-x:auto;max-width:100%;} table.rt {width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:14px;} table.rt th,table.rt td {padding:8px;border-bottom:1px solid var(--line);text-align:left;} table.rt thead th {font-size:12px;color:var(--muted);} .on {background:var(--cell);font-weight:700;} .tabs {display:flex;border-bottom:1px solid var(--line);margin-bottom:12px;} .tabs button {border:0;border-bottom:2px solid var(--ink);font-weight:700;} .tabpanel {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;} .rules,.why {font-size:14px;} .why {border-left:3px solid var(--focus);padding-left:12px;} .why strong {display:block;}
+
+.grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
+.stepper {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}.srow {display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 260px;}.srow input {width:100%;min-width:40px;accent-color:var(--focus);}.step {min-width:34px;padding:4px;flex:none;}.srow output {min-width:4em;white-space:nowrap;color:var(--focus);}.stepper label {font-size:14px;}
+#gv {margin-bottom:12px;}#plan-description {font-size:14px;margin:12px 0 0;}#obs-table {min-width:760px;}#obs-table td {white-space:nowrap;}#obs-table th {min-width:90px;}#obs-table th:first-child {min-width:60px;}#obs-table button {padding:4px 12px;}
+#steps {list-style:none;padding:0;margin:0;font-size:14px;}#steps li {padding:6px 0;overflow-wrap:anywhere;}.reference {min-width:0;}.reference h2 {margin:12px 0 8px;}.reference p {font-size:14px;margin-top:10px;}.reference th {width:27%;}.reference canvas {max-width:760px;margin:0 auto;border-top:2px solid var(--ink);}
+#rec-state-table th {width:8em;}#rec-state-table td {overflow-wrap:anywhere;}#rec-time,#rec-clock {color:var(--focus);}footer {font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}[hidden] {display:none!important;}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr);}.app{padding-inline:12px;}.panel{padding:8px;}.controls{padding:12px;}.stepper label,.srow{flex-basis:100%;}table.rt{font-size:13px;}table.rt th,table.rt td{padding:6px 4px;}#obs-table{min-width:720px;}#velocities button{flex:0 1 auto;text-align:left;}.reference th{width:32%;}}
+@media(pointer: coarse){button,nav.crumbs a,[role="tab"],input[type=range]{min-height:44px;min-width:44px;}nav.crumbs a{display:inline-flex;align-items:center;}.step{width:44px;}}
+@media(prefers-reduced-motion: reduce){*{scroll-behavior:auto;}}
+/* 図 2 枚を左の列に縦に積み、記録／問題タブを右の aside に置く。気象・化学変化と同じく、問題を開いたとき図と並んで見えるように。 */
+.figs{display:grid;gap:16px;align-content:start;min-width:0;}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);}}
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+
+:root {--focus-soft:rgba(42,93,143,.12);--cool-soft:#e6eef9;--warm-soft:#fae9e4;}
+@media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) {--focus-soft:rgba(127,179,255,.12);--cool-soft:#1f3344;--warm-soft:#3a2620;}}
+:root[data-theme="dark"] {--focus-soft:rgba(127,179,255,.12);--cool-soft:#1f3344;--warm-soft:#3a2620;}
+.dot {min-width:28px;min-height:28px;}
+.choices button > span:last-child {min-width:0;overflow-wrap:anywhere;}
+.choices button:disabled {opacity:1;}
+.levels {gap:12px;flex-wrap:wrap;}
+@media(pointer: coarse) {.dot {width:44px;height:44px;}.choices button,.qbtn,.levels button {min-height:44px;}.tabs button {min-height:44px;padding-inline:16px;}}
+
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .qt td { font-family: var(--font-body); }
+.qt {table-layout:fixed;overflow-wrap:anywhere;} .qt th:first-child {width:3em;}
+
+
+.tabs button {border-bottom-color:transparent;font-weight:400;}
+.tabs button[aria-selected="true"] {border-bottom-color:var(--ink);font-weight:700;}
+</style></head><body><div class="app">
+<nav class="crumbs" aria-label="章の一覧"><a href="./">← 目次</a><a href="kazan.html">1 火山と火成岩</a><span aria-current="page">2 地震</span><a href="chiso.html">3 地層と堆積岩・化石</a><a href="yomitori.html">4 地層の読み取り</a></nav>
+<header><div class="cartouche"><p>中1 大地の成り立ちと変化</p><h1><span class="num">2</span>章 地震</h1></div><div class="intro"><h2>ゆれの伝わり方・初期微動継続時間・緊急地震速報</h2><div id="intro-text"></div></div></header>
+<section class="controls" aria-label="地震の設定">
+<div><h3>波の速さ</h3><div class="seg" id="velocities"></div></div>
+<div><h3>観測点</h3><div class="seg" id="observers"><button data-obs="A">A</button><button data-obs="B">B</button><button data-obs="C">C</button><button id="obs-dn">震央に近づける −</button><button id="obs-up">遠ざける ＋</button></div></div>
+<div class="stepper"><label for="t">地震が発生してからの時間</label><span class="srow"><button class="step num" id="t-dn" aria-label="時間を戻す">−</button><input id="t" type="range" min="0" max="40" step="1" value="10"><button class="step num" id="t-up" aria-label="時間を進める">＋</button><output id="t-out" for="t" class="num">10 秒</output></span><button class="go" id="play">動かす</button><button id="reset">はじめに戻す</button></div>
+<div><h3>緊急地震速報</h3><div class="seg"><button data-eew="off">出さない</button><button data-eew="on">出す</button></div></div>
+</section>
+<main class="grid">
+<div class="figs"><section class="panel" id="plan-panel"><figure><figcaption>ゆれの伝わり方</figcaption><canvas id="plan" width="600" height="600" aria-label="震央と観測点、P 波と S 波の輪" aria-describedby="plan-description"></canvas></figure><p id="plan-description"></p></section>
+<figure class="panel" id="sub-panel"><figcaption id="sub-caption"></figcaption><div class="seg" id="gv"></div><canvas id="sub" width="480" height="360" aria-describedby="sub-note"></canvas><p id="sub-note" class="hint"></p></figure>
+</div>
+<aside class="panel" id="rec-aside"><div class="tabs" role="tablist" aria-label="学習の記録"><button id="tab-rec" role="tab" aria-selected="true" aria-controls="panel-rec">記録</button><button id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">問題</button></div>
+<div id="panel-rec" class="tabpanel" role="tabpanel" aria-labelledby="tab-rec">
+<section><h3>いまのようす</h3><table class="rt" id="rec-state-table"><tbody><tr><th>時間</th><td id="rec-time"></td></tr><tr><th>時刻</th><td id="rec-clock"></td></tr><tr><th>波の速さ</th><td id="rec-speed"></td></tr><tr><th>ようす</th><td id="rec-state"></td></tr></tbody></table></section>
+<section id="obs-record"><h3>観測点の記録</h3><p class="hint" id="planned-note"></p><div class="tw" tabindex="0" role="region" aria-label="観測点の記録"><table class="rt" id="obs-table"><thead></thead><tbody></tbody></table></div></section>
+<section><h3>求め方</h3><ul id="steps"></ul></section>
+<section class="rules" id="rec-rules"><h3>決まり</h3><div id="rules-text"></div></section><section id="rec-why"><h3>なぜ</h3><div class="why" id="why-text"></div></section>
+</div><div id="panel-quiz" class="tabpanel quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div></aside></main>
+<section class="reference"><h2>ゆれと波</h2><table class="rt" id="wave-table"><thead><tr><th>ゆれ</th><th>伝える波</th><th>ようす</th></tr></thead><tbody></tbody></table><p id="note-source"></p></section>
+<section class="reference"><h2>震度とマグニチュード</h2><table class="rt" id="scale-table"><tbody></tbody></table><p id="note-spread"></p><p id="note-ground"></p></section>
+<section class="reference" id="seismometer"><h2>地震計のしくみ</h2><canvas id="seismo-diagram" width="600" height="280" aria-label="台・ばね・おもり・針・記録紙のドラム"></canvas><p id="note-seismo"></p></section>
+<section class="reference" id="plate"><h2>プレートと地震の起こる所</h2><canvas id="plate-diagram" width="760" height="410" aria-label="日本列島の下に沈みこむ太平洋プレートと地震の起こる所"></canvas><table class="rt" id="plate-table"><tbody></tbody></table><p id="note-boundary"></p><p id="note-plate"></p></section>
+<section class="reference"><h2>地震の起こる所</h2><table class="rt" id="where-table"><tbody></tbody></table><p id="note-fault"></p></section>
+<section class="reference" id="note-tsunami"><h2>津波</h2><p id="tsunami-text"></p></section>
+<footer id="footer-notes"></footer></div>
+<script id="quake-model">
+(function(){
+'use strict';
+const SETS={'6-3':{p:6,s:3,unit:12,eewAfter:7,max:40},'5-3':{p:5,s:3,unit:15,eewAfter:8,max:50},'7-3.5':{p:7,s:3.5,unit:14,eewAfter:7,max:40}};
+const ORIGIN=9*3600+15*60+50, IDS=['A','B','C'];
+const POINTS=[];
+for(let n=1;n<=10;n++)POINTS.push([n,0],[-n,0],[0,n],[0,-n]);
+for(const [x,y] of [[3,4],[4,3],[6,8],[8,6]])for(const sx of [-1,1])for(const sy of [-1,1])POINTS.push([sx*x,sy*y]);
+const ticks=pt=>Math.round(Math.sqrt(pt[0]*pt[0]+pt[1]*pt[1]));
+const dist=(pt,v)=>ticks(pt)*SETS[v].unit;
+function arrive(pt,v){const n=ticks(pt),z=SETS[v],tP=n*(z.unit/z.p),tS=n*(v==='5-3'?5:4);return {n,d:n*z.unit,tP,tS,dur:tS-tP};}
+const eewTime=v=>SETS[v].unit/SETS[v].p+5;
+for(const v of Object.keys(SETS))if(eewTime(v)!==SETS[v].eewAfter)throw Error('速報の設定が一致しません');
+function eewLead(pt,v){const seconds=arrive(pt,v).tS-eewTime(v);return {lead:seconds>0?seconds:null,late:seconds<=0};}
+function clock(sec){return `${Math.floor(sec/3600)}時${Math.floor(sec/60)%60}分${String(sec%60).padStart(2,'0')}秒`;}
+const radius=(t,v)=>({p:SETS[v].p*t,s:SETS[v].s*t});
+function stateAt(pt,v,t){const a=arrive(pt,v);return t<a.tP?'none':t<a.tS?'p':'s';}
+function speedFrom(a,b,v){const aa=arrive(a,v),bb=arrive(b,v);if(aa.d===bb.d)return null;return {p:(bb.d-aa.d)/(bb.tP-aa.tP),s:(bb.d-aa.d)/(bb.tS-aa.tS)};}
+const fmt=n=>Number(n.toFixed(1)).toString();
+function situation(s){if(s.t===0)return '地震が発生した瞬間。震源から P 波と S 波が同時に出る。';const r=radius(s.t,s.v);return `地震が発生してから ${s.t} 秒後（${clock(ORIGIN+s.t)}）。P 波は震源から ${fmt(r.p)} km、S 波は ${fmt(r.s)} km のところまで届いた。`;}
+function steps(s){const z=SETS[s.v],a=arrive(s.obs.A,s.v),out=[];let pair=null;
+for(const [x,y] of [['A','B'],['A','C'],['B','C']])if(dist(s.obs[x],s.v)!==dist(s.obs[y],s.v)){pair=[arrive(s.obs[x],s.v),arrive(s.obs[y],s.v)].sort((a,b)=>a.d-b.d);break;}
+if(pair){const [near,far]=pair;for(const [name,key,speed] of [['P','tP',z.p],['S','tS',z.s]])out.push(`${name} 波の速さ ＝（${far.d} − ${near.d}）÷（${far[key]} − ${near[key]}）＝ ${speed} km/s`);}else out.push('距離のちがう 2 地点があると、速さを求められる。');
+out.push(`発生時刻 ＝ A に P 波が届いた時刻 − ${a.d} ÷ ${z.p} ＝ ${clock(ORIGIN+a.tP)} − ${a.tP} 秒 ＝ ${clock(ORIGIN)}`);
+out.push(`初期微動継続時間 ＝ S 波が届いた時刻 − P 波が届いた時刻 ＝ ${clock(ORIGIN+a.tS)} − ${clock(ORIGIN+a.tP)} ＝ ${a.dur} 秒`);
+if(s.eew==='on'){const now=arrive(s.obs[s.sel],s.v),at=eewTime(s.v),lead=eewLead(s.obs[s.sel],s.v);out.push(`速報の時刻 ＝ 発生 ＋ ${z.unit} ÷ ${z.p} ＋ 5 ＝ 発生の ${at} 秒後`);out.push(`速報から S 波まで ＝ ${now.tS} − ${at} ＝ ${now.tS-at} 秒`+(lead.late?'（S 波の方が先に届く）':''));}return out;}
+const rules=v=>[
+'P 波は S 波より速く伝わる。そのため、初めに小さなゆれ（初期微動）が、あとから大きなゆれ（主要動）が始まる。',
+'震源からの距離が大きいほど、P 波・S 波が届くまでの時間は長い。',
+`初期微動継続時間は、震源からの距離が大きいほど長い。この図では距離に比例し、1 目盛り（${SETS[v].unit} km）ごとに 2 秒長くなる。`,
+'波の速さ ＝ 2 地点の震源からの距離の差 ÷ 波が届いた時刻の差。',
+'緊急地震速報は、震源に近い地震計で P 波を観測して、S 波が届く前に知らせる。震源に近い所では、S 波が速報より先に届くことがある。'];
+const WHY=[
+'P 波と S 波は震源から同時に出るが、P 波の方が速い。遠くへ行くほど 2 つの波の届く時刻の差が開くので、初期微動継続時間は長くなる。',
+'緊急地震速報が S 波より先に届くのは、P 波を観測してすぐに計算して知らせ、その知らせが地震の波より速く伝わるから。速報を出すまでに時間がかかるので、震源に近い所には間に合わないことがある。'];
+const why=eew=>eew==='on'?[WHY[1],WHY[0]]:[...WHY];
+function nextOnRay(pt,dir){const n=ticks(pt),same=POINTS.filter(q=>q[0]*pt[1]===q[1]*pt[0]&&q[0]*pt[0]+q[1]*pt[1]>0).sort((a,b)=>ticks(a)-ticks(b));const i=same.findIndex(q=>ticks(q)===n);return same[i+(dir<0?-1:1)]?.slice()||null;}
+const initial=()=>({v:'6-3',sel:'A',obs:{A:[-2,0],B:[0,-4],C:[3,4]},t:10,eew:'off'});
+const samePoint=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+function moveTarget(s,dir){const q=nextOnRay(s.obs[s.sel],dir);return q&&!IDS.some(id=>id!==s.sel&&samePoint(q,s.obs[id]))?q:null;}
+const stateNames={none:'まだゆれていない',p:'初期微動',s:'主要動'};
+const speedLabel=v=>`P 波 ${SETS[v].p} km/s・S 波 ${SETS[v].s} km/s`;
+const arrivalLabel=t=>`${clock(ORIGIN+t)}（${t} 秒後）`;
+const leadLabel=(pt,v)=>{const a=eewLead(pt,v);return a.late?'間に合わない':`${a.lead} 秒後`;};
+const scaleLabel=v=>`1 目盛り ＝ ${SETS[v].unit} km`;
+const alertLabel=v=>`緊急地震速報 ${clock(ORIGIN+eewTime(v))}`;
+const record=s=>IDS.map(id=>{const a=arrive(s.obs[id],s.v);return {id,...a,state:stateAt(s.obs[id],s.v,s.t),cells:[id,String(a.d),arrivalLabel(a.tP),arrivalLabel(a.tS),String(a.dur),stateNames[stateAt(s.obs[id],s.v,s.t)],...(s.eew==='on'?[leadLabel(s.obs[id],s.v)]:[])]};});
+const COPY={
+intro:['地震が起こると、震源から P 波と S 波が同時に出て伝わる。P 波が届くと初期微動、S 波が届くと主要動が始まる。','P 波は S 波より速いので、震源からの距離が大きいほど、P 波が届いてから S 波が届くまでの時間（初期微動継続時間）は長くなる。'],
+views:{graph:'距離と時間のグラフ',seis:'地震計の記録'},
+subNotes:{graph:'直線の傾きが大きいほど、波が速い。',seis:'ふれの大きさは模式で、震度を表していない。'},
+headers:['観測点','震源からの距離〔km〕','P 波が届いた時刻','S 波が届いた時刻','初期微動継続時間〔s〕','いまのゆれ','速報から S 波まで'],
+planned:'届く時刻は、波の速さから計算した値。',
+axisTime:'地震が発生してからの時間〔s〕',axisDistance:'震源からの距離〔km〕',
+station:'速報に使う地震計',epicenter:'震央',pWave:'P 波',sWave:'S 波',alert:'速報',
+waveRows:[['row-pwave','初期微動','P 波','初めに伝わる小さなゆれ。P 波は速く伝わる。'],['row-swave','主要動','S 波','あとから伝わる大きなゆれ。S 波はおそく伝わる。'],['row-dur','初期微動継続時間','—','P 波が届いてから S 波が届くまでの時間。']],
+scaleRows:[['row-shindo','震度','ある地点のゆれの大きさ。震度計で観測し、0・1・2・3・4・5弱・5強・6弱・6強・7 の 10 階級で表す。1 つの地震でも、観測した地点によって異なる。'],['row-mag','マグニチュード（M）','地震そのものの規模。1 つの地震に 1 つの値。M が 1 大きいと、地震で出されるエネルギーは約 32 倍、2 大きいと 1000 倍になる。']],
+plateRows:[['row-ocean','海洋プレート（海のプレート）','太平洋プレート・フィリピン海プレート'],['row-land','大陸プレート（陸のプレート）','北アメリカプレート・ユーラシアプレート']],
+whereRows:[['row-trench','海溝付近のプレートの境界で起こる地震','海洋プレートが沈みこむと、大陸プレートのふちが引きずられて変形する。たえきれなくなると反発し、境目の岩石が破壊されて地震が起こる。'],['row-inland','陸の浅いところで起こる地震','陸のプレートの内部で、活断層が再びずれて、比較的浅い所で地震が起こる。']],
+notes:{
+'note-source':'震源は、地下の地震が発生した場所。震央は、震源の真上の地表の地点。震源からの距離（震源距離）は、観測地点から震源までの距離。',
+'note-spread':'ゆれの大きさ（震度）には、震央からの距離、地下の岩石のかたさやつくり、マグニチュードが関係する。震央からはなれるにつれて震度は小さくなり、マグニチュードの大きい地震ほど強いゆれが遠くまで広がる。',
+'note-ground':'震源からの距離がほぼ同じでも、地盤のちがいによってゆれの大きさ（震度）が変わることがある。',
+'note-seismo':'地面がゆれると、記録紙は地面とともに動くが、おもりと針はほとんど動かない。そのため、記録紙にゆれが記録される。',
+'note-boundary':'火山活動や地震は、プレートどうしの境界で多く起こる。',
+'note-plate':'日本付近では、海洋プレートが大陸プレートの下に沈みこんでいる。',
+'note-fault':'活断層は、近年に活動した証拠があり、今後も動く可能性がある断層。',
+'tsunami-text':'海底の地形が急に動くと、海水がもち上げられ、そのかたまりがまわりへ広がって陸へ押し寄せる。これが津波である。'},
+footer:['この図では、震源はごく浅いとし、平面図の震央からの距離を震源からの距離とみなす。地点の標高はすべて等しく、P 波・S 波はそれぞれ一定の速さで伝わるとする。実際は、地下のつくりによって速さが一定とは限らない。','波の速さの 3 組と 1 目盛りの距離は、この教材の設定。','緊急地震速報は、震源から 1 目盛りの地震計が P 波を観測した 5 秒後に発表し、各地に瞬時に伝わるとする。実際の速報のしくみのすべてではない。','地震計の記録のふれの大きさは模式で、震度を表していない。','「動かす」では、実際より速く時間が進む。'],
+seismo:['台','ばね','おもり','針','記録紙のドラム'],
+plate:['日本海','日本列島','太平洋','太平洋プレート（海洋プレート）','北アメリカプレート（大陸プレート）','海溝','沈みこむ']
+};
+// ふれの大きさは模式。決まった関数を使い、地点間で振幅を変えない。
+function trace(pt,v,t){const a=arrive(pt,v);if(t<a.tP)return 0;const major=t>=a.tS,elapsed=t-(major?a.tS:a.tP);return (major?17/(1+elapsed*.055):4)*(Math.sin(elapsed*17)+.45*Math.sin(elapsed*31))/1.45;}
+window.QuakeModel={SETS,ORIGIN,POINTS,IDS,ticks,dist,arrive,eewTime,eewLead,clock,radius,stateAt,speedFrom,situation,steps,rules,why,nextOnRay,initial,samePoint,moveTarget,stateNames,speedLabel,arrivalLabel,leadLabel,scaleLabel,alertLabel,record,COPY,trace};
+})();
+
+</script>
+<script id="quake-view">
+(function(){
+'use strict';
+const M=window.QuakeModel,$=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let state=M.initial(),gv='graph',playing=false,raf=0,last=0,carry=0,planParts={},subParts={};
+let hide=new Set(),focus=null;
+const hid=key=>hide.has(key);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),dark=matchMedia('(prefers-color-scheme: dark)');
+const TEXT_MIN=11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+const canvases={};
+for(const id of ['plan','sub','seismo-diagram','plate-diagram']){const cv=$(id),ctx=cv.getContext('2d');const item={cv,ctx,w:cv.width,h:cv.height};item.fit=fitCanvas(cv,ctx,()=>item.w);canvases[id]=item;}
+function prepare(id,w,h){const a=canvases[id];a.w=w;a.h=h;const dpr=Math.min(3,devicePixelRatio||1);a.cv.width=Math.round(w*dpr);a.cv.height=Math.round(h*dpr);a.cv.dataset.logicalWidth=w;a.cv.dataset.logicalHeight=h;a.ctx.setTransform(dpr,0,0,dpr,0,0);a.fit();a.ctx.fillStyle=css('--map');a.ctx.fillRect(0,0,w,h);a.ctx.setLineDash([]);a.ctx.lineWidth=1;return a.ctx;}
+function text(c,s,x,y,size=13,align='center',color=css('--ink'),num=false){c.font=`500 ${size}px ${css(num?'--font-num':'--font-body')}`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(String(s),x,y);}
+function line(c,x,y,xx,yy){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
+function path(c,pts,close=false,fill=null){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function circle(c,x,y,r,fill=null){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function wrap(c,s,x,y,width,size=12){c.font=`500 ${size}px ${css('--font-body')}`;let row='',n=0;const lh=size*(c.kScale||1)*1.6;for(const ch of s){if(c.measureText(row+ch).width>width&&row&&!'。、）」'.includes(ch)){text(c,row,x,y+n*lh,size);n++;row='';}row+=ch;}if(row)text(c,row,x,y+n++*lh,size);return n*lh;}
+function cross(c,x,y,size=6){line(c,x-size,y-size,x+size,y+size);line(c,x-size,y+size,x+size,y-size);}
+function ink(c,width=1.3){c.strokeStyle=css('--ink');c.lineWidth=width;c.setLineDash([]);}
+function observer(c,id,x,y,status,selected=false){
+const color=status==='p'?css('--cool'):status==='s'?css('--warm'):css('--ink');
+c.strokeStyle=color;c.lineWidth=1.5;c.setLineDash([]);
+if(status!=='none'){const amp=status==='p'?2:5;for(const side of [-1,1]){c.beginPath();for(let i=0;i<=16;i++){const yy=y-14+i*28/16,xx=x+side*(20+amp*Math.sin(i*Math.PI/4));i?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();}}
+// 初期微動は細い塗りの輪、主要動は塗りつぶし。
+if(status==='p'){circle(c,x,y,11,color);circle(c,x,y,8,css('--map'));}else circle(c,x,y,11,status==='s'?color:css('--map'));
+text(c,id,x,y,12,'center',status==='s'?css('--panel'):css('--ink'));
+if(selected){c.strokeStyle=css('--focus');c.lineWidth=3;circle(c,x,y,15);}return {x,y,r:15,status};
+}
+const xy=pt=>({x:300+pt[0]*24,y:300-pt[1]*24});
+function drawPlan(){const c=prepare('plan',600,600),z=M.SETS[state.v],r=M.radius(state.t,state.v);planParts={};
+for(let n=-10;n<=10;n++){c.strokeStyle=css(n%5===0?'--muted':'--line');c.lineWidth=n%5===0?.8:.45;line(c,60+n*24+240,60,60+n*24+240,540);line(c,60,300+n*24,540,300+n*24);}
+c.save();c.beginPath();c.rect(42,42,516,516);c.clip();
+for(const [wave,color,dash,angle] of [['p','--cool',[8,6],-Math.PI/4],['s','--warm',[],Math.PI/4]]){const rr=r[wave]/z.unit*24;planParts[wave+'Ring']={x:300,y:300,r:rr,visible:state.t>0};if(state.t===0)continue;c.strokeStyle=css(color);c.lineWidth=2;c.setLineDash(dash);circle(c,300,300,rr);c.setLineDash([]);if(rr<=240)text(c,M.COPY[wave+'Wave'],300+rr*Math.cos(angle)+10,300+rr*Math.sin(angle),13,'left',css(color));}
+c.restore();c.setLineDash([]);
+for(const pt of M.POINTS){const p=xy(pt);c.strokeStyle=css('--muted');c.lineWidth=.5;circle(c,p.x,p.y,1.8,css('--muted'));}
+ink(c,2);cross(c,300,300,7);text(c,hid('ref')?'？':M.COPY.epicenter,300,325,12);planParts.epicenter={x:300,y:300,r:10};
+for(const id of M.IDS){const p=xy(state.obs[id]),status=M.stateAt(state.obs[id],state.v,state.t);planParts[id]={...observer(c,id,p.x,p.y,status,id===state.sel),point:[...state.obs[id]]};
+const near=M.IDS.some(other=>other!==id&&Math.hypot(...state.obs[other].map((v,i)=>(v-state.obs[id][i])*24))<125);
+const ly=p.y+(p.y>510?-29:32),onStation=state.eew==='on'&&Math.abs(p.x-395)<90&&Math.abs(ly-244)<18;
+if($('plan').clientWidth>=440&&!near&&!onStation)text(c,hid('status')?'？':M.stateNames[status],p.x,ly,11);}
+planParts.eewStation={...xy([1,0]),w:10,h:10,visible:state.eew==='on'};
+if(state.eew==='on'){const p=planParts.eewStation;ink(c);c.strokeRect(p.x-5,p.y-5,10,10);line(c,p.x+6,p.y-5,385,258);text(c,M.COPY.station,390,244,11);if(state.t>=M.eewTime(state.v)){c.fillStyle=css('--cell');c.fillRect(10,5,580,34);text(c,hid('clock')?'緊急地震速報 ？':M.alertLabel(state.v),300,22,12,'center',css('--focus'));}}
+text(c,M.scaleLabel(state.v),545,578,12,'right');planParts.scaleLabel={x:545,y:578,text:M.scaleLabel(state.v),w:c.measureText(M.scaleLabel(state.v)).width,h:20};
+$('plan').dataset.t=state.t;$('plan').dataset.v=state.v;$('plan').dataset.sel=state.sel;$('plan').dataset.eew=state.eew;
+for(const row of M.record(state)){const id=row.id.toLowerCase();$('plan').dataset[id]=state.obs[row.id].join(',');for(const key of ['n','d','tP','tS','dur','state'])$('plan').setAttribute(`data-${id}-${key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}`,row[key]);}
+drawFocus(c,'plan',600,600);
+}
+function graph(c,w){const z=M.SETS[state.v],L=48,R=26,T=56,B=288,pw=w-L-R,ph=B-T,X=t=>L+pw*t/z.max,Y=d=>B-ph*d/(10*z.unit);subParts={graph:{x:L,y:T,w:pw,h:ph}};
+c.strokeStyle=css('--line');c.lineWidth=.6;
+for(let t=0;t<=z.max;t+=5){line(c,X(t),T,X(t),B);if(t%10===0)text(c,t,X(t),B+16,11,'center',css('--muted'),true);}
+for(let n=0;n<=10;n+=2){const d=n*z.unit;line(c,L,Y(d),L+pw,Y(d));text(c,d,L-7,Y(d),11,'right',css('--muted'),true);}
+ink(c);line(c,L,T,L,B);line(c,L,B,L+pw,B);text(c,M.COPY.axisDistance,w/2,17,12);wrap(c,M.COPY.axisTime,w/2,330,w-16,11);
+for(const [wave,color,dash] of [['p','--cool',[7,5]],['s','--warm',[]]]){const end=M.arrive([10,0],state.v)[wave==='p'?'tP':'tS'];c.strokeStyle=css(color);c.lineWidth=2;c.setLineDash(dash);line(c,X(0),B,X(end),T);c.setLineDash([]);text(c,M.COPY[wave+'Wave'],X(end),T-17,12,'center',css(color));subParts[wave+'Line']={x1:L,y1:B,x2:X(end),y2:T,x:L,y:T,w:X(end)-L,h:ph};}
+for(const [i,id] of M.IDS.entries()){const a=M.arrive(state.obs[id],state.v),y=Y(a.d);c.strokeStyle=css('--muted');c.lineWidth=.8;c.setLineDash([2,4]);line(c,L,y,L+pw,y);c.setLineDash([]);text(c,id,L+pw-6-i*15,y-12,11,'right');ink(c,3);line(c,X(a.tP),y,X(a.tS),y);for(const [key,col] of [['tP','--cool'],['tS','--warm']]){c.strokeStyle=css(col);circle(c,X(a[key]),y,3.5,css(col));}subParts['dur'+id]={x1:X(a.tP),x2:X(a.tS),y,seconds:a.dur,x:X(a.tP),w:X(a.tS)-X(a.tP),h:0};}
+c.strokeStyle=css('--focus');c.lineWidth=1.5;line(c,X(state.t),T,X(state.t),B);subParts.now={x:X(state.t),y:T,h:ph};
+subParts.eew={x:X(M.eewTime(state.v)),y:T,h:ph,visible:state.eew==='on'};
+if(state.eew==='on'){ink(c);c.setLineDash([2,4]);line(c,subParts.eew.x,T,subParts.eew.x,B);c.setLineDash([]);text(c,M.COPY.alert,subParts.eew.x,36,11);}
+}
+function seis(c,w){const z=M.SETS[state.v],L=62,R=18,T=38,B=293,pw=w-L-R,X=t=>L+pw*t/z.max;subParts={};
+c.strokeStyle=css('--line');c.lineWidth=.5;for(let t=0;t<=z.max;t++){line(c,X(t),T,X(t),B);if(t%10===0)text(c,hid('clock')?'？':M.clock(M.ORIGIN+t).replace(/^\d+時/,''),X(t),B+18+(c.kScale>1.2&&t%20===10?19:0),11,'center',css('--muted'));}
+for(const [i,id] of M.IDS.entries()){const y=76+i*87,a=M.arrive(state.obs[id],state.v);c.strokeStyle=css('--line');c.lineWidth=.6;line(c,L,y,L+pw,y);text(c,id,26,y-8,12);text(c,a.d+' km',29,y+12,11);subParts['row'+id]={x:L,y:y-32,w:pw,h:64,tP:a.tP,tS:a.tS};
+for(const [from,to,status] of [[0,a.tP,'none'],[a.tP,a.tS,'p'],[a.tS,z.max,'s']]){const end=Math.min(to,state.t);if(end<=from)continue;c.strokeStyle=css(status==='p'?'--cool':status==='s'?'--warm':'--ink');c.lineWidth=1;c.beginPath();const samples=Math.ceil((end-from)*18);for(let j=0;j<=samples;j++){const t=from+(end-from)*j/samples,yy=y-M.trace(state.obs[id],state.v,t);j?c.lineTo(X(t),yy):c.moveTo(X(t),yy);}c.stroke();}
+for(const [name,t,color] of [['P',a.tP,'--cool'],['S',a.tS,'--warm']]){const markerY=name==='P'?y-27:y-12;text(c,'▼',X(t),markerY,10,'center',css(color));text(c,name,X(t),markerY-14,11,'center',css(color));}}
+c.strokeStyle=css('--focus');c.lineWidth=1.5;line(c,X(state.t),T,X(state.t),B);subParts.now={x:X(state.t),y:T,h:B-T};
+text(c,hid('clock')?'？':M.clock(M.ORIGIN+state.t),w/2,344,12,'center',css('--focus'));
+}
+function drawSub(){const w=$('sub').clientWidth<440?340:480,c=prepare('sub',w,360);subParts={};if(hid('sub'))text(c,'？',w/2,180,28);else gv==='graph'?graph(c,w):seis(c,w);drawFocus(c,'sub',w,360);}
+function arrow(c,x,y,xx,yy){line(c,x,y,xx,yy);const a=Math.atan2(yy-y,xx-x);line(c,xx,yy,xx-10*Math.cos(a-.5),yy-10*Math.sin(a-.5));line(c,xx,yy,xx-10*Math.cos(a+.5),yy-10*Math.sin(a+.5));}
+function drawSeismo(){const narrow=$('seismo-diagram').clientWidth<560,w=narrow?340:600,h=narrow?320:280,c=prepare('seismo-diagram',w,h),sx=narrow?65:135,dx=narrow?225:405,base=h-36;ink(c,1.5);
+c.strokeRect(26,base,w-52,12);path(c,[[sx-30,base],[sx-30,38],[sx+65,38]]);line(c,sx+30,38,sx+30,54);
+const spring=[];for(let i=0;i<=12;i++)spring.push([sx+30+(i===0||i===12?0:i%2?9:-9),54+i*4]);path(c,spring);c.strokeRect(sx+8,102,44,28);line(c,sx+30,130,dx-28,145);
+c.beginPath();c.ellipse(dx,122,31,10,0,0,Math.PI*2);c.stroke();line(c,dx-31,122,dx-31,207);line(c,dx+31,122,dx+31,207);c.beginPath();c.ellipse(dx,207,31,10,0,0,Math.PI);c.stroke();line(c,dx,217,dx,base);
+text(c,M.COPY.seismo[0],42,base-17,12);text(c,M.COPY.seismo[1],sx+72,75,12);text(c,M.COPY.seismo[2],sx+30,157,12);text(c,M.COPY.seismo[3],dx-20,173,12);wrap(c,M.COPY.seismo[4],dx,53,narrow?130:200,12);line(c,dx,90,dx,109);
+}
+function drawPlate(){const narrow=$('plate-diagram').clientWidth<560,w=narrow?360:760,h=narrow?450:410,c=prepare('plate-diagram',w,h),X=q=>q*w;ink(c,1.2);
+const sea=128;line(c,12,sea,w-12,sea);path(c,[[12,153],[X(.30),153],[X(.36),106],[X(.41),98],[X(.48),145],[X(.65),172],[X(.73),155],[w-12,155]]);
+// 海洋プレートは右から境界を通り、日本列島の下へ沈みこむ。
+path(c,[[w-12,155],[X(.73),155],[X(.65),172],[X(.51),222],[X(.30),290],[X(.18),320],[X(.23),342],[X(.35),312],[X(.56),245],[X(.69),195],[X(.76),183],[w-12,183]],true,css('--line'));
+text(c,M.COPY.plate[0],X(.15),85,12);text(c,M.COPY.plate[1],X(.41),65,12);text(c,M.COPY.plate[2],X(.86),85,12);text(c,M.COPY.plate[5],X(.68),110,12);line(c,X(.68),122,X(.65),168);
+arrow(c,X(.61),211,X(.40),281);text(c,hid('ref')?'？':M.COPY.plate[6],X(.55),283,12);
+wrap(c,M.COPY.plate[4],X(.23),185,w*.39,12);wrap(c,M.COPY.plate[3],X(.80),218,w*.35,12);
+const inland={x:X(.39),y:142},trench={x:X(.56),y:204};ink(c,2);cross(c,inland.x,inland.y);cross(c,trench.x,trench.y);
+if(narrow){// 狭い幅では引き出し線が字を横切るので、図の中は番号だけにして文を図の下に並べる。
+text(c,'①',inland.x+16,inland.y+18,13);text(c,'②',trench.x-18,trench.y-12,13);text(c,'① '+M.COPY.whereRows[1][1],16,395,12,'left');text(c,'② '+M.COPY.whereRows[0][1],16,425,12,'left');}
+else {ink(c,1);path(c,[[inland.x,inland.y],[X(.10),285],[X(.10),345]]);wrap(c,M.COPY.whereRows[1][1],X(.23),370,w*.43,12);path(c,[[trench.x,trench.y],[X(.86),304],[X(.86),345]]);wrap(c,M.COPY.whereRows[0][1],X(.73),370,w*.48,12);}
+}
+const paras=arr=>arr.map(s=>'<p>'+s+'</p>').join('');
+function rows(id,data){$(id).querySelector('tbody').innerHTML=data.map(([rid,...cells])=>`<tr id="${rid}">${cells.map((s,i)=>`<${i?'td':'th'}${i?'':' scope="row"'}>${s}</${i?'td':'th'}>`).join('')}</tr>`).join('');}
+function setup(){
+$('intro-text').innerHTML=paras(M.COPY.intro);$('velocities').innerHTML=Object.keys(M.SETS).map(v=>`<button data-v="${v}">${M.speedLabel(v)}</button>`).join('');$('gv').innerHTML=Object.entries(M.COPY.views).map(([id,label])=>`<button data-gv="${id}">${label}</button>`).join('');
+$('planned-note').textContent=M.COPY.planned;
+for(const [id,key] of [['wave-table','waveRows'],['scale-table','scaleRows'],['plate-table','plateRows'],['where-table','whereRows']])rows(id,M.COPY[key]);
+for(const [id,s] of Object.entries(M.COPY.notes))$(id).textContent=s;$('footer-notes').innerHTML=paras(M.COPY.footer);
+// 表のボタンは一度だけ作り、時間更新でキーボードのフォーカスを失わない。
+$('obs-table').querySelector('thead').innerHTML='<tr>'+M.COPY.headers.map((s,i)=>`<th scope="col"${i===6?' class="eew-cell"':''}>${s}</th>`).join('')+'</tr>';
+$('obs-table').querySelector('tbody').innerHTML=M.IDS.map(id=>`<tr id="obs-${id}"><th scope="row"><button data-obs="${id}" aria-label="観測点 ${id}">${id}</button></th>${Array.from({length:6},(_,i)=>`<td${i===5?' class="eew-cell"':''}></td>`).join('')}</tr>`).join('');
+}
+function render(){restoreHidden();const z=M.SETS[state.v],s=M.situation(state);$('t').max=z.max;$('t').value=state.t;$('t-out').textContent=state.t+' 秒';$('t-dn').disabled=state.t===0;$('t-up').disabled=state.t===z.max;$('obs-dn').disabled=!M.moveTarget(state,-1);$('obs-up').disabled=!M.moveTarget(state,1);
+$('play').textContent=reduced.matches?'1 秒進める':playing?'止める':'動かす';$('play').setAttribute('aria-pressed',String(playing));
+for(const [attr,value] of [['v',state.v],['obs',state.sel],['eew',state.eew],['gv',gv]])document.querySelectorAll(`[data-${attr}]`).forEach(el=>{if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',String(el.dataset[attr]===value));});
+$('plan-description').textContent=s;$('rec-state').textContent=s;$('rec-time').textContent=state.t+' 秒';$('rec-clock').textContent=M.clock(M.ORIGIN+state.t);$('rec-speed').textContent=M.speedLabel(state.v);
+for(const row of M.record(state)){const tr=$('obs-'+row.id);tr.classList.toggle('on',row.id===state.sel);row.cells.slice(1).forEach((s,i)=>{tr.cells[i+1].textContent=s;});}
+document.querySelectorAll('.eew-cell').forEach(el=>el.hidden=state.eew!=='on');
+$('steps').innerHTML=M.steps(state).map(s=>'<li>'+s+'</li>').join('');$('rules-text').innerHTML=paras(M.rules(state.v));$('why-text').innerHTML=paras(M.why(state.eew));$('sub-caption').textContent=M.COPY.views[gv];$('sub').setAttribute('aria-label',M.COPY.views[gv]);$('sub-note').textContent=M.COPY.subNotes[gv];drawPlan();drawSub();applyHidden();drawElementFocus();}
+function stop(){playing=false;cancelAnimationFrame(raf);raf=0;carry=0;}
+function time(t){stop();state.t=Math.max(0,Math.min(M.SETS[state.v].max,Math.round(t)));render();}
+function tick(now){if(!playing)return;carry+=(now-last)*4/1000;last=now;if(carry>=1){const n=Math.floor(carry);carry-=n;state.t=Math.min(M.SETS[state.v].max,state.t+n);if(state.t===M.SETS[state.v].max)stop();render();}if(playing)raf=requestAnimationFrame(tick);}
+setup();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+if(b.dataset.v){stop();state.v=b.dataset.v;state.t=Math.min(state.t,M.SETS[state.v].max);render();}
+else if(b.dataset.obs){state.sel=b.dataset.obs;render();}
+else if(b.dataset.eew){state.eew=b.dataset.eew;render();}
+else if(b.dataset.gv){gv=b.dataset.gv;render();}});
+$('obs-dn').onclick=()=>{const pt=M.moveTarget(state,-1);if(pt){state.obs[state.sel]=pt;render();}};$('obs-up').onclick=()=>{const pt=M.moveTarget(state,1);if(pt){state.obs[state.sel]=pt;render();}};
+$('t').oninput=()=>time(Number($('t').value));$('t-dn').onclick=()=>time(state.t-1);$('t-up').onclick=()=>time(state.t+1);
+$('play').onclick=()=>{if(reduced.matches){time(state.t===M.SETS[state.v].max?1:state.t+1);return;}if(playing){stop();render();return;}if(state.t===M.SETS[state.v].max)state.t=0;playing=true;last=performance.now();carry=0;render();raf=requestAnimationFrame(tick);};
+$('reset').onclick=()=>{stop();state=M.initial();gv='graph';render();};
+$('plan').addEventListener('click',e=>{const rect=$('plan').getBoundingClientRect(),x=(e.clientX-rect.left)*600/rect.width,y=(e.clientY-rect.top)*600/rect.height;const candidates=M.POINTS.map(pt=>{const p=xy(pt);return {pt,d:Math.hypot(x-p.x,y-p.y)};}).filter(p=>p.d<=14).sort((a,b)=>a.d-b.d);if(!candidates.length)return;const pt=candidates[0].pt,occupied=M.IDS.find(id=>M.samePoint(state.obs[id],pt));if(occupied)state.sel=occupied;else state.obs[state.sel]=[...pt];render();});
+function redraw(){render();drawSeismo();drawPlate();}
+reduced.addEventListener('change',()=>{stop();render();});dark.addEventListener('change',redraw);new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});window.addEventListener('resize',redraw);document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();render();}});document.fonts.ready.then(redraw);
+// 問題の間だけ隠す。元の HTML を保存し、毎回の描画の前に戻す。
+const hiddenHTML=new Map();let plateHidden=false;
+function restoreHidden(){for(const [el,html] of hiddenHTML)el.innerHTML=html;hiddenHTML.clear();}
+function applyHidden(){
+ const mask=el=>{if(el&&!hiddenHTML.has(el)){hiddenHTML.set(el,el.innerHTML);el.innerHTML='？';}};
+ if(hid('ref')){
+  for(const id of ['intro-text','note-source','note-spread','note-ground','note-seismo','note-boundary','note-plate','note-fault','tsunami-text'])mask($(id));
+  for(const id of ['wave-table','scale-table','plate-table','where-table'])$(id).querySelectorAll('tbody td').forEach(mask);
+ }
+ if(hid('speed'))$('velocities').querySelectorAll('button').forEach(mask);
+ if(hid('clock')||hid('speed'))mask($('plan-description'));
+ if(hid('sub'))mask($('sub-note'));
+ if(plateHidden!==hid('ref')){plateHidden=hid('ref');drawPlate();}
+}
+function focusBox(c,b){const w=Math.max(12,b.w||0),h=Math.max(12,b.h||0),x=b.x-(w-(b.w||0))/2,y=b.y-(h-(b.h||0))/2;c.save();c.globalAlpha=.12;c.fillStyle=css('--focus');c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=css('--focus');c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x,y,w,h);c.restore();}
+function drawFocus(c,kind,w,h){
+ const names=focus?.[kind]||[],parts=kind==='plan'?planParts:subParts;
+ if(names.includes('all')){focusBox(c,{x:4,y:4,w:w-8,h:h-8});return;}
+ for(const name of names){const b=parts[name];if(!b||b.visible===false)continue;
+  if(kind==='plan'&&['pRing','sRing'].includes(name)){
+   c.save();c.beginPath();c.rect(42,42,516,516);c.clip();c.globalAlpha=.12;c.fillStyle=css('--focus');c.beginPath();c.arc(b.x,b.y,b.r,0,Math.PI*2);c.fill();c.globalAlpha=1;c.strokeStyle=css('--focus');c.lineWidth=2;c.setLineDash([6,4]);c.stroke();c.restore();
+  }else if(kind==='plan'){
+   const bw=b.w||2*(b.r||6),bh=b.h||2*(b.r||6);
+   focusBox(c,{x:b.x-(name==='scaleLabel'?bw:bw/2),y:b.y-bh/2,w:bw,h:bh});
+  }else focusBox(c,b);
+ }
+}
+function drawElementFocus(){for(const id of focus?.el||[])$(id)?.classList.add('hl');}
+function clearFocus(){focus=null;document.querySelectorAll('.hl').forEach(el=>{el.classList.remove('hl');if(!el.getAttribute('class'))el.removeAttribute('class');});}
+function validObs(obs,label){const pts=M.IDS.map(id=>obs[id]);const valid=pts.every(p=>Array.isArray(p)&&M.POINTS.some(q=>M.samePoint(p,q)))&&new Set(pts.map(p=>p?.join(','))).size===M.IDS.length;if(!valid)console.error('問題の観測点がずれています：'+label);return valid;}
+function applySetup(s={}){
+ stop();const initial=M.initial(),obs={...initial.obs,...s.obs};
+ if(!validObs(obs,'setup'))return;
+ state={v:s.v??initial.v,sel:s.sel??initial.sel,obs:JSON.parse(JSON.stringify(obs)),t:s.t??initial.t,eew:s.eew??initial.eew};
+ gv=s.gv??'graph';hide=new Set(s.hide||[]);render();
+}
+function showFocus(q){
+ clearFocus();
+ if(q.reveal){const r=q.reveal;applySetup({...q.setup,...r,obs:{...q.setup.obs,...r.obs},hide:r.hide||[]});}
+ else {stop();hide.clear();render();}
+ focus=q.focus;render();const to=focus.plan?.length?'plan':focus.sub?.length?'sub':focus.el?.[0];
+ if(to)$(to)?.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'center'});
+}
+function createQuiz(M){
+ const list=[],positions={easy:[1,3,0,2,1,0,3],std:[2,0,3,1,2,3,0],hard:[3,1,0,2,1,2,0]};
+ const check=(ok,label)=>{if(!ok)console.error('問題の前提がずれています：'+label);};
+ function mk(level,setup,q,values,explain,focus,reveal){
+  const valid=values.map(v=>v===values[0]);check(values.length===4&&valid.filter(Boolean).length===1,q);
+  const answer=positions[level][list.filter(q=>q.level===level).length],choices=values.slice(1);choices.splice(answer,0,values[0]);
+  check(new Set(choices).size===4,q+'（選択肢の重なり）');validObs({...M.initial().obs,...setup.obs},q);
+  if(reveal)validObs({...M.initial().obs,...setup.obs,...reveal.obs},q+'（図）');
+  list.push({level,setup,q,choices,answer,explain,focus,...(reveal?{reveal}:{})});
+ }
+ const z=M.SETS['6-3'],z5=M.SETS['5-3'],z7=M.SETS['7-3.5'],obs=M.initial().obs;
+ const a=M.arrive(obs.A,'6-3'),b=M.arrive(obs.B,'6-3'),c=M.arrive(obs.C,'6-3');
+ const a5=M.arrive(obs.A,'5-3'),b5=M.arrive(obs.B,'5-3'),c5=M.arrive(obs.C,'5-3');
+ const at=t=>M.clock(M.ORIGIN+t),units=(values,u)=>values.map(v=>`${v} ${u}`),note=id=>M.COPY.notes[id];
+ const constant='P 波・S 波はそれぞれ一定の速さで伝わるとする。';
+ const shallow='震源はごく浅く、地点の標高はすべて等しいとする。';
+ const instant='緊急地震速報は各地に瞬時に伝わるとする。';
+ const assumptions=(geo=false,eew=false)=>'<br>'+ (geo?shallow:'')+constant+(eew?instant:'');
+ const smallTime=a.tP+(a.tS-a.tP)/2,ref={hide:['ref']};
+ check(smallTime===6&&M.stateAt(obs.A,'6-3',smallTime)==='p','イージー1');
+ mk('easy',{t:smallTime,hide:['status','ref']},`図は地震が発生してから ${smallTime} 秒後。観測点 A には P 波が届き、S 波はまだ届いていない。このとき A で起きている、はじめの小さなゆれを何というか。`,['初期微動','主要動','震度','マグニチュード'],M.rules('6-3')[0],{plan:['A','pRing','sRing']},{hide:[]});
+ mk('easy',{t:smallTime,...ref},'初期微動を伝える波と、主要動を伝える波の組み合わせとして正しいもの',['初期微動：P 波、主要動：S 波','初期微動：S 波、主要動：P 波','初期微動：P 波、主要動：P 波','初期微動：S 波、主要動：S 波'],M.rules('6-3')[0],{el:['wave-table'],plan:['pRing','sRing']});
+ mk('easy',{t:0,...ref},'地震が発生した地下の場所の真上にある、地表の地点を何というか。',['震央','震源','観測点','活断層'],'震央は、震源の真上の地表の地点。',{plan:['epicenter'],el:['note-source']});
+ mk('easy',ref,'地震そのものの規模を表し、1 つの地震に 1 つの値が決まるものを何というか。',['マグニチュード','震度','初期微動継続時間','震源からの距離'],'マグニチュードは地震そのものの規模を表し、1 つの地震に 1 つの値が決まる。',{el:['row-mag']});
+ mk('easy',ref,'地震計で、地面がゆれてもほとんど動かないものはどれか。',['おもりと針','記録紙のドラム','台','台と記録紙のドラム'],note('note-seismo'),{el:['seismometer']});
+ mk('easy',ref,'日本付近で、海洋プレートは大陸プレートに対してどのように動いているか。',['大陸プレートの下に沈みこんでいる','大陸プレートの上に乗り上げている','大陸プレートからはなれていく','大陸プレートと同じ向きに同じ速さで動いている'],note('note-plate'),{el:['plate']});
+ mk('easy',ref,'震度について正しく述べたもの',['1 つの地震でも、観測した地点によって異なる','1 つの地震に 1 つの値が決まる','0〜7 の 8 階級で表す','震源からの距離だけで決まる'],M.COPY.scaleRows[0][2]+note('note-ground'),{el:['row-shindo','note-ground']});
+ mk('std',{v:'5-3',obs,gv:'seis',t:30},`図の地震計の記録（横軸の 1 目盛りは 1 秒）で、観測点 A（震源から ${a5.d} km）の初期微動継続時間は何秒か。`,units([a5.dur,a5.tP,a5.tS,a5.tP+a5.tS],'秒'),`A の P 波から S 波までを見る。${a5.tS} − ${a5.tP} ＝ ${a5.dur} 秒。`,{sub:['rowA']});
+ const edge7=M.arrive([10,0],'7-3.5');
+ mk('std',{v:'7-3.5',gv:'graph',t:0,hide:['speed']},'グラフの P 波の直線から、P 波の速さを求めよ。'+assumptions(),units([edge7.d/edge7.tP,z7.s,z7.unit,z7.p*10],'km/s'),`P 波の直線は ${edge7.tP} 秒・${edge7.d} km を通る。${edge7.d} ÷ ${edge7.tP} ＝ ${z7.p} km/s。`,{sub:['pLine']},{hide:[]});
+ mk('std',{v:'6-3',obs:{...obs,C:[0,7]},gv:'graph',t:40},`観測点 A は震源から ${a.d} km で、初期微動継続時間は ${a.dur} 秒だった。初期微動継続時間が ${c.dur} 秒の地点は、震源から何 km か。`+assumptions(),units([a.d*c.dur/a.dur,c.dur*a.dur,c.dur*z.s,c.dur*z.unit],'km'),`${a.d} × ${c.dur} ÷ ${a.dur} ＝ ${c.d} km。`+M.rules('6-3')[2],{sub:['rowA','rowC']},{obs:{C:[3,4]},gv:'seis'});
+ mk('std',{v:'6-3',t:0,gv:'graph',hide:['clock']},`観測点 A（震源から ${a.d} km）に P 波が ${at(a.tP)}に届いた。P 波の速さを ${z.p} km/s とすると、地震が発生した時刻は何時何分何秒か。`+assumptions(),[at(a.tP-a.d/z.p),at(a.tP-a.d/z.s),at(a.tP-a.d/z.unit),at(a.tP+a.d/z.p)],`${a.d} ÷ ${z.p} ＝ ${a.tP} 秒。${at(a.tP)} − ${a.tP} 秒 ＝ ${at(0)}。`,{plan:['A'],sub:['pLine']});
+ mk('std',{v:'6-3',gv:'graph',t:40,...ref},'距離と時間のグラフで、ある観測点の高さでの P 波の直線から S 波の直線までの横の幅は、何を表すか。',['初期微動継続時間','主要動が続く時間','震源からの距離','波の速さ'],M.COPY.waveRows[2][3],{sub:['durA']});
+ const deltaS=b.tS-a.tS;
+ mk('std',{v:'6-3',gv:'graph',t:0,hide:['speed','sub']},`観測点 A（震源から ${a.d} km）に S 波が ${at(a.tS)}、観測点 B（震源から ${b.d} km）に S 波が ${at(b.tS)}に届いた。S 波の速さは何 km/s か。`+assumptions(),units([(b.d-a.d)/deltaS,b.d/deltaS,a.d/b.tS,deltaS],'km/s'),`（${b.d} − ${a.d}）÷ ${deltaS} ＝ ${z.s} km/s。`+M.rules('6-3')[3],{plan:['A','B'],sub:['sLine']},{hide:[]});
+ mk('std',ref,'海溝付近のプレートの境界で地震が起こるしくみとして正しいもの',['海洋プレートが沈みこむと大陸プレートのふちが引きずられて変形し、たえきれなくなると反発して地震が起こる','大陸プレートが海洋プレートの下に沈みこみ、海洋プレートのふちが引きずられて変形し、反発して地震が起こる','陸のプレートの内部で、活断層が再びずれて地震が起こる','海底の地形が急に動いて海水がもち上がり、地震が起こる'],M.COPY.whereRows[0][2]+'活断層が再びずれるのは、陸の浅いところで起こる地震。海底の地形が急に動いて海水がもち上がるのは、津波のでき方。',{el:['row-trench','plate']});
+ const far=[10,0],farA=M.arrive(far,'6-3'),alert=M.eewTime('6-3'),delay=alert-z.unit/z.p;
+ mk('hard',{v:'6-3',eew:'on',obs:{...obs,C:far},sel:'C',t:0},`震源から ${z.unit} km の地震計が P 波を観測し、その ${delay} 秒後に緊急地震速報が出た。P 波は ${z.p} km/s、S 波は ${z.s} km/s。震源から ${farA.d} km の観測点 C で、速報を受けてから S 波が届くまでの時間は何秒か。`+assumptions(true,true),units([M.eewLead(far,'6-3').lead,farA.tS,farA.tS-delay,farA.tP-alert],'秒'),`${farA.d} ÷ ${z.s} −（${z.unit} ÷ ${z.p} ＋ ${delay}）＝ ${M.eewLead(far,'6-3').lead} 秒。`,{plan:['C','sRing'],sub:['eew']},{t:farA.tS});
+ const alert5=M.eewTime('5-3'),derivedS=a5.d/(a5.d/z5.p+a5.dur);
+ check(alert5===8,'ハード2 速報');
+ mk('hard',{v:'5-3',eew:'on',obs,t:0,hide:['speed','sub']},`1 目盛りは ${z5.unit} km。観測点 A（震央から ${M.ticks(obs.A)} 目盛り）の初期微動継続時間は ${a5.dur} 秒だった。P 波の速さは ${z5.p} km/s で、地震が発生してから ${alert5} 秒後に緊急地震速報を受信した。観測点 C（図の右へ ${obs.C[0]} 目盛り・上へ ${obs.C[1]} 目盛り）に S 波が届くのは、速報を受信してから何秒後か。`+assumptions(true,true),units([c5.d/derivedS-alert5,c5.tS,c5.tP-alert5,c5.dur],'秒'),`A：${a5.d} ÷ ${z5.p} ＋ ${a5.dur} ＝ ${a5.tS} 秒、S 波：${a5.d} ÷ ${a5.tS} ＝ ${derivedS} km/s。<br>C：${M.ticks(obs.C)} × ${z5.unit} ÷ ${derivedS} ＝ ${c5.tS} 秒、${c5.tS} − ${alert5} ＝ ${M.eewLead(obs.C,'5-3').lead} 秒。`,{plan:['A','C','sRing']},{t:c5.tS,sel:'C',hide:[]});
+ const distances=[15,25,35,45],after=distances.filter(d=>d/z.s>alert).length;
+ mk('hard',{v:'6-3',eew:'on',gv:'graph',t:0},`P 波 ${z.p} km/s・S 波 ${z.s} km/s。震源から ${z.unit} km の地震計が P 波を観測した ${delay} 秒後に緊急地震速報が出た。震源から ${distances.map(d=>d+' km').join('・')} の 4 地点のうち、速報を受けたあとに S 波が届く地点はいくつか。`+assumptions(false,true),units([after,distances.length,after-1,after-2],'地点'),`S 波が届くのは ${distances.map(d=>Number.isInteger(d/z.s)?d/z.s+' 秒':'約 '+(d/z.s).toFixed(1)+' 秒').join('・')}。速報は ${alert} 秒後なので、${after} 地点。`,{sub:['eew','sLine']});
+ const deltaP=b5.tP-a5.tP,derivedP=(b5.d-a5.d)/deltaP;
+ mk('hard',{v:'5-3',obs,gv:'graph',t:0,hide:['speed','clock','sub']},`観測点 A（震源から ${a5.d} km）に P 波が ${at(a5.tP)}、観測点 B（震源から ${b5.d} km）に P 波が ${at(b5.tP)}に届いた。地震が発生した時刻は何時何分何秒か。`+assumptions(),[at(a5.tP-a5.d/derivedP),at(a5.tP-a5.d/(b5.d/deltaP)),at(a5.tP-b5.tP),at(a5.tP)],`P 波の速さは（${b5.d} − ${a5.d}）÷ ${deltaP} ＝ ${derivedP} km/s。${a5.d} ÷ ${derivedP} ＝ ${a5.tP} 秒前なので、${at(0)}。`,{plan:['A','B'],sub:['all']},{hide:[],gv:'seis'});
+ const three=[3,0],a3=M.arrive(three,'5-3'),distance=a3.dur/(1/z5.s-1/z5.p);
+ check(a3.dur===6&&M.dist(three,'5-3')===45&&Math.abs(distance-45)<1e-9,'ハード5');
+ mk('hard',{v:'5-3',gv:'graph',t:0,hide:['sub']},`P 波の速さが ${z5.p} km/s、S 波の速さが ${z5.s} km/s のとき、初期微動継続時間が ${a3.dur} 秒になる地点は、震源から何 km か。`+assumptions(),units([Number(distance.toFixed(9)),a3.dur*z5.p,a3.dur*z5.s,a3.dur*(z5.p-z5.s)],'km'),`震源からの距離を d km とすると、d ÷ ${z5.s} − d ÷ ${z5.p} ＝ ${a3.dur}。d ＝ ${a3.d} km。`,{sub:['rowC']},{obs:{C:three},gv:'seis',t:30,hide:[]});
+ check(M.eewLead([-1,0],'6-3').late===true,'ハード6');
+ mk('hard',{v:'6-3',eew:'on',obs:{A:[-1,0]},sel:'A',t:0},'震源に近い観測点 A では、緊急地震速報より先に S 波が届いた。このようなことが起こる理由として正しいもの',['P 波を観測してから速報を出すまでに時間がかかり、その間に S 波が届くから','S 波は P 波より速く伝わるから','震源に近い所には P 波が届かないから','速報は震源から遠い所から順に伝わるから'],M.why('on')[0]+'<br>記述で答えるなら：P 波を観測してから速報を出すまでに時間がかかるので、震源に近い所ではその間に S 波が届いてしまうから。',{plan:['A','sRing','eewStation']},{t:alert});
+ mk('hard',ref,'津波が起こるしくみとして正しいもの',['海底の地形が急に動き、海水がもち上げられて、そのかたまりがまわりへ広がる','主要動で海面が大きくゆれ、その波が陸へ押し寄せる','海洋プレートが沈みこむときに、海水がいっしょに引きこまれてあふれる','震度が大きい所ほど、海水の量がふえる'],note('tsunami-text'),{el:['note-tsunami','plate']});
+ const premises=[[a.d,24],[a.dur,4],[b.d,48],[c.d,60],[c.dur,10],[a5.d,30],[a5.tP,6],[a5.tS,10],[b5.d,60],[b5.tP,12],[c5.d,75],[c5.tS,25],[edge7.d,140],[edge7.tP,20],[farA.d,120],[farA.tS,40],[alert,7],[delay,5],[after,3]];
+ premises.forEach(([got,want])=>check(got===want,`${got} / ${want}`));
+ return list;
+}
+const QUIZ=createQuiz(M);
+const KEYS=['ア','イ','ウ','エ'];
+const LEVELS=[['easy','イージー','用語・ゆれ・震度とマグニチュード・地震計・プレート（入試の小問1〜2の型）'],['std','スタンダード','地震計の記録・グラフの読み取り・1 回の計算・地震の起こるしくみ（入試の標準的な小問の型）'],['hard','ハード','緊急地震速報のあとの時間・速さを求めてから計算・理由（正答率が下がる小問の型）']];
+
+  const txt=v=>typeof v==='function'?v():v;
+  const quizEl=$('panel-quiz');
+  const quiz={level:'easy',i:{easy:0,std:0,hard:0},picked:QUIZ.map(()=>null)};
+  const levelList=()=>QUIZ.map((q,k)=>[q,k]).filter(([q])=>q.level===quiz.level);
+  const currentQ=()=>levelList()[quiz.i[quiz.level]];
+  function renderQuiz(){
+    const list=levelList(),n=list.length,i=quiz.i[quiz.level],[q,qi]=list[i],picked=quiz.picked[qi];
+    const answered=list.filter(([,k])=>quiz.picked[k]!==null).length,correct=list.filter(([qq,k])=>quiz.picked[k]===qq.answer).length;
+    const levels=LEVELS.map(([id,name])=>{const c=QUIZ.filter((qq,k)=>qq.level===id&&quiz.picked[k]===qq.answer).length,m=QUIZ.filter(qq=>qq.level===id).length;return `<button type="button" role="tab" data-level="${id}" aria-selected="${id===quiz.level}">${name}<small>${c}/${m}</small></button>`;}).join('');
+    const dots=list.map(([qq,k],j)=>{const p=quiz.picked[k],cls=p===null?'':p===qq.answer?'ok':'ng';return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j===i}" aria-label="問${j+1}">${j+1}</button>`;}).join('');
+    const choices=q.choices.map((c,k)=>{const mark=picked===null?'':k===q.answer?'ok':k===picked?'ng':'';return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked===null?'':' disabled'}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`;}).join('');
+    const explain=picked===null?'':`<div class="explain"><div class="verdict ${picked===q.answer?'ok':'ng'}">${picked===q.answer?'正解':`ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML=`<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l=>l[0]===quiz.level)[2]}</p><div class="qnav"><span>問 ${i+1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i===0?' disabled':''}>← 前</button><button type="button" class="qbtn" data-step="1"${i===n-1?' disabled':''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered?'':' disabled'}>やり直す</button></div>`;
+  }
+  function goQuestion(j){const list=levelList();quiz.i[quiz.level]=Math.max(0,Math.min(list.length-1,j));clearFocus();applySetup(currentQ()[0].setup);renderQuiz();}
+  quizEl.addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(d.pick!==undefined){quiz.picked[currentQ()[1]]=+d.pick;renderQuiz();}
+    else if(d.level){quiz.level=d.level;goQuestion(quiz.i[quiz.level]);}
+    else if(d.go!==undefined)goQuestion(+d.go);
+    else if(d.step!==undefined)goQuestion(quiz.i[quiz.level]+ +d.step);
+    else if(d.retry){levelList().forEach(([,k])=>{quiz.picked[k]=null;});goQuestion(0);}
+    else if(d.focus)showFocus(currentQ()[0]);
+  });
+
+let saved=null;
+const tabs=[['tab-rec','panel-rec'],['tab-quiz','panel-quiz']];
+tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>{
+ tabs.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',String(t2===t));$(p2).hidden=p2!==p;});
+ if(p==='panel-quiz'){if(!saved)saved=JSON.parse(JSON.stringify({state,gv}));goQuestion(quiz.i[quiz.level]);}
+ else {clearFocus();hide.clear();if(saved){stop();state=saved.state;gv=saved.gv;saved=null;}render();}
+}));
+renderQuiz();
+
+window.QuakeView={quizState:()=>JSON.parse(JSON.stringify({hide:[...hide],focus,level:quiz.level,index:quiz.i[quiz.level]})),snapshot:()=>JSON.parse(JSON.stringify({...state,gv,playing,reduced:reduced.matches,planParts,subParts}))};redraw();
+})();
+
+</script></body></html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

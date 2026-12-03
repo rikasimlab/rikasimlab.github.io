@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>中1 理科 大地の成り立ちと変化｜動かして確かめる教材</title>
+<meta name="description" content="中学1年理科「大地の成り立ちと変化」を、火山の断面・震央と観測点の平面図・地層の柱状図を動かして確かめる無料の教材。火山と火成岩から地層の読み取りまでの4章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu1-daichi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中1 理科 大地の成り立ちと変化">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="中1 理科 大地の成り立ちと変化｜動かして確かめる教材">
+<meta property="og:description" content="中学1年理科「大地の成り立ちと変化」を、火山の断面・震央と観測点の平面図・地層の柱状図を動かして確かめる無料の教材。火山と火成岩から地層の読み取りまでの4章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu1-daichi/">
+<meta property="og:image" content="https://rikasimlab.github.io/chu1-daichi/ogp/mokuji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+
+:root { --paper:#eef1f4;--map:#f7f9fa;--panel:#ffffff;--ink:#17202a;--muted:#5f6b78;--line:#cfd6dd;--focus:#2a5d8f;--cell:#e1e9f0;
+
+--warm:#d6451e;--cool:#1f63b3;
+--font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; }
+* { box-sizing:border-box; } body { margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6; }
+.app { max-width:1120px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px; }
+nav.crumbs {display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;} a {color:var(--focus);} nav.crumbs a {text-decoration:none;} .todo,.hint {color:var(--muted);}
+header {display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;} .cartouche {max-width:100%;padding:12px 16px;background:var(--panel);border:1.5px solid var(--ink);}
+.cartouche h1 {margin:0;font-size:clamp(21px,2.8vw,28px);line-height:1.4;} .cartouche   .chapters { list-style: none; margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .ch { position: relative; display: grid; grid-template-columns: 3em 1fr auto; column-gap: 14px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .ch .num { font-family: var(--font-num); font-weight: 600; font-size: 22px; line-height: 1; color: var(--ink); }
+  .ch h2 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .ch h2 a { color: var(--focus); text-decoration: none; }
+  .ch h2 a::after { content: ""; position: absolute; inset: 0; }
+  .ch:hover h2 a { text-decoration: underline; text-underline-offset: .18em; }
+  .ch h2 a:focus-visible { outline: none; }
+  .ch h2 a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ch .sum { margin: 4px 0 0; font-size: 14.5px; }
+  .ch .kw { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .ch .state { font-size: 14px; white-space: nowrap; color: var(--muted); }
+  .ch .state.open { color: var(--focus); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .ch.todo .num, .ch.todo h2 { color: var(--muted); }
+  .note { margin: 20px 0 0; font-size: 13px; color: var(--muted); max-width: 46em; }
+  @media (max-width: 520px) {
+    .hero { height: 240px; }
+    .ch { grid-template-columns: 2.4em 1fr; row-gap: 6px; }
+    .ch .state { grid-column: 2; justify-self: start; }
+  }
+
+.app {max-width:880px;display:block;} .hero {display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.2fr);align-items:start;border:1.5px solid var(--ink);background:var(--map);padding:14px;gap:12px;} .hero .cartouche {position:static;} .hero h1 {font-size:28px;} .hero canvas {width:100%;height:auto;align-self:center;} .lead {font-size:15px;margin:16px 0 0;}.ch .sum {margin-top:4px;} .ch .kw {margin-top:4px;} .ch {min-width:0;} .ch>div {min-width:0;}
+@media(max-width:650px){.hero {display:flex;flex-direction:column;height:auto;}.hero .cartouche {width:100%;}.hero canvas {width:100%;}.hero h1 {font-size:25px;}}
+
+
+canvas {display:block;width:100%;height:auto;} .num {font-family:var(--font-num);font-variant-numeric:tabular-nums;}p {margin:0 0 8px;}
+@media(pointer: coarse){.ch h2 a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;}}
+@media(prefers-reduced-motion: reduce){*{scroll-behavior:auto;}}
+  .up { margin: 0 0 10px; font-size: 14px; }
+  .up a { color: var(--focus); text-underline-offset: .18em; }
+  @media (pointer: coarse) { .up a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style></head><body><div class="app">
+  <p class="up"><a href="../">← 全単元の目次</a></p><div class="hero"><div class="cartouche"><h1>中1 大地の成り立ちと変化</h1><p>震源からの距離と時刻、地層の重なりと標高を、図で確かめる。</p></div><canvas id="map" width="420" height="300" aria-label="震央から P 波と S 波の輪が広がり、観測点が初期微動、主要動の順にゆれる"></canvas></div><p class="lead">大地は、火山の活動や地震、流れる水のはたらきで変わり続けている。地震のゆれの伝わり方や地層の重なりを、図と記録で確かめる。</p>
+  <p class="lead"><strong>無料・ログイン不要・広告なし。</strong><a href="../about.html">この教材について（出典・作者）</a></p><ol class="chapters"><li class="ch"><span class="num">1</span><div><h2><a href="kazan.html">火山と火成岩</a></h2><p class="sum">マグマのねばりけによって、火山の形・噴火のようす・火山灰の色が変わる。火山灰にふくまれる鉱物と、冷え方でつくりが変わる火成岩。</p><p class="kw">ねばりけ・鉱物・火山岩・深成岩・斑状組織・等粒状組織</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">2</span><div><h2><a href="jishin.html">地震</a></h2><p class="sum">震源から P 波と S 波が広がり、観測点に届く時刻の差から、震源からの距離や発生時刻を求める。緊急地震速報とプレート。</p><p class="kw">震源・震央・初期微動・主要動・初期微動継続時間・緊急地震速報</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">3</span><div><h2><a href="chiso.html">地層と堆積岩・化石</a></h2><p class="sum">流れる水が運んだれき・砂・泥が積み重なって地層になる。堆積岩の見分け方と、示相化石・示準化石。</p><p class="kw">風化・侵食・運搬・堆積・堆積岩・示相化石・示準化石</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">4</span><div><h2><a href="yomitori.html">地層の読み取り</a></h2><p class="sum">柱状図の標高をそろえ、かぎ層で地層をつなぐ。地層の傾きと、断層・しゅう曲・隆起。</p><p class="kw">柱状図・かぎ層・標高・断層・しゅう曲</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">総</span><div><h2><a href="matome.html">総まとめ（入試形式）</a></h2><p class="sum">高校入試と同じ「文章・図・表・小問」の大問 5 つ。1〜4章をまたいで、用語 → 読み取り → 計算 → 理由の順に解く</p></div><span class="state open">開く</span></li></ol><p class="note">できた章から開ける。</p></div>
+<script id="quake-hero">
+(function(){'use strict';
+const cv=document.getElementById('map'),c=cv.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TEXT_MIN=11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+const fit=fitCanvas(cv,c,()=>420),reduced=matchMedia('(prefers-reduced-motion: reduce)'),dark=matchMedia('(prefers-color-scheme: dark)');
+let raf=0,start=null,phase=0;
+function text(s,x,y,size=12,color=css('--ink')){c.font=`500 ${size}px ${css('--font-body')}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y);}
+function line(x,y,xx,yy){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
+function circle(x,y,r,fill){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function draw(){const dpr=Math.min(3,devicePixelRatio||1);cv.width=420*dpr;cv.height=300*dpr;c.setTransform(dpr,0,0,dpr,0,0);fit();c.fillStyle=css('--map');c.fillRect(0,0,420,300);c.lineWidth=.5;c.strokeStyle=css('--line');c.setLineDash([]);
+for(let x=20;x<=400;x+=20)line(x,20,x,280);for(let y=20;y<=280;y+=20)line(20,y,400,y);
+const p=reduced.matches?215:phase*450,s=p/2;
+c.save();c.beginPath();c.rect(10,10,400,280);c.clip();
+for(const [r,color,dash,label,angle] of [[p,'--cool',[7,5],'P 波',-.6],[s,'--warm',[],'S 波',.6]]){if(r===0)continue;c.strokeStyle=css(color);c.lineWidth=1.6;c.setLineDash(dash);circle(85,150,r);c.setLineDash([]);const x=85+r*Math.cos(angle),y=150+r*Math.sin(angle);if(x>20&&x<390&&y>25&&y<275)text(label,x,y-14,12,css(color));}c.restore();
+c.setLineDash([]);c.strokeStyle=css('--ink');c.lineWidth=1.5;line(79,144,91,156);line(79,156,91,144);text('震央',65,176);
+for(const [id,x,y] of [['A',145,100],['B',225,170],['C',295,130]]){const distance=Math.hypot(x-85,y-150),status=s>=distance?'s':p>=distance?'p':'none',color=css(status==='s'?'--warm':status==='p'?'--cool':'--ink');c.strokeStyle=color;c.lineWidth=1.4;
+if(status!=='none')for(const side of [-1,1]){c.beginPath();for(let i=0;i<=12;i++){const xx=x+side*(19+(status==='s'?4:1.5)*Math.sin(i)),yy=y-12+i*2;i?c.lineTo(xx,yy):c.moveTo(xx,yy);}c.stroke();}
+circle(x,y,11,status==='none'?css('--map'):color);if(status==='p')circle(x,y,8,css('--map'));text(id,x,y,12,status==='s'?css('--panel'):css('--ink'));}
+cv.dataset.phase=reduced.matches?'still':String(phase);
+}
+function frame(now){if(start===null)start=now;phase=Math.min(((now-start)%9000)/8000,1);draw();if(!reduced.matches&&!document.hidden)raf=requestAnimationFrame(frame);}
+function run(){cancelAnimationFrame(raf);start=null;draw();if(!reduced.matches&&!document.hidden)raf=requestAnimationFrame(frame);}
+reduced.addEventListener('change',run);dark.addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});window.addEventListener('resize',draw);document.addEventListener('visibilitychange',run);document.fonts.ready.then(draw);run();
+})();
+</script></body></html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
