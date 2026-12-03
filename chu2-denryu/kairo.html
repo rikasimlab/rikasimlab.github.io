@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>回路と電流・電圧｜中2 理科 電流とその利用</title>
+<meta name="description" content="回路図の記号、直列回路と並列回路の電流と電圧、電流計・電圧計のつなぎ方と目盛りの読みを動かして確かめる。中2理科「電流とその利用」1章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu2-denryu/kairo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中2 理科 電流とその利用">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="回路と電流・電圧｜中2 理科 電流とその利用">
+<meta property="og:description" content="回路図の記号、直列回路と並列回路の電流と電圧、電流計・電圧計のつなぎ方と目盛りの読みを動かして確かめる。中2理科「電流とその利用」1章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu2-denryu/kairo.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu2-denryu/ogp/kairo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 気象の章と同じ見開き。上に操作、回路図を幅いっぱい、下に計器の目盛りと記録、最後に回路図の記号 */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --glow: #f2c230;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --glow: #ffd75e; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --glow: #ffd75e; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  /* 表題枠：気象の章と同じ墨線の枠。右に章の問いと説明 */
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .seg { display: inline-flex; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 320px; min-width: 0; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--focus); }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 4.2em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  select { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  select:focus-visible { outline: 2px solid var(--focus); }
+  .hint { font-size: 12px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure.panel { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+  figcaption span { font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; }
+  #circuit { cursor: default; }
+  .wide { grid-column: 1 / -1; }
+
+  /* 計器の目盛り */
+  .meter { display: grid; gap: 6px; }
+  .meter + .meter { border-top: 1px solid var(--line); padding-top: 10px; }
+  .meter h3, .info h3 { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .terms { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .terms .seg button { font-family: var(--font-num); font-size: 13px; }
+  .reading { margin: 0; font-size: 13px; }
+  .reading b { font-family: var(--font-num); font-size: 15px; }
+  .reading .over { color: var(--warm); font-weight: 700; }
+
+  .info { display: flex; flex-direction: column; gap: 12px; }
+  table.rt { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.rt th, table.rt td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+  table.rt thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.rt td.v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
+  table.rt td.v small { font-weight: 400; color: var(--muted); margin-left: 4px; }
+  table.rt td.w { font-size: 13px; }
+  table.rt tr.on td { background: var(--cell); }
+  table.rt tr.on td.v { color: var(--warm); }
+  table.rt.volt tr.on td.v { color: var(--cool); }
+  .pt { font: 700 14px var(--font-body); min-width: 30px; height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); cursor: pointer; }
+  tr.on .pt { border-color: var(--ink); border-width: 2px; }
+  .pt:focus-visible { outline: 2px solid var(--focus); }
+  .rules { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 13px; display: grid; gap: 4px; }
+  .rules strong { color: var(--ink); }
+  .rules .eq { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  .rules .i { color: var(--warm); font-weight: 700; }
+  .rules .v { color: var(--cool); font-weight: 700; }
+  .why { margin: 0; padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); border-radius: 0 6px 6px 0; font-size: 13px; }
+  .why strong { display: block; margin-bottom: 2px; }
+
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+
+  /* 記録／問題のタブと問題（気象の章と同じ型） */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  .tabpanel[hidden] { display: none; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button img.sym { width: 96px; height: 48px; display: block; }
+  .choices button img.cir { width: 180px; max-width: 100%; height: auto; display: block; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+  .freq { margin: 0 0 -8px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .fnote { margin: 0; font-size: 11px; color: var(--muted); }
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; white-space: nowrap; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .qt td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+  /* 回路図の記号・計器のつなぎ方 */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .refs h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+  table.sym { border-collapse: collapse; width: 100%; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.sym th, table.sym td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.sym th { font-weight: 700; white-space: nowrap; }
+  table.sym thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.sym svg { display: block; width: 72px; height: 36px; color: var(--ink); }
+  table.sym td.c { color: var(--muted); }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    .refs { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .btn, .seg button, select { height: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    .seg button { min-width: 44px; }
+    .stepper input[type="range"] { height: 44px; min-width: 80px; }
+    .pt { min-width: 44px; height: 44px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+</style>
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><h1><span class="num">1</span>回路と電流・電圧</h1><p>中学2年 理科　第1分野　電流とその利用</p></div>
+    <div class="intro"><h2>直列と並列で、電流と電圧はどう分かれるか</h2><p>つなぎ方・電源の電圧・抵抗の値を変えると、回路の各点の電流と各部分の電圧が決まる。回路図の点（ア・イ…）をタップすると電流計をそこに直列に、抵抗器・豆電球・電源をタップすると電圧計をその両端に並列につなぐ。下の目盛りで −端子を選んで読む。</p></div>
+  </header>
+
+  <section class="controls" aria-label="操作">
+    <div class="group"><span class="name">つなぎ方</span>
+      <div class="seg" role="group" aria-label="つなぎ方">
+        <button type="button" data-mode="single">1個</button><button type="button" data-mode="series">直列</button><button type="button" data-mode="parallel">並列</button>
+      </div>
+    </div>
+    <div class="stepper">
+      <label for="volt">電源の電圧</label>
+      <button type="button" class="btn num" id="v-minus" aria-label="0.5 V 下げる">−</button>
+      <input type="range" id="volt" min="1.5" max="12" step="0.5" value="6">
+      <button type="button" class="btn num" id="v-plus" aria-label="0.5 V 上げる">＋</button>
+      <output id="volt-out" for="volt">6.0 V</output>
+    </div>
+    <div class="group">
+      <label class="name" for="ra">抵抗 a</label><select id="ra"></select>
+      <label class="name" for="rb">抵抗 b</label><select id="rb"></select>
+    </div>
+    <div class="group"><span class="name">部品</span>
+      <div class="seg" role="group" aria-label="部品">
+        <button type="button" data-part="r">抵抗器</button><button type="button" data-part="bulb">豆電球</button>
+      </div>
+    </div>
+    <button type="button" class="btn" id="sw" aria-pressed="false">スイッチを切る</button>
+    <button type="button" class="btn" id="rm" aria-pressed="false">b を外す</button>
+    <button type="button" class="btn" id="reset">はじめに戻す</button>
+  </section>
+
+  <main class="grid">
+    <figure class="panel wide">
+      <figcaption>回路図<span id="cir-cap">赤い点は電流の向き（＋極から出て −極へ）。点の速さは電流の大きさに比例</span></figcaption>
+      <canvas id="circuit" width="1520" height="760" aria-label="回路図。電源・スイッチ・抵抗器（豆電球）、電流計と電圧計"></canvas>
+    </figure>
+    <figure class="panel" id="meters">
+      <figcaption>電流計と電圧計の目盛り<span>つないだ −端子の段を読む</span></figcaption>
+      <div class="meter" id="am-block">
+        <h3 id="am-where">電流計</h3>
+        <canvas id="am" width="800" height="500" aria-label="電流計の目盛り"></canvas>
+        <div class="terms"><span>−端子</span><div class="seg" role="group" aria-label="電流計の −端子" id="am-terms"></div></div>
+        <p class="reading" id="am-read" aria-live="polite"></p>
+      </div>
+      <div class="meter" id="vm-block">
+        <h3 id="vm-where">電圧計</h3>
+        <canvas id="vm" width="800" height="500" aria-label="電圧計の目盛り"></canvas>
+        <div class="terms"><span>−端子</span><div class="seg" role="group" aria-label="電圧計の −端子" id="vm-terms"></div></div>
+        <p class="reading" id="vm-read" aria-live="polite"></p>
+      </div>
+      <p class="why" id="why-term"><strong>なぜ最初は 5 A（300 V）の −端子につなぐのか</strong>流れる電流の大きさがわからないうちに小さい −端子につなぐと、大きな電流で針がふり切れて計器がこわれることがある。いちばん大きい −端子から始め、針のふれが小さければ 500 mA → 50 mA（15 V → 3 V）とつなぎかえる。</p>
+    </figure>
+    <aside class="panel info">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-rec" aria-selected="true" aria-controls="panel-rec">記録</button>
+        <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">問題</button>
+      </div>
+      <div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
+      <h3>記録（各点の電流）</h3>
+      <table class="rt" id="rec-i"></table>
+      <h3>記録（各部分の電圧）</h3>
+      <table class="rt volt" id="rec-v"></table>
+      <div class="rules" id="rules"></div>
+      <p class="why"><strong>なぜ電流は豆電球を通っても減らないのか</strong>回路は 1 本の輪になっていて、豆電球や抵抗器に流れこんだ電流は同じ大きさで流れ出す（入る前と出た後の点で電流計の値が同じ）。豆電球で使われるのは電気のエネルギー（3章の電力）で、電流の量ではない。だから直列回路の電流はどこでも同じになる。</p>
+      </div>
+      <div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div>
+    </aside>
+    <section class="panel wide" aria-labelledby="refs-cap">
+      <div class="refs">
+        <div>
+          <h3 id="refs-cap">回路図の記号（電気用図記号）</h3>
+          <table class="sym" id="symtab">
+            <thead><tr><th scope="col">記号</th><th scope="col">名前</th><th scope="col">ポイント</th></tr></thead>
+            <tbody>
+              <tr><td><svg viewBox="0 0 72 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M2 18H31M41 18H70"/><path d="M41 6V30" /><path d="M31 11V25" stroke-width="3"/></g><text x="45" y="9" font-size="9" fill="currentColor">＋</text><text x="20" y="11" font-size="9" fill="currentColor">−</text></svg></td><th>電源（電池）</th><td class="c">長い線が＋極、短い線が −極</td></tr>
+              <tr><td><svg viewBox="0 0 72 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M2 20H24M48 20H70M24 20L46 8"/></g><circle cx="24" cy="20" r="2.5" fill="currentColor"/><circle cx="48" cy="20" r="2.5" fill="currentColor"/></svg></td><th>スイッチ</th><td class="c">図は切れている（開いている）とき</td></tr>
+              <tr><td><svg viewBox="0 0 72 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M2 18H20M52 18H70"/><rect x="20" y="11" width="32" height="14"/></g></svg></td><th>抵抗器・電熱線</th><td class="c">細長い長方形（ギザギザの形は古い記号）</td></tr>
+              <tr><td><svg viewBox="0 0 72 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M2 18H24M48 18H70"/><circle cx="36" cy="18" r="12"/><path d="M27.5 9.5L44.5 26.5M44.5 9.5L27.5 26.5"/></g></svg></td><th>電球（豆電球）</th><td class="c">円の中に ×</td></tr>
+              <tr><td><svg viewBox="0 0 72 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M2 18H24M48 18H70"/><circle cx="36" cy="18" r="12"/></g><text x="36" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">A</text></svg></td><th>電流計</th><td class="c">はかりたい点に直列につなぐ</td></tr>
+              <tr><td><svg viewBox="0 0 72 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M2 18H24M48 18H70"/><circle cx="36" cy="18" r="12"/></g><text x="36" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">V</text></svg></td><th>電圧計</th><td class="c">はかりたい部分に並列につなぐ</td></tr>
+              <tr><td><svg viewBox="0 0 72 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M2 12H70M36 12V34"/></g><circle cx="36" cy="12" r="3.5" fill="currentColor"/></svg></td><th>導線の接続点</th><td class="c">導線が枝分かれ・合流する所に黒い点</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>電流計と電圧計のつなぎ方</h3>
+          <table class="sym" id="howto">
+            <thead><tr><th scope="col"></th><th scope="col">電流計</th><th scope="col">電圧計</th></tr></thead>
+            <tbody>
+              <tr><th>つなぎ方</th><td>はかりたい点に<strong>直列</strong></td><td>はかりたい部分に<strong>並列</strong></td></tr>
+              <tr><th>＋端子</th><td colspan="2">電源の＋極側の導線をつなぐ（1 つだけ）</td></tr>
+              <tr><th>−端子</th><td>5 A・500 mA・50 mA</td><td>300 V・15 V・3 V</td></tr>
+              <tr><th>最初の −端子</th><td>5 A（いちばん大きい）</td><td>300 V（いちばん大きい）</td></tr>
+              <tr><th>つなぎかえ</th><td>ふれが小さいとき 500 mA → 50 mA</td><td>ふれが小さいとき 15 V → 3 V</td></tr>
+              <tr><th>目盛りの読み</th><td colspan="2">つないだ −端子の値が、針がいっぱいにふれたときの値。その段の最小目盛りの 1/10 まで目分量で読む（500 mA なら最小目盛り 10 mA → 1 mA まで）</td></tr>
+              <tr><th>単位</th><td>A（アンペア）、1 A ＝ 1000 mA</td><td>V（ボルト）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>回路図の記号は中学の教科書と入試の図で使われている形（JIS C 0617 の電気用図記号）。導線と電流計の抵抗は 0、電圧計には電流が流れないとみなしている。豆電球の抵抗は実際にはフィラメントの温度で変わるが、ここでは抵抗器と同じく一定とみなしている。計器の目盛りの段の並びは計器によってちがうので、つないだ −端子の段を読む（ここでは電流計は上から 5 A・50 mA・500 mA、電圧計は 300 V・15 V・3 V）。電圧と電流の比例（オームの法則）は2章、電力と豆電球の明るさは3章で扱う。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（電流とその利用）", "./"], ["1 回路と電流・電圧", null], ["2 電圧と電流と抵抗", "teiko.html"], ["3 電力と熱", "denryoku.html"], ["4 電流の正体", "shotai.html"], ["5 電流と磁界", "jikai.html"]];
+</script>
+<script>
+(() => {
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KANA = 'アイウエオカキクケコサシ';
+  const RS = [5, 10, 15, 20, 30, 40, 60];          // 選べる抵抗の値（Ω）
+  const INIT = { mode: 'series', V: 6, Ra: 10, Rb: 20, part: 'r', sw: true, rm: false, am: 0, vm: 'a', amT: '5', vmT: '300' };
+  const state = { ...INIT };
+
+  // ---------- 回路のモデル（2章・3章はここを写す） ----------
+  // 回路は部品（el）を直列（ser）・並列（par）に組んだ木。外した部品・切ったスイッチは open（抵抗が無限大）。
+  // solve(根, 電圧) が木のすべての節について { V: 両端の電圧, I: 流れる電流, R: 合成抵抗, P: 電力 } を Map で返す。
+  const el = (id, R, kind = 'r') => ({ t: 'el', id, R, kind, open: false });
+  const ser = (...c) => ({ t: 'ser', c });
+  const par = (...c) => ({ t: 'par', c });
+  function req(n) {
+    if (n.t === 'el') return n.open ? Infinity : n.R;
+    if (n.t === 'ser') return n.c.reduce((s, k) => s + req(k), 0);
+    const g = n.c.reduce((s, k) => s + 1 / req(k), 0);   // 1/Infinity = 0：切れた枝は流れない
+    return g === 0 ? Infinity : 1 / g;
+  }
+  function solve(root, V) { const out = new Map(); spread(root, V, out); return out; }
+  function spread(n, V, out) {
+    const R = req(n), I = R === Infinity ? 0 : V / R;
+    out.set(n, { V, I, R, P: V * I });
+    if (n.t === 'ser') {
+      if (R === Infinity) {                                 // 切れた所の両端に電圧がすべてかかり、ほかは 0
+        const opens = n.c.filter(k => req(k) === Infinity);
+        n.c.forEach(k => spread(k, opens.includes(k) ? V / opens.length : 0, out));
+      } else n.c.forEach(k => spread(k, I * req(k), out));
+    }
+    if (n.t === 'par') n.c.forEach(k => spread(k, V, out));
+  }
+  const names = (n) => n.t === 'el' ? n.id : n.c.map(names).join('・');
+  const elements = (n) => n.t === 'el' ? [n] : n.c.flatMap(elements);
+
+  // ---------- 回路図の配置 ----------
+  // 上の導線に電源（＋極が右）とスイッチ、下に負荷の木を置く。電流は電源の＋極 → 右の導線 → 負荷を右から左へ → 左の導線 → −極。
+  // 直列は右（上流）から左へ並べ、並列は枝を下へ積む。配置は部品・導線（電流の向きつき、流れる節）・測る点・接続点の一覧。
+  const GEO = { wide: { W: 760, x0: 60, EW: 150, JM: 70 }, narrow: { W: 380, x0: 44, EW: 100, JM: 36 } };
+  const YT = 84, DY = 132, RH = 124, PO = 24;               // 上の導線の高さ、負荷の 1 段目までの高さ、並列の枝の間隔、枝の点の位置
+  const natW = (n, g) => n.t === 'el' ? g.EW : n.t === 'ser' ? n.c.reduce((s, k) => s + natW(k, g), 0) : Math.max(...n.c.map(k => natW(k, g))) + 2 * g.JM;
+  const rows = (n) => n.t === 'el' ? 1 : n.t === 'ser' ? Math.max(...n.c.map(rows)) : n.c.reduce((s, k) => s + rows(k), 0);
+  function place(n, xR, xL, y, L, g) {
+    if (n.t === 'el') {
+      const cx = (xR + xL) / 2, hw = n.kind === 'bulb' ? 16 : 30;
+      L.parts.push({ n, cx, y, hw });
+      L.segs.push({ a: [xR, y], b: [cx + hw, y], ns: [n] }, { a: [cx + hw, y], b: [cx - hw, y], ns: [n], body: true }, { a: [cx - hw, y], b: [xL, y], ns: [n] });
+      return;
+    }
+    if (n.t === 'ser') {
+      const ws = n.c.map(k => natW(k, g)), extra = (xR - xL - ws.reduce((s, w) => s + w, 0)) / n.c.length;
+      let x = xR;
+      n.c.forEach((k, i) => {
+        if (i > 0) L.points.push({ x, y, d: [-1, 0], ns: [n], where: `${names(n.c[i - 1])} と ${names(k)} の間` });
+        const w = ws[i] + extra; place(k, x, x - w, y, L, g); x -= w;
+      });
+      return;
+    }
+    const jR = xR - g.JM, jL = xL + g.JM, ys = [];
+    L.segs.push({ a: [xR, y], b: [jR, y], ns: [n] });
+    let yy = y;
+    n.c.forEach((k) => {
+      ys.push(yy);
+      L.points.push({ x: jR - PO, y: yy, d: [-1, 0], ns: [k], where: `${names(k)} に入る前（枝）` });
+      place(k, jR, jL, yy, L, g);
+      L.points.push({ x: jL + PO, y: yy, d: [-1, 0], ns: [k], where: `${names(k)} を出た後（枝）` });
+      yy += rows(k) * RH;
+    });
+    for (let i = 0; i < ys.length - 1; i++) {
+      const below = n.c.slice(i + 1);                       // 縦の導線は、それより下の枝の電流の和
+      L.segs.push({ a: [jR, ys[i]], b: [jR, ys[i + 1]], ns: below }, { a: [jL, ys[i + 1]], b: [jL, ys[i]], ns: below });
+      L.junctions.push([jR, ys[i]], [jL, ys[i]]);
+    }
+    L.segs.push({ a: [jL, y], b: [xL, y], ns: [n] });
+  }
+  function layoutCircuit(load, g) {
+    const x0 = g.x0, x1 = g.W - g.x0, y0 = YT + DY, ym = (YT + y0) / 2;
+    const bx = x0 + (x1 - x0) * 0.36, sx = x0 + (x1 - x0) * 0.72;
+    const L = { W: g.W, H: y0 + (rows(load) - 1) * RH + 58, x0, x1, y0, bx, sx, segs: [], points: [], parts: [], junctions: [] };
+    const main = [load];
+    L.segs.push({ a: [x0, YT], b: [bx - 5, YT], ns: main }, { a: [bx + 5, YT], b: [sx - 20, YT], ns: main }, { a: [sx - 20, YT], b: [sx + 20, YT], ns: main, body: true },
+      { a: [sx + 20, YT], b: [x1, YT], ns: main }, { a: [x1, YT], b: [x1, y0], ns: main });
+    L.points.push({ x: x1, y: ym, d: [0, 1], ns: main, where: '電源の＋極から出た所' });
+    place(load, x1, x0, y0, L, g);
+    L.points.push({ x: x0, y: ym, d: [0, -1], ns: main, where: '電源の −極にもどる所' });
+    L.segs.push({ a: [x0, y0], b: [x0, YT], ns: main });
+    L.points.forEach((p, i) => { p.k = KANA[i]; });
+    return L;
+  }
+
+  // ---------- いまの回路 ----------
+  function build(st = state) {                             // st を渡すと、その状態の回路を計算する（問題の答え）
+    const a = el('a', st.Ra, st.part), b = el('b', st.Rb, st.part);
+    b.open = st.rm && st.mode !== 'single';
+    const load = st.mode === 'single' ? a : st.mode === 'series' ? ser(a, b) : par(a, b);
+    const sw = el('sw', 0, 'sw'); sw.open = !st.sw;
+    const root = ser(sw, load);
+    return { a, b, load, root, sol: solve(root, st.V), L: layoutCircuit(load, isNarrow() ? GEO.narrow : GEO.wide) };
+  }
+  const Iof = (ns, sol) => ns.reduce((s, n) => s + sol.get(n).I, 0);
+  function vmTarget(m) { return state.vm === 'bat' ? { V: state.V, label: '電源', where: '電源の両端' } : { V: m.sol.get(m[state.vm]).V, label: state.vm, where: `${state.vm} の両端` }; }
+
+  // ---------- 数の書き方 ----------
+  const trim1 = (s) => s.replace(/(\.\d)0$/, '$1');
+  const fmtV = (v) => trim1(v.toFixed(2));
+  const fmtA = (i) => i === 0 ? '0' : i >= 0.0995 ? i.toFixed(2) : i.toFixed(3);
+  const fmtmA = (i) => { const m = i * 1000; return m === 0 ? '0' : m >= 99.5 ? m.toFixed(0) : trim1(m.toFixed(1)); };
+  const eqSign = (parts, total, f) => Math.abs(parts.reduce((s, p) => s + parseFloat(f(p)), 0) - parseFloat(f(total))) < 1e-9 ? '＝' : '≒';
+
+  // ---------- スマホ幅：Canvas の文字と線を拡大し、文字を図の内側に収める（気象の章と同じ） ----------
+  const TEXT_MIN = 11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); };
+    update(); return update;
+  }
+  // 回路図は表示幅が NARROW px 未満なら論理幅 380 の配置に組み替える（部品の間隔を詰め、1 論理 px ≒ 1 CSS px）
+  const NARROW = 560;
+  const cv = document.getElementById('circuit'), ctx = cv.getContext('2d');
+  const isNarrow = () => cv.clientWidth > 0 && cv.clientWidth < NARROW;
+
+  // ---------- 回路図を描く（2章・3章はここを写す） ----------
+  const SCALE = 2;                                         // canvas の画素 ÷ 論理 px
+  let model = build();
+  function sizeCircuit() {
+    const L = model.L, w = L.W * SCALE, h = Math.round(L.H * SCALE);
+    if (cv.width !== w) cv.width = w;
+    if (cv.height !== h) cv.height = h;
+  }
+  function line(c, a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function disc(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+  function meterSym(c, x, y, mark, col) {
+    c.fillStyle = css('--map'); disc(c, x, y, 14);
+    c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 14, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = col; c.font = '700 15px ' + css('--font-body'); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(mark, x, y + 1);
+  }
+  function arrow(c, x, y, d, col) {
+    const [dx, dy] = d, px = -dy, py = dx;
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(x + dx * 6, y + dy * 6); c.lineTo(x - dx * 4 + px * 5, y - dy * 4 + py * 5); c.lineTo(x - dx * 4 - px * 5, y - dy * 4 - py * 5); c.closePath(); c.fill();
+  }
+  function drawCircuit(t) {
+    const L = model.L, sol = model.sol, c = ctx;
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    const ink = css('--ink'), muted = css('--muted'), warm = css('--warm'), cool = css('--cool'), map = css('--map'), font = css('--font-body'), num = css('--font-num');
+    c.fillStyle = map; c.fillRect(0, 0, L.W, L.H);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    // 導線
+    c.strokeStyle = ink; c.lineWidth = 2;
+    for (const s of L.segs) if (!s.body) line(c, s.a, s.b);
+    // 電流の点（速さは電流に比例。同じ電流の導線では点の間隔がそろう）
+    const I0 = Iof([model.load], sol);
+    if (!reduced && I0 > 0) {
+      c.fillStyle = warm;
+      for (const s of L.segs) {
+        const I = Iof(s.ns, sol); if (I <= 0) continue;
+        const len = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), d = [(s.b[0] - s.a[0]) / len, (s.b[1] - s.a[1]) / len];
+        const ua = d[0] * s.a[0] + d[1] * s.a[1], SP = 22, ph = (t * 50 * I) % SP;
+        for (let u = ua + ((ph - ua) % SP + SP) % SP; u < ua + len; u += SP) disc(c, s.a[0] + d[0] * (u - ua), s.a[1] + d[1] * (u - ua), 2.6);
+      }
+    }
+    // 接続点
+    c.fillStyle = ink; for (const [x, y] of L.junctions) disc(c, x, y, 4);
+    // 電源（＋極が右の長い線）とスイッチ
+    const bx = L.bx, sx = L.sx;
+    c.strokeStyle = ink; c.lineWidth = 2; line(c, [bx + 5, YT - 16], [bx + 5, YT + 16]);
+    c.lineWidth = 4; line(c, [bx - 5, YT - 8], [bx - 5, YT + 8]);
+    c.fillStyle = muted; c.font = '600 12px ' + font; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillText('＋', bx + 15, YT - 12); c.fillText('−', bx - 15, YT - 12);
+    c.fillStyle = ink; c.font = '700 13px ' + font; c.fillText('電源', bx - 22, YT + 34);
+    c.font = '600 13px ' + num; c.textAlign = 'left'; c.fillText(fmtV(state.V) + ' V', bx - 4, YT + 34);
+    c.strokeStyle = ink; c.lineWidth = 2;
+    if (state.sw) line(c, [sx - 20, YT], [sx + 20, YT]); else line(c, [sx - 20, YT], [sx + 14, YT - 20]);
+    c.fillStyle = ink; disc(c, sx - 20, YT, 3); disc(c, sx + 20, YT, 3);
+    c.fillStyle = muted; c.font = '500 12px ' + font; c.textAlign = 'center'; c.fillText(state.sw ? 'スイッチ' : 'スイッチ（切）', sx, YT + 34);
+    // 部品
+    for (const p of L.parts) {
+      const { n, cx, y, hw } = p, r = sol.get(n);
+      c.lineWidth = 2;
+      if (n.kind === 'bulb') {
+        const lit = n.open ? 0 : Math.min(1, Math.sqrt(r.P / 3.6));   // 明るさの目安（電力。6 V・10 Ω の 3.6 W でいっぱい）
+        if (lit > 0.02) { c.globalAlpha = 0.3 * lit; c.fillStyle = css('--glow'); disc(c, cx, y, hw + 10 * lit); c.globalAlpha = 1; }
+        c.fillStyle = map; disc(c, cx, y, hw);
+        if (lit > 0.02) { c.globalAlpha = 0.25 + 0.75 * lit; c.fillStyle = css('--glow'); disc(c, cx, y, hw); c.globalAlpha = 1; }
+        c.strokeStyle = n.open ? muted : ink; c.setLineDash(n.open ? [4, 4] : []);
+        c.beginPath(); c.arc(cx, y, hw, 0, Math.PI * 2); c.stroke();
+        if (!n.open) { const q = hw * 0.7; line(c, [cx - q, y - q], [cx + q, y + q]); line(c, [cx + q, y - q], [cx - q, y + q]); }
+        c.setLineDash([]);
+      } else {
+        c.fillStyle = map; c.fillRect(cx - hw, y - 9, hw * 2, 18);
+        c.strokeStyle = n.open ? muted : ink; c.setLineDash(n.open ? [4, 4] : []); c.strokeRect(cx - hw, y - 9, hw * 2, 18); c.setLineDash([]);
+      }
+      if (n.open) {                                         // 外した部品：両側の導線を切る
+        c.fillStyle = map; c.fillRect(cx - hw - 7, y - 3, 6, 6); c.fillRect(cx + hw + 1, y - 3, 6, 6);
+      }
+      c.fillStyle = n.open ? muted : ink; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      c.font = '700 14px ' + font; c.fillText(n.open ? `${n.id}（外した）` : n.id, cx - (n.open ? 0 : 20), y + 34);
+      if (!n.open) { c.font = '600 13px ' + num; c.fillStyle = muted; c.textAlign = 'left'; c.fillText(n.R + ' Ω', cx - 10, y + 34); }
+    }
+    // 測る点（電流の向きの矢印）と電流計
+    L.points.forEach((p, i) => {
+      const I = Iof(p.ns, sol), here = i === state.am;
+      if (here) meterSym(c, p.x, p.y, 'A', warm);
+      else {
+        if (I > 0) arrow(c, p.x + p.d[0] * 16, p.y + p.d[1] * 16, p.d, warm);
+        c.fillStyle = map; disc(c, p.x, p.y, 5); c.strokeStyle = muted; c.lineWidth = 1.5; c.beginPath(); c.arc(p.x, p.y, 5, 0, Math.PI * 2); c.stroke();
+      }
+      c.fillStyle = here ? warm : muted; c.font = '700 14px ' + font; c.textBaseline = 'middle';
+      if (p.d[1] === 0) { c.textAlign = 'center'; c.fillText(p.k, p.x, p.y - (here ? 26 : 16)); }
+      else { const right = p.x > L.W / 2; c.textAlign = right ? 'left' : 'right'; c.fillText(p.k, p.x + (right ? 1 : -1) * (here ? 20 : 11), p.y); }
+    });
+    // 電圧計（はかる部分の両端に並列）
+    let ex0, ex1, ey, vx;
+    if (state.vm === 'bat') { ex0 = bx - 30; ex1 = bx + 30; ey = YT; vx = bx; }
+    else { const p = L.parts.find(q => q.n.id === state.vm); ex0 = p.cx - p.hw - 14; ex1 = p.cx + p.hw + 14; ey = p.y; vx = p.cx; }
+    const yv = ey - 50;
+    c.strokeStyle = cool; c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(ex0, ey); c.lineTo(ex0, yv); c.lineTo(vx - 14, yv); c.moveTo(vx + 14, yv); c.lineTo(ex1, yv); c.lineTo(ex1, ey); c.stroke();
+    c.fillStyle = cool; disc(c, ex0, ey, 3.5); disc(c, ex1, ey, 3.5);
+    meterSym(c, vx, yv, 'V', cool);
+    drawFocus(c, L, { ex0, ex1, yv, ey });
+  }
+  // 問題の「図をこの状態にして見る」：state.focus の点（pts）・部品（parts）・電源（bat）・電流計（am）・電圧計（vm）を点線枠で
+  function drawFocus(c, L, vg) {
+    const f = state.focus; if (!f) return;
+    const box = [], ptBox = (p) => p.d[1] === 0 ? [p.x - 18, p.y - 38, 36, 56] : p.x > L.W / 2 ? [p.x - 20, p.y - 22, 60, 44] : [p.x - 40, p.y - 22, 60, 44];   // 縦の導線の点は名前が横に出る
+    (f.pts || []).forEach(k => { const p = L.points.find(q => q.k === k); if (p) box.push(ptBox(p)); });
+    if (f.am) box.push(ptBox(L.points[state.am]));
+    (f.parts || []).forEach(id => { const p = L.parts.find(q => q.n.id === id); if (p) box.push([p.cx - p.hw - 12, p.y - 22, 2 * p.hw + 24, 66]); });
+    if (f.bat) box.push([L.bx - 34, YT - 28, 68, 72]);
+    if (f.vm) box.push([vg.ex0 - 8, vg.yv - 20, vg.ex1 - vg.ex0 + 16, vg.ey - vg.yv + 28]);
+    const col = css('--focus');
+    for (const [x, y, w, h] of box) {
+      c.globalAlpha = 0.12; c.fillStyle = col; c.fillRect(x, y, w, h); c.globalAlpha = 1;
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(x, y, w, h); c.setLineDash([]);
+    }
+  }
+
+  // ---------- 計器の目盛り ----------
+  // 電流計は 50 目盛り（5 A・50 mA・500 mA で共通）、電圧計は 30 目盛り（300 V・15 V・3 V で共通）。最小目盛りの 1/10 まで読む。
+  const AM = { mark: 'A', div: 50, terms: [
+    { k: '5', full: 5, unit: 'A', mul: 1, dec: 2, row: 0, label: '5 A', ticks: [0, 1, 2, 3, 4, 5] },
+    { k: '0.5', full: 0.5, unit: 'mA', mul: 1000, dec: 0, row: 2, label: '500 mA', ticks: [0, 100, 200, 300, 400, 500] },
+    { k: '0.05', full: 0.05, unit: 'mA', mul: 1000, dec: 1, row: 1, label: '50 mA', ticks: [0, 10, 20, 30, 40, 50] }] };
+  const VM = { mark: 'V', div: 30, terms: [
+    { k: '300', full: 300, unit: 'V', mul: 1, dec: 0, row: 0, label: '300 V', ticks: [0, 100, 200, 300] },
+    { k: '15', full: 15, unit: 'V', mul: 1, dec: 2, row: 1, label: '15 V', ticks: [0, 5, 10, 15] },
+    { k: '3', full: 3, unit: 'V', mul: 1, dec: 2, row: 2, label: '3 V', ticks: [0, 1, 2, 3] }] };
+  const ROWN = ['いちばん上の段', 'まん中の段', 'いちばん下の段'];
+  const MW = 400, MH = 250, PCX = 200, PCY = 230, SPAN = 48 * Math.PI / 180, RT = 160, RROW = [176, 134, 114];
+  const amc = document.getElementById('am'), amx = amc.getContext('2d'), vmc = document.getElementById('vm'), vmx = vmc.getContext('2d');
+  const polar = (r, f) => { const a = -SPAN + 2 * SPAN * f; return [PCX + r * Math.sin(a), PCY - r * Math.cos(a)]; };
+  function drawMeter(M, cvM, c, value, tk) {
+    const T = M.terms.find(x => x.k === tk), ink = css('--ink'), muted = css('--muted'), font = css('--font-body'), num = css('--font-num');
+    const col = M === AM ? css('--warm') : css('--cool');
+    c.setTransform(cvM.width / MW, 0, 0, cvM.width / MW, 0, 0);
+    c.fillStyle = css('--map'); c.fillRect(0, 0, MW, MH);
+    c.strokeStyle = css('--line'); c.lineWidth = 1; c.strokeRect(6, 6, MW - 12, MH - 12);
+    // 目盛り
+    c.strokeStyle = ink; c.lineCap = 'butt';
+    c.lineWidth = 1.2; c.beginPath(); c.arc(PCX, PCY, RT, -Math.PI / 2 - SPAN, -Math.PI / 2 + SPAN); c.stroke();
+    for (let i = 0; i <= M.div; i++) {
+      const f = i / M.div, big = i % 10 === 0, mid = i % 5 === 0, a = polar(RT, f), b = polar(RT - (big ? 14 : mid ? 10 : 6), f);
+      c.lineWidth = big ? 2 : 1; line(c, a, b);
+    }
+    // 3 つの段の数字。いま読む段だけ墨の太字、ほかは薄く
+    for (const x of M.terms) {
+      const on = x === T, r = RROW[x.row];
+      c.fillStyle = on ? ink : muted; c.globalAlpha = on ? 1 : 0.55;
+      c.font = (on ? '600 ' : '400 ') + (x.row === 0 ? 14 : 12) + 'px ' + num; c.textAlign = 'center'; c.textBaseline = 'middle';
+      x.ticks.forEach((v, i) => { const [px, py] = polar(r, i / (x.ticks.length - 1)); c.fillText(String(v), px, py); });
+      const [lx, ly] = polar(r, 0); c.font = (on ? '700 ' : '500 ') + '11px ' + font; c.textAlign = 'right'; c.fillText(x.label, lx - 14, ly);   // 段の名前は 0 の左に
+      c.globalAlpha = 1;
+    }
+    c.fillStyle = col; c.font = '700 20px ' + font; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(M.mark, PCX, PCY - 62);
+    // 針（ふり切れたら端の先まで）
+    const f = Math.min(1.05, value / T.full), over = value / T.full > 1.0001;
+    c.strokeStyle = over ? css('--warm') : ink; c.lineWidth = 2; c.lineCap = 'round';
+    line(c, [PCX, PCY], polar(RT + 6, f));
+    c.fillStyle = ink; disc(c, PCX, PCY, 6);
+  }
+  function readMeter(M, value, tk) {
+    const i = M.terms.findIndex(x => x.k === tk), T = M.terms[i], step = T.full / M.div / 10;
+    if (value / T.full > 1.0001) return `<span class="over">針がふり切れた。</span>${T.label} より大きい。大きい −端子につなぎかえる。`;
+    const r = Math.round(value / step) * step * T.mul;
+    const min = trim1((T.full / M.div * T.mul).toFixed(2)).replace(/\.0$/, '');
+    let s = `−端子 ${T.label} → ${ROWN[T.row]}（0〜${T.ticks[T.ticks.length - 1]}）を読む。最小目盛り ${min} ${T.unit} の 1/10 まで読んで <b>${r.toFixed(T.dec)} ${T.unit}</b>`;
+    const smaller = M.terms[i + 1];
+    if (smaller && value > 0 && value <= smaller.full) s += `<br><span class="hint">ふれが小さい。${smaller.label} の −端子につなぎかえると細かく読める。</span>`;
+    return s;
+  }
+
+  // ---------- 記録と決まり ----------
+  const ruleI = (s) => `<span class="i">${s}</span>`, ruleV = (s) => `<span class="v">${s}</span>`;
+  function renderRecord() {
+    const m = model, L = m.L, sol = m.sol;
+    document.getElementById('rec-i').innerHTML = '<thead><tr><th scope="col">点</th><th scope="col">場所</th><th scope="col" style="text-align:right">電流</th></tr></thead><tbody>' +
+      L.points.map((p, i) => { const I = Iof(p.ns, sol); return `<tr class="${i === state.am ? 'on' : ''}"><td><button type="button" class="pt" data-am="${i}" aria-label="${p.k} に電流計をつなぐ">${p.k}</button></td><td class="w">${p.where}</td><td class="v">${fmtA(I)} A<small>${fmtmA(I)} mA</small></td></tr>`; }).join('') + '</tbody>';
+    const vs = elements(m.load).map(e => [e.id, `${e.id} の両端${e.open ? '（外した）' : ''}`, sol.get(e).V]).concat([['bat', '電源の両端', state.V]]);
+    document.getElementById('rec-v').innerHTML = '<thead><tr><th scope="col">部分</th><th scope="col">場所</th><th scope="col" style="text-align:right">電圧</th></tr></thead><tbody>' +
+      vs.map(([id, w, V]) => `<tr class="${id === state.vm ? 'on' : ''}"><td><button type="button" class="pt" data-vm="${id}" aria-label="${w}に電圧計をつなぐ">${id === 'bat' ? '電源' : id}</button></td><td class="w">${w}</td><td class="v">${fmtV(V)} V</td></tr>`).join('') + '</tbody>';
+    // 決まり（点の名前と値は回路から）
+    const P = L.points, k = (i) => P[i].k, I = (i) => Iof(P[i].ns, sol), a = sol.get(m.a), b = sol.get(m.b);
+    const out = [];
+    if (!state.sw) out.push('<strong>スイッチが切れている</strong><span>電流の通り道がとぎれているので、どの点も 0 A。電圧計を電源につなぐと電源の電圧を示す。</span>');
+    else if (state.mode === 'single') {
+      out.push(`<strong>電流は回路のどこでも同じ</strong><span class="eq">${ruleI(`${k(0)}＝${k(1)}＝${fmtA(I(0))} A`)}</span>`);
+      out.push(`<strong>電圧：a の両端の電圧は電源の電圧と同じ</strong><span class="eq">${ruleV(`a＝電源＝${fmtV(state.V)} V`)}</span>`);
+    } else if (state.mode === 'series') {
+      if (state.rm) out.push('<strong>直列で b を外すと</strong><span>電流の通り道が 1 本しかないので、とぎれると a にも流れない（豆電球なら両方消える）。どの点も 0 A。</span>');
+      else {
+        out.push(`<strong>直列回路：電流はどこでも同じ</strong><span class="eq">${ruleI(`${k(0)}＝${k(1)}＝${k(2)}＝${fmtA(I(0))} A`)}</span>`);
+        out.push(`<strong>直列回路：電圧は分かれ、和が電源の電圧</strong><span class="eq">${ruleV(`a＋b${eqSign([a.V, b.V], state.V, fmtV)}${fmtV(a.V)}＋${fmtV(b.V)}＝${fmtV(state.V)} V`)}</span><span>抵抗の大きい方に大きな電圧がかかる。</span>`);
+      }
+    } else {
+      const ia = P.findIndex(p => p.ns[0] === m.a), ib = P.findIndex(p => p.ns[0] === m.b), last = P.length - 1;
+      out.push(`<strong>並列回路：電流は分かれて、また合わさる</strong><span class="eq">${ruleI(`${k(0)}＝${k(ia)}＋${k(ib)}　${fmtA(I(0))}${eqSign([I(ia), I(ib)], I(0), fmtA)}${fmtA(I(ia))}＋${fmtA(I(ib))} A`)}</span><span class="eq">${ruleI(`${k(0)}＝${k(last)}、${k(ia)}＝${k(ia + 1)}、${k(ib)}＝${k(ib + 1)}`)}<span>（部品を通っても減らない）</span></span>`);
+      out.push(`<strong>並列回路：電圧はどの部分も電源と同じ</strong><span class="eq">${ruleV(`a＝${state.rm ? '' : 'b＝'}電源＝${fmtV(state.V)} V`)}</span>`);
+      if (state.rm) out.push('<span>b を外しても a の枝は電源とつながったまま。a の電流は変わらず、全体の電流が b の分だけ減る。</span>');
+    }
+    if (state.part === 'bulb' && state.sw) out.push('<span class="hint">豆電球は、かかる電圧が大きく流れる電流が大きいほど明るい（3章の電力）。</span>');
+    document.getElementById('rules').innerHTML = out.join('');
+  }
+
+  // ---------- 全体の描画 ----------
+  let lastT = 0;
+  function renderAll() {
+    model = build();
+    if (state.am >= model.L.points.length) state.am = 0;
+    if (state.vm === 'b' && state.mode === 'single') state.vm = 'a';
+    sizeCircuit(); fits.forEach(f => f());
+    drawCircuit(lastT);
+    const p = model.L.points[state.am], I = Iof(p.ns, model.sol), vt = vmTarget(model);
+    drawMeter(AM, amc, amx, I, state.amT); drawMeter(VM, vmc, vmx, vt.V, state.vmT);
+    document.getElementById('am-where').textContent = `電流計：${p.k}（${p.where}）`;
+    document.getElementById('vm-where').textContent = `電圧計：${vt.where}`;
+    document.getElementById('am-read').innerHTML = readMeter(AM, I, state.amT);
+    document.getElementById('vm-read').innerHTML = readMeter(VM, vt.V, state.vmT);
+    renderRecord();
+    // 操作の表示
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
+    document.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.part === state.part)));
+    document.querySelectorAll('[data-amt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.amt === state.amT)));
+    document.querySelectorAll('[data-vmt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vmt === state.vmT)));
+    document.getElementById('volt-out').value = fmtV(state.V) + ' V';
+    document.getElementById('v-minus').disabled = state.V <= 1.5; document.getElementById('v-plus').disabled = state.V >= 12;
+    document.getElementById('rb').disabled = state.mode === 'single';
+    const rm = document.getElementById('rm'); rm.disabled = state.mode === 'single'; rm.setAttribute('aria-pressed', String(state.rm)); rm.textContent = state.rm ? 'b をもどす' : 'b を外す';
+    const sw = document.getElementById('sw'); sw.setAttribute('aria-pressed', String(!state.sw)); sw.textContent = state.sw ? 'スイッチを切る' : 'スイッチを入れる';
+    document.getElementById('cir-cap').textContent = reduced ? '赤い矢印は電流の向き（＋極から出て −極へ）' : '赤い点は電流の向き（＋極から出て −極へ）。点の速さは電流の大きさに比例';
+  }
+  const fits = [fitCanvas(cv, ctx, () => model.L.W), fitCanvas(amc, amx, () => MW), fitCanvas(vmc, vmx, () => MW)];
+
+  // ---------- 操作 ----------
+  const set = (o) => { Object.assign(state, o); renderAll(); };
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => set({ mode: b.dataset.mode, am: 0, rm: false })));
+  document.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => set({ part: b.dataset.part })));
+  const slider = document.getElementById('volt');
+  const setV = (v) => { const V = Math.max(1.5, Math.min(12, Math.round(v * 2) / 2)); slider.value = V; set({ V }); };
+  slider.addEventListener('input', () => set({ V: +slider.value }));
+  document.getElementById('v-minus').addEventListener('click', () => setV(state.V - 0.5));
+  document.getElementById('v-plus').addEventListener('click', () => setV(state.V + 0.5));
+  for (const [id, key] of [['ra', 'Ra'], ['rb', 'Rb']]) {
+    const s = document.getElementById(id);
+    s.innerHTML = RS.map(r => `<option value="${r}">${r} Ω</option>`).join('');
+    s.value = state[key];
+    s.addEventListener('change', () => set({ [key]: +s.value }));
+  }
+  document.getElementById('sw').addEventListener('click', () => set({ sw: !state.sw }));
+  document.getElementById('rm').addEventListener('click', () => set({ rm: !state.rm }));
+  const syncControls = () => { slider.value = state.V; document.getElementById('ra').value = state.Ra; document.getElementById('rb').value = state.Rb; };
+  document.getElementById('reset').addEventListener('click', () => { clearFocus(); Object.assign(state, INIT); syncControls(); renderAll(); });
+  document.getElementById('am-terms').innerHTML = AM.terms.map(x => `<button type="button" data-amt="${x.k}">${x.label}</button>`).join('');
+  document.getElementById('vm-terms').innerHTML = VM.terms.map(x => `<button type="button" data-vmt="${x.k}">${x.label}</button>`).join('');
+  document.querySelectorAll('[data-amt]').forEach(b => b.addEventListener('click', () => set({ amT: b.dataset.amt })));
+  document.querySelectorAll('[data-vmt]').forEach(b => b.addEventListener('click', () => set({ vmT: b.dataset.vmt })));
+  document.querySelector('aside.info').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-am], [data-vm]'); if (!b) return;
+    if (b.dataset.am !== undefined) set({ am: +b.dataset.am }); else set({ vm: b.dataset.vm });
+  });
+  // 回路図をタップ：点 → 電流計、部品・電源 → 電圧計、スイッチ → 入／切
+  function hit(e) {
+    const r = cv.getBoundingClientRect(), L = model.L, x = (e.clientX - r.left) * L.W / r.width, y = (e.clientY - r.top) * L.H / r.height;
+    let best = null, bd = 20;
+    L.points.forEach((p, i) => { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = { am: i }; } });
+    if (best) return best;
+    for (const p of L.parts) if (Math.abs(x - p.cx) < p.hw + 12 && Math.abs(y - p.y) < 24) return { vm: p.n.id };
+    if (Math.abs(x - L.bx) < 26 && Math.abs(y - YT) < 26) return { vm: 'bat' };
+    if (Math.abs(x - L.sx) < 28 && Math.abs(y - YT) < 26) return { sw: !state.sw };
+    return null;
+  }
+  cv.addEventListener('click', (e) => { const h = hit(e); if (h) set(h); });
+  cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') cv.style.cursor = hit(e) ? 'pointer' : 'default'; });
+
+  // ---------- 問題（入試形式、気象の章と同じ型） ----------
+  // 問題を開くと回路が setup の状態になる（INIT に上書き）。答えると正誤と「図のどこを見るか」。「図をこの状態にして見る」で focus の部分を点線枠で強調する。
+  // 難易度は3段階（level: easy／std／hard、各 7 問）。reveal は「図をこの状態にして見る」のときだけ setup に上書きする状態。数値の答えは build()・solve() と計器の目盛り（AM・VM）から計算する。
+  // focus：pts（点の名前）・parts（部品）・bat（電源）・am／vm（回路図の電流計・電圧計）は回路図に、el（要素の id、配列可）はその要素に枠。scroll はスクロール先（'cir' か id、省くと el の先頭か回路図）。
+  const KEYS = ['ア', 'イ', 'ウ', 'エ'];
+  const LEVELS = [['easy', 'イージー', '用語・記号・しくみの一問一答（入試の小問1〜2の型）'], ['std', 'スタンダード', '計器の目盛り・回路図の読み取りと 1 段の計算（入試の標準的な小問の型）'], ['hard', 'ハード', '記録の表・比べ・理由（正答率が下がる小問の型）']];
+  const at = (o) => build({ ...INIT, ...o });
+  const ptI = (o, k) => { const m = at(o); return Iof(m.L.points[KANA.indexOf(k)].ns, m.sol); };
+  const elV = (o, id) => { const m = at(o); return m.sol.get(m[id]).V; };
+  const A = (i) => fmtA(i) + ' A', Vt = (v) => fmtV(v) + ' V';
+  // 針の位置が −端子 tk で value のとき、段 row で読んだ値（最小目盛りの 1/10 まで）
+  function meterRead(M, value, tk, row = tk) {
+    const F = M.terms.find(x => x.k === tk), T = M.terms.find(x => x.k === row), step = T.full / M.div / 10;
+    return `${(Math.round(value / F.full * T.full / step) * step * T.mul).toFixed(T.dec)} ${T.unit}`;
+  }
+  // 選択肢の図（いまのテーマの色の SVG を img に）
+  const svgImg = (cls, w, h, body) => `<img class="${cls}" alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 2}" height="${h * 2}">${body}</svg>`)}">`;
+  function symChoice(kind) {
+    const ink = css('--ink'), g = (d) => `<g stroke="${ink}" stroke-width="2" fill="none">${d}</g>`;
+    return svgImg('sym', 72, 36, {
+      rect: g('<path d="M2 18H20M52 18H70"/><rect x="20" y="11" width="32" height="14"/>'),
+      zig: g('<path d="M2 18H16L20 10L26 26L32 10L38 26L44 10L50 26L54 18H70"/>'),
+      bulb: g('<path d="M2 18H24M48 18H70"/><circle cx="36" cy="18" r="12"/><path d="M27.5 9.5L44.5 26.5M44.5 9.5L27.5 26.5"/>'),
+      am: g('<path d="M2 18H24M48 18H70"/><circle cx="36" cy="18" r="12"/>') + `<text x="36" y="23" font-size="14" font-weight="700" text-anchor="middle" fill="${ink}" font-family="sans-serif">A</text>`
+    }[kind]);
+  }
+  // a（右＝＋極側）と b（左）の直列回路。v は電圧計の位置：'a'・'b'・'ab'（a と b をまとめた両端）・'ser'（a と b の間に直列）
+  function cirChoice(v) {
+    const ink = css('--ink'), cool = css('--cool'), map = css('--map');
+    const ln = (d, col = ink, w = 2) => `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none"/>`;
+    const meter = (x, y) => `<circle cx="${x}" cy="${y}" r="10" fill="${map}" stroke="${cool}" stroke-width="2"/><text x="${x}" y="${y + 4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="${cool}" font-family="sans-serif">V</text>`;
+    const res = (cx, lab) => `<rect x="${cx - 16}" y="74" width="32" height="12" fill="${map}" stroke="${ink}" stroke-width="2"/><text x="${cx}" y="104" font-size="12" font-weight="700" text-anchor="middle" fill="${ink}" font-family="sans-serif">${lab}</text>`;
+    let s = ln('M20 22H96M104 22H180V80H20V22') + ln('M104 12V32') + ln('M96 17V27', ink, 4) + res(140, 'a') + res(60, 'b');
+    if (v === 'ser') s += meter(100, 80);
+    else {
+      const [x0, x1] = { a: [114, 166], b: [34, 86], ab: [34, 166] }[v], xm = (x0 + x1) / 2;
+      s += ln(`M${x0} 80V52H${xm - 10}M${xm + 10} 52H${x1}V80`, cool, 1.6) + `<circle cx="${x0}" cy="80" r="2.5" fill="${cool}"/><circle cx="${x1}" cy="80" r="2.5" fill="${cool}"/>` + meter(xm, 52);
+    }
+    return svgImg('cir', 200, 112, s);
+  }
+  const V0 = INIT.V;
+  // S1・S2：直列 a 10 Ω・b 15 Ω
+  const S12 = { mode: 'series', Rb: 15 }, I_S1 = ptI(S12, 'ア'), V_S2 = elV(S12, 'b'), Va_S2 = elV(S12, 'a');
+  // S7：1 個 60 Ω・1.5 V（25 mA）
+  const S7 = { mode: 'single', V: 1.5, Ra: 60, amT: '0.5' }, I_S7 = ptI(S7, 'ア');
+  // H2：並列で b だけを変えた記録
+  const H2B = [10, 20, 30];
+  const h2Table = () => `<table class="qt"><tr><th>b の抵抗</th>${H2B.map(r => `<th>${r} Ω</th>`).join('')}</tr>` + ['ア', 'イ', 'エ'].map(k => `<tr><th>${k}の電流</th>${H2B.map(r => `<td>${A(ptI({ mode: 'parallel', Rb: r }, k))}</td>`).join('')}</tr>`).join('') + '</table>';
+  const H1 = [['並列', ptI({ mode: 'parallel' }, 'ア')], ['1 個', ptI({ mode: 'single' }, 'ア')], ['直列', ptI({ mode: 'series' }, 'ア')]];
+  const H1order = [...H1].sort((x, y) => y[1] - x[1]).map(x => x[0]).join('＞');
+  const PB = { mode: 'parallel', part: 'bulb' }, SB = { mode: 'series', part: 'bulb' };
+  const H4s = { ...SB, Ra: 10, Rb: 10 }, H4p = { ...PB, Ra: 10, Rb: 10 }, H6 = { ...SB, Ra: 20, Rb: 10 };
+  // freq: true ＝「よく出る」。公立高校入試 29 回のうち 10 回に出た小単元 a 回路図・直列と並列の電流と電圧を主に問う問（docs/reference/nyushi-denryu.md の小単元表）。b 電流計・電圧計の問には付けない
+  const QUIZ = [
+    // ---- イージー：用語・記号・しくみ ----
+    { level: 'easy', freq: true, setup: { mode: 'single', part: 'bulb', am: 0 }, reveal: { am: 1 },
+      q: '図の回路で、豆電球に流れこむ点アの電流と、豆電球から流れ出る点イの電流の大きさの関係として正しいものはどれか。',
+      choices: () => ['アの方が大きい（豆電球で電流の一部が使われるから）', 'イの方が大きい', 'アとイは同じ大きさ', 'イは 0（豆電球で電流がすべて使われるから）'], answer: 2,
+      explain: () => `回路図の点アと点イ：電流計をアにつないでも、イにつなぎかえても ${A(ptI({ mode: 'single', part: 'bulb' }, 'ア'))} を示す。豆電球に流れこんだ電流は、同じ大きさで流れ出す。豆電球で使われるのは電気のエネルギー（3章の電力）で、電流の量は減らない。豆電球のかわりにモーターをつないでも同じで、モーターの前と後の電流は等しい。「図をこの状態にして見る」で電流計がイに移る。`,
+      focus: { pts: ['ア', 'イ'], el: 'am-block', scroll: 'cir' } },
+    { level: 'easy', freq: true, setup: {},
+      q: '回路図で、抵抗器（電熱線）を表す電気用図記号はどれか。',
+      choices: () => [symChoice('rect'), symChoice('zig'), symChoice('bulb'), symChoice('am')], answer: 0,
+      explain: () => '下の「回路図の記号」の表：抵抗器・電熱線は細長い長方形。ギザギザの形（イ）は古い記号で、いまの教科書・入試では使わない。ウの円の中に × は電球、エの円の中に A は電流計。',
+      focus: { el: 'symtab' } },
+    { level: 'easy', freq: true, setup: {},
+      q: '回路図の電源の記号で、＋極を表しているのはどちらか。',
+      choices: () => ['短くて太い線の側', '長い線の側', 'どちらでもない（記号の横に＋を書いて区別する）', '決まっていない（つなぎ方で変わる）'], answer: 1,
+      explain: () => '回路図の電源の記号：長い線が＋極、短い線が −極。電流は＋極から出て回路を回り、−極にもどる（回路図の赤い点・矢印の向き）。',
+      focus: { bat: true } },
+    { level: 'easy', setup: {},
+      q: '電流計と電圧計のつなぎ方として正しい組み合わせはどれか。',
+      choices: () => ['電流計も電圧計も直列', '電流計は並列、電圧計は直列', '電流計も電圧計も並列', '電流計は直列、電圧計は並列'], answer: 3,
+      explain: () => '回路図の Ⓐ と Ⓥ：電流計は、はかりたい点の導線の間に入れる（直列）。電圧計は、はかりたい部分（ここでは a）の両端から導線を出してつなぐ（並列）。下の「電流計と電圧計のつなぎ方」の表も見る。',
+      focus: { am: true, vm: true, el: 'howto', scroll: 'cir' } },
+    { level: 'easy', setup: {},
+      q: '流れる電流の大きさが予想できないとき、電流計の −端子は最初にどれにつなぐか。',
+      choices: () => ['5 A', '500 mA', '50 mA', 'どれでもよい'], answer: 0,
+      explain: () => '「なぜ最初は 5 A（300 V）の −端子につなぐのか」の枠：小さい −端子に大きな電流が流れると、針がふり切れて電流計がこわれることがある。いちばん大きい 5 A から始め、ふれが小さければ 500 mA → 50 mA とつなぎかえる。電圧計も同じで、最初は 300 V。',
+      focus: { el: ['am-block', 'why-term'] } },
+    { level: 'easy', freq: true, setup: SB, reveal: { rm: true },
+      q: '豆電球 a と b を直列につないだ回路で、b をソケットから外すと、a はどうなるか。',
+      choices: () => ['明るくなる', '暗くなるが、ついたまま', '消える', '明るさは変わらない'], answer: 2,
+      explain: () => `回路図：直列では電流の通り道が 1 本だけなので、b のところで切れると a にも電流が流れない（どの点も 0 A）。「図をこの状態にして見る」で b が外れ、電流の点が止まる。外したところの両端には、電源の電圧 ${Vt(elV({ ...SB, rm: true }, 'b'))} がすべてかかる。`,
+      focus: { parts: ['a', 'b'] } },
+    { level: 'easy', freq: true, setup: PB, reveal: { rm: true },
+      q: '豆電球 a と b を並列につないだ回路で、b をソケットから外すと、a はどうなるか。',
+      choices: () => ['消える', 'ついたままで、明るさも変わらない', '明るくなる', '暗くなる'], answer: 1,
+      explain: () => `回路図：並列では a の枝と b の枝が別の通り道になっている。b の枝が切れても a の枝は電源とつながったままで、a には電源と同じ ${Vt(V0)} がかかり、電流も ${A(ptI({ ...PB, rm: true }, 'イ'))} のまま。家庭の電気器具が並列につながっているのも、器具ごとにつけたり消したりできるようにするため。`,
+      focus: { parts: ['a', 'b'] } },
+    // ---- スタンダード：計器の目盛り・回路図の読み取りと 1 段の計算 ----
+    { level: 'std', setup: { ...S12, am: 0, amT: '0.5' },
+      q: '図の回路の点アに電流計をつなぎ、−端子を 500 mA にした。電流計の目盛りを読むと、電流は何 mA か。',
+      choices: () => [meterRead(AM, I_S1, '0.5', '5'), meterRead(AM, I_S1, '0.5'), meterRead(AM, I_S1, '0.5', '0.05'), '針がふり切れて読めない'], answer: 1,
+      explain: () => `−端子が 500 mA なので、いちばん下の段（0〜500）を読む。針は ${meterRead(AM, I_S1, '0.5')} を指す（最小目盛り 10 mA の 1/10 まで読む）。いちばん上の段で読むと ${meterRead(AM, I_S1, '0.5', '5')}、まん中の段で読むと ${meterRead(AM, I_S1, '0.5', '0.05')} とまちがえる。`,
+      focus: { am: true, el: 'am-block' } },
+    { level: 'std', setup: { ...S12, vm: 'b', vmT: '15' },
+      q: '図の回路で b の両端に電圧計をつなぎ、−端子を 15 V にした。電圧計の目盛りを読むと、b の両端の電圧は何 V か。',
+      choices: () => [meterRead(VM, V_S2, '15'), meterRead(VM, V_S2, '15', '3'), meterRead(VM, V_S2, '15', '300'), `${Va_S2.toFixed(2)} V`], answer: 0,
+      explain: () => `−端子が 15 V なので、まん中の段（0〜15）を読む。針は ${meterRead(VM, V_S2, '15')} を指す（最小目盛り 0.5 V の 1/10 まで読む）。いちばん下の段で読むと ${meterRead(VM, V_S2, '15', '3')}、いちばん上の段で読むと ${meterRead(VM, V_S2, '15', '300')} とまちがえる。電源の ${Vt(V0)} から b の電圧を引いた ${Va_S2.toFixed(2)} V は、a の両端の電圧。`,
+      focus: { vm: true, el: 'vm-block' } },
+    { level: 'std', setup: { mode: 'series', vm: 'a' },
+      q: '抵抗器 a と b を直列につないだ回路で、a の両端の電圧をはかりたい。電圧計のつなぎ方として正しいものはどれか。',
+      choices: () => [cirChoice('ser'), cirChoice('ab'), cirChoice('a'), cirChoice('b')], answer: 2,
+      explain: () => '電圧計は、はかりたい部分の両端に並列につなぐ。a の両端から導線を出して Ⓥ につないでいるのがウ（回路図の Ⓥ と同じつなぎ方）。アは a と b の間に直列（電流計のつなぎ方）、イは a と b をまとめた両端（電源の電圧と同じになる）、エは b の両端をはかっている。',
+      focus: { vm: true, el: 'howto', scroll: 'cir' } },
+    { level: 'std', freq: true, setup: { mode: 'series', vm: 'a' }, reveal: { vm: 'b' },
+      q: () => `図の直列回路で、電源の電圧は ${Vt(V0)}、a の両端の電圧は ${Vt(elV({ mode: 'series' }, 'a'))} だった。b の両端の電圧は何 V か。`,
+      choices: () => { const va = elV({ mode: 'series' }, 'a'); return [Vt(va), Vt(V0), Vt(V0 + va), Vt(elV({ mode: 'series' }, 'b'))]; }, answer: 3,
+      explain: () => { const va = elV({ mode: 'series' }, 'a'), vb = elV({ mode: 'series' }, 'b'); return `直列回路では、各部分の電圧の和が電源の電圧になる。b ＝ ${fmtV(V0)} − ${fmtV(va)} ＝ ${Vt(vb)}。「図をこの状態にして見る」で電圧計が b の両端に移り、${Vt(vb)} を示す。電流と同じく「どこでも同じ」と考えると ${Vt(va)} とまちがえる。`; },
+      focus: { vm: true, parts: ['a', 'b'], el: 'vm-block', scroll: 'cir' } },
+    { level: 'std', freq: true, setup: { mode: 'parallel', am: 0 }, reveal: { am: 3 },
+      q: () => `図の並列回路で、点アの電流は ${A(ptI({ mode: 'parallel' }, 'ア'))}、点イの電流は ${A(ptI({ mode: 'parallel' }, 'イ'))} だった。点エの電流は何 A か。`,
+      choices: () => { const P = { mode: 'parallel' }, i0 = ptI(P, 'ア'), ii = ptI(P, 'イ'); return [A(ptI(P, 'エ')), A(ii), A(i0), A(i0 + ii)]; }, answer: 0,
+      explain: () => { const P = { mode: 'parallel' }, i0 = ptI(P, 'ア'), ii = ptI(P, 'イ'), ie = ptI(P, 'エ'); return `回路図：アから来た電流は、枝分かれの点で a の枝（イ）と b の枝（エ）に分かれる。ア ＝ イ ＋ エ なので、エ ＝ ${fmtA(i0)} − ${fmtA(ii)} ＝ ${A(ie)}。分かれた電流はまた合わさり、カ（−極にもどる所）ではアと同じ ${A(i0)} になる。「図をこの状態にして見る」で電流計がエに移る。`; },
+      focus: { pts: ['ア', 'イ', 'エ'], el: 'am-block', scroll: 'cir' } },
+    { level: 'std', freq: true, setup: { mode: 'parallel', vm: 'a' }, reveal: { vm: 'b' },
+      q: () => `図のように、${INIT.Ra} Ω の a と ${INIT.Rb} Ω の b を並列につなぎ、電源の電圧を ${Vt(V0)} にした。b の両端の電圧は何 V か。`,
+      choices: () => [Vt(elV({ mode: 'series' }, 'b')), Vt(elV({ mode: 'parallel' }, 'b')), Vt(V0 / 2), Vt(V0 * 2)], answer: 1,
+      explain: () => `並列回路では、どの枝の両端も電源の両端と導線でつながっているので、a にも b にも電源と同じ ${Vt(elV({ mode: 'parallel' }, 'b'))} がかかる（抵抗の大きさによらない）。抵抗の比で分けた ${Vt(elV({ mode: 'series' }, 'b'))} は直列のときの b の電圧。「図をこの状態にして見る」で電圧計が b の両端に移る。`,
+      focus: { vm: true, el: 'vm-block', scroll: 'cir' } },
+    { level: 'std', setup: S7, reveal: { amT: '0.05' },
+      q: '図の回路で、電流計の −端子を 500 mA にしてはかると、針のふれがとても小さかった。もっと細かく読むにはどうするか。',
+      choices: () => ['5 A の −端子につなぎかえる', '＋端子と −端子につなぐ導線を入れかえる', '電流計を回路に並列につなぎかえる', '50 mA の −端子につなぎかえる'], answer: 3,
+      explain: () => `500 mA の段で読むと ${meterRead(AM, I_S7, '0.5')} で、針は左のはしの近く。電流が 50 mA より小さいので、50 mA の −端子につなぎかえると、まん中の段（0〜50）で ${meterRead(AM, I_S7, '0.05')} と細かく読める。5 A にするとふれはさらに小さくなる。＋端子と −端子を逆にすると、針は反対にふれる。`,
+      focus: { el: 'am-block' } },
+    // ---- ハード：記録の表・比べ・理由 ----
+    { level: 'hard', freq: true, setup: { mode: 'series', am: 0 }, reveal: { mode: 'parallel' },
+      q: () => `電源の電圧を ${Vt(V0)} にして、a（${INIT.Ra} Ω）1 個の回路、a と b（${INIT.Rb} Ω）の直列回路、a と b の並列回路をつくった。点アの電流が大きい順に並べたものはどれか。`,
+      choices: () => ['1 個＞直列＞並列', '直列＞並列＞1 個', '1 個＝直列＝並列（電源の電圧が同じだから）', H1order], answer: 3,
+      explain: () => `「1個」「直列」「並列」を切りかえて点アの電流計を見る：1 個 ${A(H1[1][1])}、直列 ${A(H1[2][1])}、並列 ${A(H1[0][1])}。直列は電流が a と b の両方を通らなければならないので流れにくく、1 個より小さい。並列は a の枝の電流（1 個のときと同じ ${A(H1[1][1])}）に b の枝の電流が加わるので、1 個より大きい。`,
+      focus: { pts: ['ア'], el: 'am-block', scroll: 'cir' } },
+    { level: 'hard', freq: true, setup: { mode: 'parallel', am: 1 }, reveal: { Rb: 30 },
+      q: () => `図の並列回路で、電源の電圧を ${Vt(V0)}、a を ${INIT.Ra} Ω のままにして、b の抵抗だけを変えて点ア・イ・エの電流をはかった。${h2Table()}この表からわかることとして正しいものはどれか。`,
+      choices: () => ['b の抵抗を変えても a の枝の電流（イ）は変わらず、アはいつもイとエの和になる', 'b の抵抗を大きくすると、a の枝の電流（イ）も小さくなる', 'アはいつもイとエの差になる', 'b の抵抗を変えても、b の枝の電流（エ）は変わらない'], answer: 0,
+      explain: () => { const P = { mode: 'parallel', Rb: 30 }; return `表のイの行はどれも ${A(ptI(P, 'イ'))}。並列では a の両端にいつも電源の電圧 ${Vt(V0)} がかかるので、b を変えても a の電流は変わらない。エは b が大きいほど小さく、どの列もア ＝ イ ＋ エ（30 Ω なら ${fmtA(ptI(P, 'ア'))} ＝ ${fmtA(ptI(P, 'イ'))} ＋ ${fmtA(ptI(P, 'エ'))}）。「図をこの状態にして見る」で b が 30 Ω になり、イの電流計は ${A(ptI(P, 'イ'))} のまま。`; },
+      focus: { pts: ['イ', 'エ'], el: 'am-block', scroll: 'cir' } },
+    { level: 'hard', freq: true, setup: { ...SB, rm: true }, reveal: { mode: 'parallel' },
+      q: '豆電球 a と b を直列につなぐと、b を外したとき a も消えた。並列につなぐと、b を外しても a はついたままだった。この違いが生じる理由として正しいものはどれか。',
+      choices: () => ['直列では、b が a の電流を使ってしまうから', '並列では、b を外すと電源の電圧が大きくなるから', '直列は電流の通り道が 1 本なので b で切れると a にも流れないが、並列は a を通る別の通り道があるから', '直列では、b を外すと a に電圧はかかるが電流が流れないから'], answer: 2,
+      explain: () => `回路図：直列で b を外すと、電流の通り道が b のところで切れて、どの点も 0 A。a の両端の電圧も 0 V になり、外したところに電源の ${Vt(V0)} がかかる（エは誤り）。並列では a の枝が電源とつながったままなので、a の電流は ${A(ptI({ ...PB, rm: true }, 'イ'))} のまま。記述で答えるなら：「直列回路は電流の通り道が 1 本なので、b のところで回路が切れると a にも電流が流れないが、並列回路には a と電源をつなぐ別の通り道があるから。」`,
+      focus: { parts: ['a', 'b'] } },
+    { level: 'hard', freq: true, setup: H4s, reveal: { mode: 'parallel' },
+      q: () => `同じ豆電球 a・b（どちらも ${H4s.Ra} Ω）を ${Vt(V0)} の電源に直列につないだときと、並列につないだときで、豆電球 1 個の明るさを比べた。正しいものはどれか。`,
+      choices: () => ['直列の方が明るい。電流が a と b の両方を通るから', '並列の方が明るい。それぞれの豆電球に電源と同じ電圧がかかり、流れる電流も大きいから', 'どちらも同じ明るさ。電源の電圧が同じだから', '並列の方が暗い。電流が 2 つに分かれるから'], answer: 1,
+      explain: () => `直列では電源の電圧が分かれて a・b に ${Vt(elV(H4s, 'a'))} ずつ、電流は ${A(ptI(H4s, 'イ'))}。並列ではそれぞれに ${Vt(elV(H4p, 'a'))} がかかり、それぞれの枝の電流は ${A(ptI(H4p, 'イ'))}（「記録」タブ）。電圧も電流も大きい並列の方が明るい。電流が 2 つに分かれても、それぞれの枝の電流は直列のときより大きい。「図をこの状態にして見る」で並列になる。明るさと電力の関係は3章で扱う。`,
+      focus: { parts: ['a', 'b'] } },
+    { level: 'hard', setup: { mode: 'series', am: 0, amT: '0.5' }, reveal: { amT: '0.05' },
+      q: () => `図の回路の点アに電流計をつなぎ、−端子 500 mA で ${meterRead(AM, ptI({ mode: 'series' }, 'ア'), '0.5')} と読んだ。このあと −端子を 50 mA につなぎかえるとどうなるか。`,
+      choices: () => ['針がふり切れ、電流計がこわれるおそれがある', '針が同じ位置を指し、10 倍細かく読める', '針のふれが 1/10 になる', '回路を流れる電流が 1/10 になる'], answer: 0,
+      explain: () => { const i = ptI({ mode: 'series' }, 'ア'); return `50 mA の −端子は「針がいっぱいにふれたときが 50 mA」。流れている ${fmtmA(i)} mA はその ${Math.round(i / 0.05 * 10) / 10} 倍なので、針は目盛りの右のはしをこえてふり切れる（「図をこの状態にして見る」で針が赤くなる）。つなぎかえても回路を流れる電流は変わらない。だから最初は 5 A につなぎ、針がふり切れない範囲で小さい −端子へ変える。`; },
+      focus: { el: 'am-block' } },
+    { level: 'hard', freq: true, setup: { ...H6, am: 1 },
+      q: () => `${H6.Ra} Ω の豆電球 a と ${H6.Rb} Ω の豆電球 b を直列につなぐと、a の方が明るかった。点ア・イ・ウの電流と、a・b の両端の電圧について正しいものはどれか。`,
+      choices: () => ['a の方が明るいので、a を流れる電流の方が b を流れる電流より大きい', 'アの方がウより大きい。a で電流が多く使われるから', '電流はア・イ・ウで同じで、電圧も a と b で同じ', 'ア・イ・ウの電流は同じで、a の両端の電圧の方が大きい'], answer: 3,
+      explain: () => `電流計をア・イ・ウにつなぎかえると、どこも ${A(ptI(H6, 'イ'))}（直列回路の電流はどこでも同じ）。電圧計を a・b につなぎかえると、a ${Vt(elV(H6, 'a'))}、b ${Vt(elV(H6, 'b'))} で、抵抗の大きい a に大きな電圧がかかる。電流が同じで電圧が大きいので a の方が明るい（3章の電力）。「明るい方が電流が多い」は誤り。`,
+      focus: { pts: ['ア', 'イ', 'ウ'], parts: ['a', 'b'] } },
+    { level: 'hard', freq: true, setup: { mode: 'parallel', am: 0 }, reveal: { rm: true },
+      q: () => `図の並列回路で、点アの電流計は ${A(ptI({ mode: 'parallel' }, 'ア'))} を示していた。b を外すと、点アの電流計は何 A を示すか。`,
+      choices: () => { const P = { mode: 'parallel' }; return [`${A(ptI(P, 'ア'))}（変わらない）`, A(ptI(P, 'エ')), A(ptI({ ...P, rm: true }, 'ア')), '0 A（a にも流れなくなる）']; }, answer: 2,
+      explain: () => { const P = { mode: 'parallel' }, after = ptI({ ...P, rm: true }, 'ア'); return `b を外しても a の枝は電源とつながったままで、a の電流 ${A(after)} は変わらない。アは a の枝と b の枝の和だったので、b の枝の ${A(ptI(P, 'エ'))} の分だけ減って ${A(after)}。「図をこの状態にして見る」で b が外れ、アの電流計が ${A(after)} を示す。`; },
+      focus: { pts: ['ア'], parts: ['b'], el: 'am-block', scroll: 'cir' } }
+  ];
+  const txt = (v) => typeof v === 'function' ? v() : v;
+  const quizEl = document.getElementById('panel-quiz');
+  const quiz = { level: 'easy', i: { easy: 0, std: 0, hard: 0 }, picked: QUIZ.map(() => null) };
+  const levelList = () => QUIZ.map((q, k) => [q, k]).filter(([q]) => q.level === quiz.level);
+  const current = () => levelList()[quiz.i[quiz.level]];
+  function clearFocus() {
+    state.focus = null;
+    document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
+    drawCircuit(lastT);
+  }
+  function applySetup(s) { Object.assign(state, INIT, s); syncControls(); renderAll(); }
+  function showFocus(q) {
+    clearFocus(); applySetup({ ...q.setup, ...(q.reveal || {}) }); state.focus = q.focus; drawCircuit(lastT);
+    const els = [].concat(q.focus.el || []).map(id => document.getElementById(id));
+    els.forEach(e => e.classList.add('hl'));
+    const sc = q.focus.scroll || [].concat(q.focus.el || 'cir')[0], target = sc === 'cir' ? cv : document.getElementById(sc);
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+  const FREQ_NOTE = '<p class="fnote">よく出る：10 都府県の公立高校入試 29 回（2024〜2026 年）のうち 10 回に出た内容（回路図・直列と並列の電流と電圧）</p>';
+  function renderQuiz() {
+    const list = levelList(), n = list.length, i = quiz.i[quiz.level], [q, qi] = list[i], picked = quiz.picked[qi];
+    const answered = list.filter(([, k]) => quiz.picked[k] !== null).length, correct = list.filter(([qq, k]) => quiz.picked[k] === qq.answer).length;
+    const levels = LEVELS.map(([id, name]) => { const c = QUIZ.filter((qq, k) => qq.level === id && quiz.picked[k] === qq.answer).length, m = QUIZ.filter(qq => qq.level === id).length; return `<button type="button" role="tab" data-level="${id}" aria-selected="${id === quiz.level}">${name}<small>${c}/${m}</small></button>`; }).join('');
+    const dots = list.map(([qq, k], j) => { const p = quiz.picked[k], cls = p === null ? '' : p === qq.answer ? 'ok' : 'ng'; return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j === i}" aria-label="問${j + 1}">${j + 1}</button>`; }).join('');
+    const choices = q.choices().map((c, k) => { const mark = picked === null ? '' : k === q.answer ? 'ok' : k === picked ? 'ng' : ''; return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked === null ? '' : ' disabled'}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`; }).join('');
+    const explain = picked === null ? '' : `<div class="explain"><div class="verdict ${picked === q.answer ? 'ok' : 'ng'}">${picked === q.answer ? '正解' : `ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML = `<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l => l[0] === quiz.level)[2]}</p><div class="qnav"><span>問 ${i + 1} / ${n}</span><div class="dots">${dots}</div></div>${q.freq ? '<p class="freq">よく出る</p>' : ''}<div class="q">${txt(q.q)}</div><div class="choices">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i === 0 ? ' disabled' : ''}>← 前</button><button type="button" class="qbtn" data-step="1"${i === n - 1 ? ' disabled' : ''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered ? '' : ' disabled'}>やり直す</button></div>${list.some(([qq]) => qq.freq) ? FREQ_NOTE : ''}`;
+  }
+  function goQuestion(j) { const list = levelList(); quiz.i[quiz.level] = Math.max(0, Math.min(list.length - 1, j)); clearFocus(); applySetup(current()[0].setup); renderQuiz(); }
+  quizEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.pick !== undefined) { quiz.picked[current()[1]] = +d.pick; renderQuiz(); }
+    else if (d.level) { quiz.level = d.level; goQuestion(quiz.i[quiz.level]); }
+    else if (d.go !== undefined) goQuestion(+d.go);
+    else if (d.step !== undefined) goQuestion(quiz.i[quiz.level] + +d.step);
+    else if (d.retry) { levelList().forEach(([, k]) => { quiz.picked[k] = null; }); goQuestion(0); }
+    else if (d.focus) showFocus(current()[0]);
+  });
+
+  // タブ
+  const tabs = [['tab-rec', 'panel-rec'], ['tab-quiz', 'panel-quiz']];
+  tabs.forEach(([t, p]) => document.getElementById(t).addEventListener('click', () => {
+    tabs.forEach(([t2, p2]) => { document.getElementById(t2).setAttribute('aria-selected', String(t2 === t)); document.getElementById(p2).hidden = p2 !== p; });
+    if (p === 'panel-quiz') goQuestion(quiz.i[quiz.level]); else clearFocus();
+  }));
+  renderQuiz();
+
+  // 動き：電流の点だけ。reduced motion では止める
+  function loop(now) { lastT = now / 1000; if (!document.hidden) drawCircuit(lastT); requestAnimationFrame(loop); }
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAll(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { renderAll(); renderQuiz(); });
+  renderAll();
+  if (!reduced) requestAnimationFrame(loop);
+
+  const NAV = window.UNIT_NAV || [];
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href, todo]) => href ? `<a href="${href}">${label}</a>` : `<span${todo ? ' class="todo" title="準備中"' : ''}>${label}</span>`).join('');
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

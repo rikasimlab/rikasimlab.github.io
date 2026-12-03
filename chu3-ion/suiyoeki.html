@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>水溶液とイオン｜中3 理科 化学変化とイオン</title>
+<meta name="description" content="電解質と非電解質、塩化銅水溶液と塩酸の電気分解、原子の成り立ち、イオンのでき方と化学式、電離の式。中3理科「化学変化とイオン」1章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-ion/suiyoeki.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 化学変化とイオン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="水溶液とイオン｜中3 理科 化学変化とイオン">
+<meta property="og:description" content="電解質と非電解質、塩化銅水溶液と塩酸の電気分解、原子の成り立ち、イオンのでき方と化学式、電離の式。中3理科「化学変化とイオン」1章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-ion/suiyoeki.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-ion/ogp/suiyoeki.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 電流 4章と同じ見開き。上に操作（水溶液の切りかえ・電圧・時間）、目玉の図（ビーカーの中の粒子）を幅いっぱい、下に横の図（イオンのでき方）と記録、最後に原子の成り立ち・イオンの化学式 */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --glow: #f2c230;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .controls .modes { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .group[hidden], .stepper[hidden] { display: none; }
+  .seg { display: inline-flex; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 300px; min-width: 0; flex-wrap: wrap; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1 1 120px; min-width: 120px; accent-color: var(--focus); }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 3.6em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn.go { border: 2px solid var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  select { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  select:focus-visible { outline: 2px solid var(--focus); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure.panel { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+  figcaption span { font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; }
+  .wide { grid-column: 1 / -1; }
+  .hint { margin: 0; font-size: 12px; color: var(--muted); }
+
+  .info { display: flex; flex-direction: column; gap: 12px; }
+  .info h3 { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .tw { overflow-x: auto; }
+  table.rt { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.rt th, table.rt td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+  table.rt thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.rt tbody th { font-weight: 500; font-size: 13px; white-space: nowrap; }
+  table.rt td { font-weight: 600; }
+  table.rt td.n { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.rt td.i { color: var(--warm); }
+  table.rt td.b { color: var(--cool); }
+  table.rt tr.on th, table.rt tr.on td { background: var(--cell); }
+  table.rt tr.on th:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .u { font-family: var(--font-body); font-weight: 500; }
+  .rules { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 13px; display: grid; gap: 4px; }
+  .rules p { margin: 0; }
+  .why { margin: 0; padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); border-radius: 0 6px 6px 0; font-size: 13px; }
+  .why strong { display: block; margin-bottom: 2px; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  /* 記録／問題のタブと問題（電流 4章 shotai.html と同じ型） */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  .tabpanel[hidden] { display: none; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+
+  /* 化学式の添え字（HTML の中。Canvas は chem() で描く） */
+  sub, sup { font-size: .72em; line-height: 0; }
+  .eq { font-weight: 700; white-space: nowrap; }
+  .controls .modes .seg { row-gap: 6px; }
+  .srow { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; }   /* −／＋ をスライダーと同じ行に */
+  .srow input[type="range"] { flex: 1 1 80px; min-width: 80px; accent-color: var(--focus); }
+
+  /* 原子の成り立ち・イオンの化学式 */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .atom-row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .atom-row canvas { flex: 0 0 auto; width: 260px; max-width: 100%; border: 1px solid var(--line); background: var(--map); }
+  .atom-row .tw { flex: 1 1 260px; min-width: 0; }
+  .refs > div { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .refs h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  table.sym { border-collapse: collapse; width: 100%; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.sym th, table.sym td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.sym th { font-weight: 700; }
+  table.sym thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.sym tr.on th, table.sym tr.on td { background: var(--cell); }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
+  .note b { color: var(--ink); }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (min-width: 761px) { #sub-panel { align-self: start; position: sticky; top: 12px; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    .refs { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .btn, .seg button, select { height: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    .seg button { min-width: 44px; }
+    .stepper input[type="range"] { height: 44px; min-width: 80px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+</style>
+
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><h1><span class="num">1</span>水溶液とイオン</h1><p>中学3年 理科　第1分野　化学変化とイオン</p></div>
+    <div class="intro"><h2>水溶液に電流が流れるのは、なぜか</h2><p>塩化銅や塩化水素のような物質は、水に溶けると＋の電気を帯びた陽イオンと−の電気を帯びた陰イオンに分かれる（電離）。電圧をかけると、陽イオンは陰極へ、陰イオンは陽極へ移動する。砂糖やエタノールは水に溶けても電離しない。上のボタンで水溶液を切りかえ、電圧をかけて確かめる。</p></div>
+  </header>
+
+  <section class="controls" aria-label="操作">
+    <div class="group modes"><span class="name">水溶液</span>
+      <div class="seg" role="group" aria-label="水溶液">
+        <button type="button" data-mode="CuCl2">塩化銅水溶液</button><button type="button" data-mode="HCl">うすい塩酸</button><button type="button" data-mode="NaCl">塩化ナトリウム水溶液</button><button type="button" data-mode="NaOH">水酸化ナトリウム水溶液</button><button type="button" data-mode="H2SO4">うすい硫酸</button><button type="button" data-mode="KOH">水酸化カリウム水溶液</button><button type="button" data-mode="sugar">砂糖水</button><button type="button" data-mode="ethanol">エタノール水溶液</button><button type="button" data-mode="water">蒸留水</button>
+      </div>
+    </div>
+    <div class="group"><span class="name" id="volt-name">電圧</span>
+      <div class="seg" role="group" aria-labelledby="volt-name"><button type="button" data-volt="0">かけない</button><button type="button" data-volt="1">かける</button></div>
+    </div>
+    <div class="stepper" data-for="ele">
+      <label for="n">電流を流した時間</label>
+      <span class="srow">
+        <button type="button" class="btn num" id="n-dn" aria-label="時間を戻す">−</button>
+        <input type="range" id="n" min="0" max="4" step="1" value="0">
+        <button type="button" class="btn num" id="n-up" aria-label="時間を進める">＋</button>
+        <output id="n-out" for="n"></output>
+      </span>
+      <button type="button" class="btn go" id="play">動かす</button>
+      <button type="button" class="btn" id="reset">はじめに戻す</button>
+    </div>
+  </section>
+
+  <main class="grid">
+    <figure class="panel wide">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="main-title"></span><span id="main-cap"></span></figcaption>
+      <canvas id="main" width="1520" height="800" aria-label="ビーカーの中の粒子の図"></canvas>
+    </figure>
+    <figure class="panel" id="sub-panel">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="sub-title"></span></figcaption>
+      <canvas id="sub" width="960" height="720" aria-label="イオンのでき方の図"></canvas>
+      <p class="hint" id="sub-note"></p>
+    </figure>
+    <aside class="panel info">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-rec" aria-selected="true" aria-controls="panel-rec">記録</button>
+        <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">問題</button>
+      </div>
+      <div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
+      <h3>いまのようす</h3>
+      <div class="tw"><table class="rt" id="now"></table></div>
+      <h3>試した水溶液</h3>
+      <div class="tw"><table class="rt" id="cmp"></table></div>
+      <div class="rules" id="rules"></div>
+      <p class="why" id="why"></p>
+      </div>
+      <div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div>
+    </aside>
+  </main>
+
+  <section class="panel" aria-label="原子の成り立ち・イオンの化学式">
+    <div class="refs">
+      <div id="atom-box">
+        <h3>原子の成り立ち</h3>
+        <div class="atom-row">
+          <canvas id="atom" width="520" height="440" aria-label="ヘリウム原子の模式図"></canvas>
+          <div class="tw"><table class="sym" id="atom-table">
+            <thead><tr><th>粒子</th><th>電気</th><th>ある所</th></tr></thead>
+            <tbody>
+              <tr><th>陽子</th><td>＋の電気をもつ</td><td>原子核</td></tr>
+              <tr><th>中性子</th><td>電気をもたない</td><td>原子核</td></tr>
+              <tr><th>電子</th><td>−の電気をもつ</td><td>原子核のまわり</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <p class="note" id="note-atom">原子は、中心の<b>原子核</b>と、まわりの<b>電子</b>からできている。原子核は<b>陽子</b>と<b>中性子</b>からできている。陽子 1 個がもつ＋の電気の量と、電子 1 個がもつ−の電気の量は等しい。原子では陽子の数と電子の数が等しいので、原子全体は電気を帯びていない。図はヘリウム原子（陽子 2 個・中性子 2 個・電子 2 個）。</p>
+        <p class="note" id="note-iso">同じ元素でも、中性子の数が違う原子がある（<b>同位体</b>）。</p>
+      </div>
+      <div id="ion-box">
+        <h3>イオンの化学式</h3>
+        <!-- [未確認] バリウムイオン・カルシウムイオン・銀イオン・アンモニウムイオン・硝酸イオン・炭酸イオンの化学式は、教科書のページで確かめるまで載せない
+             （docs/reference/ion-suiyoeki.md の S07、handoff/13 決めてほしいこと 6）。下の 9 種は同じノートの「名前と化学式を両方確認できたイオン」。 -->
+        <div class="tw"><table class="sym" id="ion-table">
+          <thead><tr><th>陽イオン</th><th>化学式</th><th>陰イオン</th><th>化学式</th></tr></thead>
+          <tbody>
+            <tr><th>水素イオン</th><td class="eq" data-ion="H^+">H<sup>+</sup></td><th>塩化物イオン</th><td class="eq" data-ion="Cl^-">Cl<sup>−</sup></td></tr>
+            <tr><th>ナトリウムイオン</th><td class="eq" data-ion="Na^+">Na<sup>+</sup></td><th>水酸化物イオン</th><td class="eq" data-ion="OH^-">OH<sup>−</sup></td></tr>
+            <tr><th>カリウムイオン</th><td class="eq" data-ion="K^+">K<sup>+</sup></td><th>硫酸イオン</th><td class="eq" data-ion="SO4^2-">SO<sub>4</sub><sup>2−</sup></td></tr>
+            <tr><th>銅イオン</th><td class="eq" data-ion="Cu^2+">Cu<sup>2+</sup></td><td></td><td></td></tr>
+            <tr><th>亜鉛イオン</th><td class="eq" data-ion="Zn^2+">Zn<sup>2+</sup></td><td></td><td></td></tr>
+            <tr><th>マグネシウムイオン</th><td class="eq" data-ion="Mg^2+">Mg<sup>2+</sup></td><td></td><td></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" id="note-formula">陽イオンは＋、陰イオンは−を、原子の記号の右上につける。失ったり受けとったりした電子が 2 個以上のときは、＋・−の前にその数を書く（Cu<sup>2+</sup>）。OH<sup>−</sup>・SO<sub>4</sub><sup>2−</sup> は、いくつかの原子の集まりが電気を帯びたイオン。いまの水溶液にあるイオンの化学式を色と太字で示す。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>ビーカーの中の粒子の数はめやす（実際の数ではない）。電解質は水に溶けるとすべて電離するとみなす。水の粒子は描かない。電極で何ができるかは、塩化銅水溶液と塩酸だけを示す（ほかの水溶液は、電流が流れることとイオンが動く向きだけ）。電極での電子の受けわたしは図では動かさず、「なぜ」の枠に文で書く。電流を流した時間はめやすで、1 目盛りで塩化銅水溶液では銅原子 1 個、塩酸では水素の粒子 1 個ができる。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（化学変化とイオン）", "./"], ["1 水溶液とイオン", null], ["2 電池とイオン", "denchi.html"], ["3 酸・アルカリ", "san-alkali.html"], ["4 中和と塩", "chuwa.html"]];
+</script>
+<script>
+(() => {
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- スマホ幅：Canvas の文字と線を拡大し、文字を図の内側に収める（気象・電流と同じ） ----------
+  const TEXT_MIN = 11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+  const NARROW = 560;
+  const mc = $('main'), mx = mc.getContext('2d'), sc = $('sub'), sx = sc.getContext('2d'), ac = $('atom'), ax = ac.getContext('2d');
+  const isNarrow = () => mc.clientWidth > 0 && mc.clientWidth < NARROW;
+  const SCALE = 2;
+  function sizeCanvas(c, w, h) { if (c.width !== w * SCALE) c.width = w * SCALE; if (c.height !== Math.round(h * SCALE)) c.height = Math.round(h * SCALE); }
+
+  // ---------- 描く道具 ----------
+  const K = (c) => c.kScale || 1;                                 // 字の拡大の倍率（粒子の輪も同じ倍率で大きくして、化学式が輪に収まるようにする）
+  function seg(c, a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function head(c, tip, from, size, col) {
+    const dx = tip[0] - from[0], dy = tip[1] - from[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, w = size * 0.55;
+    c.fillStyle = col; c.beginPath(); c.moveTo(tip[0], tip[1]);
+    c.lineTo(tip[0] - ux * size - uy * w, tip[1] - uy * size + ux * w); c.lineTo(tip[0] - ux * size + uy * w, tip[1] - uy * size - ux * w); c.closePath(); c.fill();
+  }
+  function arrow(c, a, b, col, w = 2, size = 10) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    seg(c, a, [b[0] - dx / L * size * 0.7, b[1] - dy / L * size * 0.7]); head(c, b, a, size, col); c.lineCap = 'butt';
+  }
+  function text(c, s, x, y, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${o.num ? css('--font-num') : css('--font-body')}`;
+    c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+    if (o.halo !== false) { c.strokeStyle = o.halo || css('--map'); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeText(s, x, y); }
+    c.fillStyle = o.col || css('--ink'); c.fillText(s, x, y);
+  }
+  // 文を幅 maxW で折り返して描く（日本語は 1 字ずつ）。描いた行数を返す
+  function wrap(c, s, x, y, maxW, lh, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${css('--font-body')}`;
+    const lines = []; let cur = '';
+    for (const ch of s) { if (c.measureText(cur + ch).width > maxW && cur && !'、。）'.includes(ch)) { lines.push(cur); cur = ch; } else cur += ch; }
+    if (cur) lines.push(cur);
+    lines.forEach((l, i) => text(c, l, x, y + i * lh, { ...o, halo: false }));
+    return lines.length;
+  }
+  // 電子：−の印を塗りつぶした点（電流 4章と同じ）
+  function electron(c, X, Y, r) {
+    c.fillStyle = css('--cool'); c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(1, r * 0.28); seg(c, [X - r * 0.5, Y], [X + r * 0.5, Y]);
+  }
+
+  // ---------- 化学式 ----------
+  // 書き方："Cu^2+"・"SO4^2-"・"CuCl2"。'^' の後ろは右上の小さな字（＋−の前の数字も）、文字のあとの数字は右下の小さな字
+  function chemTokens(s) {
+    const [base, sup] = s.split('^'), t = [];
+    for (const ch of base) { const sub = /\d/.test(ch); const last = t[t.length - 1]; if (last && last.k === (sub ? 'sub' : 'n')) last.s += ch; else t.push({ k: sub ? 'sub' : 'n', s: ch }); }
+    if (sup) t.push({ k: 'sup', s: sup.replace('-', '−') });
+    return t;
+  }
+  const chemHTML = (s) => chemTokens(s).map(t => t.k === 'n' ? t.s : `<${t.k}>${t.s}</${t.k}>`).join('');
+  // Canvas に化学式を描く（中心が x）。size は本文の字の大きさ
+  function chem(c, s, x, y, o = {}) {
+    const size = o.size || 13, small = size * 0.68, font = css('--font-body'), w = o.w || 700;
+    // font は拡大する前の文字列で持つ（c.font を読むと拡大後の値になり、入れ直すと二重に拡大される）
+    const toks = chemTokens(s).map(t => { const f0 = `${w} ${t.k === 'n' ? size : small}px ${font}`; c.font = f0; return { ...t, wd: c.measureText(t.s).width, font: f0 }; });
+    const total = toks.reduce((a, t) => a + t.wd, 0);
+    let px = o.align === 'left' ? x : x - total / 2;
+    c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = o.col || css('--ink');
+    for (const t of toks) {
+      c.font = t.font;
+      const dy = t.k === 'sup' ? -size * 0.38 : t.k === 'sub' ? size * 0.3 : 0;
+      c.fillText(t.s, px, y + dy); px += t.wd;
+    }
+    return total;
+  }
+
+  // =====================================================================
+  // ビーカーの中のイオン（3章・4章で写す部分）
+  // ・粒子は「個」で数える（濃度・mol は出さない）。電解質は水に溶けるとすべて電離するとみなす。
+  // ・ION：イオンの名前・電気（q、＋は陽イオン）・もとの原子。NEUTRAL：電気を帯びていない粒子（砂糖・エタノール）。
+  // ・beakerGeo(narrow)：ビーカー・電極・電源の位置。layoutParticles(parts, g, seed)：粒子をマス目に 1 個ずつ置く（同じ seed なら同じ配置）。
+  // ・drawParticle(c, p, x, y, alpha)：陽イオンは --warm の輪、陰イオンは --cool の輪、中に化学式。中性の粒子は灰色。
+  // ・countIons(parts, used)：いまの粒子の数（電極で反応した数を引く）。chargeSum：＋の電気と−の電気の合計。
+  // =====================================================================
+  const ION = {
+    'H^+': { name: '水素イオン', q: 1, atom: 'H', aname: '水素原子' },
+    'Na^+': { name: 'ナトリウムイオン', q: 1, atom: 'Na', aname: 'ナトリウム原子' },
+    'K^+': { name: 'カリウムイオン', q: 1, atom: 'K', aname: 'カリウム原子' },
+    'Cu^2+': { name: '銅イオン', q: 2, atom: 'Cu', aname: '銅原子' },
+    'Cl^-': { name: '塩化物イオン', q: -1, atom: 'Cl', aname: '塩素原子' },
+    'OH^-': { name: '水酸化物イオン', q: -1, group: 'O 1 個と H 1 個' },
+    'SO4^2-': { name: '硫酸イオン', q: -2, group: 'S 1 個と O 4 個' },
+  };
+  const NEUTRAL = { sugar: '砂糖', ethanol: 'エタノール' };
+  const qOf = (k) => ION[k] ? ION[k].q : 0;
+  function beakerGeo(narrow) {
+    // 電極は粒子のマス目の列の中心に置き（その列には粒子を置かない）、となりの列の粒子と付着物・泡が重ならないようにする
+    const g = narrow
+      ? { W: 420, H: 500, cx: 210, x0: 30, x1: 390, top: 118, lt: 150, bot: 382, cols: 6, rows: 4, catCol: 1, anCol: 4, narrow: true }
+      : { W: 760, H: 404, cx: 380, x0: 150, x1: 610, top: 118, lt: 150, bot: 374, cols: 8, rows: 4, catCol: 1, anCol: 6, narrow: false };
+    g.cw = (g.x1 - g.x0) / g.cols; g.ch = (g.bot - g.lt) / g.rows;
+    g.cat = g.x0 + g.cw * (g.catCol + 0.5); g.an = g.x0 + g.cw * (g.anCol + 0.5);
+    g.rodTop = 96; g.rodBot = g.bot - 36; g.wireY = 44; g.boxW = narrow ? 104 : 120;
+    g.bulbX = (g.cx + g.boxW / 2 + g.an) / 2;
+    return g;
+  }
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const seedOf = (s) => [...s].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619), 2166136261);
+  // parts：[[粒子の種類, 個数], …]。返すのは { k, x, y, i }（i はその種類の中の番号）の配列
+  function layoutParticles(parts, g, seed) {
+    const r = rng(seedOf(seed)), cells = [];
+    for (let row = 0; row < g.rows; row++) for (let col = 0; col < g.cols; col++) if (col !== g.catCol && col !== g.anCol) cells.push([col, row]);
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    const out = []; let n = 0;
+    for (const [k, cnt] of parts) for (let i = 0; i < cnt && n < cells.length; i++, n++) {
+      const [col, row] = cells[n];
+      out.push({ k, i, x: g.x0 + g.cw * (col + 0.5) + (r() - 0.5) * 12, y: g.lt + g.ch * (row + 0.5) + (r() - 0.5) * Math.min(10, g.ch - 36) });
+    }
+    return out;
+  }
+  const radiusOf = (k, c) => (k.length > 5 ? 17 : 15) * (c ? K(c) : 1);
+  function drawParticle(c, k, x, y, alpha = 1) {
+    const q = qOf(k), r = radiusOf(k, c);
+    c.globalAlpha = alpha;
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
+    if (NEUTRAL[k]) { c.fillStyle = css('--cell'); c.fill(); c.strokeStyle = css('--muted'); c.lineWidth = 1.5; c.stroke(); c.globalAlpha = 1; return; }
+    c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css(q > 0 ? '--warm' : '--cool'); c.lineWidth = 2.2; c.stroke();
+    chem(c, k, x, y + 0.5, { size: k.length > 5 ? 10.5 : 11.5 });
+    c.globalAlpha = 1;
+  }
+  // 原子 2 個の気体の粒子（H₂・Cl₂）と、電極に付着した銅原子
+  function drawMolecule(c, sym, x, y, alpha = 1) {
+    c.globalAlpha = alpha;
+    const s = K(c);
+    for (const dy of [-8 * s, 8 * s]) { c.beginPath(); c.arc(x, y + dy, 9 * s, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css('--muted'); c.lineWidth = 1.4; c.stroke(); }
+    for (const dy of [-8 * s, 8 * s]) chem(c, sym, x, y + dy + 0.5, { size: 8.5 });
+    c.globalAlpha = 1;
+  }
+  function drawCopper(c, x, y) {
+    c.beginPath(); c.arc(x, y, 11 * K(c), 0, Math.PI * 2); c.fillStyle = '#b8733d'; c.fill(); c.strokeStyle = '#7a4520'; c.lineWidth = 1.4; c.stroke();
+    chem(c, 'Cu', x, y + 0.5, { size: 9, col: '#ffffff' });
+  }
+  function countIons(parts, used = {}) { const m = {}; for (const [k, n] of parts) m[k] = n - (used[k] || 0); return m; }
+  function chargeSum(cnt) { let p = 0, n = 0; for (const k in cnt) { const q = qOf(k); if (q > 0) p += q * cnt[k]; else n += -q * cnt[k]; } return [p, n]; }
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  // 電離の式：粒子の数の比から係数を出す（CuCl₂ → Cu²⁺ ＋ 2Cl⁻）
+  function ionEq(sol) {
+    const g0 = sol.parts.reduce((a, [, n]) => gcd(a, n), 0);
+    return [sol.f, sol.parts.map(([k, n]) => [n / g0 === 1 ? '' : String(n / g0), k])];
+  }
+  const eqHTML = (s) => s.split(' ').map(w => /^[A-Z(]/.test(w) ? chemHTML(w) : w).join(' ');   // 'CuCl2 → Cu ＋ Cl2' を添え字つきに
+  const ionEqHTML = (sol) => { const [f, rhs] = ionEq(sol); return `${chemHTML(f)} → ${rhs.map(([c0, k]) => c0 + chemHTML(k)).join(' ＋ ')}`; };
+  // ===================================================================== ここまで
+
+  // ---------- 水溶液 ----------
+  // 電離の式は docs/reference/ion-suiyoeki.md「実際に式を確認できた電離」の 6 つだけ（塩化水素・塩化ナトリウム・塩化銅・水酸化ナトリウム・硫酸・水酸化カリウム）。
+  // 電極で何ができるか（ele）は塩化銅水溶液（陰極に銅・陽極に塩素、CuCl₂ → Cu ＋ Cl₂）と塩酸（陰極に水素・陽極に塩素）だけ（同じノートの「2 電気分解」）。
+  // [未確認] 塩酸の電気分解の化学反応式は出典がない（S03）ので書かない。
+  const SOLS = {
+    water: { name: '蒸留水', solute: null, parts: [] },
+    sugar: { name: '砂糖水', solute: '砂糖', parts: [['sugar', 7]] },
+    ethanol: { name: 'エタノール水溶液', solute: 'エタノール', parts: [['ethanol', 7]] },
+    NaCl: { name: '塩化ナトリウム水溶液', solute: '塩化ナトリウム', f: 'NaCl', parts: [['Na^+', 7], ['Cl^-', 7]] },
+    CuCl2: { name: '塩化銅水溶液', solute: '塩化銅', f: 'CuCl2', parts: [['Cu^2+', 5], ['Cl^-', 10]],
+      ele: { cat: 'Cu', an: 'Cl', cPer: 1, aPer: 2, max: 4, catWord: '赤色の物質（銅）が付着する。ろ紙の上で薬さじでこすると金属光沢が出る', anWord: '刺激臭のある気体（塩素）が発生する。赤インクで色をつけた水に加えると色が消える', eq: 'CuCl2 → Cu ＋ Cl2' } },
+    HCl: { name: 'うすい塩酸', solute: '塩化水素', f: 'HCl', parts: [['H^+', 8], ['Cl^-', 8]],
+      ele: { cat: 'H', an: 'Cl', cPer: 2, aPer: 2, max: 3, catWord: '気体（水素）が発生する', anWord: '気体（塩素）が発生する', eq: null } },
+    NaOH: { name: '水酸化ナトリウム水溶液', solute: '水酸化ナトリウム', f: 'NaOH', parts: [['Na^+', 7], ['OH^-', 7]] },
+    H2SO4: { name: 'うすい硫酸', solute: '硫酸', f: 'H2SO4', parts: [['H^+', 8], ['SO4^2-', 4]] },
+    KOH: { name: '水酸化カリウム水溶液', solute: '水酸化カリウム', f: 'KOH', parts: [['K^+', 7], ['OH^-', 7]] },
+  };
+  const ORDER = ['CuCl2', 'HCl', 'NaCl', 'NaOH', 'H2SO4', 'KOH', 'sugar', 'ethanol', 'water'];   // ボタンの順（電気分解の 2 つ → ほかの電解質 → 非電解質 → 蒸留水）
+  const isEl = (sol) => !!sol.f;                                  // 電解質（電離の式がある）
+
+  const INIT = { mode: 'CuCl2', volt: 0, n: 0, hide: [], focus: null };
+  const state = { ...INIT };
+  const hid = (k) => state.hide.includes(k);                      // 問題タブで答えを隠す：move 矢印・pole 電極の名前と電源の＋−・count イオンの数・ionize 電子の受けわたし
+  const tried = new Map();                                        // 電圧をかけて試した水溶液 → 電流が流れたか
+  let tt = 0, playing = false;                                    // tt：図に描いている時間（state.n へ近づく）
+  const sol = () => SOLS[state.mode];
+  const ease = (u) => u * u * (3 - 2 * u);
+  const clamp01 = (u) => Math.max(0, Math.min(1, u));
+  const flowing = () => !!state.volt && isEl(sol());
+
+  // 電気分解：時間の 1 目盛りで、陰極に近い陽イオンから cPer 個、陽極に近い陰イオンから aPer 個が電極へ動いて反応する
+  function eleOrder(ps, g, ele) {
+    const cats = ps.filter(p => qOf(p.k) > 0).sort((a, b) => Math.abs(a.x - g.cat) - Math.abs(b.x - g.cat));
+    const ans = ps.filter(p => qOf(p.k) < 0).sort((a, b) => Math.abs(a.x - g.an) - Math.abs(b.x - g.an));
+    const step = new Map();                                       // 粒子 → [何目盛り目で反応するか, 組の中の番号]
+    cats.forEach((p, j) => { const s0 = Math.floor(j / ele.cPer); if (s0 < ele.max) step.set(p, [s0, j % ele.cPer]); });
+    ans.forEach((p, j) => { const s0 = Math.floor(j / ele.aPer); if (s0 < ele.max) step.set(p, [s0, j % ele.aPer]); });
+    return step;
+  }
+  const gasY = (g, s0) => g.lt + 44 + (s0 % 3) * 48;
+  const cuY = (g, s0, k) => g.lt + 24 + s0 * 30 * k;
+  function usedAt(n) {                                            // n 目盛りまでに反応したイオンの数
+    const S = sol(); if (!S.ele) return {};
+    const [ck] = S.parts.find(([k]) => qOf(k) > 0), [ak] = S.parts.find(([k]) => qOf(k) < 0);
+    return { [ck]: n * S.ele.cPer, [ak]: n * S.ele.aPer };
+  }
+
+  // ---------- 図：ビーカーの中の粒子 ----------
+  function drawMain() {
+    const g = beakerGeo(isNarrow()), S = sol(), c = mx;
+    sizeCanvas(mc, g.W, g.H); fits[0]();
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0); c.fillStyle = css('--map'); c.fillRect(0, 0, g.W, g.H);
+    const ink = css('--ink'), on = flowing(), k = K(c);
+    // 水溶液
+    c.fillStyle = 'rgba(110, 160, 210, 0.14)'; c.fillRect(g.x0, g.lt, g.x1 - g.x0, g.bot - g.lt);
+    c.strokeStyle = css('--muted'); c.lineWidth = 1; seg(c, [g.x0, g.lt], [g.x1, g.lt]);
+    c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(g.x0 - 6, g.top); c.lineTo(g.x0, g.top + 6); c.lineTo(g.x0, g.bot); c.lineTo(g.x1, g.bot); c.lineTo(g.x1, g.top + 6); c.lineTo(g.x1 + 6, g.top); c.stroke();
+    // 導線・電源装置・豆電球
+    c.strokeStyle = ink; c.lineWidth = 2;
+    seg(c, [g.cx - g.boxW / 2, g.wireY], [g.cat, g.wireY]); seg(c, [g.cat, g.wireY], [g.cat, g.rodTop]);
+    seg(c, [g.cx + g.boxW / 2, g.wireY], [g.an, g.wireY]); seg(c, [g.an, g.wireY], [g.an, g.rodTop]);
+    c.fillStyle = css('--panel'); c.fillRect(g.cx - g.boxW / 2, g.wireY - 18, g.boxW, 36); c.strokeRect(g.cx - g.boxW / 2, g.wireY - 18, g.boxW, 36);
+    text(c, '電源装置', g.cx, g.wireY, { size: 12, halo: false });
+    if (!hid('pole')) {                                           // pole：電源の＋−と陰極・陽極の名前を隠す（電極 A・B と呼ぶ）
+      text(c, '−', g.cx - g.boxW / 2 + 12, g.wireY, { size: 16, w: 700, col: css('--cool'), halo: false });
+      text(c, '＋', g.cx + g.boxW / 2 - 12, g.wireY, { size: 14, w: 700, col: css('--warm'), halo: false });
+    }
+    if (on) { c.fillStyle = css('--glow'); c.globalAlpha = 0.35; c.beginPath(); c.arc(g.bulbX, g.wireY, 20, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1; }
+    c.beginPath(); c.arc(g.bulbX, g.wireY, 11, 0, Math.PI * 2); c.fillStyle = on ? css('--glow') : css('--panel'); c.fill(); c.strokeStyle = ink; c.lineWidth = 2; c.stroke();
+    c.lineWidth = 1.4; seg(c, [g.bulbX - 7, g.wireY - 7], [g.bulbX + 7, g.wireY + 7]); seg(c, [g.bulbX - 7, g.wireY + 7], [g.bulbX + 7, g.wireY - 7]);
+    text(c, state.volt ? (on ? '豆電球がつく' : '豆電球はつかない') : '豆電球', g.bulbX, g.wireY - 28, { size: 11, col: css('--muted') });
+    // 電極（炭素棒）
+    for (const x of [g.cat, g.an]) { c.fillStyle = '#5a6470'; c.fillRect(x - 6, g.rodTop, 12, g.rodBot - g.rodTop); }
+    text(c, hid('pole') ? '電極 A' : g.narrow ? '陰極' : '陰極（電源の−極につなぐ）', g.cat - 12, g.rodTop + 10, { size: 12, w: 700, align: 'right' });
+    text(c, hid('pole') ? '電極 B' : g.narrow ? '陽極' : '陽極（電源の＋極につなぐ）', g.an + 12, g.rodTop + 10, { size: 12, w: 700, align: 'left' });
+    // 粒子
+    const ps = layoutParticles(S.parts, g, state.mode), ele = S.ele, order = ele ? eleOrder(ps, g, ele) : new Map();
+    for (const p of ps) {
+      const st = order.get(p);
+      if (st) {
+        const [s0, j] = st, u = ease(clamp01(tt - s0));
+        if (u >= 1) continue;                                     // 反応した（下で付着物・泡として描く）
+        if (u > 0) {
+          const cat = qOf(p.k) > 0, tx = cat ? g.cat + 6 + 11 * k : g.an - 6 - 10 * k;
+          const ty = cat && ele.cat === 'Cu' ? cuY(g, s0, k) : gasY(g, s0) + (j ? 8 : -8) * k;
+          drawParticle(c, p.k, p.x + (tx - p.x) * u, p.y + (ty - p.y) * u, 1 - 0.3 * u); continue;
+        }
+      }
+      drawParticle(c, p.k, p.x, p.y);
+      if (on && qOf(p.k) && !hid('move')) {                       // 電圧をかけている間：陽イオンは陰極へ、陰イオンは陽極へ
+        const tx = qOf(p.k) > 0 ? g.cat : g.an, d = Math.sign(tx - p.x) || 1, r = radiusOf(p.k, c);
+        arrow(c, [p.x + d * (r + 2), p.y], [p.x + d * (r + 15), p.y], css(qOf(p.k) > 0 ? '--warm' : '--cool'), 2, 7);
+      }
+    }
+    // 電極にできたもの
+    if (ele) for (let s0 = 0; s0 < ele.max; s0++) {
+      const done = clamp01(tt - s0) >= 1; if (!done) continue;
+      if (ele.cat === 'Cu') drawCopper(c, g.cat + 6 + 11 * k, cuY(g, s0, k));
+      const rise = clamp01(tt - s0 - 1), y0 = gasY(g, s0), yy = y0 + (g.lt + 4 - y0) * ease(rise);
+      if (rise < 1) { if (ele.cat === 'H') drawMolecule(c, 'H', g.cat + 6 + 10 * k, yy, 1 - rise); drawMolecule(c, 'Cl', g.an - 6 - 10 * k, yy, 1 - rise); }
+    }
+    // 水溶液の名前・凡例
+    text(c, S.name, g.cx, g.bot + 16, { size: 13, w: 700 });
+    const leg = [];
+    if (S.parts.some(([k]) => qOf(k) > 0)) leg.push(['ion+', '陽イオン', '＋の電気']);
+    if (S.parts.some(([k]) => qOf(k) < 0)) leg.push(['ion-', '陰イオン', '−の電気']);
+    if (S.parts.some(([k]) => NEUTRAL[k])) leg.push(['neu', NEUTRAL[S.parts[0][0]] + 'の粒子', '電気を帯びていない']);
+    if (!S.parts.length) leg.push(['none', '溶けている物質', 'なし（水の粒子は描かない）']);
+    if (ele && tt >= 1) { const [eA, eB] = hid('pole') ? ['電極 A', '電極 B'] : ['陰極', '陽極'];
+      if (ele.cat === 'Cu') leg.push(['cu', '銅原子', `${eA}に付着`]); else leg.push(['h2', '水素の粒子', `${eA}から発生`]); leg.push(['cl2', '塩素の粒子', `${eB}から発生`]); }
+    leg.forEach(([kind, a, b], i) => {
+      const [lx, ly] = g.narrow ? [24 + (i % 2) * 200, g.bot + 46 + Math.floor(i / 2) * 36] : [28, g.lt + 18 + i * 44];
+      if (kind === 'ion+' || kind === 'ion-') { c.beginPath(); c.arc(lx, ly, 9, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css(kind === 'ion+' ? '--warm' : '--cool'); c.lineWidth = 2.2; c.stroke(); }
+      else if (kind === 'neu') { c.beginPath(); c.arc(lx, ly, 9, 0, Math.PI * 2); c.fillStyle = css('--cell'); c.fill(); c.strokeStyle = css('--muted'); c.lineWidth = 1.5; c.stroke(); }
+      else if (kind === 'cu') drawCopper(c, lx, ly);
+      else if (kind === 'h2' || kind === 'cl2') { c.save(); c.translate(lx, ly); c.scale(0.7, 0.7); drawMolecule(c, kind === 'h2' ? 'H' : 'Cl', 0, 0); c.restore(); }
+      text(c, a, lx + 16, ly - 7, { size: 11, w: 700, align: 'left' }); text(c, b, lx + 16, ly + 8, { size: 10, align: 'left', col: css('--muted') });
+    });
+    drawFocusMain(c, g);
+  }
+
+  // ---------- 横の図：イオンのでき方 ----------
+  function drawSub() {
+    sizeCanvas(sc, 480, 360); fits[1]();
+    const c = sx, S = sol(); c.setTransform(SCALE, 0, 0, SCALE, 0, 0); c.fillStyle = css('--map'); c.fillRect(0, 0, 480, 360);
+    const muted = css('--muted'), k = K(c), R0 = 24 * k;
+    if (!isEl(S)) {
+      if (!S.parts.length) {
+        text(c, '蒸留水', 240, 120, { size: 16, w: 700 });
+        wrap(c, '溶けている物質がない。蒸留水には電流が流れない。', 240, 160, 380, 22, { size: 13 });
+      } else {
+        for (let i = 0; i < 3; i++) drawParticle(c, S.parts[0][0], 180 + i * 60, 110);
+        text(c, `${S.solute}の粒子（電気を帯びていない）`, 240, 150, { size: 12, col: muted });
+        wrap(c, `${S.solute}は水に溶けても電離しない。電気を帯びた粒子（イオン）ができないので、水溶液に電流が流れない。このような物質を非電解質という。`, 240, 200, 400, 22, { size: 13 });
+      }
+      drawFocusSub(c); return;
+    }
+    const cnt = countIons(S.parts, usedAt(Math.min(state.n, Math.floor(tt + 1e-6))));
+    text(c, `${S.solute}が電離してできるイオン`, 16, 22, { size: 13, w: 700, align: 'left' });
+    S.parts.forEach(([key], row) => {
+      const I = ION[key], y = 86 + row * 100, q = I.q;
+      if (I.atom) {
+        c.beginPath(); c.arc(70, y, R0, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = muted; c.lineWidth = 1.5; c.stroke();
+        chem(c, I.atom, 70, y, { size: 15 });
+        text(c, I.aname, 70, y + R0 + 12, { size: 11, col: muted });
+        arrow(c, [70 + R0 + 8, y], [340 - R0 - 8, y], css('--ink'), 1.6, 9);
+        const ne = Math.abs(q), ex = (j) => 204 + (j - (ne - 1) / 2) * 22 * k;
+        if (hid('ionize')) { text(c, '？', 204, y - 22, { size: 18, w: 700 }); text(c, '電子を ？', 204, y + 16, { size: 12 }); }   // ionize：電子の受けわたしを隠す
+        else for (let j = 0; j < ne; j++) {
+          electron(c, ex(j), y - 26, 7 * k);
+          if (q > 0) arrow(c, [ex(j), y - 6], [ex(j), y - 16], css('--cool'), 1.4, 5);  // 原子から電子が出ていく
+          else arrow(c, [ex(j), y - 26 - 20 * k], [ex(j), y - 26 - 9 * k], css('--cool'), 1.4, 5);        // 電子が入ってくる
+        }
+        if (!hid('ionize')) text(c, q > 0 ? `電子を ${ne} 個失う` : `電子を ${ne} 個受けとる`, 204, y + 16, { size: 12 });
+      } else {
+        const gs = `${I.group}の原子の集まりが、電子 ${hid('ionize') ? '？' : Math.abs(q)} 個分の−の電気を帯びたイオン`, gw = 340 - R0 - 40;
+        const nl = wrap(c, gs, 0, -999, gw, 0, { size: 12, align: 'left' });     // 行数だけ数える（図の外に描く）
+        wrap(c, gs, 24, y - (nl - 1) * 9 * k, gw, 18 * k, { size: 12, align: 'left' });
+      }
+      c.beginPath(); c.arc(340, y, R0, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css(q > 0 ? '--warm' : '--cool'); c.lineWidth = 2.4; c.stroke();
+      chem(c, key, 340, y, { size: key.length > 5 ? 13 : 15 });
+      text(c, I.name, 340, y + R0 + 12, { size: 11, col: muted });
+      text(c, `${hid('count') ? '？' : cnt[key]} 個`, 446, y, { size: 15, w: 600, num: true });   // count：イオンの数と電気の合計を隠す
+    });
+    const [p, n] = chargeSum(cnt), [ck, ak] = [S.parts[0][0], S.parts[1][0]];
+    c.strokeStyle = css('--line'); c.lineWidth = 1; seg(c, [16, 262], [464, 262]);
+    const hc = hid('count');
+    text(c, `＋の電気：${qOf(ck)} × ${hc ? '？' : cnt[ck]} 個 ＝ ${hc ? '？' : p}`, 24, 282, { size: 12, align: 'left', col: css('--warm') });
+    text(c, `−の電気：${-qOf(ak)} × ${hc ? '？' : cnt[ak]} 個 ＝ ${hc ? '？' : n}`, 24, 306, { size: 12, align: 'left', col: css('--cool') });
+    text(c, p === n ? '等しいので、水溶液全体は電気を帯びない' : '', 24, 334, { size: 12, align: 'left', w: 700 });
+    drawFocusSub(c);
+  }
+
+  // ---------- 原子の成り立ち（ヘリウム原子。東京都 R6 入試 大問1〔問4〕図2 と同じ形） ----------
+  function drawAtom() {
+    sizeCanvas(ac, 260, 220); fits[2]();
+    const c = ax, cx = 130, cy = 112, R = 72, muted = css('--muted');
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0); c.fillStyle = css('--map'); c.fillRect(0, 0, 260, 220);
+    c.strokeStyle = muted; c.lineWidth = 1.4; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
+    // 原子核：陽子 2 個（＋）と中性子 2 個
+    const balls = [[-8, -8, 0], [8, -8, 1], [-8, 8, 1], [8, 8, 0]];      // 1 が陽子
+    for (const [dx, dy, pr] of balls) {
+      c.beginPath(); c.arc(cx + dx, cy + dy, 10, 0, Math.PI * 2); c.fillStyle = pr ? css('--warm-soft') : css('--panel'); c.fill();
+      c.strokeStyle = pr ? css('--warm') : muted; c.lineWidth = 1.6; c.stroke();
+      if (pr) text(c, '＋', cx + dx, cy + dy, { size: 11, w: 700, col: css('--warm'), halo: false });
+    }
+    const e1 = [cx + R * Math.cos(-2.2), cy + R * Math.sin(-2.2)], e2 = [cx + R * Math.cos(0.94), cy + R * Math.sin(0.94)];
+    electron(c, ...e1, 6); electron(c, ...e2, 6);
+    c.strokeStyle = muted; c.lineWidth = 1;
+    const lead = (from, to, s, al) => { c.strokeStyle = muted; c.lineWidth = 1; seg(c, from, to); text(c, s, to[0] + (al === 'left' ? 3 : -3), to[1], { size: 11, w: 700, align: al }); };
+    lead([e1[0] - 5, e1[1] - 3], [34, 20], '電子', 'right');
+    lead([e2[0] + 5, e2[1] + 3], [226, 200], '電子', 'left');
+    lead([cx + 15, cy - 12], [222, 30], '陽子', 'left');
+    lead([cx - 15, cy + 12], [40, 196], '陽子', 'right');
+    lead([cx - 15, cy - 12], [30, 70], '中性子', 'right');
+    lead([cx + 15, cy + 12], [228, 156], '中性子', 'left');
+    c.strokeStyle = muted; c.beginPath(); c.moveTo(cx - 20, cy + 24); c.lineTo(cx - 20, cy + 30); c.lineTo(cx + 20, cy + 30); c.lineTo(cx + 20, cy + 24); c.stroke();
+    text(c, '原子核', cx, cy + 42, { size: 11, w: 700 });
+  }
+
+  // ---------- 問題の「図をこの状態にして見る」の強調枠（--focus の点線、塗り 12%） ----------
+  // state.focus：parts（目玉の図：beaker・cat・an・bulb・power）、sub（横の図：row0・row1・sum）。el（要素の id、配列可）は下の全幅の表・文に .hl
+  function focusBoxes(c, boxes) {
+    const col = css('--focus');
+    for (const [x, y, w, h] of boxes) {
+      c.globalAlpha = 0.12; c.fillStyle = col; c.fillRect(x, y, w, h); c.globalAlpha = 1;
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(x, y, w, h); c.setLineDash([]);
+    }
+  }
+  function drawFocusMain(c, g) {
+    const F = state.focus; if (!F || !F.parts) return;
+    const B = [], on = (k) => F.parts.includes(k);
+    if (on('beaker')) B.push([g.x0 - 10, g.lt - 8, g.x1 - g.x0 + 20, g.bot - g.lt + 16]);
+    if (on('cat')) B.push([g.cat - 34, g.rodTop - 4, 68, g.rodBot - g.rodTop + 8]);
+    if (on('an')) B.push([g.an - 34, g.rodTop - 4, 68, g.rodBot - g.rodTop + 8]);
+    if (on('bulb')) B.push([g.bulbX - 40, g.wireY - 40, 80, 64]);
+    if (on('power')) B.push([g.cx - g.boxW / 2 - 6, g.wireY - 24, g.boxW + 12, 48]);
+    focusBoxes(c, B);
+  }
+  function drawFocusSub(c) {
+    const F = state.focus; if (!F || !F.sub) return;
+    const B = [], on = (k) => F.sub.includes(k);
+    [0, 1].forEach(i => { if (on('row' + i)) B.push([8, 86 + i * 100 - 48, 464, 92]); });
+    if (on('sum')) B.push([8, 266, 464, 82]);
+    focusBoxes(c, B);
+  }
+
+  const fits = [fitCanvas(mc, mx, () => beakerGeo(isNarrow()).W), fitCanvas(sc, sx, () => 480), fitCanvas(ac, ax, () => 260)];
+
+  // ---------- 記録 ----------
+  const tr = (h, v, cls = '') => `<tr><th>${h}</th><td class="${cls}">${v}</td></tr>`;
+  function renderRecord() {
+    const S = sol(), el = isEl(S), on = flowing(), nn = Math.min(state.n, Math.floor(tt + 1e-6)), cnt = countIons(S.parts, usedAt(nn));
+    let N = tr('水溶液', S.name) + tr('溶質', S.solute ? `${S.solute}${S.f ? `（<span class="eq">${chemHTML(S.f)}</span>）` : ''}` : 'なし');
+    N += tr('分類', !S.solute ? '—' : el ? '電解質（水に溶けると電離する）' : '非電解質（水に溶けても電離しない）');
+    if (el) N += tr('電離の式', `<span class="eq">${ionEqHTML(S)}</span>`);
+    N += tr('電圧', state.volt ? 'かけている' : 'かけていない');
+    N += tr('電流', !state.volt ? '—' : on ? '流れる（豆電球がつく）' : '流れない（豆電球はつかない）', state.volt && on ? 'i' : '');
+    if (el) N += tr('イオンの数', S.parts.map(([k]) => `${ION[k].name} <span class="eq">${chemHTML(k)}</span> ${cnt[k]} 個`).join('<br>'));
+    else if (S.solute) N += tr('粒子', `${S.solute}の粒子（電気を帯びていない）`);
+    if (el && on) N += tr('動く向き', S.parts.map(([k]) => `${chemHTML(k)} → ${qOf(k) > 0 ? '陰極' : '陽極'}`).join('、'));
+    if (S.ele && nn > 0) N += tr('陰極', S.ele.catWord) + tr('陽極', S.ele.anWord) + (S.ele.eq ? tr('化学反応式', `<span class="eq">${eqHTML(S.ele.eq)}</span>`) : '');
+    $('now').innerHTML = `<tbody>${N}</tbody>`;
+    $('cmp').innerHTML = tried.size
+      ? `<thead><tr><th>水溶液</th><th>電流</th><th>分類</th></tr></thead><tbody>` + ORDER.filter(k => tried.has(k)).map(k => `<tr class="${k === state.mode ? 'on' : ''}"><th>${SOLS[k].name}</th><td class="${tried.get(k) ? 'i' : ''}">${tried.get(k) ? '流れる' : '流れない'}</td><td>${!SOLS[k].solute ? '—' : isEl(SOLS[k]) ? '電解質' : '非電解質'}</td></tr>`).join('') + '</tbody>'
+      : '<tbody><tr><td style="font-weight:400;color:var(--muted)">電圧をかけると、ここに結果がたまる</td></tr></tbody>';
+    const R = ['水に溶かしたとき、水溶液に電流が流れる物質を電解質、流れない物質を非電解質という。', '電解質は、水に溶けると陽イオンと陰イオンに分かれる。これを電離という。',
+      '電圧をかけると、陽イオンは陰極（電源の−極につないだ電極）へ、陰イオンは陽極（電源の＋極につないだ電極）へ移動する。'];
+    if (state.mode === 'CuCl2') R.push('塩化銅水溶液に電流を流すと、陰極に銅が付着し、陽極から塩素が発生する（' + eqHTML(SOLS.CuCl2.ele.eq) + '）。');
+    if (state.mode === 'HCl') R.push('うすい塩酸に電流を流すと、陰極から水素、陽極から塩素が発生する。');
+    $('rules').innerHTML = R.filter(Boolean).map(s => `<p>${s}</p>`).join('');
+    let Wy;
+    if (!S.solute) Wy = '<strong>なぜ蒸留水には電流が流れないのか</strong>蒸留水には溶けている物質がなく、電気を帯びた粒子（イオン）がないから。水溶液を取りかえるときは、電極を蒸留水でよく洗う。';
+    else if (!el) Wy = `<strong>なぜ${S.name}には電流が流れないのか</strong>${S.solute}は水に溶けても電離しないので、水溶液の中に電気を帯びた粒子（イオン）ができないから。`;
+    else if (state.mode === 'CuCl2' && nn > 0) Wy = '<strong>なぜ陰極に銅がつき、陽極から塩素が出るのか</strong>＋の電気を帯びた銅イオンは陰極に引かれ、電子を 2 個受けとって銅原子になり、電極に付着する。−の電気を帯びた塩化物イオンは陽極に引かれ、電子を 1 個わたして塩素原子になり、2 個が結びついて塩素の分子になって気体として出ていく。';
+    else if (state.mode === 'HCl' && nn > 0) Wy = '<strong>なぜ陰極から水素、陽極から塩素が出るのか</strong>＋の電気を帯びた水素イオンは陰極に引かれ、電子を 1 個受けとって水素原子になり、2 個が結びついて水素の分子になる。−の電気を帯びた塩化物イオンは陽極に引かれ、電子を 1 個わたして塩素原子になり、2 個が結びついて塩素の分子になる。';
+    else Wy = `<strong>なぜ${S.name}に電流が流れるのか</strong>溶けている${S.solute}は電解質であり、水に溶けるときに電離して陽イオンと陰イオンに分かれるから。水溶液そのものではなく、溶けている物質（溶質）が電解質である。`;
+    $('why').innerHTML = Wy;
+    const here = new Set(el ? S.parts.map(([k]) => k) : []);
+    document.querySelectorAll('#ion-table td[data-ion]').forEach(td => { td.style.color = here.has(td.dataset.ion) ? css(qOf(td.dataset.ion) > 0 ? '--warm' : '--cool') : ''; td.style.fontWeight = here.has(td.dataset.ion) ? '700' : '500'; });
+  }
+
+  // ---------- 文字（見出し・説明） ----------
+  function renderCaps() {
+    const S = sol();
+    $('main-title').textContent = `ビーカーの中の粒子（${S.name}）`;
+    $('main-cap').textContent = S.ele ? '赤い輪は陽イオン、青い輪は陰イオン。時間の 1 目盛りで、電極に近いイオンから反応する（数はめやす）' : '赤い輪は陽イオン、青い輪は陰イオン。粒子の数はめやすで、水の粒子は描かない';
+    $('sub-title').textContent = isEl(S) ? 'イオンのでき方と数' : S.solute ? '溶けている物質の粒子' : '蒸留水';
+    $('sub-note').textContent = isEl(S) ? '原子が電子を失うと陽イオン、電子を受けとると陰イオンになる。右の数はいまのビーカーの中の数' : '';
+  }
+
+  // ---------- 操作 ----------
+  const nIn = $('n');
+  function renderAll() {
+    const S = sol();
+    if (state.volt) tried.set(state.mode, isEl(S));
+    renderCaps();
+    document.querySelectorAll('[data-for="ele"]').forEach(g => { g.hidden = !S.ele; });
+    const press = (attr, v) => document.querySelectorAll(`[data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(v))));
+    press('mode', state.mode); press('volt', state.volt);
+    if (S.ele) {
+      nIn.max = S.ele.max; nIn.value = state.n;
+      $('n-out').textContent = `${state.n} / ${S.ele.max}`;
+      $('n-dn').disabled = state.n <= 0; $('n-up').disabled = state.n >= S.ele.max;
+      $('play').textContent = reduced ? '1 目盛り進める' : playing ? '止める' : '動かす';
+      $('play').disabled = !playing && state.n >= S.ele.max; $('reset').disabled = state.n === 0 && !playing;
+    }
+    drawMain(); drawSub(); renderRecord();
+  }
+  function setN(v) {
+    const S = sol(); if (!S.ele) return;
+    v = Math.max(0, Math.min(S.ele.max, v));
+    if (v > 0) state.volt = 1;                                  // 時間が進むのは電圧をかけている間だけ
+    if (v < state.n || reduced) tt = v;                         // 戻すときは動かさずに戻す
+    state.n = v; renderAll(); kick();
+  }
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.mode; state.n = 0; tt = 0; playing = false; renderAll(); kick(); }));
+  document.querySelectorAll('[data-volt]').forEach(b => b.addEventListener('click', () => { state.volt = Number(b.dataset.volt); if (!state.volt) playing = false; renderAll(); kick(); }));
+  nIn.addEventListener('input', () => { playing = false; setN(Number(nIn.value)); });
+  $('n-dn').addEventListener('click', () => { playing = false; setN(state.n - 1); });
+  $('n-up').addEventListener('click', () => { playing = false; setN(state.n + 1); });
+  $('play').addEventListener('click', () => {
+    if (reduced) { setN(state.n + 1); return; }
+    if (playing) { playing = false; renderAll(); return; }
+    playing = true; setN(state.n + 1);
+  });
+  $('reset').addEventListener('click', () => { playing = false; state.n = 0; tt = 0; renderAll(); kick(); });
+
+  // 動き：電気分解のイオンが電極へ動き、泡が上がる（tt が state.n へ 1 目盛り 1 秒で近づく）。「動かす」の間は着いたら次の目盛りへ。reduced motion では動かさない
+  let ticking = false, lastNow = null;
+  function kick() { if (reduced) { tt = state.n; drawMain(); drawSub(); return; } if (ticking) return; ticking = true; lastNow = null; requestAnimationFrame(loop); }
+  function loop(now) {
+    const dt = lastNow === null ? 0 : Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+    const before = Math.floor(tt + 1e-6);
+    if (tt < state.n) tt = Math.min(state.n, tt + dt * 1.0);
+    // 着いたら、「動かす」の間は次の目盛りへ
+    if (playing && tt >= state.n) { if (state.n < sol().ele.max) { state.n++; renderAll(); } else { playing = false; renderAll(); } }
+    if (!document.hidden) { drawMain(); drawSub(); if (Math.floor(tt + 1e-6) !== before) renderRecord(); }
+    if (tt < state.n || playing) requestAnimationFrame(loop); else { ticking = false; renderAll(); }
+  }
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAll(); drawAtom(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { renderAll(); drawAtom(); });
+  renderAll(); drawAtom();
+
+  // ---------- 問題（難易度は3段階、各 7 問。型は電流 4章 shotai.html・2章 denchi.html と同じ） ----------
+  // 問題を開くと図が setup の状態になる（INIT に上書き、時間は動かさずにその目盛り）。hide は答えになるものを隠す（hid）。
+  // reveal は「図をこの状態にして見る」のときだけ上書きする値。reveal の n が setup の n より大きいときは、setup の目盛りから動かして見せる。
+  // focus は drawFocusMain・drawFocusSub の枠（parts・sub）、el（下の全幅の表・文の id）は .hl。scroll はスクロール先（'main'・'sub' か id、省くと el の先頭か目玉の図）。
+  // 電解質・電気分解・原子の成り立ち・イオン（a〜d）は「よく出る」の印がつかない小単元（docs/reference/nyushi-ion.md、印は h だけ）なので freq は付けない。
+  // 答えはモデル（SOLS・ION・countIons・chargeSum・ionEq・usedAt）から計算する。式は ion-suiyoeki.md で確かめた電離の式と CuCl₂ → Cu ＋ Cl₂ だけ。
+  // 誤りの選択肢の式は、原子の数か電気の数が合わない形にする（確かめていない式を正しいものとして書かないため）。
+  const KEYS = ['ア', 'イ', 'ウ', 'エ'];
+  const LEVELS = [['easy', 'イージー', '用語・決まり・しくみの一問一答（入試の小問1〜2の型）'], ['std', 'スタンダード', '結果の表・ビーカーの中のイオンのモデル・電離の式の読み取り（入試の標準的な小問の型）'], ['hard', 'ハード', '電離の式・イオンの数の計算・電子を使った理由（正答率が下がる小問の型）']];
+  function withState(o, fn) { const keep = { ...state }; Object.assign(state, INIT, o); try { return fn(); } finally { Object.assign(state, keep); } }
+  const put = (ok, wrong, k) => { const a = wrong.slice(); a.splice(k, 0, ok); return a; };
+  const uniq3 = (ok, cands) => [...new Set(cands.filter(w => w !== ok))].slice(0, 3);
+  const ionN = (k) => ION[k].name, eqS = (h) => `<span class="eq">${h}</span>`;
+  const cntOf = (m, n = 0) => withState({ mode: m }, () => countIons(SOLS[m].parts, usedAt(n)));
+  // E2：砂糖水と同じく電流が流れない水溶液（非電解質）
+  const NONEL = ORDER.filter(k => SOLS[k].solute && !isEl(SOLS[k]) && k !== 'sugar'), E2OK = SOLS[NONEL[0]].name;
+  const E2C = put(E2OK, ['CuCl2', 'H2SO4', 'NaCl'].map(k => SOLS[k].name), 3);
+  // S1：豆電球の結果の表から、溶けている物質が電解質のもの
+  const S1K = ['NaCl', 'sugar', 'HCl', 'ethanol', 'NaOH'], ABC = 'ABCDE';
+  const S1L = (f) => S1K.map((k, i) => f(k) ? ABC[i] : '').filter(Boolean).join('・');
+  const S1OK = S1L(k => isEl(SOLS[k])), S1C = put(S1OK, uniq3(S1OK, [S1L(k => !isEl(SOLS[k])), S1L(k => isEl(SOLS[k]) && k !== 'NaOH'), S1L(() => true)]), 2);
+  const s1Table = () => `<table class="qt"><thead><tr><th></th><th>水溶液</th><th>豆電球</th></tr></thead><tbody>` + S1K.map((k, i) => `<tr><th>${ABC[i]}</th><td>${SOLS[k].name}</td><td>${isEl(SOLS[k]) ? 'ついた' : 'つかなかった'}</td></tr>`).join('') + '</tbody></table>';
+  // S2：塩化銅水溶液の銅イオンと塩化物イオンの数の比
+  const C0 = cntOf('CuCl2'), G0 = gcd(C0['Cu^2+'], C0['Cl^-']), S2OK = `${C0['Cu^2+'] / G0}：${C0['Cl^-'] / G0}`;
+  const S2C = put(S2OK, uniq3(S2OK, ['2：1', '1：1', '1：3', '1：2']), 0);
+  // S3・H2：電離の式（正しい式は ionEq から。誤りは原子か電気の数が合わない形）
+  const S3OK = eqS(ionEqHTML(SOLS.CuCl2));
+  const S3C = put(S3OK, [eqS(eqHTML(SOLS.CuCl2.ele.eq)), eqS(`${chemHTML('CuCl2')} → ${chemHTML('Cu^2+')} ＋ ${chemHTML('Cl^-')}`), eqS(`${chemHTML('CuCl2')} → ${chemHTML('Cu^2+')} ＋ ${chemHTML('Cl2')}`)], 3);
+  const H2OK = eqS(ionEqHTML(SOLS.H2SO4));
+  const H2C = put(H2OK, [eqS(`${chemHTML('H2SO4')} → ${chemHTML('H^+')} ＋ ${chemHTML('SO4^2-')}`), eqS(`${chemHTML('H2SO4')} → 2${chemHTML('H^+')} ＋ ${chemHTML('SO4^-')}`), eqS(`${chemHTML('H2SO4')} → ${chemHTML('H2')} ＋ ${chemHTML('SO4^2-')}`)], 0);
+  // S4：電圧をかけたときに動く向き（陽イオンは陰極、陰イオンは陽極）
+  const toW = (k) => qOf(k) > 0 ? '陰極' : '陽極', dir4 = (a, b) => `${ionN('Cu^2+')}：${a}へ　${ionN('Cl^-')}：${b}へ`;
+  const S4OK = dir4(toW('Cu^2+'), toW('Cl^-'));
+  const S4C = put(S4OK, uniq3(S4OK, [dir4('陽極', '陰極'), dir4('陰極', '陰極'), dir4('陽極', '陽極')]), 1);
+  // S5：電極 A（銅が付着した電極）は陰極、引かれたのは陽イオン（入東R8 問2）
+  const S5E = SOLS.CuCl2.ele.cat === 'Cu' ? '陰極' : '陽極', S5I = S5E === '陰極' ? 'Cu^2+' : 'Cl^-';
+  const s5W = (e, k) => `${e}。${qOf(k) > 0 ? '＋' : '−'}の電気を帯びた${ionN(k)}が電極 A に引かれた`;
+  const S5OK = s5W(S5E, S5I), S5C = put(S5OK, uniq3(S5OK, [s5W(S5E === '陰極' ? '陽極' : '陰極', S5I), s5W(S5E, S5I === 'Cu^2+' ? 'Cl^-' : 'Cu^2+'), s5W(S5E === '陰極' ? '陽極' : '陰極', S5I === 'Cu^2+' ? 'Cl^-' : 'Cu^2+')]), 0);
+  // S6・H5：原子がイオンになるときの電子の数（ION の電気 q から）
+  const eW = (q) => q > 0 ? `電子を ${q} 個失う` : `電子を ${-q} 個受けとる`;
+  const S6OK = eW(ION['Cu^2+'].q), S6C = put(S6OK, uniq3(S6OK, [eW(-2), eW(1), eW(-1), eW(2)]), 2);
+  const QNA = ION['Na^+'].q;
+  const H5C = put(`電子の数が ${QNA} 個減る（陽子の数は変わらない）`, [`陽子の数が ${QNA} 個ふえる（電子の数は変わらない）`, `陽子の数と電子の数が、どちらも ${QNA} 個減る`, `中性子の数が ${QNA} 個減る（電子の数は変わらない）`], 0);
+  // S7：うすい硫酸の＋の電気の合計＝−の電気の合計から、硫酸イオンの数
+  const CS = cntOf('H2SO4'), [PS] = chargeSum(CS), S7OK = PS / -qOf('SO4^2-');
+  const S7C = put(`${S7OK} 個`, uniq3(`${S7OK} 個`, [S7OK * 2, S7OK / 2, S7OK * 4].map(v => `${v} 個`)), 3);
+  // H3：陰極に銅原子が 2 個付着したとき（2 目盛り）に残っているイオン（CuCl₂ → Cu ＋ Cl₂）
+  const H3N = 2, H3K = cntOf('CuCl2', H3N), CUAT = H3N * SOLS.CuCl2.ele.cPer;
+  const h3W = (a, b) => `${ionN('Cu^2+')} ${a} 個、${ionN('Cl^-')} ${b} 個`;
+  const H3OK = h3W(H3K['Cu^2+'], H3K['Cl^-']);
+  const H3C = put(H3OK, uniq3(H3OK, [h3W(H3K['Cu^2+'], C0['Cl^-'] - CUAT), h3W(C0['Cu^2+'], H3K['Cl^-']), h3W(H3K['Cu^2+'], C0['Cl^-'])]), 3);
+  // H7：陽イオンと陰イオンの数が等しくない水溶液
+  const H7K = ['NaCl', 'NaOH', 'H2SO4', 'KOH'], H7A = H7K.findIndex(k => SOLS[k].parts[0][1] !== SOLS[k].parts[1][1]);
+  const CH = cntOf(H7K[H7A]), [H7p, H7n] = chargeSum(CH), [H7c, H7a] = SOLS[H7K[H7A]].parts.map(([k]) => k);
+  const QUIZ = [
+    // ---- イージー ----
+    { level: 'easy', setup: { mode: 'NaCl', volt: 1 },
+      q: '塩化ナトリウムのように、水に溶かしたとき、その水溶液に電流が流れる物質を何というか。',
+      choices: () => put('電解質', ['非電解質', '溶媒', '中性子'], 1), answer: 1,
+      explain: () => '水に溶かしたとき水溶液に電流が流れる物質を電解質、流れない物質を非電解質という。図の塩化ナトリウム水溶液は、電圧をかけると豆電球がつく。',
+      focus: { parts: ['bulb'] } },
+    { level: 'easy', setup: { mode: 'sugar', volt: 1 },
+      q: '図のように、砂糖水に電圧をかけても豆電球はつかなかった。砂糖水と同じ結果になる水溶液はどれか。',
+      choices: () => E2C, answer: 3,
+      explain: () => `砂糖と同じく、エタノールは水に溶けても電離しない非電解質なので、${E2OK}には電流が流れない。ほかの 3 つは溶けている物質が電解質で、電流が流れる。上のボタンで水溶液を切りかえ、電圧をかけて豆電球を比べる。`,
+      focus: { parts: ['bulb', 'beaker'] } },
+    { level: 'easy', setup: { mode: 'CuCl2' },
+      q: '原子の中心にあり、陽子と中性子からできているものを何というか。',
+      choices: () => put('原子核', ['電子', '分子', '陽イオン'], 0), answer: 0,
+      explain: () => '原子は、中心の原子核と、そのまわりの電子からできている。原子核は陽子と中性子からできている。下の「原子の成り立ち」の図（ヘリウム原子）。',
+      focus: { el: 'atom-box' } },
+    { level: 'easy', setup: { mode: 'CuCl2' },
+      q: '原子をつくる粒子のうち、電気をもたないものはどれか。',
+      choices: () => put('中性子', ['陽子', '電子', '原子核'], 2), answer: 2,
+      explain: () => '陽子は＋の電気、電子は−の電気をもち、中性子は電気をもたない。原子核は陽子をふくむので＋の電気をもつ。下の「原子の成り立ち」の表。',
+      focus: { el: 'atom-table' } },
+    { level: 'easy', setup: { mode: 'HCl' },
+      q: '塩化水素のような電解質が水に溶けて、陽イオンと陰イオンに分かれることを何というか。',
+      choices: () => put('電離', ['電気分解', '溶解', '中和'], 1), answer: 1,
+      explain: () => `電解質が水に溶けて陽イオンと陰イオンに分かれることを電離という。塩化水素は${ionN('H^+')}と${ionN('Cl^-')}に電離する（${eqS(ionEqHTML(SOLS.HCl))}）。横の図の 2 行と、ビーカーの中のばらばらのイオン。`,
+      focus: { parts: ['beaker'], sub: ['row0', 'row1'] } },
+    { level: 'easy', setup: { mode: 'CuCl2', volt: 1, n: 0 }, reveal: { n: 2 },
+      q: '塩化銅水溶液に電流を流したとき、陰極に付着する物質はどれか。',
+      choices: () => put('銅', ['塩素', '水素', '塩化銅'], 0), answer: 0,
+      explain: () => `陰極（電源の−極につないだ電極）には、＋の電気を帯びた${ionN('Cu^2+')}が引かれて銅になって付着する（赤色の物質、こすると金属光沢）。陽極からは塩素が発生する。「図をこの状態にして見る」で 2 目盛り電流を流す。`,
+      focus: { parts: ['cat'] } },
+    { level: 'easy', setup: { mode: 'HCl', volt: 1, n: 0 }, reveal: { n: 2 },
+      q: 'うすい塩酸に電流を流したとき、陽極と陰極から発生する気体の組み合わせとして正しいものはどれか。',
+      choices: () => put('陽極：塩素　陰極：水素', ['陽極：水素　陰極：塩素', '陽極：酸素　陰極：水素', '陽極：塩素　陰極：酸素'], 3), answer: 3,
+      explain: () => `＋の電気を帯びた${ionN('H^+')}は陰極に引かれて水素に、−の電気を帯びた${ionN('Cl^-')}は陽極に引かれて塩素になる。「図をこの状態にして見る」で 2 目盛り電流を流すと、陰極から水素、陽極から塩素の粒子が出る。`,
+      focus: { parts: ['cat', 'an'] } },
+    // ---- スタンダード ----
+    { level: 'std', setup: { mode: 'NaCl', volt: 1 },
+      q: () => `表は、5 つの水溶液に電圧をかけて、豆電球がつくかを調べた結果である。溶けている物質が電解質であるものをすべて選んだものはどれか。${s1Table()}`,
+      choices: () => S1C, answer: 2,
+      explain: () => `豆電球がついた（電流が流れた）水溶液の溶質が電解質。${S1OK} は塩化ナトリウム・塩化水素・水酸化ナトリウムで、どれも水に溶けると電離する。砂糖とエタノールは非電解質。電解質は水溶液ではなく、溶けている物質（溶質）のこと。上のボタンで 5 つを切りかえて確かめる。`,
+      focus: { parts: ['bulb'] } },
+    { level: 'std', setup: { mode: 'CuCl2', hide: ['count'] }, reveal: { hide: [] },
+      q: '図は塩化銅水溶液の中の粒子を表したモデルである。銅イオンと塩化物イオンの数の比（銅イオン：塩化物イオン）はどれか。',
+      choices: () => S2C, answer: 0,
+      explain: () => `ビーカーの中の ${chemHTML('Cu^2+')} は ${C0['Cu^2+']} 個、${chemHTML('Cl^-')} は ${C0['Cl^-']} 個で、${S2OK}。塩化銅は ${eqS(ionEqHTML(SOLS.CuCl2))} のように電離し、銅イオン 1 個に塩化物イオン 2 個ができる。横の図の右の数。`,
+      focus: { parts: ['beaker'], sub: ['row0', 'row1'] } },
+    { level: 'std', setup: { mode: 'CuCl2' },
+      q: '塩化銅が水に溶けて電離するようすを表した式として正しいものはどれか。',
+      choices: () => S3C, answer: 3,
+      explain: () => `塩化銅は、水に溶けると銅イオン ${chemHTML('Cu^2+')} と塩化物イオン ${chemHTML('Cl^-')} に分かれる。${chemHTML('Cu^2+')} 1 個の＋の電気 2 個分とつり合うように、${chemHTML('Cl^-')} は 2 個。${eqS(eqHTML(SOLS.CuCl2.ele.eq))} は電流を流したとき（電気分解）の式で、電離の式ではない。`,
+      focus: { sub: ['row0', 'row1', 'sum'], el: 'ion-table', scroll: 'sub' } },
+    { level: 'std', setup: { mode: 'CuCl2', volt: 1, hide: ['move'] }, reveal: { hide: [] },
+      q: '図の塩化銅水溶液に電圧をかけた。銅イオンと塩化物イオンは、それぞれどちらの電極へ移動するか。',
+      choices: () => S4C, answer: 1,
+      explain: () => `＋の電気を帯びた陽イオン（${chemHTML('Cu^2+')}）は陰極（電源の−極につないだ電極）へ、−の電気を帯びた陰イオン（${chemHTML('Cl^-')}）は陽極（＋極につないだ電極）へ引かれる。図の粒子の横の矢印。`,
+      focus: { parts: ['beaker', 'power'] } },
+    { level: 'std', setup: { mode: 'CuCl2', volt: 1, n: 2, hide: ['pole'] }, reveal: { hide: [] },
+      q: '図のように塩化銅水溶液に電流を流すと、電極 A に赤色の物質が付着し、電極 B 付近から刺激臭のある気体が発生した。電極 A について正しく述べたものはどれか。',
+      choices: () => S5C, answer: 0,
+      explain: () => `電極 A に付着した赤色の物質は銅。銅は＋の電気を帯びた${ionN('Cu^2+')}が電子を受けとってできるので、${ionN('Cu^2+')}を引きつけた電極 A は陰極（電源の−極につないだ電極）。電極 B（陽極）からは塩素が発生する。「図をこの状態にして見る」で電極の名前と電源の＋−を出す。`,
+      focus: { parts: ['cat', 'power'] } },
+    { level: 'std', setup: { mode: 'CuCl2', hide: ['ionize'] }, reveal: { hide: [] },
+      q: '横の図の上の行は、銅原子が銅イオン Cu<sup>2+</sup> になるようすを表している。このとき銅原子はどうなるか。',
+      choices: () => S6C, answer: 2,
+      explain: () => `原子が電子を失うと陽イオン、受けとると陰イオンになる。${chemHTML('Cu^2+')} の右上の「2+」は、銅原子が−の電気をもつ電子を ${ION['Cu^2+'].q} 個失ったことを表す。横の図の上の行。`,
+      focus: { sub: ['row0'], scroll: 'sub' } },
+    { level: 'std', setup: { mode: 'H2SO4', hide: ['count'] }, reveal: { hide: [] },
+      q: () => `うすい硫酸の中に水素イオン H<sup>+</sup> が ${CS['H^+']} 個ある。水溶液全体は電気を帯びていないとすると、硫酸イオン SO<sub>4</sub><sup>2−</sup> は何個あるか。`,
+      choices: () => S7C, answer: 3,
+      explain: () => `＋の電気の合計は 1 × ${CS['H^+']} 個 ＝ ${PS}。硫酸イオン 1 個は−の電気を 2 個分もつので、−の電気の合計が ${PS} になるのは ${S7OK} 個。横の図の下の「＋の電気」「−の電気」の行。`,
+      focus: { sub: ['sum'], scroll: 'sub' } },
+    // ---- ハード ----
+    { level: 'hard', setup: { mode: 'CuCl2', volt: 1 },
+      q: '塩化銅水溶液に電圧をかけると電流が流れた。電流が流れた理由として最も適切なものはどれか。',
+      choices: () => put('溶質である塩化銅が電解質であり、水に溶けるときに電離して陽イオンと陰イオンに分かれるから', ['塩化銅水溶液が電解質であるから', '塩化銅が水に溶けると、銅原子と塩素原子に分かれるから', '水が電流を通しやすい物質であるから'], 1), answer: 1,
+      explain: () => '電解質は水溶液ではなく、溶けている物質（溶質）のこと。塩化銅は水に溶けると銅イオンと塩化物イオンに電離し、電気を帯びたイオンが動くので電流が流れる。蒸留水には電流が流れない。<br><strong>記述で答えるなら：</strong>塩化銅水溶液の溶質である塩化銅は電解質であり、水に溶けるときに電離して陽イオンと陰イオンに分かれるから。',
+      focus: { parts: ['beaker', 'bulb'] } },
+    { level: 'hard', setup: { mode: 'H2SO4', hide: ['count', 'ionize'] }, reveal: { hide: [] },
+      q: '硫酸が水に溶けて電離するようすを表した式として正しいものはどれか。',
+      choices: () => H2C, answer: 0,
+      explain: () => `硫酸は水素イオンと硫酸イオンに電離する。左の H<sub>2</sub>SO<sub>4</sub> には水素原子が 2 個あるので ${chemHTML('H^+')} は 2 個、${chemHTML('SO4^2-')} は 1 個で、＋の電気 2 個分と−の電気 2 個分が等しい（${H2OK}）。ビーカーの中も ${chemHTML('H^+')} ${CS['H^+']} 個に ${chemHTML('SO4^2-')} ${CS['SO4^2-']} 個。`,
+      focus: { sub: ['row0', 'row1', 'sum'], scroll: 'sub' } },
+    { level: 'hard', setup: { mode: 'CuCl2', volt: 1, n: 0, hide: ['count'] }, reveal: { n: H3N, hide: [] },
+      q: () => `図の塩化銅水溶液（${ionN('Cu^2+')} ${C0['Cu^2+']} 個、${ionN('Cl^-')} ${C0['Cl^-']} 個）に電流を流し、陰極に銅原子が ${CUAT} 個付着した。このとき水溶液の中に残っているイオンの数はどれか。`,
+      choices: () => H3C, answer: 3,
+      explain: () => `電気分解の式は ${eqS(eqHTML(SOLS.CuCl2.ele.eq))}。銅原子が 1 個できるとき、塩化物イオン 2 個が塩素原子になり、結びついて塩素の分子 1 個になる。銅原子 ${CUAT} 個なら、${ionN('Cu^2+')}は ${C0['Cu^2+']} − ${CUAT} ＝ ${H3K['Cu^2+']} 個、${ionN('Cl^-')}は ${C0['Cl^-']} − ${2 * CUAT} ＝ ${H3K['Cl^-']} 個（＋の電気 ${2 * H3K['Cu^2+']} と−の電気 ${H3K['Cl^-']} は等しいまま）。「図をこの状態にして見る」で ${H3N} 目盛り流す。`,
+      focus: { parts: ['beaker', 'cat'], sub: ['row0', 'row1'] } },
+    { level: 'hard', setup: { mode: 'CuCl2', volt: 1, n: 0 }, reveal: { n: 2 },
+      q: '塩化銅水溶液に電流を流すと、陽極から塩素が発生する。その理由を説明したものとして最も適切なものはどれか。',
+      choices: () => put('−の電気を帯びた塩化物イオンが陽極に引かれ、電子を 1 個わたして塩素原子になり、塩素原子が 2 個結びついて塩素の分子になるから', ['−の電気を帯びた塩化物イオンが陽極に引かれ、電子を 1 個受けとって塩素原子になり、塩素原子が 2 個結びついて塩素の分子になるから', '＋の電気を帯びた銅イオンが陽極に引かれ、電子を受けとって塩素原子に変わるから', '陽極で塩素原子が電子を受けとり、塩化物イオンになって気体として出ていくから'], 2), answer: 2,
+      explain: () => '陰イオンの塩化物イオンは陽極（電源の＋極につないだ電極）に引かれ、−の電気のもとである電子を電極にわたして、電気を帯びていない塩素原子になる。塩素原子が 2 個結びついた塩素の分子が気体として出ていく。銅イオンは陰極に引かれる。<br><strong>記述で答えるなら：</strong>塩化物イオンが陽極で電子を 1 個わたして塩素原子になり、塩素原子が 2 個結びついて塩素の分子になるから。',
+      focus: { parts: ['an'] } },
+    { level: 'hard', setup: { mode: 'NaCl', hide: ['ionize'] }, reveal: { hide: [] },
+      q: 'ナトリウム原子がナトリウムイオン Na<sup>+</sup> になるときの変化として正しいものはどれか。',
+      choices: () => H5C, answer: 0,
+      explain: () => `イオンになるとき、原子の陽子の数は変わらず、電子の数が変わる。ナトリウム原子は電子を ${QNA} 個失うので、陽子の＋の電気が電子の−の電気より ${QNA} 個分多くなり、＋の電気を帯びた ${chemHTML('Na^+')} になる。横の図の上の行。`,
+      focus: { sub: ['row0'], el: 'atom-table', scroll: 'sub' } },
+    { level: 'hard', setup: { mode: 'CuCl2' },
+      q: '原子は陽子（＋の電気）と電子（−の電気）をもつが、原子全体としては電気を帯びていない。その理由として最も適切なものはどれか。',
+      choices: () => put('原子の中の陽子の数と電子の数が等しく、陽子 1 個の＋の電気の量と電子 1 個の−の電気の量が等しいから', ['中性子が、陽子の＋の電気を打ち消すから', '原子の中の陽子の数と中性子の数が等しいから', '電子が原子核の中に入っているから'], 3), answer: 3,
+      explain: () => '陽子 1 個の＋の電気の量と、電子 1 個の−の電気の量は等しい。原子では陽子の数と電子の数が等しいので、全体として電気を帯びていない。中性子は電気をもたない。下の「原子の成り立ち」の文（ヘリウム原子は陽子 2 個・電子 2 個）。<br><strong>記述で答えるなら：</strong>陽子の数と電子の数が等しく、陽子 1 個と電子 1 個のもつ電気の量が等しいから。',
+      focus: { el: 'note-atom' } },
+    { level: 'hard', setup: { mode: 'NaCl', hide: ['count'] }, reveal: { mode: H7K[H7A], hide: [] },
+      q: '次の水溶液のうち、水溶液の中の陽イオンの数と陰イオンの数が等しくないものはどれか（どの水溶液も、全体は電気を帯びていない）。',
+      choices: () => H7K.map(k => SOLS[k].name), answer: H7A,
+      explain: () => `${SOLS[H7K[H7A]].solute}は ${eqS(ionEqHTML(SOLS[H7K[H7A]]))} のように電離する。${chemHTML(H7a)} 1 個は−の電気を ${-qOf(H7a)} 個分もつので、${chemHTML(H7c)} は ${chemHTML(H7a)} の ${-qOf(H7a)} 倍の数になる（図では ${CH[H7c]} 個と ${CH[H7a]} 個、＋の電気 ${H7p} ＝ −の電気 ${H7n}）。ほかの 3 つは、陽イオンも陰イオンも電気が 1 個分なので同じ数。`,
+      focus: { parts: ['beaker'], sub: ['sum'] } },
+  ];
+  const txt = (v) => typeof v === 'function' ? v() : v;
+  const quizEl = $('panel-quiz');
+  const quiz = { level: 'easy', i: { easy: 0, std: 0, hard: 0 }, picked: QUIZ.map(() => null) };
+  const levelList = () => QUIZ.map((q, k) => [q, k]).filter(([q]) => q.level === quiz.level);
+  const current = () => levelList()[quiz.i[quiz.level]];
+  function clearFocus() { state.focus = null; document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); drawMain(); drawSub(); }
+  // from：動かしはじめの目盛り（省くと動かさない）
+  function applySetup(s, from = null) {
+    playing = false;
+    Object.assign(state, INIT, s);
+    tt = from !== null && !reduced ? Math.min(from, state.n) : state.n;
+    renderAll(); kick();
+  }
+  function showFocus(q) {
+    clearFocus();
+    applySetup({ ...q.setup, ...(q.reveal || {}) }, q.setup.n || 0);
+    state.focus = q.focus; drawMain(); drawSub();
+    [].concat(q.focus.el || []).forEach(id => $(id).classList.add('hl'));
+    const to = q.focus.scroll || [].concat(q.focus.el || 'main')[0];
+    (to === 'main' ? mc : to === 'sub' ? sc : $(to)).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+  function renderQuiz() {
+    const list = levelList(), n = list.length, i = quiz.i[quiz.level], [q, qi] = list[i], picked = quiz.picked[qi];
+    const answered = list.filter(([, k]) => quiz.picked[k] !== null).length, correct = list.filter(([qq, k]) => quiz.picked[k] === qq.answer).length;
+    const levels = LEVELS.map(([id, name]) => { const c = QUIZ.filter((qq, k) => qq.level === id && quiz.picked[k] === qq.answer).length, m = QUIZ.filter(qq => qq.level === id).length; return `<button type="button" role="tab" data-level="${id}" aria-selected="${id === quiz.level}">${name}<small>${c}/${m}</small></button>`; }).join('');
+    const dots = list.map(([qq, k], j) => { const p = quiz.picked[k], cls = p === null ? '' : p === qq.answer ? 'ok' : 'ng'; return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j === i}" aria-label="問${j + 1}">${j + 1}</button>`; }).join('');
+    const choices = q.choices().map((c, k) => { const mark = picked === null ? '' : k === q.answer ? 'ok' : k === picked ? 'ng' : ''; return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked === null ? '' : ' disabled'}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`; }).join('');
+    const explain = picked === null ? '' : `<div class="explain"><div class="verdict ${picked === q.answer ? 'ok' : 'ng'}">${picked === q.answer ? '正解' : `ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML = `<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l => l[0] === quiz.level)[2]}</p><div class="qnav"><span>問 ${i + 1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i === 0 ? ' disabled' : ''}>← 前</button><button type="button" class="qbtn" data-step="1"${i === n - 1 ? ' disabled' : ''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered ? '' : ' disabled'}>やり直す</button></div>`;
+  }
+  function goQuestion(j) { const list = levelList(); quiz.i[quiz.level] = Math.max(0, Math.min(list.length - 1, j)); clearFocus(); applySetup(current()[0].setup); renderQuiz(); }
+  quizEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.pick !== undefined) { quiz.picked[current()[1]] = +d.pick; renderQuiz(); }
+    else if (d.level) { quiz.level = d.level; goQuestion(quiz.i[quiz.level]); }
+    else if (d.go !== undefined) goQuestion(+d.go);
+    else if (d.step !== undefined) goQuestion(quiz.i[quiz.level] + +d.step);
+    else if (d.retry) { levelList().forEach(([, k]) => { quiz.picked[k] = null; }); goQuestion(0); }
+    else if (d.focus) showFocus(current()[0]);
+  });
+
+  // タブ。問題を開く前の実験の状態（水溶液・電圧・時間）と「試した水溶液」は取っておき、「記録」に戻したら元に戻す（動きの途中なら、動き終えた形で戻す）
+  let saved = null;
+  const tabs = [['tab-rec', 'panel-rec'], ['tab-quiz', 'panel-quiz']];
+  tabs.forEach(([t, p]) => $(t).addEventListener('click', () => {
+    tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-selected', String(t2 === t)); $(p2).hidden = p2 !== p; });
+    if (p === 'panel-quiz') { if (!saved) saved = { st: { ...state, focus: null }, tried: new Map(tried) }; goQuestion(quiz.i[quiz.level]); }
+    else {
+      clearFocus();
+      if (saved) { playing = false; Object.assign(state, saved.st); tried.clear(); saved.tried.forEach((v, k) => tried.set(k, v)); tt = state.n; saved = null; renderAll(); }
+    }
+  }));
+  renderQuiz();
+
+  const NAV = window.UNIT_NAV || [];
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href, todo]) => href ? `<a href="${href}">${label}</a>` : `<span${todo ? ' class="todo" title="準備中"' : ''}>${label}</span>`).join('');
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

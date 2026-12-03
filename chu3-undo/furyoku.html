@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>水圧と浮力｜中3 理科 運動とエネルギー</title>
+<meta name="description" content="水に沈めるおもりとばねばかりから浮力を調べ、水圧の向きと大きさを比べる。中3理科「運動とエネルギー」1章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-undo/furyoku.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 運動とエネルギー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="水圧と浮力｜中3 理科 運動とエネルギー">
+<meta property="og:description" content="水に沈めるおもりとばねばかりから浮力を調べ、水圧の向きと大きさを比べる。中3理科「運動とエネルギー」1章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-undo/furyoku.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-undo/ogp/furyoku.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: イオン 2章と同じ見開き。上に操作（実験の切りかえ・おもり・深さ／筒の向き）、目玉の図（ばねばかりと水そう／ゴム膜の筒）を幅いっぱい、下に横の図（グラフ／水中の直方体）と記録・問題、最後に浮力の大きさと関係するもの・浮力の求め方 */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --glow: #f2c230;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .controls .modes { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .group[hidden], .stepper[hidden] { display: none; }
+  .seg { display: inline-flex; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 300px; min-width: 0; flex-wrap: wrap; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1 1 120px; min-width: 120px; accent-color: var(--focus); }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 3.6em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn.go { border: 2px solid var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  select { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  select:focus-visible { outline: 2px solid var(--focus); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure.panel { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+  figcaption span { font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; }
+  .wide { grid-column: 1 / -1; }
+  .hint { margin: 0; font-size: 12px; color: var(--muted); }
+
+  .info { display: flex; flex-direction: column; gap: 12px; }
+  .info h3 { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .tw { overflow-x: auto; }
+  table.rt { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.rt th, table.rt td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+  table.rt thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.rt tbody th { font-weight: 500; font-size: 13px; white-space: nowrap; }
+  table.rt td { font-weight: 600; }
+  table.rt td.n { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.rt td.i { color: var(--warm); }
+  table.rt td.b { color: var(--cool); }
+  table.rt tr.on th, table.rt tr.on td { background: var(--cell); }
+  table.rt tr.on th:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .u { font-family: var(--font-body); font-weight: 500; }
+  .rules { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 13px; display: grid; gap: 4px; }
+  .rules p { margin: 0; }
+  .why { margin: 0; padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); border-radius: 0 6px 6px 0; font-size: 13px; }
+  .why strong { display: block; margin-bottom: 2px; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  /* 記録／問題のタブと問題（イオン 2章 denchi.html と同じ型） */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  .tabpanel[hidden] { display: none; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .qt td { font-family: var(--font-num); }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button img { display: block; width: 150px; max-width: 100%; height: auto; border: 1px solid var(--line); }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .choices.pics { grid-template-columns: 1fr 1fr; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+
+  /* 化学式の添え字（HTML の中。Canvas は chem() で描く） */
+  sub, sup { font-size: .72em; line-height: 0; }
+  .eq { font-weight: 700; white-space: nowrap; }
+  .controls .modes .seg { row-gap: 6px; }
+  .srow { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; }   /* −／＋ をスライダーと同じ行に */
+  .srow input[type="range"] { flex: 1 1 80px; min-width: 80px; accent-color: var(--focus); }
+
+
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .refs > div { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .refs h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  table.sym { border-collapse: collapse; width: 100%; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.sym th, table.sym td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.sym th { font-weight: 700; }
+  table.sym thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.sym tr.on th, table.sym tr.on td { background: var(--cell); }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
+  .note b { color: var(--ink); }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (min-width: 761px) { #sub-panel { align-self: start; position: sticky; top: 12px; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    .refs { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .btn, .seg button, select { height: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    .seg button { min-width: 44px; }
+    .stepper input[type="range"] { height: 44px; min-width: 80px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+
+  [hidden] { display: none !important; }
+  #panel-rec { display: flex; flex-direction: column; gap: 12px; }
+  #panel-rec table.rt tbody th { white-space: normal; }
+  #formula { overflow-wrap: anywhere; }
+  .controls .seg { gap: 6px 0; }
+  #compare th, #compare td { padding-inline: 5px; font-size: 12px; }
+  #compare th:first-child { width: 46%; }
+  .water-color { color: color-mix(in srgb, var(--cold-air) 30%, var(--map)); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="crumbs" id="crumbs" aria-label="単元の目次"></nav>
+<header>
+<div class="cartouche"><h1><span class="num">1</span>水圧と浮力</h1><p>中学3年 理科　第1分野　運動とエネルギー</p></div>
+<div class="intro"><h2>水中の物体には、なぜ上向きの力がはたらくのか</h2><p>水中にある物体には、あらゆる向きから水圧がはたらく。水圧は水の重さによって生じ、深いほど大きい。そのため、物体の下面を上向きに押す力の方が、上面を下向きに押す力より大きくなり、物体には上向きの力がはたらく。この力を浮力という。ばねばかりにつるしたおもりを水に沈めて、浮力の大きさが何によって決まるかを確かめる。</p></div>
+</header>
+<section class="controls" aria-label="操作">
+<div class="group modes"><span class="name">実験</span><div class="seg" role="group" aria-label="実験"><button type="button" data-mode="float">浮力（ばねばかり）</button><button type="button" data-mode="press">水圧（ゴム膜の筒）</button></div></div>
+<div class="group" data-for="float"><span class="name">おもり</span><div class="seg" role="group" aria-label="おもり"><button type="button" data-w="A">A 300 g・100 cm³</button><button type="button" data-w="B">B 150 g・100 cm³</button><button type="button" data-w="C">C 150 g・50 cm³</button></div></div>
+<div class="stepper" data-for="float"><label for="depth">下面の深さ</label><span class="srow"><button type="button" class="btn num" id="depth-dn" aria-label="下面を 1 cm 浅くする">−</button><input type="range" id="depth" min="0" max="15" step="1" value="8"><button type="button" class="btn num" id="depth-up" aria-label="下面を 1 cm 深くする">＋</button><output id="depth-out" for="depth">8 cm</output></span><button type="button" class="btn go" id="play">ゆっくり沈める</button></div>
+<div class="group" data-for="float"><button type="button" class="btn" id="clear">記録を消す</button><button type="button" class="btn" id="reset">はじめに戻す</button></div>
+<div class="group" data-for="press" hidden><span class="name">筒の向き</span><div class="seg" role="group" aria-label="筒の向き"><button type="button" data-ori="vertical">縦（上と下にゴム膜）</button><button type="button" data-ori="horizontal">横（左と右にゴム膜）</button></div></div>
+<div class="stepper" data-for="press" hidden><label for="center-depth">筒の中心の深さ</label><span class="srow"><button type="button" class="btn num" id="center-dn" aria-label="筒を 1 cm 浅くする">−</button><input type="range" id="center-depth" min="4" max="16" step="1" value="8"><button type="button" class="btn num" id="center-up" aria-label="筒を 1 cm 深くする">＋</button><output id="center-out" for="center-depth">8 cm</output></span></div>
+<div class="group"><span class="name">水圧の矢印</span><div class="seg" role="group" aria-label="水圧の矢印"><button type="button" data-arrows="1">入</button><button type="button" data-arrows="0">切</button></div></div>
+</section>
+<main class="grid">
+<figure class="panel wide"><figcaption><b id="main-title">浮力（ばねばかり）</b><span id="main-cap">下面の深さを変えて確かめる</span></figcaption><canvas id="main" width="1520" height="970" role="img" aria-label="ばねばかりにつるしたおもりと水そう"></canvas></figure>
+<figure class="panel" id="sub-panel"><figcaption><b id="sub-title">下面の深さとばねばかりの値</b></figcaption><div class="seg" data-for="float" role="group" aria-label="グラフの縦軸"><button type="button" data-gv="scale">ばねばかりの値</button><button type="button" data-gv="buoyancy">浮力</button></div><canvas id="sub" width="960" height="720" role="img" aria-label="下面の深さとばねばかりの値のグラフ"></canvas><p class="hint" id="sub-note"></p></figure>
+<aside class="panel info"><div class="tabs" role="tablist"><button type="button" role="tab" id="tab-rec" aria-selected="true" aria-controls="panel-rec">記録</button><button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">問題</button></div><div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec"><h3>いまのようす</h3><div class="tw"><table class="rt" id="now"></table></div><p class="note" id="formula" data-for="float"></p><h3 data-for="float">深さごとの値（いまのおもり）</h3><div class="tw" data-for="float"><table class="rt" id="depth-table"></table></div><h3 data-for="float">3 つのおもりのくらべ</h3><p class="hint" data-for="float">値はばねばかりの値。試したおもりの列が増える。</p><div class="tw" data-for="float"><table class="rt" id="compare"></table></div><h3>決まり</h3><div class="rules" id="rules"></div><p class="why" id="why"></p></div><div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div></aside>
+</main>
+<section class="panel info" aria-labelledby="relation-title"><h2 id="relation-title" style="margin:0;font-size:16px">浮力の大きさと関係するもの</h2><div class="tw"><table class="sym"><thead><tr><th scope="col">変えるもの</th><th scope="col">浮力の大きさとの関係</th><th scope="col">確かめ方</th></tr></thead><tbody><tr id="row-vol"><th scope="row">水中にある部分の体積</th><td>関係する（大きいほど浮力が大きい）</td><td>B と C（全体が水中）</td></tr><tr id="row-depth"><th scope="row">全体が水中に入ってからの深さ</th><td>関係しない</td><td>A で深さ 8 cm と 14 cm</td></tr><tr id="row-mass"><th scope="row">物体の質量（重力）</th><td>関係しない</td><td>A と B（全体が水中）</td></tr></tbody></table></div></section>
+<section class="panel info" id="note-calc"><h2 style="margin:0;font-size:16px">浮力の求め方</h2><p class="note"><b>浮力〔N〕＝ 空気中でのばねばかりの値〔N〕− 水中でのばねばかりの値〔N〕</b></p><p class="note">この教材では、100 g の物体にはたらく重力の大きさを 1 N とする（入試の問題文と同じ約束）</p></section>
+<footer>100 g ＝ 1 N。おもりを入れたときの水面の上がりは考えない（深さは水面からはかる）。糸の質量と体積は考えない。水圧の矢印の長さは大きさのめやすで、値は出さない。水に浮く物体は扱わない。浮力の値はモデルで計算した値。</footer>
+</div>
+<script>
+window.UNIT_NAV = [["← 目次（運動とエネルギー）", "./"], ["1 水圧と浮力", null], ["2 力の合成と分解", "chikara.html"], ["3 物体の運動", "undo.html"], ["4 仕事", "shigoto.html"], ["5 力学的エネルギー", "energy.html"]];
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const WEIGHTS = { A: { mass:300, area:20, width:4, height:5 }, B: { mass:150, area:20, width:4, height:5 }, C: { mass:150, area:10, width:2, height:5 } };
+function model(id, depth) {
+  const w = WEIGHTS[id], volume = w.area * Math.min(Math.max(depth, 0), w.height);
+  const gravity = w.mass / 100, buoyancy = volume / 100;
+  return { ...w, totalVolume:w.area*w.height, volume, gravity, buoyancy, scale:gravity-buoyancy };
+}
+const INIT = { mode:'float', w:'A', depth:8, center:8, ori:'vertical', arrows:true, gv:'scale', deep:true, hide:[], focus:null };
+const state = { ...INIT, tried:new Set(['A']) };
+// hide（問題タブ）：value 数値と針・グラフの線／force 3 力の矢印／dent 膜のへこみと字／reason 横の図の説明の字／graph グラフの線
+const hid = k => state.hide.includes(k);
+// focus の枠：drawMain・drawSub が描いた部品の位置を FB・SB にためる
+let FB = {}, SB = {};
+function focusBoxes(c, boxes, keys) {
+  if(!keys) return;
+  const col=css('--focus');
+  for(const k of keys) { const b=boxes[k]; if(!b) continue; const [x,y,w,h]=b;
+    c.globalAlpha=.12; c.fillStyle=col; c.fillRect(x,y,w,h); c.globalAlpha=1;
+    c.strokeStyle=col; c.lineWidth=2; c.setLineDash([6,4]); c.strokeRect(x,y,w,h); c.setLineDash([]); }
+}
+const fmt = v => v.toFixed(1) + ' N';
+let timer = null;
+  const TEXT_MIN = 11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+  function seg(c, a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function head(c, tip, from, size, col) {
+    const dx = tip[0] - from[0], dy = tip[1] - from[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, w = size * 0.55;
+    c.fillStyle = col; c.beginPath(); c.moveTo(tip[0], tip[1]);
+    c.lineTo(tip[0] - ux * size - uy * w, tip[1] - uy * size + ux * w); c.lineTo(tip[0] - ux * size + uy * w, tip[1] - uy * size - ux * w); c.closePath(); c.fill();
+  }
+  function arrow(c, a, b, col, w = 2, size = 10) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    seg(c, a, [b[0] - dx / L * size * 0.7, b[1] - dy / L * size * 0.7]); head(c, b, a, size, col); c.lineCap = 'butt';
+  }
+  function text(c, s, x, y, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${o.num ? css('--font-num') : css('--font-body')}`;
+    c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+    if (o.halo !== false) { c.strokeStyle = o.halo || css('--map'); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeText(s, x, y); }
+    c.fillStyle = o.col || css('--ink'); c.fillText(s, x, y);
+  }
+  // 文を幅 maxW で折り返して描く（日本語は 1 字ずつ）。描いた行数を返す
+  function wrap(c, s, x, y, maxW, lh, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${css('--font-body')}`;
+    const lines = []; let cur = '';
+    for (const ch of s) { if (c.measureText(cur + ch).width > maxW && cur && !'、。）'.includes(ch)) { lines.push(cur); cur = ch; } else cur += ch; }
+    if (cur) lines.push(cur);
+    lines.forEach((l, i) => text(c, l, x, y + i * lh, { ...o, halo: false }));
+    return lines.length;
+  }
+const mc = $('main'), mx = mc.getContext('2d'), sc = $('sub'), sx = sc.getContext('2d');
+let MW=760, MH=485, SW=480, SH=360;
+const fits=[fitCanvas(mc,mx,()=>MW),fitCanvas(sc,sx,()=>SW)];
+function prepare(cv,c,w,h) {
+  if(cv.width!==w*2) cv.width=w*2;
+  if(cv.height!==h*2) cv.height=h*2;
+  c.setTransform(2,0,0,2,0,0); c.setLineDash([]);
+  c.fillStyle=css('--map'); c.fillRect(0,0,w,h);
+}
+function line(c,a,b,col=css('--ink'),width=1) { c.strokeStyle=col; c.lineWidth=width; seg(c,a,b); }
+function water(c,x,y,w,h) {
+  c.fillStyle=`color-mix(in srgb, ${css('--cold-air')} 30%, ${css('--map')})`;
+  c.fillRect(x,y,w,h);
+  line(c,[x,y],[x+w,y],css('--cool'),1.2);
+  c.strokeStyle=css('--ink'); c.lineWidth=1.5;
+  c.beginPath(); c.moveTo(x,y-14); c.lineTo(x,y+h); c.lineTo(x+w,y+h); c.lineTo(x+w,y-14); c.stroke();
+  text(c,'水面',x+w+8,y-24,{align:'left'});
+}
+function dimension(c,x,y0,y1,label,rightEdge) {
+  line(c,[x,y0],[x,y1],css('--muted'));
+  [y0,y1].forEach(y=>line(c,[x-4,y],[x+4,y],css('--muted')));
+  text(c,label,rightEdge??x+9,(y0+y1)/2,{align:rightEdge?'right':'left',num:true,size:11});
+}
+function pressure(c,tip,depth,dx,dy) {
+  if(!state.arrows || depth<=0) return;
+  const len=depth*1.5;
+  arrow(c,[tip[0]-dx*len,tip[1]-dy*len],tip,css('--ink'),1,Math.min(6,len*.45));
+}
+// 物理寸法を共通の縮尺で描き、文字は器具の左右と読みの欄に分ける。
+function mainGeometry(narrow, mode) {
+  const unit=narrow?9.5:13, surface=mode==='float'?(narrow?310:325):70;
+  return { width:narrow?380:760, height:mode==='float'?(narrow?644:605):(narrow?424:370),
+    unit, surface, bottom:surface+20*unit, tankX:narrow?24:30, tankW:30*unit,
+    x:narrow?(mode==='float'?158:150):200, dimX:narrow?314:440, leftLabel:narrow?64:94, rightLabel:narrow?260:320 };
+}
+function mainLabel(c,s,x,y,o={}) {
+  // 水面・底・寸法線が字を横切らないように、不透明な地を敷く。
+  const size=o.size||12;
+  c.font=`${o.w||500} ${size}px ${o.num?css('--font-num'):css('--font-body')}`;
+  const w=c.measureText(s).width, h=size*(c.kScale||1), align=o.align||'center';
+  const left=align==='left'?x:align==='right'?x-w:x-w/2;
+  c.fillStyle=css('--map'); c.fillRect(left-4,y-h/2-3,w+8,h+6);
+  text(c,s,x,y,{...o,halo:false});
+}
+function drawMain() {
+  const narrow=mc.clientWidth<560, g=mainGeometry(narrow,state.mode);
+  MW=g.width; MH=g.height;
+  prepare(mc,mx,MW,MH); fits[0]();
+  const c=mx, ink=css('--ink'), warm=css('--warm');
+  const {x,surface,unit,bottom}=g;
+  FB={};
+  water(c,g.tankX,surface,g.tankW,20*unit);
+  if(state.mode==='float') {
+    const m=model(state.w,state.depth), by=surface+state.depth*unit, ty=by-m.height*unit, cy=(ty+by)/2, bw=m.width*unit;
+    // 上部の器具は空気中に保つ。腕の移動を圧縮し、残りは糸の描画長で吸収する。
+    // 糸は最短126 px。最大の力72 pxに、名前の2行分も含む54 pxの余裕を取る。
+    const caseTop=surface-m.height*unit-244+state.depth*2-m.scale*2;
+    const hook=caseTop+118+m.scale*2;
+    // 腕・ばねばかり・糸が上下する。筒を広げ、目盛りの数字にも幅を取る。
+    line(c,[12,3],[12,bottom+10],ink,3); line(c,[4,bottom+10],[42,bottom+10],ink,3);
+    line(c,[12,caseTop-5],[x,caseTop-5],ink,3); line(c,[x,caseTop-5],[x,caseTop],ink,1.5);
+    c.fillStyle=css('--panel'); c.fillRect(x-26,caseTop,64,110); c.strokeStyle=ink; c.lineWidth=1.3; c.strokeRect(x-26,caseTop,64,110);
+    for(let i=0;i<=50;i++) {
+      const y=caseTop+9+i*1.8;
+      line(c,[x+2,y],[x+(i%10===0?15:i%5===0?11:7),y],ink,i%10===0?1:.5);
+      if(i%10===0) text(c,String(i/10),x+26,y,{size:11,num:true,halo:false});
+    }
+    text(c,'N',x-13,caseTop+95,{size:11,halo:false});
+    const extension=32+m.scale*6;
+    c.beginPath(); c.moveTo(x-12,caseTop+7);
+    for(let i=1;i<=12;i++) c.lineTo(x-12+(i%2?6:-6),caseTop+7+extension*i/12);
+    c.lineTo(x-12,caseTop+12+extension); c.strokeStyle=ink; c.lineWidth=1; c.stroke();
+    line(c,[x-12,caseTop+12+extension],[x-12,caseTop+77],ink);
+    line(c,[x-12,caseTop+77],[x,caseTop+77],ink);
+    line(c,[x,caseTop+77],[x,hook-8],ink);
+    c.beginPath(); c.arc(x,hook-4,4,-Math.PI/2,Math.PI); c.stroke();
+    const pointerY=caseTop+9+m.scale*18;
+    if(!hid('value')) arrow(c,[x-6,pointerY],[x+3,pointerY],ink,1.2,4);
+    FB.scale=[x-32,caseTop-6,76,122];
+    line(c,[x,hook],[x,ty],ink,1.1);
+    mainLabel(c,'ばねばかり',g.leftLabel,caseTop+30,{size:12});
+    c.fillStyle=`color-mix(in srgb, ${ink} ${state.w==='B'?18:46}%, ${css('--panel')})`;
+    c.fillRect(x-bw/2,ty,bw,m.height*unit);
+    if(by>surface) {
+      c.fillStyle=`color-mix(in srgb, ${css('--cold-air')} 30%, transparent)`;
+      c.fillRect(x-bw/2,Math.max(ty,surface),bw,by-Math.max(ty,surface));
+    }
+    c.strokeStyle=ink; c.lineWidth=1.5; c.strokeRect(x-bw/2,ty,bw,m.height*unit);
+    text(c,state.w,x,cy,{w:700,halo:false,size:12});
+    FB.weight=[x-bw/2-8,ty-8,bw+16,m.height*unit+16];
+    FB.faces=[x-bw/2-22,ty-16,bw+44,m.height*unit+32];
+    if(ty<surface && by>surface) line(c,[x-bw/2,surface],[x+bw/2,surface],css('--cool'),1.2);
+    if(state.depth>0) {
+      for(const offset of [-.28,.28]) {
+        pressure(c,[x+bw*offset,ty],state.depth-5,0,1);
+        pressure(c,[x+bw*offset,by],state.depth,0,-1);
+      }
+      const wetTop=Math.max(ty,surface);
+      for(const f of [.2,.5,.8]) {
+        const y=wetTop+(by-wetTop)*f, depth=(y-surface)/unit;
+        pressure(c,[x-bw/2,y],depth,1,0); pressure(c,[x+bw/2,y],depth,-1,0);
+      }
+    }
+    // 3力は共通で24 px/N。作用点を細いCも含めておもりの上に置く。
+    // 重力の先は下面より28 px下。浮力は上面左、糸の力は糸の付け根から描く。
+    const gx=x+bw*.35, fx=x-bw*.35, forceUnit=24;
+    const gy=by+28, fy=ty-m.buoyancy*forceUnit, tensionY=ty-m.scale*forceUnit;
+    const showF=!hid('force'), showV=!hid('value');
+    if(showF) {
+      arrow(c,[gx,gy-m.gravity*forceUnit],[gx,gy],ink,2.3,9);
+      if(m.buoyancy>0) arrow(c,[fx,ty],[fx,fy],warm,2.3,Math.min(9,m.buoyancy*forceUnit*.7));
+      arrow(c,[x,ty],[x,tensionY],ink,2.3,9);
+    }
+    FB.grav=[gx-12,gy-m.gravity*forceUnit-4,24,m.gravity*forceUnit+8];
+    FB.buoy=[fx-14,Math.min(fy,ty-20)-6,28,Math.max(ty-fy,20)+12];
+    FB.tension=[x-12,tensionY-6,24,ty-tensionY+10];
+    dimension(c,g.dimX,surface,by,state.depth+' cm',narrow?MW-8:undefined);
+    mainLabel(c,'下面',g.dimX+9,by+22,{align:'left',size:11});
+    const labelHalf=6*(c.kScale||1)+5, labelStep=16*(c.kScale||1);
+    const besideWater=y=>Math.abs(y-surface)<labelHalf?surface-labelHalf:y;
+    if(showF) {
+    mainLabel(c,'重力'+(showV?' '+fmt(m.gravity):''),gx+10,besideWater(gy+6),{align:'left',size:12});
+    mainLabel(c,'浮力'+(showV?' '+fmt(m.buoyancy):''),fx-10,besideWater(fy),{align:'right',col:warm,size:12});
+    // 名前を先端側、数値をその上に置く。水面と上面の水圧矢印を地で隠さない。
+    const tensionClearY=Math.min(tensionY,ty-Math.max(0,state.depth-5)*1.5-labelHalf);
+    const tensionLabelY=besideWater(tensionClearY);
+    mainLabel(c,'糸が引く力',x+10,tensionLabelY,{align:'left',size:12});
+    if(showV) mainLabel(c,fmt(m.scale),x+10,besideWater(tensionLabelY-labelStep),{align:'left',size:12,num:true});
+    }
+    // スマホでは下の二列、広い幅では右の一列。どちらも名前→数字。
+    const rx=narrow?28:530, ry=narrow?552:140, bx=narrow?220:rx, bY=narrow?ry:ry+78;
+    text(c,'ばねばかりの値',rx,ry,{align:'left',size:15});
+    text(c,showV?fmt(m.scale):'？',rx,ry+36,{align:'left',size:30,num:showV,w:600});
+    text(c,'浮力',bx,bY,{align:'left',size:15,col:warm});
+    text(c,showV?fmt(m.buoyancy):'？',bx,bY+36,{align:'left',size:30,num:showV,w:600,col:warm});
+    text(c,'空気中では '+(showV?fmt(m.gravity):'？'),rx,narrow?628:ry+166,{align:'left',size:15});
+    FB.readout=narrow?[rx-8,ry-16,MW-rx-4,MH-ry+12]:[rx-10,ry-18,MW-rx-4,190];
+  } else {
+    const cy=surface+state.center*unit, vertical=state.ori==='vertical';
+    const halfW=(vertical?1.5:3)*unit, halfH=(vertical?3:1.5)*unit;
+    const left=x-halfW,right=x+halfW,top=cy-halfH,bot=cy+halfH, pipeX=x+74;
+    c.strokeStyle=ink; c.lineWidth=1;
+    for(const off of [-2,2]) {
+      c.beginPath(); c.moveTo(pipeX+off,36); c.lineTo(pipeX+off,cy-5+off);
+      c.lineTo(vertical?right:x+8,cy-5+off); c.stroke();
+    }
+    text(c,'空気が出入りするパイプ',24,16,{align:'left',size:12});
+    line(c,[pipeX-20,26],[pipeX,36],css('--muted'));
+    c.fillStyle=`color-mix(in srgb, ${css('--panel')} 40%, transparent)`; c.fillRect(left,top,halfW*2,halfH*2);
+    const indent=d=>hid('dent')?0:d*unit*.075;
+    FB.tube=[left-14,top-14,halfW*2+28,halfH*2+28];
+    function membrane(ax,ay,bx,by,cx,cy) { c.beginPath(); c.moveTo(ax,ay); c.quadraticCurveTo(cx,cy,bx,by); c.strokeStyle=ink; c.lineWidth=2.3; c.stroke(); }
+    if(vertical) {
+      line(c,[left,top],[left,bot],ink,1.4); line(c,[right,top],[right,bot],ink,1.4);
+      const td=state.center-3, bd=state.center+3;
+      membrane(left,top,right,top,x,top+2*indent(td)); membrane(left,bot,right,bot,x,bot-2*indent(bd));
+      for(const f of [-.65,0,.65]) {
+        const offset=halfW*f, bend=1-f*f;
+        pressure(c,[x+offset,top+indent(td)*bend],td,0,1);
+        pressure(c,[x+offset,bot-indent(bd)*bend],bd,0,-1);
+      }
+      mainLabel(c,'上の膜',left-18,top,{align:'right'});
+      mainLabel(c,'下の膜',left-18,bot,{align:'right'});
+      if(!hid('dent')) mainLabel(c,'大きくへこむ',right+14,bot-indent(bd),{align:'left',w:700});
+      FB.top=[left-10,top-12,halfW*2+20,34]; FB.bottom=[left-10,bot-22,halfW*2+20,34];
+    } else {
+      line(c,[left,top],[right,top],ink,1.4); line(c,[left,bot],[right,bot],ink,1.4);
+      const d=state.center;
+      membrane(left,top,left,bot,left+2*indent(d),cy); membrane(right,top,right,bot,right-2*indent(d),cy);
+      for(const f of [-.65,0,.65]) {
+        const y=cy+halfH*f, dep=(y-surface)/unit, bend=1-f*f;
+        pressure(c,[left+indent(d)*bend,y],dep,1,0); pressure(c,[right-indent(d)*bend,y],dep,-1,0);
+      }
+      mainLabel(c,'左の膜',left-8,bot+26,{align:'right'}); mainLabel(c,'右の膜',right+8,bot+26,{align:'left'});
+      if(!hid('dent')) mainLabel(c,'左右で同じだけへこむ',x,bot+54,{w:700});
+      FB.left=[left-12,top-10,34,halfH*2+20]; FB.right=[right-22,top-10,34,halfH*2+20];
+    }
+    dimension(c,g.dimX,surface,cy,state.center+' cm',narrow?MW-8:undefined);
+    const rx=narrow?24:530, ry=narrow?320:140;
+    const headingLines=wrap(c,hid('dent')?'膜のへこみ方をくらべる':vertical?'下の膜の方が大きくへこむ':'左右で同じだけへこむ',rx,ry,narrow?330:206,24,{align:'left',size:14,w:700});
+    const detailY=ry+(headingLines-1)*24+30;
+    text(c,'中心の深さ '+state.center+' cm',rx,detailY,{align:'left',size:14});
+    if(!hid('dent')) wrap(c,vertical?'水圧は深いほど大きい':'同じ深さでは、向きによらず水圧の大きさは同じ',rx,detailY+30,narrow?330:206,24,{align:'left',size:13});
+  }
+  focusBoxes(c,FB,state.focus&&state.focus.parts);
+}
+function marker(c,id,x,y,r) {
+  c.beginPath();
+  if(id==='A') c.arc(x,y,r,0,Math.PI*2);
+  else if(id==='B') c.rect(x-r,y-r,r*2,r*2);
+  else { c.moveTo(x,y-r*1.3); c.lineTo(x+r*1.15,y+r); c.lineTo(x-r*1.15,y+r); c.closePath(); }
+}
+function drawSub() {
+  const narrow=sc.clientWidth<440;
+  SW=narrow?340:480; SH=narrow?320:360;
+  prepare(sc,sx,SW,SH); fits[1]();
+  const c=sx, ink=css('--ink'), muted=css('--muted');
+  SB={};
+  if(state.mode==='press') {
+    const x=SW/2, top=76, bot=156, left=x-40,right=x+40, cy=116;
+    c.fillStyle=`color-mix(in srgb, ${css('--cold-air')} 30%, ${css('--map')})`; c.fillRect(12,30,SW-24,190);
+    text(c,'中心の深さ '+state.center+' cm',16,16,{align:'left'});
+    c.fillStyle=css('--panel'); c.fillRect(left,top,80,80); c.strokeStyle=ink; c.lineWidth=1.5; c.strokeRect(left,top,80,80);
+    for(const dx of [-22,0,22]) {
+      pressure(c,[x+dx,top],state.center-3,0,1); pressure(c,[x+dx,bot],state.center+3,0,-1);
+    }
+    for(const dy of [-23,0,23]) {
+      const d=state.center+dy/40*3;
+      pressure(c,[left,cy+dy],d,1,0); pressure(c,[right,cy+dy],d,-1,0);
+    }
+    SB.box=[left-44,top-34,168,148]; SB.reason=[16,226,SW-32,84];
+    if(hid('reason')) text(c,'？',SW/2,269,{size:22,w:700,col:muted});
+    else {
+      arrow(c,[x,cy+12],[x,cy-18],css('--warm'),2,8);
+      text(c,'浮力',x+14,cy,{align:'left',col:css('--warm')});
+      text(c,'左右の力は打ち消し合う',SW/2,243,{size:12});
+      text(c,'下面を押す力 ＞ 上面を押す力',SW/2,269,{size:12});
+      text(c,'→ 差が上向きの力（浮力）',SW/2,294,{size:12});
+    }
+    focusBoxes(c,SB,state.focus&&state.focus.sub);
+    return;
+  }
+  const buoy=state.gv==='buoyancy', ymax=buoy?1.2:3.5, step=buoy?.2:.5;
+  const L=44,T=44,R=narrow?88:116,B=52,pw=SW-L-R,ph=SH-T-B;
+  const X=d=>L+pw*d/15,Y=v=>T+ph-ph*v/ymax;
+  for(let d=0;d<=15;d++) {
+    line(c,[X(d),T],[X(d),T+ph],css('--line'),.6);
+    if(d%5===0) text(c,String(d),X(d),T+ph+15,{size:11,num:true,col:muted,halo:false});
+  }
+  for(let i=0;i<=Math.round(ymax/step);i++) {
+    const v=i*step; line(c,[L,Y(v)],[L+pw,Y(v)],css('--line'),.6);
+    text(c,v.toFixed(1),L-7,Y(v),{size:11,align:'right',num:true,col:muted,halo:false});
+  }
+  line(c,[L,T],[L,T+ph],ink,1.3); line(c,[L,T+ph],[L+pw,T+ph],ink,1.3);
+  text(c,buoy?'浮力〔N〕':'ばねばかりの値〔N〕',12,14,{align:'left',w:700,size:12});
+  text(c,'下面の深さ〔cm〕',L+pw,T+ph+38,{align:'right',size:12});
+  c.setLineDash([3,4]); line(c,[X(5),T],[X(5),T+ph],muted); c.setLineDash([]);
+  text(c,'全体が水中',X(5)+6,T-13,{align:'left',size:11,col:muted});
+  SB.graph=[L-8,T-8,pw+16,ph+16]; SB.full=[X(5),T,pw-(X(5)-L),ph];
+  if(hid('graph')||hid('value')) { text(c,'？',L+pw/2,T+ph/2,{size:26,w:700,col:muted}); focusBoxes(c,SB,state.focus&&state.focus.sub); return; }
+  for(const id of ['A','B','C'].filter(id=>state.tried.has(id))) {
+    c.strokeStyle=ink; c.lineWidth=buoy&&id==='B'?1.2:2;
+    c.setLineDash(id==='B'?[7,5]:id==='C'?[2,4]:[]);
+    c.beginPath(); for(let d=0;d<=15;d++) { const v=model(id,d)[state.gv]; if(d===0)c.moveTo(X(d),Y(v));else c.lineTo(X(d),Y(v)); } c.stroke(); c.setLineDash([]);
+    for(let d=0;d<=15;d++) {
+      marker(c,id,X(d),Y(model(id,d)[state.gv]),id==='B'&&buoy?2:2.7); c.fillStyle=ink; c.fill();
+    }
+    if(buoy&&id==='B'&&state.tried.has('A')) continue;
+    const label=buoy&&id==='A'&&state.tried.has('B')?'A・B':id;
+    text(c,label,L+pw+9,Y(model(id,15)[state.gv])- (buoy?7:0),{align:'left',size:12,w:700});
+    if(buoy) text(c,model(id,15).totalVolume+' cm³',L+pw+9,Y(model(id,15)[state.gv])+13,{align:'left',size:11});
+  }
+  const current=model(state.w,state.depth)[state.gv], xx=X(state.depth), yy=Y(current);
+  c.setLineDash([3,3]); line(c,[L,yy],[xx,yy],muted,1.2); line(c,[xx,yy],[xx,T+ph],muted,1.2); c.setLineDash([]);
+  c.beginPath(); c.arc(xx,yy,6,0,Math.PI*2); c.fillStyle=css('--panel'); c.fill(); c.strokeStyle=ink; c.lineWidth=2; c.stroke();
+  SB.cur=[xx-14,yy-14,28,28];
+  focusBoxes(c,SB,state.focus&&state.focus.sub);
+}
+function row(label,value,id='',kind='') { return `<tr><th scope="row">${label}</th><td${id?` id="${id}"`:''} class="${kind}">${value}</td></tr>`; }
+function renderRecord() {
+  if(state.mode==='float') {
+    const m=model(state.w,state.depth);
+    $('now').innerHTML='<tbody>'+row('おもり',`${state.w}（${m.mass} g・${m.totalVolume} cm³）`)
+      +row('重力（空気中でのばねばかりの値）',fmt(m.gravity),'now-gravity','n')
+      +row('下面の深さ',state.depth+' cm','now-depth','n')+row('水中にある部分の体積',m.volume+' cm³','now-volume','n')
+      +row('ばねばかりの値',fmt(m.scale),'now-scale','n')+row('浮力',fmt(m.buoyancy),'now-buoyancy','n i')+'</tbody>';
+    $('formula').textContent=`浮力 ＝ 空気中でのばねばかりの値 − 水中での値 ＝ ${fmt(m.gravity)} − ${fmt(m.scale)} ＝ ${fmt(m.buoyancy)}`;
+    $('depth-table').innerHTML='<thead><tr><th scope="col">下面の深さ</th><th scope="col">ばねばかりの値</th><th scope="col">浮力</th></tr></thead><tbody>'
+      +[0,1,2,3,4,5,6,10,15].map(d=>{ const v=model(state.w,d);return `<tr${d===state.depth?' class="on"':''}><th scope="row">${d} cm</th><td class="n">${fmt(v.scale)}</td><td class="n i">${fmt(v.buoyancy)}</td></tr>`; }).join('')+'</tbody>';
+    const ids=['A','B','C'].filter(id=>state.tried.has(id));
+    $('compare').innerHTML='<thead><tr><th scope="col">位置（下面の深さ）</th>'+ids.map(id=>`<th scope="col" data-tried="${id}">${id}</th>`).join('')+'</tr></thead><tbody>'
+      +[['P 空気中',0],['Q 一部が水中',2],['R 全体が水中',8],['S もっと深く',14]].map(([label,d])=>`<tr><th scope="row">${label}（${d} cm）</th>${ids.map(id=>`<td class="n">${fmt(model(id,d).scale)}</td>`).join('')}</tr>`).join('')
+      +'<tr><th scope="row">R での浮力</th>'+ids.map(id=>`<td class="n i">${fmt(model(id,8).buoyancy)}</td>`).join('')+'</tr></tbody>';
+    const rules=['浮力は、水中にある部分の体積が大きいほど大きい'];
+    if(state.deep) rules.push('全体が水中に入ったあとは、深くしても浮力は変わらない');
+    if(state.tried.has('A')&&state.tried.has('B')) rules.push('体積が同じなら、質量（重力）がちがっても浮力は同じ（A と B）');
+    if(state.tried.has('C')&&(state.tried.has('A')||state.tried.has('B'))) rules.push('体積が小さい C は浮力が小さい');
+    $('rules').innerHTML=rules.map(s=>`<p>${s}</p>`).join('');
+    $('why').innerHTML='<strong>なぜ</strong>おもりの上面は水面に近く、下面は深い。水圧は深いほど大きいので、下面を上向きに押す力の方が大きい。側面を押す力は左右で打ち消し合う。上向きと下向きの差が浮力になる。全体が水中に入ると、深くしても上面と下面の深さの差は同じなので、浮力は変わらない。';
+  } else {
+    const vertical=state.ori==='vertical';
+    $('now').innerHTML='<tbody>'+row('筒の向き',vertical?'縦（上と下にゴム膜）':'横（左と右にゴム膜）')+row('中心の深さ',state.center+' cm','now-center','n')
+      +(vertical?row('上の膜の深さ',(state.center-3)+' cm','membrane-first','n')+row('下の膜の深さ',(state.center+3)+' cm','membrane-second','n')
+      :row('左の膜の深さ',state.center+' cm','membrane-first','n')+row('右の膜の深さ',state.center+' cm','membrane-second','n'))
+      +row('へこみ',vertical?'下の膜の方が大きい':'左右で同じ','now-dent')+'</tbody>';
+    $('rules').innerHTML=['水圧は深いほど大きい','同じ深さでは、向きによらず水圧の大きさは同じ（横向きの筒）','水圧は水中の物体のあらゆる向きからはたらく'].map(s=>`<p>${s}</p>`).join('');
+    $('why').innerHTML='<strong>なぜ</strong>水圧は、その上にある水の重さによって生じる。深い所ほど上にある水が多いので、水圧が大きい。';
+  }
+}
+function render() {
+  document.querySelectorAll('[data-for]').forEach(el=>{el.hidden=el.dataset.for!==state.mode;});
+  for(const key of ['mode','w','ori','gv','arrows']) document.querySelectorAll(`[data-${key}]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(key==='arrows'?+state.arrows:state[key]))));
+  $('depth').value=state.depth; $('depth-out').textContent=state.depth+' cm';
+  $('center-depth').value=state.center; $('center-out').textContent=state.center+' cm';
+  $('depth-dn').disabled=state.depth===0; $('depth-up').disabled=state.depth===15;
+  $('center-dn').disabled=state.center===4; $('center-up').disabled=state.center===16;
+  $('play').textContent=motion.matches?'1 cm 沈める':timer?'止める':'ゆっくり沈める';
+  $('play').setAttribute('aria-pressed',String(timer!==null));
+  const floating=state.mode==='float';
+  $('main-title').textContent=floating?'浮力（ばねばかり）':'水圧（ゴム膜の筒）';
+  $('main-cap').textContent=floating?'下面の深さを変えて確かめる':'筒の向きと深さを変えて確かめる';
+  $('sub-title').textContent=floating?'下面の深さと'+(state.gv==='scale'?'ばねばかりの値':'浮力'):'水中の直方体が水から受ける力';
+  $('sub-note').textContent=floating?'● A（実線）　■ B（破線）　▲ C（点線）。輪はいまの値。試したおもりの線を表示。':'筒の中心と同じ深さに直方体の中心を置いた図。';
+  renderRecord();
+  const m=model(state.w,state.depth);
+  mc.setAttribute('aria-label',floating?`${state.w}、下面の深さ ${state.depth} cm。`+(hid('value')?'':`ばねばかりの値 ${fmt(m.scale)}、浮力 ${fmt(m.buoyancy)}。`):`${state.ori==='vertical'?'縦':'横'}向きの筒。中心の深さ ${state.center} cm。`+(hid('dent')?'':`${$('now-dent').textContent}。`));
+  sc.setAttribute('aria-label',$('sub-title').textContent+'。'+$('sub-note').textContent);
+  drawMain(); drawSub();
+}
+function stop() { if(timer!==null) clearInterval(timer); timer=null; }
+function setDepth(d) { state.depth=Math.min(15,Math.max(0,Math.round(d))); state.deep ||= state.depth>=6; }
+document.querySelectorAll('[data-mode],[data-w],[data-ori],[data-gv],[data-arrows]').forEach(b=>b.addEventListener('click',()=>{
+  const d=b.dataset;
+  if(d.mode) {stop();state.mode=d.mode;}
+  if(d.w) {stop();state.w=d.w;state.tried.add(d.w);}
+  if(d.ori) state.ori=d.ori;
+  if(d.gv) state.gv=d.gv;
+  if(d.arrows!==undefined) state.arrows=d.arrows==='1';
+  render();
+}));
+$('depth').addEventListener('input',e=>{stop();setDepth(+e.target.value);render();});
+$('center-depth').addEventListener('input',e=>{state.center=+e.target.value;render();});
+for(const [id,delta] of [['depth-dn',-1],['depth-up',1]]) $(id).addEventListener('click',()=>{stop();setDepth(state.depth+delta);render();});
+for(const [id,delta] of [['center-dn',-1],['center-up',1]]) $(id).addEventListener('click',()=>{state.center=Math.max(4,Math.min(16,state.center+delta));render();});
+$('play').addEventListener('click',()=>{
+  if(motion.matches) {stop();setDepth(state.depth===15?0:state.depth+1);render();return;}
+  if(timer!==null) {stop();render();return;}
+  if(state.depth===15) setDepth(0);
+  timer=setInterval(()=>{setDepth(state.depth+1);if(state.depth===15)stop();render();},400);
+  render();
+});
+$('clear').addEventListener('click',()=>{stop();state.tried=new Set([state.w]);render();});
+$('reset').addEventListener('click',()=>{stop();Object.assign(state,{mode:'float',w:'A',depth:8,center:8,ori:'vertical',arrows:true,gv:'scale',tried:new Set(['A']),deep:true});render();});
+motion.addEventListener('change',()=>{stop();render();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();render();}});
+window.addEventListener('pagehide',stop);
+window.addEventListener('resize',()=>{drawMain();drawSub();});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawMain();drawSub();});
+new MutationObserver(()=>{drawMain();drawSub();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.fonts.ready.then(()=>{drawMain();drawSub();});
+$('crumbs').innerHTML=window.UNIT_NAV.map(([label,href,todo])=>href?`<a href="${href}">${label}</a>`:`<span${todo?' class="todo" title="準備中"':' aria-current="page"'}>${label}</span>`).join('');
+render();
+// ---------- 問題（難易度は3段階、各 7 問） ----------
+// 問題を開くと図が setup の状態になる（INIT に上書き。tried は試したおもりの配列）。hide は答えになるものを隠す（hid）。
+// reveal は「図をこの状態にして見る」のときだけ上書きする値。focus は parts（目玉の図：scale・weight・faces・grav・buoy・tension・readout／tube・top・bottom・left・right）、
+// sub（横の図：graph・full・cur／box・reason）、el（下の全幅の row-vol・row-depth・row-mass・note-calc）。scroll は 'main'・'sub' か id。
+// 水圧と浮力（a）は「よく出る」の印がつかない小単元（docs/reference/nyushi-undo.md）なので freq は付けない。
+// 答えはモデル（model）から計算する。浮力の「100 cm³ あたり 1.0 N」の決まりは問題文・解説にも書かない（CLAUDE.md）。
+const KEYS=['ア','イ','ウ','エ'];
+const LEVELS=[['easy','イージー','用語・水圧と浮力のしくみの一問一答（入試の小問1〜2の型）'],['std','スタンダード','ばねばかりの値の表・グラフ・水圧の図の読み取り（入試の標準的な小問の型）'],['hard','ハード','条件を変えたときの浮力の計算・グラフ・理由（正答率が下がる小問の型）']];
+const put=(ok,wrong,k)=>{ const a=wrong.filter(w=>w!==ok).slice(0,3); a.splice(k,0,ok); if(new Set(a).size!==4) console.error('選択肢が重なる',a); return a; };
+const M=(id,d)=>model(id,d);
+const POS={P:['P（空気中）',0],Q:['Q（下面 2 cm）',2],R:['R（下面 8 cm）',8],S:['S（下面 14 cm）',14]};
+const qTable=(ids,ps)=>`<table class="qt"><thead><tr><th>おもりの位置</th>${ids.map(id=>`<th>${id}（${WEIGHTS[id].mass} g・${M(id,0).totalVolume} cm³）</th>`).join('')}</tr></thead><tbody>`
+  +ps.map(p=>`<tr><th>${POS[p][0]}</th>${ids.map(id=>`<td>${fmt(M(id,POS[p][1]).scale)}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+const change=(a,b)=>Math.abs(a-b)<1e-9?'変わらない':b>a?'大きくなる':'小さくなる';
+const H=WEIGHTS.A.height;                                  // おもりの高さ（3 つとも同じ）
+// 図の選択肢（img の SVG。ダークでも読めるよう白い地に墨）
+const svgImg=body=>`<img alt="" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="320" height="240"><rect width="160" height="120" fill="#f7f9fa"/>${body}</svg>`)}">`;
+const svgArrow=(x1,y1,x2,y2)=>{ const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,s=5,w=3;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2-ux*s*.7}" y2="${y2-uy*s*.7}" stroke="#17202a" stroke-width="1.6"/><polygon points="${x2},${y2} ${x2-ux*s-uy*w},${y2-uy*s+ux*w} ${x2-ux*s+uy*w},${y2-uy*s-ux*w}" fill="#17202a"/>`; };
+// 水中の直方体の各面が受ける力。len(深さ) で矢印の長さ。sides=false なら側面の長さを一定に
+function boxPic(len,sideFix) {
+  const l=55,r=105,t=42,b=82; let g=`<rect x="8" y="14" width="144" height="100" fill="#dfe9f3"/><line x1="8" y1="14" x2="152" y2="14" stroke="#1f63b3" stroke-width="1.2"/><rect x="${l}" y="${t}" width="${r-l}" height="${b-t}" fill="#fff" stroke="#17202a" stroke-width="1.4"/>`;
+  for(const xx of [65,80,95]) { g+=svgArrow(xx,t-len.top,xx,t); g+=svgArrow(xx,b+len.bot,xx,b); }
+  for(const [yy,k] of [[52,'up'],[72,'lo']]) { const L=sideFix?len.side:len[k]; g+=svgArrow(l-L,yy,l,yy)+svgArrow(r+L,yy,r,yy); }
+  return svgImg(g);
+}
+const BOX=[
+  boxPic({top:10,bot:24,up:13,lo:20}),                    // 正しい：深いほど長く、同じ深さは同じ
+  boxPic({top:16,bot:16,up:16,lo:16}),                    // どこも同じ
+  boxPic({top:24,bot:10,up:20,lo:13}),                    // 浅いほど長い
+  boxPic({top:10,bot:24,side:16},true),                   // 側面が深さによらない
+];
+// 下面の深さと浮力のグラフ（おもり A のモデルから）
+function graphPic(f) {
+  const L=22,T=14,W=126,Hh=82,X=d=>L+W*d/15,ymax=1.4,Y=v=>T+Hh-Hh*v/ymax;
+  let g=`<line x1="${L}" y1="${T}" x2="${L}" y2="${T+Hh}" stroke="#17202a" stroke-width="1.2"/><line x1="${L}" y1="${T+Hh}" x2="${L+W}" y2="${T+Hh}" stroke="#17202a" stroke-width="1.2"/>`;
+  g+=`<text x="${L+2}" y="10" font-size="9" fill="#17202a">浮力</text><text x="${L+W}" y="${T+Hh+20}" font-size="9" text-anchor="end" fill="#17202a">下面の深さ〔cm〕</text>`;
+  for(const d of [0,5,10,15]) g+=`<text x="${X(d)}" y="${T+Hh+10}" font-size="8" text-anchor="middle" fill="#5f6b78">${d}</text>`;
+  g+=`<polyline fill="none" stroke="#17202a" stroke-width="2" points="${[...Array(16).keys()].map(d=>`${X(d).toFixed(1)},${Y(f(d)).toFixed(1)}`).join(' ')}"/>`;
+  return svgImg(g);
+}
+const bA=d=>M('A',d).buoyancy, bFull=M('A',15).buoyancy;
+const GRAPH=[
+  graphPic(d=>bFull*d/15),                                // 深いほど大きくなり続ける
+  graphPic(d=>bFull),                                     // はじめから同じ
+  graphPic(d=>d<=H?bA(d):bA(H)*(1-(d-H)/15)),             // 全体が水中に入ると小さくなる
+  graphPic(bA),                                           // 正しい（モデル）
+];
+// 計算に使う値
+const A0=M('A',0), A2=M('A',2), A8=M('A',8), A14=M('A',14), B0=M('B',0), B8=M('B',8), C0=M('C',0), C3=M('C',3), C8=M('C',8);
+const gcd=(a,b)=>b?gcd(b,a%b):a, ratio=(a,b)=>{ const x=Math.round(a*100),y=Math.round(b*100),k=gcd(x,y); return `${x/k}：${y/k}`; };
+const sameAsA=['B','C'].filter(id=>Math.abs(M(id,8).buoyancy-A8.buoyancy)<1e-9);
+const ORD=['A','B','C'].slice().sort((p,q)=>M(p,8).scale-M(q,8).scale), ordW=o=>o.join(' → ');
+const S2a=change(A0.scale,M('A',H).scale), S2b=change(M('A',H).scale,M('A',15).scale);
+const dAir=A0.scale-B0.scale, dWater=A8.scale-B8.scale;
+const frac=`${H} 分の ${C3.volume/C3.area}`;
+if(Math.abs(A8.gravity-(A8.buoyancy+A8.scale))>1e-9) console.error('3 力がつり合わない');
+const QUIZ=[
+  // ---- イージー ----
+  { level:'easy', setup:{w:'A',depth:8,hide:['value']}, reveal:{hide:[]},
+    q:'ばねばかりにつるしたおもりを水に沈めると、ばねばかりの値は空気中より小さくなった。水中にある物体にはたらく上向きの力を何というか。',
+    choices:()=>put('浮力',['重力','垂直抗力','弾性力'],2), answer:2,
+    explain:()=>'水中にある物体には、水から上向きの力がはたらく。この力を浮力という。ばねばかりの値は、空気中での値より浮力の分だけ小さくなる。図のおもりの左上から上へのびる色の矢印が浮力。',
+    focus:{parts:['buoy','scale']} },
+  { level:'easy', setup:{w:'A',depth:8,hide:['force','value']}, reveal:{hide:[]},
+    q:'水中にあるおもりにはたらく浮力の向きはどれか。',
+    choices:()=>put('上向き',['下向き','水平の向き（左右）','決まった向きはない'],0), answer:0,
+    explain:()=>'浮力は上向き（鉛直上向き）にはたらく。下向きの重力とは反対の向き。「図をこの状態にして見る」で、おもりにはたらく 3 つの力（重力・浮力・糸が引く力）の矢印が出る。',
+    focus:{parts:['buoy','grav']} },
+  { level:'easy', setup:{mode:'press',ori:'vertical',center:5,arrows:false,hide:['dent']}, reveal:{center:14,arrows:true,hide:[]},
+    q:'ゴム膜を張った筒を水に沈め、深さを変えて膜のへこみ方を調べると、深い所ほど膜が大きくへこんだ。このことから水圧についてわかることはどれか。',
+    choices:()=>put('深い所ほど水圧は大きい',['深い所ほど水圧は小さい','水圧は深さによらず同じ','水圧は水面の近くだけにはたらく'],1), answer:1,
+    explain:()=>'水圧は水の重さによって生じる。深い所ほど上にある水が多いので、水圧は大きい。「図をこの状態にして見る」で筒の中心を 5 cm から 14 cm の深さにすると、膜のへこみが大きくなる。',
+    focus:{parts:['top','bottom']} },
+  { level:'easy', setup:{mode:'press',ori:'horizontal',center:8,arrows:false}, reveal:{arrows:true},
+    q:'水中にある物体にはたらく水圧の向きについて、正しいものはどれか。',
+    choices:()=>put('あらゆる向きからはたらく',['上から下向きにだけはたらく','下から上向きにだけはたらく','水平の向きにだけはたらく'],3), answer:3,
+    explain:()=>'水圧は、水中にある物体のあらゆる向きからはたらく。筒を横向きにすると左右の膜がへこみ、縦向きにすると上下の膜がへこむ。「図をこの状態にして見る」で水圧の矢印を出すと、筒にも横の図の直方体にも、上下左右から矢印がはたらいている。',
+    focus:{parts:['tube'],sub:['box']} },
+  { level:'easy', setup:{w:'A',depth:8,hide:['value']}, reveal:{hide:[]},
+    q:'ばねばかりの値から浮力の大きさを求める式はどれか。',
+    choices:()=>put('浮力 ＝ 空気中でのばねばかりの値 − 水中でのばねばかりの値',['浮力 ＝ 空気中でのばねばかりの値 ＋ 水中でのばねばかりの値','浮力 ＝ 水中でのばねばかりの値 − 空気中でのばねばかりの値','浮力 ＝ 水中でのばねばかりの値 ÷ 空気中でのばねばかりの値'],0), answer:0,
+    explain:()=>`浮力の分だけ、ばねばかりが糸を引く力は小さくなる。図のおもり A では、空気中で ${fmt(A0.scale)}、下面の深さ 8 cm で ${fmt(A8.scale)} なので、浮力は ${fmt(A0.scale)} − ${fmt(A8.scale)} ＝ ${fmt(A8.buoyancy)}。下の「浮力の求め方」。`,
+    focus:{parts:['readout'],el:'note-calc',scroll:'main'} },
+  { level:'easy', setup:{w:'A',depth:8,hide:['value']}, reveal:{depth:14,hide:[]},
+    q:'おもりの全体が水中に入ったあと、さらに深く沈めた（底にはつかない）。浮力の大きさはどうなるか。',
+    choices:()=>put(change(A8.buoyancy,A14.buoyancy),['大きくなる','小さくなる','変わらない','0 になる'],2), answer:2,
+    explain:()=>`下面の深さ 8 cm でも 14 cm でも、おもり A の浮力は ${fmt(A14.buoyancy)}。全体が水中に入ると、深くしても浮力は変わらない。グラフでは、下面の深さ ${H} cm（おもりの高さ）より深い所で線が水平になる。下の表の「全体が水中に入ってからの深さ」。`,
+    focus:{parts:['weight'],sub:['full'],el:'row-depth',scroll:'main'} },
+  { level:'easy', setup:{w:'B',depth:8,hide:['value'],tried:['A','B','C']}, reveal:{hide:[]},
+    q:'全体が水中にあるおもりにはたらく浮力について、正しいものはどれか。',
+    choices:()=>put('水中にある部分の体積が大きいほど大きい',['物体の質量が大きいほど大きい','水面からの深さが深いほど大きい','物体の質量が小さいほど大きい'],1), answer:1,
+    explain:()=>`A（300 g・100 cm³）と B（150 g・100 cm³）は質量がちがうが、浮力はどちらも ${fmt(A8.buoyancy)}。B と C（150 g・50 cm³）は質量が同じだが、浮力は ${fmt(B8.buoyancy)} と ${fmt(C8.buoyancy)}。浮力は質量や深さによらず、水中にある部分の体積が大きいほど大きい。下の「浮力の大きさと関係するもの」。`,
+    focus:{el:['row-vol','row-mass','row-depth'],scroll:'row-vol'} },
+  // ---- スタンダード ----
+  { level:'std', setup:{w:'A',depth:8,hide:['value']}, reveal:{hide:[]},
+    q:()=>`おもり A をばねばかりにつるし、空気中の位置 P と、全体が水中に入った位置 R でばねばかりの値を読んだ。${qTable(['A'],['P','R'])}位置 R でおもり A にはたらく浮力は何 N か。`,
+    choices:()=>put(fmt(A8.buoyancy),[fmt(A8.scale),fmt(A0.scale),fmt(A0.scale+A8.scale)],3), answer:3,
+    explain:()=>`浮力 ＝ 空気中での値 − 水中での値 ＝ ${fmt(A0.scale)} − ${fmt(A8.scale)} ＝ ${fmt(A8.buoyancy)}。水中での値 ${fmt(A8.scale)} は、浮力ではなく糸（ばねばかり）が引く力。`,
+    focus:{parts:['readout','scale'],el:'note-calc',scroll:'main'} },
+  { level:'std', setup:{w:'A',depth:15,gv:'scale'},
+    q:`おもり A（高さ ${H} cm）を水面から少しずつ沈め、下面の深さとばねばかりの値の関係をグラフにした。下面の深さが 0〜${H} cm のときと、${H} cm より深いときの、ばねばかりの値の変わり方の組み合わせはどれか。`,
+    choices:()=>put(`0〜${H} cm：${S2a}　${H} cm より深い：${S2b}`,[`0〜${H} cm：大きくなる　${H} cm より深い：変わらない`,`0〜${H} cm：小さくなる　${H} cm より深い：小さくなる`,`0〜${H} cm：変わらない　${H} cm より深い：小さくなる`],0), answer:0,
+    explain:()=>`下面の深さが 0〜${H} cm の間は、水中にある部分の体積がふえるので浮力が大きくなり、ばねばかりの値は ${fmt(A0.scale)} から ${fmt(M('A',H).scale)} まで小さくなる。${H} cm より深いと全体が水中にあり、浮力が変わらないので、ばねばかりの値も変わらない。`,
+    focus:{sub:['graph'],scroll:'sub'} },
+  { level:'std', setup:{w:'A',depth:8,hide:['value'],tried:['A','B','C']}, reveal:{w:'B',hide:[]},
+    q:()=>`おもり A・B・C を、空気中の位置 P と、全体が水中に入った位置 R でばねばかりにつるして値を読んだ。${qTable(['A','B','C'],['P','R'])}位置 R で、おもり A と同じ大きさの浮力を受けるおもりはどれか。`,
+    choices:()=>put(sameAsA.length?sameAsA.join(' と '):'どちらもちがう',['B','C','B と C','どちらもちがう'],2), answer:2,
+    explain:()=>`浮力は A ${fmt(A0.scale)} − ${fmt(A8.scale)} ＝ ${fmt(A8.buoyancy)}、B ${fmt(B0.scale)} − ${fmt(B8.scale)} ＝ ${fmt(B8.buoyancy)}、C ${fmt(C0.scale)} − ${fmt(C8.scale)} ＝ ${fmt(C8.buoyancy)}。B は A と質量がちがうが体積が同じなので、浮力が同じ。`,
+    focus:{parts:['readout'],el:'row-mass',scroll:'main'} },
+  { level:'std', setup:{w:'A',depth:2,hide:['value']}, reveal:{hide:[]},
+    q:()=>`おもり A（高さ ${H} cm）を、下面の深さが 2 cm の位置 Q（おもりの一部だけが水中）まで沈めた。${qTable(['A'],['P','Q','R'])}位置 Q でおもり A にはたらく浮力は何 N か。`,
+    choices:()=>put(fmt(A2.buoyancy),[fmt(A2.scale),fmt(A8.buoyancy),fmt(A8.buoyancy-A2.buoyancy)],1), answer:1,
+    explain:()=>`浮力 ＝ ${fmt(A0.scale)} − ${fmt(A2.scale)} ＝ ${fmt(A2.buoyancy)}。全体が水中の位置 R での浮力（${fmt(A8.buoyancy)}）より小さい。一部だけが水中のときは、水中にある部分の体積が小さいので浮力も小さい。`,
+    focus:{parts:['weight','readout'],scroll:'main'} },
+  { level:'std', setup:{mode:'press',ori:'vertical',center:8,arrows:false}, reveal:{arrows:true},
+    q:'水中で静止している直方体の物体が、まわりの水から受ける力を矢印で表した。矢印の長さは力の大きさを表す。正しい図はどれか。',
+    pics:true, choices:()=>[BOX[1],BOX[2],BOX[0],BOX[3]], answer:2,
+    explain:()=>'水圧は深い所ほど大きく、同じ深さでは向きによらず同じ大きさ。だから、下面を押す力は上面を押す力より大きく、側面を押す力は深い所ほど大きく、同じ深さの左右では等しい。「図をこの状態にして見る」で横の図に水圧の矢印が出る。',
+    focus:{sub:['box'],scroll:'sub'} },
+  { level:'std', setup:{mode:'press',ori:'vertical',center:8,arrows:false,hide:['dent','reason']}, reveal:{arrows:true,hide:[]},
+    q:'ゴム膜を張った筒を縦向きにして水に沈めた。上の膜と下の膜のへこみ方と、その理由の組み合わせはどれか。',
+    choices:()=>put('下の膜の方が大きくへこむ。下の膜の方が深い所にあり、水圧が大きいから',['上の膜の方が大きくへこむ。上の膜の方が水面に近く、水圧が大きいから','上と下の膜は同じだけへこむ。同じ筒の膜にはたらく水圧は等しいから','下の膜の方が大きくへこむ。下の膜には重力がはたらくから'],0), answer:0,
+    explain:()=>'筒の中心の深さが 8 cm のとき、上の膜は深さ 5 cm、下の膜は深さ 11 cm にある。水圧は深いほど大きいので、下の膜の方が大きくへこむ。記述で答えるなら：「下の膜の方が深い所にあり、下の膜にはたらく水圧の方が大きいから。」',
+    focus:{parts:['top','bottom'],scroll:'main'} },
+  { level:'std', setup:{w:'A',depth:8,hide:['value']}, reveal:{hide:[]},
+    q:'おもり A を、全体が水中に入るまで沈めて静止させた。おもりにはたらく重力・浮力・糸が引く力（ばねばかりの値）の大きさの関係はどれか。',
+    choices:()=>put('重力 ＝ 浮力 ＋ 糸が引く力',['浮力 ＝ 重力 ＋ 糸が引く力','糸が引く力 ＝ 重力 ＋ 浮力','重力 ＝ 浮力 ＝ 糸が引く力'],3), answer:3,
+    explain:()=>`おもりは静止しているので、上向きの 2 力（浮力と糸が引く力）の和と、下向きの重力がつり合っている。図では 重力 ${fmt(A8.gravity)} ＝ 浮力 ${fmt(A8.buoyancy)} ＋ 糸が引く力 ${fmt(A8.scale)}。`,
+    focus:{parts:['grav','buoy','tension'],scroll:'main'} },
+  // ---- ハード ----
+  { level:'hard', setup:{w:'B',depth:8,hide:['value'],tried:['B','C']}, reveal:{w:'C',hide:[]},
+    q:()=>`質量が同じで体積がちがうおもり B と C を、全体が水中に入るまで沈めた。${qTable(['B','C'],['P','R'])}位置 R で B と C にはたらく浮力の大きさの比（B：C）はどれか。`,
+    choices:()=>put(ratio(B8.buoyancy,C8.buoyancy),[ratio(B8.scale,C8.scale),'1：1','3：2','2：1','1：2'],1), answer:1,
+    explain:()=>`浮力は B ${fmt(B0.scale)} − ${fmt(B8.scale)} ＝ ${fmt(B8.buoyancy)}、C ${fmt(C0.scale)} − ${fmt(C8.scale)} ＝ ${fmt(C8.buoyancy)} なので ${ratio(B8.buoyancy,C8.buoyancy)}。質量は同じだが、C は体積が B の半分なので、浮力も半分。ばねばかりの値の比（${ratio(B8.scale,C8.scale)}）とまちがえない。`,
+    focus:{parts:['weight','readout'],el:'row-vol',scroll:'main'} },
+  { level:'hard', setup:{w:'A',depth:8,hide:['value'],tried:['A','B']}, reveal:{hide:[]},
+    q:()=>`体積が同じで質量がちがうおもり A（300 g）と B（150 g）を空気中でばねばかりにつるすと、値の差は ${fmt(dAir)} だった。2 つのおもりを、全体が水中に入るまで沈めたときのばねばかりの値の差はどうなるか。`,
+    choices:()=>put(Math.abs(dAir-dWater)<1e-9?`${fmt(dWater)} のまま変わらない`:`${fmt(dWater)} になる`,['空気中のときより大きくなる','空気中のときより小さくなる','0 N になる'],3), answer:3,
+    explain:()=>`A は ${fmt(A0.scale)} → ${fmt(A8.scale)}、B は ${fmt(B0.scale)} → ${fmt(B8.scale)}。体積が同じなので浮力はどちらも ${fmt(A8.buoyancy)} で、同じだけ小さくなる。だから差は ${fmt(dWater)} のまま。浮力は物体の質量（重力）によらない。グラフでは A と B の線が同じ形で平行になる。`,
+    focus:{sub:['graph'],el:'row-mass',scroll:'sub'} },
+  { level:'hard', setup:{w:'C',depth:3,hide:['value']}, reveal:{hide:[]},
+    q:()=>`おもり C（高さ ${H} cm）をばねばかりにつるすと、空気中では ${fmt(C0.scale)}、全体が水中に入った位置 R では ${fmt(C8.scale)} だった。C を、下面の深さが 3 cm（水中にある部分の高さが 3 cm）の所まで沈めたとき、ばねばかりの値は何 N か。`,
+    choices:()=>put(fmt(C3.scale),[fmt(C3.buoyancy),fmt(C8.scale),fmt(C0.scale)],0), answer:0,
+    explain:()=>`全体が水中のときの浮力は ${fmt(C0.scale)} − ${fmt(C8.scale)} ＝ ${fmt(C8.buoyancy)}。下面の深さ 3 cm では、水中にある部分の体積が全体の ${frac} なので、浮力も ${fmt(C8.buoyancy)} の ${frac} で ${fmt(C3.buoyancy)}。ばねばかりの値は ${fmt(C0.scale)} − ${fmt(C3.buoyancy)} ＝ ${fmt(C3.scale)}。`,
+    focus:{parts:['weight','readout'],sub:['cur'],scroll:'main'} },
+  { level:'hard', setup:{mode:'press',ori:'vertical',center:8,hide:['reason']}, reveal:{hide:[]},
+    q:'水中にある物体に、上向きの浮力がはたらく理由として正しいものはどれか。',
+    choices:()=>put('側面を押す力は打ち消し合い、下面を上向きに押す力が上面を下向きに押す力より大きいから',['上面を下向きに押す力が、下面を上向きに押す力より大きいから','水中では、物体にはたらく重力が小さくなるから','側面を押す力が、上向きにはたらくから'],2), answer:2,
+    explain:()=>'水圧は深いほど大きい。物体の下面は上面より深いので、下面を上向きに押す力の方が大きい。側面を押す力は同じ深さの左右で等しく、打ち消し合う。上向きと下向きの差が浮力になる。横の図。記述で答えるなら：「水圧は深いほど大きいので、物体の下面が受ける上向きの力が、上面が受ける下向きの力より大きくなるから。」',
+    focus:{sub:['box','reason'],scroll:'sub'} },
+  { level:'hard', setup:{w:'A',depth:8,hide:['value']}, reveal:{depth:14,hide:[]},
+    q:'おもりの全体が水中に入ったあと、さらに深く沈めても浮力の大きさは変わらなかった。その理由として正しいものはどれか。',
+    choices:()=>put('深くすると上面と下面の水圧はどちらも大きくなるが、その差は変わらないから',['深くすると水圧が小さくなるから','深い所では水圧がはたらかなくなるから','深くすると上面と下面の水圧の差は大きくなるが、重力も大きくなるから'],1), answer:1,
+    explain:()=>`「図をこの状態にして見る」で 8 cm から 14 cm にすると、上面と下面の水圧の矢印はどちらも長くなるが、上面と下面の深さの差（おもりの高さ ${H} cm）は同じなので、浮力は ${fmt(A14.buoyancy)} のまま。記述で答えるなら：「上面と下面の深さの差が変わらないので、下面と上面が水から受ける力の差が変わらないから。」`,
+    focus:{parts:['faces'],sub:['full'],scroll:'main'} },
+  { level:'hard', setup:{w:'A',depth:0,gv:'buoyancy',hide:['graph']}, reveal:{depth:15,hide:[]},
+    q:`おもり A（高さ ${H} cm）を水面から少しずつ沈め、全体が水中に入ったあとも底につかない所まで沈めた。下面の深さと浮力の大きさの関係を表したグラフはどれか。`,
+    pics:true, choices:()=>GRAPH, answer:3,
+    explain:()=>`下面の深さが 0〜${H} cm の間は、水中にある部分の体積がふえるので浮力は大きくなる。${H} cm より深いと全体が水中にあり、深くしても浮力は ${fmt(bFull)} のまま変わらない。`,
+    focus:{sub:['graph'],scroll:'sub'} },
+  { level:'hard', setup:{w:'A',depth:8,hide:['value'],tried:['A','B','C']}, reveal:{hide:[]},
+    q:'おもり A（300 g・100 cm³）・B（150 g・100 cm³）・C（150 g・50 cm³）を、それぞれ全体が水中に入るまで沈めた。ばねばかりの値が小さい順に並べたものはどれか。',
+    choices:()=>put(ordW(ORD),[ordW(['C','B','A']),ordW(['A','B','C']),ordW(['B','A','C']),ordW(['C','A','B'])],0), answer:0,
+    explain:()=>`ばねばかりの値 ＝ 重力 − 浮力。A ${fmt(A0.scale)} − ${fmt(A8.buoyancy)} ＝ ${fmt(A8.scale)}、B ${fmt(B0.scale)} − ${fmt(B8.buoyancy)} ＝ ${fmt(B8.scale)}、C ${fmt(C0.scale)} − ${fmt(C8.buoyancy)} ＝ ${fmt(C8.scale)}。B と C は重力が同じで、体積の大きい B の方が浮力が大きい。グラフの深さ 8 cm の値。`,
+    focus:{sub:['graph'],scroll:'sub'} },
+];
+const txt=v=>typeof v==='function'?v():v;
+const quizEl=$('panel-quiz');
+const quiz={ level:'easy', i:{easy:0,std:0,hard:0}, picked:QUIZ.map(()=>null) };
+const levelList=()=>QUIZ.map((q,k)=>[q,k]).filter(([q])=>q.level===quiz.level);
+const current=()=>levelList()[quiz.i[quiz.level]];
+function clearFocus() { state.focus=null; document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl')); drawMain(); drawSub(); }
+function applySetup(s) {
+  stop();
+  Object.assign(state,INIT,s,{tried:new Set([...(s.tried||[]),s.w||INIT.w])});
+  render();
+}
+function showFocus(q) {
+  clearFocus();
+  applySetup({...q.setup,...(q.reveal||{})});
+  state.focus=q.focus; drawMain(); drawSub();
+  [].concat(q.focus.el||[]).forEach(id=>$(id).classList.add('hl'));
+  const to=q.focus.scroll||[].concat(q.focus.el||'main')[0];
+  (to==='main'?mc:to==='sub'?sc:$(to)).scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'center'});
+}
+function renderQuiz() {
+  const list=levelList(), n=list.length, i=quiz.i[quiz.level], [q,qi]=list[i], picked=quiz.picked[qi];
+  const answered=list.filter(([,k])=>quiz.picked[k]!==null).length, correct=list.filter(([qq,k])=>quiz.picked[k]===qq.answer).length;
+  const levels=LEVELS.map(([id,name])=>{ const c=QUIZ.filter((qq,k)=>qq.level===id&&quiz.picked[k]===qq.answer).length, m=QUIZ.filter(qq=>qq.level===id).length; return `<button type="button" role="tab" data-level="${id}" aria-selected="${id===quiz.level}">${name}<small>${c}/${m}</small></button>`; }).join('');
+  const dots=list.map(([qq,k],j)=>{ const p=quiz.picked[k], cls=p===null?'':p===qq.answer?'ok':'ng'; return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j===i}" aria-label="問${j+1}">${j+1}</button>`; }).join('');
+  const choices=q.choices().map((c,k)=>{ const mark=picked===null?'':k===q.answer?'ok':k===picked?'ng':''; return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked===null?'':' disabled'}${q.pics?` aria-label="${KEYS[k]}"`:''}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`; }).join('');
+  const explain=picked===null?'':`<div class="explain"><div class="verdict ${picked===q.answer?'ok':'ng'}">${picked===q.answer?'正解':`ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+  quizEl.innerHTML=`<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l=>l[0]===quiz.level)[2]}</p><div class="qnav"><span>問 ${i+1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices${q.pics?' pics':''}">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i===0?' disabled':''}>← 前</button><button type="button" class="qbtn" data-step="1"${i===n-1?' disabled':''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered?'':' disabled'}>やり直す</button></div>`;
+}
+function goQuestion(j) { const list=levelList(); quiz.i[quiz.level]=Math.max(0,Math.min(list.length-1,j)); clearFocus(); applySetup(current()[0].setup); renderQuiz(); }
+quizEl.addEventListener('click',ev=>{
+  const b=ev.target.closest('button'); if(!b||b.disabled) return;
+  const d=b.dataset;
+  if(d.pick!==undefined) { quiz.picked[current()[1]]=+d.pick; renderQuiz(); }
+  else if(d.level) { quiz.level=d.level; goQuestion(quiz.i[quiz.level]); }
+  else if(d.go!==undefined) goQuestion(+d.go);
+  else if(d.step!==undefined) goQuestion(quiz.i[quiz.level]+ +d.step);
+  else if(d.retry) { levelList().forEach(([,k])=>{quiz.picked[k]=null;}); goQuestion(0); }
+  else if(d.focus) showFocus(current()[0]);
+});
+// タブ。問題を開く前の実験の状態（試したおもりも）は取っておき、「記録」に戻したら元に戻す
+let saved=null;
+const tabs=[['tab-rec','panel-rec'],['tab-quiz','panel-quiz']];
+tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>{
+  tabs.forEach(([t2,p2])=>{ $(t2).setAttribute('aria-selected',String(t2===t)); $(p2).hidden=p2!==p; });
+  if(p==='panel-quiz') { if(!saved) { stop(); saved={...state,tried:new Set(state.tried),focus:null}; } goQuestion(quiz.i[quiz.level]); }
+  else { clearFocus(); if(saved) { Object.assign(state,saved); saved=null; render(); } }
+}));
+renderQuiz();
+})();
+</script>
+</body>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

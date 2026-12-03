@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>電流の正体｜中2 理科 電流とその利用</title>
+<meta name="description" content="静電気と放電、真空放電と陰極線、電子の流れと電流の向き、放射線の性質と利用。中2理科「電流とその利用」4章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu2-denryu/shotai.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中2 理科 電流とその利用">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="電流の正体｜中2 理科 電流とその利用">
+<meta property="og:description" content="静電気と放電、真空放電と陰極線、電子の流れと電流の向き、放射線の性質と利用。中2理科「電流とその利用」4章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu2-denryu/shotai.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu2-denryu/ogp/shotai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 5章と同じ見開き。上に操作（実験の切りかえ）、目玉の図を幅いっぱい、下に横の図と記録、最後に電流の正体のまとめ・放射線の単位 */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --glow: #f2c230;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .controls .modes { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .group[hidden], .stepper[hidden] { display: none; }
+  .seg { display: inline-flex; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 300px; min-width: 0; flex-wrap: wrap; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1 1 120px; min-width: 120px; accent-color: var(--focus); }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 3.6em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn.go { border: 2px solid var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  select { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  select:focus-visible { outline: 2px solid var(--focus); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure.panel { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+  figcaption span { font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; }
+  .wide { grid-column: 1 / -1; }
+  .hint { margin: 0; font-size: 12px; color: var(--muted); }
+
+  .info { display: flex; flex-direction: column; gap: 12px; }
+  .info h3 { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .tw { overflow-x: auto; }
+  table.rt { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.rt th, table.rt td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+  table.rt thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.rt tbody th { font-weight: 500; font-size: 13px; }
+  table.rt td { font-weight: 600; }
+  table.rt td.n { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.rt td.i { color: var(--warm); }
+  table.rt td.b { color: var(--cool); }
+  table.rt tr.on th, table.rt tr.on td { background: var(--cell); }
+  table.rt tr.on th:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .u { font-family: var(--font-body); font-weight: 500; }
+  .rules { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 13px; display: grid; gap: 4px; }
+  .rules p { margin: 0; }
+  .why { margin: 0; padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); border-radius: 0 6px 6px 0; font-size: 13px; }
+  .why strong { display: block; margin-bottom: 2px; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+
+  /* 記録／問題のタブと問題（1章・気象の章と同じ型） */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  .tabpanel[hidden] { display: none; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+  
+  /* 電流の正体のまとめ・放射線の単位 */
+  .refs { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+  .refs > div { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .refs h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  table.sym { border-collapse: collapse; width: 100%; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.sym th, table.sym td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.sym th { font-weight: 700; }
+  table.sym thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.sym tr.on th, table.sym tr.on td { background: var(--cell); }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
+  .note b { color: var(--ink); }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (min-width: 761px) { #sub-panel { align-self: start; position: sticky; top: 12px; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    .refs { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .btn, .seg button, select { height: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    .seg button { min-width: 44px; }
+    .stepper input[type="range"] { height: 44px; min-width: 80px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+</style>
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><h1><span class="num">4</span>電流の正体</h1><p>中学2年 理科　第1分野　電流とその利用</p></div>
+    <div class="intro"><h2>電流は、何が流れているのか</h2><p>ちがう物質をこすり合わせると、−の電気をもつ電子が移って静電気が生じる。空気をぬいた管の中では、−極から電子の流れ（陰極線）が出て、当たったガラスや蛍光板が光るので道すじがわかる。電流の正体は、この電子の流れである。上のボタンで実験を切りかえて確かめる。</p></div>
+  </header>
+
+  <section class="controls" aria-label="操作">
+    <div class="group modes"><span class="name">実験</span>
+      <div class="seg" role="group" aria-label="実験">
+        <button type="button" data-mode="static">静電気と放電</button><button type="button" data-mode="crookes">陰極線</button><button type="button" data-mode="electron">電子と電流の向き</button><button type="button" data-mode="rad">放射線</button>
+      </div>
+    </div>
+    <div class="group" data-for="static">
+      <button type="button" class="btn go" id="rub">ティッシュでストロー A・B をこする</button>
+      <button type="button" class="btn" id="neon">ネオン管を A にふれさせる</button>
+      <button type="button" class="btn" id="reset">はじめに戻す</button>
+    </div>
+    <div class="group" data-for="static"><span class="name" id="near-name">A に近づけるもの</span>
+      <div class="seg" role="group" aria-labelledby="near-name"><button type="button" data-near="none">なし</button><button type="button" data-near="B">ストロー B</button><button type="button" data-near="T">ティッシュ</button></div>
+    </div>
+    <div class="group" data-for="crookes"><span class="name">管</span>
+      <div class="seg" role="group" aria-label="管"><button type="button" data-tube="cross">十字板が入った管</button><button type="button" data-tube="slit">蛍光板が入った管</button></div>
+    </div>
+    <div class="group" data-for="crookes" data-when="cross"><span class="name" id="neg-name">−極につなぐ電極</span>
+      <div class="seg" role="group" aria-labelledby="neg-name"><button type="button" data-neg="A">電極 A</button><button type="button" data-neg="B">十字板（電極 B）</button></div>
+    </div>
+    <div class="group" data-for="crookes" data-when="slit"><span class="name">曲げるもの</span>
+      <div class="seg" role="group" aria-label="曲げるもの"><button type="button" data-bend="none">なし</button><button type="button" data-bend="plate">電極板に電圧</button><button type="button" data-bend="mag">磁石</button></div>
+    </div>
+    <div class="group" data-for="crookes" data-when="slit bend"><span class="name" id="bdir-name">向き</span>
+      <div class="seg" role="group" aria-labelledby="bdir-name"><button type="button" data-bdir="1"></button><button type="button" data-bdir="-1"></button></div>
+    </div>
+    <div class="group" data-for="electron"><span class="name">電源の向き</span>
+      <div class="seg" role="group" aria-label="電源の向き"><button type="button" data-edir="1">はじめ</button><button type="button" data-edir="-1">逆（＋と−を入れかえ）</button></div>
+    </div>
+    <div class="group" data-for="electron"><span class="name">スイッチ</span>
+      <div class="seg" role="group" aria-label="スイッチ"><button type="button" data-sw="1">入</button><button type="button" data-sw="0">切</button></div>
+    </div>
+    <div class="group" data-for="rad"><span class="name">放射線</span>
+      <div class="seg" role="group" aria-label="放射線"><button type="button" data-ray="a">α線</button><button type="button" data-ray="b">β線</button><button type="button" data-ray="g">γ線・X線</button><button type="button" data-ray="n">中性子線</button></div>
+    </div>
+  </section>
+
+  <main class="grid">
+    <figure class="panel wide">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="main-title"></span><span id="main-cap"></span></figcaption>
+      <canvas id="main" width="1520" height="780" aria-label="実験の図"></canvas>
+    </figure>
+    <figure class="panel" id="sub-panel">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="sub-title"></span></figcaption>
+      <canvas id="sub" width="960" height="720" aria-label="横の図"></canvas>
+      <p class="hint" id="sub-note"></p>
+    </figure>
+    <aside class="panel info">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-rec" aria-selected="true" aria-controls="panel-rec">記録</button>
+        <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">問題</button>
+      </div>
+      <div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
+      <h3>いまのようす</h3>
+      <div class="tw"><table class="rt" id="now"></table></div>
+      <h3 id="cmp-cap">くらべると</h3>
+      <div class="tw"><table class="rt" id="cmp"></table></div>
+      <div class="rules" id="rules"></div>
+      <p class="why" id="why"></p>
+      </div>
+      <div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div>
+    </aside>
+  </main>
+
+  <section class="panel" aria-label="電流の正体のまとめ・放射線の単位">
+    <div class="refs">
+      <div>
+        <h3>電流の正体のまとめ</h3>
+        <div class="tw"><table class="sym" id="sum-table">
+          <tbody>
+            <tr data-row="static" id="row-static"><th>静電気</th><td>2 種類の物質をこすり合わせると、−の電気をもつ電子が一方から他方へ移り、電子を受けとった方は−、失った方は＋の電気を帯びる。同じ種類の電気はしりぞけ合い、違う種類は引き合う（はなれていても力がはたらく）。</td></tr>
+            <tr data-row="static" id="row-discharge"><th>放電</th><td>たまっていた電気が流れ出したり、電気が空間を移動したりする現象。雷も放電。静電気をネオン管や蛍光灯に流すと一瞬光る。</td></tr>
+            <tr data-row="crookes" id="row-crookes"><th>真空放電と陰極線</th><td>気圧を低くした気体の中を電流が流れる現象が真空放電。クルックス管では−極から陰極線（電子線）が出て、まっすぐ進み、電圧を加えた電極板の＋極の側へ曲がる。磁石を近づけても曲がる。</td></tr>
+            <tr data-row="electron" id="row-electron"><th>電子と電流</th><td>電流の正体は、−の電気をもつ電子の流れ。電子は−極から＋極へ移動し、電流の向き（＋極から−極）と逆。</td></tr>
+            <tr data-row="rad" id="row-rad"><th>放射線</th><td>目に見えず、物質を透過する性質と原子を電離する性質がある。電気を使って X 線を出す装置もある。医療（X 線撮影）や工業（製品の中を調べる検査）、年代の測定に利用されている。放射線を出す物質を放射性物質、放射線を出す能力を放射能という。</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" id="note-use"><b>静電気の利用</b>：コピー機、ほこりをとる器具。雷は、雲にたまった静電気の放電。</p>
+      </div>
+      <div>
+        <h3>放射線の単位と量</h3>
+        <div class="tw"><table class="sym" id="unit-table">
+          <thead><tr><th>単位</th><th>表すもの</th></tr></thead>
+          <tbody>
+            <tr><th>ベクレル（Bq）</th><td>放射性物質が放射線を出す能力（放射能）の大きさ</td></tr>
+            <tr><th>シーベルト（Sv）</th><td>人の体が受けた放射線による影響の度合い</td></tr>
+            <tr><th>グレイ（Gy）</th><td>放射線のエネルギーが物質や体に吸収された量</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" id="note-dose">自然にある放射線から受ける量は、日本の平均で 1 年に約 2.1 mSv（ミリシーベルト）。胸の X 線検査 1 回で約 0.06 mSv。放射線を受けても、人が放射線を出すようにはならず、人から人へうつることもない。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>静電気の図の＋と−の印の数は、帯びている電気のめやす（実際の数ではない）。どちらが＋になるかは物質の組み合わせで決まり、ここではストローが−、ティッシュが＋になる例（大阪府のプリントと同じ）。電気を帯びていない物体も、帯びた物体に引き寄せられることがあるが、このモデルでは扱わない。ストローのふれの角度は、力の向きを表すめやす。陰極線の曲がる大きさはめやす。回路の電子の点の速さは、実際の電子の速さを表さない。放射線の図は文部科学省『放射線副読本』（環境省の資料の図）をもとにした。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（電流とその利用）", "./"], ["1 回路と電流・電圧", "kairo.html"], ["2 電圧と電流と抵抗", "teiko.html"], ["3 電力と熱", "denryoku.html"], ["4 電流の正体", null], ["5 電流と磁界", "jikai.html"]];
+</script>
+<script>
+(() => {
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const INIT = { mode: 'static', rub: 0, dis: 0, near: 'none', tube: 'cross', neg: 'A', bend: 'none', bdir: 1, edir: 1, sw: 1, ray: 'a', hide: [], focus: null };
+  const state = { ...INIT };
+  // 問題を開いている間だけ、答えになるものを「？」にする：swing（ストロー A の動きと力）・tissue（ティッシュの印）・pole（電極の＋−と陰極線）・
+  // shadow（ガラス面の光と影）・bend（曲がった先の陰極線と力）・flow（電子と電流の向き）・stop（放射線が止まる所）
+  const hid = (k) => state.hide.includes(k);
+  const D2R = Math.PI / 180;
+  const DARK = '#141a22', LIGHT = '#c9d2dc', METAL = '#9aa5b1';    // 管の中（空気をぬいた暗い所）は、ライト・ダークどちらでも暗く描く（5章の LED と同じ）
+
+  // ---------- スマホ幅：Canvas の文字と線を拡大し、文字を図の内側に収める（1〜3・5章と同じ） ----------
+  const TEXT_MIN = 11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); };
+    update(); return update;
+  }
+  const NARROW = 560;
+  const mc = $('main'), mx = mc.getContext('2d'), sc = $('sub'), sx = sc.getContext('2d');
+  const isNarrow = () => mc.clientWidth > 0 && mc.clientWidth < NARROW;
+  const SCALE = 2;
+  function sizeCanvas(c, w, h) { if (c.width !== w * SCALE) c.width = w * SCALE; if (c.height !== Math.round(h * SCALE)) c.height = Math.round(h * SCALE); }
+
+  // ---------- 描く道具 ----------
+  function path(c, pts, close) { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); if (close) c.closePath(); }
+  function seg(c, a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function head(c, tip, from, size, col) {
+    const dx = tip[0] - from[0], dy = tip[1] - from[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, w = size * 0.55;
+    c.fillStyle = col; c.beginPath(); c.moveTo(tip[0], tip[1]);
+    c.lineTo(tip[0] - ux * size - uy * w, tip[1] - uy * size + ux * w); c.lineTo(tip[0] - ux * size + uy * w, tip[1] - uy * size - ux * w); c.closePath(); c.fill();
+  }
+  function arrow(c, a, b, col, w = 2, size = 10) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    seg(c, a, [b[0] - dx / L * size * 0.7, b[1] - dy / L * size * 0.7]); head(c, b, a, size, col); c.lineCap = 'butt';
+  }
+  function text(c, s, x, y, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${o.num ? css('--font-num') : css('--font-body')}`;
+    c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+    if (o.halo !== false) { c.strokeStyle = o.halo || css('--map'); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeText(s, x, y); }
+    c.fillStyle = o.col || css('--ink'); c.fillText(s, x, y);
+  }
+  const lerp = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
+  // ＋と−の印（＋は --warm、−は --cool）。線で描くので、狭い幅で小さくしてもつぶれない
+  function sign(c, X, Y, r, s, fill) {
+    const col = css(s > 0 ? '--warm' : '--cool');
+    c.fillStyle = fill || css('--panel'); c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = col; c.lineWidth = Math.max(1, r * 0.16); c.stroke();
+    c.lineWidth = Math.max(1.2, r * 0.24); const d = r * 0.55;
+    seg(c, [X - d, Y], [X + d, Y]); if (s > 0) seg(c, [X, Y - d], [X, Y + d]);
+  }
+  // 電子：−の印を塗りつぶした点
+  function electron(c, X, Y, r) {
+    c.fillStyle = css('--cool'); c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(1, r * 0.28); seg(c, [X - r * 0.5, Y], [X + r * 0.5, Y]);
+  }
+  const askMark = (c, X, Y, s = '？', size = 14, align = 'center') => text(c, s, X, Y, { size, w: 700, col: css('--muted'), align });
+  // ＋と−をなるべく交互に並べる（印の並び）
+  function interleave(p, n) {
+    const a = []; for (let i = 0; i < p; i++) a.push([(i + 0.5) / p, 1]); for (let i = 0; i < n; i++) a.push([(i + 0.3) / n, -1]);
+    return a.sort((x, y) => x[0] - y[0]).map(v => v[1]);
+  }
+
+  // ---------- 静電気のモデル ----------
+  // ストロー A は糸でつるし、ストロー B とティッシュを右から近づける。ストロー 1 本は＋4・−4、ティッシュは＋6・−6 の印から始め、
+  // こするとティッシュの電子が 2 個ずつストロー A・B へ移る（ストローが−、ティッシュが＋。大阪府のプリントの例）。ネオン管をふれさせると A の電子が流れ出す
+  const ST = { P0: [-100, -170], thread: 50, len: 190, floor: 175, B: [[190, -55], [0, -25]], T: [[300, 120], [30, 30]] };
+  const RUB_T = 2.4, DIS_T = 0.9;
+  let swing = 0, pB = 0, pT = 0, rubT = null, disT = null, phase = 0;
+  function moved() {                                          // こすって A・B へ移った電子の数
+    if (!state.rub) return [0, 0];
+    if (rubT === null) return [2, 2];
+    const t = rubT / RUB_T, m = (a, b) => t >= b ? 2 : t >= a ? 1 : 0;
+    return [m(0.2, 0.35), m(0.65, 0.8)];
+  }
+  function counts() {
+    const [a, b] = moved();
+    const eA = state.dis ? (disT === null ? 0 : Math.max(0, a - Math.floor(disT / DIS_T * 3))) : a;
+    return { A: [4, 4 + eA], B: [4, 4 + b], T: [6, 6 - a - b] };
+  }
+  const net = ([p, n]) => p - n;                              // ＞0 なら＋、＜0 なら−
+  function forceKind() {                                      // 近づけたものと A の間の力：'repel'・'attract'・null
+    if (state.near === 'none' || rubT !== null || disT !== null) return null;
+    const c = counts(), qa = net(c.A), qo = net(state.near === 'B' ? c.B : c.T);
+    if (!qa || !qo) return null;
+    return qa * qo > 0 ? 'repel' : 'attract';
+  }
+  const swingTarget = () => { const k = hid('swing') ? null : forceKind(); return k === 'repel' ? -20 : k === 'attract' ? 12 : 0; };
+  const nearProg = () => state.near === 'B' ? pB : state.near === 'T' ? pT : 0;
+  function tissuePos() {
+    if (rubT !== null) {
+      const t = rubT / RUB_T, A = [-78, -25], B = [212, -55], R = ST.T[0];
+      const wig = (P, u) => [P[0], P[1] + 45 * Math.sin(u * Math.PI * 6)];
+      if (t < 0.1) return lerp(R, A, t / 0.1);
+      if (t < 0.45) return wig(A, (t - 0.1) / 0.35);
+      if (t < 0.55) return lerp(A, B, (t - 0.45) / 0.1);
+      if (t < 0.9) return wig(B, (t - 0.55) / 0.35);
+      return lerp(B, R, (t - 0.9) / 0.1);
+    }
+    return lerp(ST.T[0], ST.T[1], pT);
+  }
+
+  // ---------- 陰極線のモデル ----------
+  // 管は x −300〜300、半径 75 の筒（左右の端は半円）。陰極線は左の電極 A（−極）から右へ。電極板 C（上）・D（下）は x −110〜70、磁石の手前の極は x 110〜200。
+  // 曲がる向き：−の電気をもつ電子は＋の電極板の側へ。磁石は N 極が手前（磁界が手前から奥）のとき、右へ進む電子が受ける力は下向き（電流は電子と逆の左向きで、5章の決まりと同じ）
+  function bendSign(bend = state.bend, bdir = state.bdir) { return bend === 'none' ? 0 : bend === 'plate' ? -bdir : bdir; }   // ＋1 下へ、−1 上へ（図の y は下向き）
+  function beamY(x) {
+    const sg = bendSign(); if (!sg) return 0;
+    const [a0, a1, k] = state.bend === 'plate' ? [-110, 70, 44 / 55800] : [110, 200, 44 / 12150];
+    if (x <= a0) return 0;
+    const u = Math.min(x, a1) - a0;
+    return sg * (k * u * u / 2 + (x > a1 ? k * (a1 - a0) * (x - a1) : 0));
+  }
+  const capsuleX = (y) => 225 + Math.sqrt(Math.max(0, 75 * 75 - y * y));
+
+  // ---------- 図の大きさ ----------
+  function frame(mode) {
+    const n = isNarrow();
+    return {
+      static: n ? { W: 420, H: 270, s: 0.6, cx: 184, cy: 140 } : { W: 760, H: 390, s: 1, cx: 380, cy: 200 },
+      crookes: n ? { W: 420, H: 230, s: 0.6, cx: 212, cy: 112 } : { W: 760, H: 330, s: 1, cx: 380, cy: 160 },
+      electron: n ? { W: 420, H: 300, s: 0.62, cx: 210, cy: 170 } : { W: 760, H: 390, s: 1, cx: 380, cy: 200 },
+      rad: n ? { W: 420, H: 370, s: 1 } : { W: 760, H: 360, s: 1 },
+    }[mode];
+  }
+  const mapper = (f) => (x, y) => [f.cx + f.s * x, f.cy + f.s * y];
+
+  // ---------- 図：静電気 ----------
+  function straw(c, a, b, w, marks, r) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L * w / 2, ny = dx / L * w / 2;
+    path(c, [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]], true);
+    c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css('--ink'); c.lineWidth = 1.2; c.stroke();
+    marks.forEach((s, i) => { const u = (i + 0.5) / marks.length; sign(c, a[0] + dx * (0.04 + 0.92 * u), a[1] + dy * (0.04 + 0.92 * u), r, s); });
+  }
+  function tissue(c, X, Y, s, marks, r, alpha = 1) {
+    const w = 70 * s, h = 80 * s;
+    c.globalAlpha = alpha;
+    path(c, [[X - w / 2, Y - h / 2], [X + w / 2 - 12 * s, Y - h / 2], [X + w / 2, Y - h / 2 + 12 * s], [X + w / 2, Y + h / 2], [X - w / 2, Y + h / 2]], true);
+    c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css('--muted'); c.lineWidth = 1.2; c.stroke();
+    c.strokeStyle = css('--line'); seg(c, [X + w / 2 - 12 * s, Y - h / 2], [X + w / 2 - 12 * s, Y - h / 2 + 12 * s]);
+    const cols = 3, rows = Math.ceil(marks.length / cols);
+    marks.forEach((m, i) => { const cx = i % cols, cy = Math.floor(i / cols); sign(c, X + (cx - 1) * w * 0.3, Y + (cy - (rows - 1) / 2) * h * 0.21, r, m); });
+    c.globalAlpha = 1;
+  }
+  function drawStatic(c, f) {
+    const M = mapper(f), s = f.s, ink = css('--ink'), muted = css('--muted'), n = isNarrow(), r = Math.max(3.6, 5.5 * s), sw = Math.max(7, 14 * s);
+    const cnt = counts();
+    // 机と台
+    c.strokeStyle = css('--line'); c.lineWidth = 2; seg(c, M(-300, ST.floor), M(360, ST.floor));
+    c.strokeStyle = muted; c.lineWidth = 3; seg(c, M(-250, ST.floor), M(-250, -170)); seg(c, M(-250, -170), M(-80, -170));
+    c.fillStyle = muted; const [bx0, by0] = M(-290, ST.floor - 6), [bx1] = M(-210, 0); c.fillRect(bx0, by0, bx1 - bx0, 6 * s);
+    // ストロー A（糸でつるす）
+    const th = swing * D2R, at = (L) => [ST.P0[0] + Math.sin(th) * L, ST.P0[1] + Math.cos(th) * L];
+    c.strokeStyle = muted; c.lineWidth = 1; seg(c, M(...ST.P0), M(...at(ST.thread)));
+    straw(c, M(...at(ST.thread)), M(...at(ST.thread + ST.len)), sw, interleave(...cnt.A), r);
+    const [ax, ay] = M(...ST.P0); text(c, 'ストロー A（糸でつるす）', ax, ay - 12, { size: 12, w: 700 });
+    // ネオン管（放電）
+    // 光ったあとも（reduced motion でないとき）ネオン管は A にふれたまま、光らない形で残す
+    if (state.dis) {
+      const lit = disT !== null || reduced, u = disT === null ? 0.5 : disT / DIS_T, [tx, ty] = M(...at(ST.thread + ST.len)), L = 80 * s, w = Math.max(8, 14 * s), y0 = ty + 4;
+      if (lit) { c.fillStyle = css('--glow'); c.globalAlpha = 0.25 + 0.75 * Math.sin(Math.PI * Math.min(1, u * 1.3)); c.fillRect(tx - w / 2, y0, w, L); c.globalAlpha = 1; }
+      else { c.fillStyle = css('--panel'); c.fillRect(tx - w / 2, y0, w, L); }
+      c.strokeStyle = ink; c.lineWidth = 1.2; c.strokeRect(tx - w / 2, y0, w, L);
+      if (lit) for (let k = 0; k < 3; k++) { const v = (u * 2 + k / 3) % 1; electron(c, tx, y0 + v * L, Math.max(3, r * 0.8)); }
+      text(c, disT !== null ? 'ネオン管が光る' : reduced ? 'ネオン管が光った' : 'ネオン管は一瞬光った', tx + w / 2 + 6, y0 + L / 2 - 9, { size: 12, w: 700, align: 'left' });
+      text(c, '（反対の端は手で持つ）', tx + w / 2 + 6, y0 + L / 2 + 9, { size: 11, col: muted, align: 'left' });
+    }
+    // ストロー B
+    const Bc = rubT !== null ? ST.B[0] : lerp(ST.B[0], ST.B[1], pB), half = ST.len / 2;
+    straw(c, M(Bc[0], Bc[1] - half), M(Bc[0], Bc[1] + half), sw, interleave(...cnt.B), r);
+    const [lbx, lby] = M(Bc[0], Bc[1] + half); text(c, 'ストロー B', lbx, lby + 12, { size: 12, w: 700 });
+    // ティッシュ
+    const Tc = tissuePos(), [tX, tY] = M(...Tc);
+    tissue(c, tX, tY, s, hid('tissue') ? [] : interleave(...cnt.T), r, rubT !== null ? 0.92 : 1);
+    if (hid('tissue')) askMark(c, tX, tY, '？', 18);
+    text(c, 'ティッシュ', tX, tY + 40 * s + 12, { size: 12, w: 700 });
+    if (rubT !== null) text(c, 'こすっている', tX, tY - 40 * s - 12, { size: 12, w: 700, col: muted });
+    // 力の向き
+    const k = forceKind();
+    if (hid('swing') && state.near !== 'none') { const [qx, qy] = M(...at(ST.thread + ST.len * 0.6)); askMark(c, qx - sw / 2 - 10, qy, 'A の動きは？', 13, 'right'); }
+    else if (k && nearProg() > 0.95) {
+      const rep = k === 'repel', d = (rep ? -40 : 40) * Math.max(0.55, s);
+      const [px, py] = M(...at(ST.thread + ST.len * (rep ? 0.75 : 0.55))), sx0 = px + Math.sign(d) * sw / 2;
+      arrow(c, [sx0, py], [sx0 + d, py], ink, 3, 11);
+      if (state.near === 'B') { const [ox, oy] = M(Bc[0], Bc[1] + half * 0.5); arrow(c, [ox + sw / 2, oy], [ox + sw / 2 + Math.abs(d), oy], ink, 3, 11); }
+      else { const [ox, oy] = M(Tc[0] - 35, Tc[1] + 20); arrow(c, [ox, oy], [ox - Math.abs(d), oy], ink, 3, 11); }
+      const [mx0, my0] = n ? M(60, 152) : M(-50, -140); text(c, rep ? 'しりぞけ合う' : '引き合う', mx0, my0, { size: 14, w: 700 });
+    }
+  }
+  function drawStaticSub(c) {
+    const ink = css('--ink'), k = hid('swing') || hid('tissue') ? null : forceKind(), active = k === 'repel' ? 1 : k === 'attract' ? 2 : -1;
+    [['＋と＋', 1, 1], ['−と−', -1, -1], ['＋と−', 1, -1]].forEach(([nm, a, b], i) => {
+      const y = 70 + i * 110, rep = a === b;
+      if (i === active) { c.fillStyle = css('--cell'); c.fillRect(6, y - 44, 468, 88); c.fillStyle = ink; c.fillRect(6, y - 44, 3, 88); }
+      text(c, nm, 54, y, { size: 15, w: 700, halo: false });
+      sign(c, 160, y, 20, a); sign(c, 270, y, 20, b);
+      if (rep) { arrow(c, [136, y], [96, y], ink, 2.5, 10); arrow(c, [294, y], [334, y], ink, 2.5, 10); }
+      else { arrow(c, [184, y], [210, y], ink, 2.5, 10); arrow(c, [246, y], [220, y], ink, 2.5, 10); }
+      text(c, rep ? 'しりぞけ合う' : '引き合う', 412, y, { size: 13, w: 700, halo: false });
+    });
+  }
+
+  // ---------- 図：陰極線（クルックス管） ----------
+  function capsule(c, M, s) {
+    const [lx, ly] = M(-225, 0), [rx] = M(225, 0), R = 75 * s;
+    c.beginPath(); c.arc(rx, ly, R, -Math.PI / 2, Math.PI / 2); c.arc(lx, ly, R, Math.PI / 2, Math.PI * 1.5); c.closePath();
+  }
+  function terminal(c, M, x, y, sg, label, below) {
+    const [X, Y] = M(x, y);
+    sign(c, X, Y, 9, sg);
+    if (label) text(c, label, X, Y + (below ? 22 : -22), { size: 12, w: 700 });
+  }
+  function drawCrookes(c, f) {
+    const M = mapper(f), s = f.s, glow = css('--glow'), muted = css('--muted'), negA = state.tube === 'slit' || state.neg === 'A';
+    capsule(c, M, s); c.fillStyle = DARK; c.fill();
+    const hp = hid('pole'), hs = hid('shadow');
+    const metal = (x0, y0, x1, y1) => { const [X0, Y0] = M(x0, y0), [X1, Y1] = M(x1, y1); c.fillStyle = METAL; c.fillRect(X0, Y0, X1 - X0, Y1 - Y0); };
+    if (state.tube === 'cross') {
+      // 陰極線：電極 A の面から少し広がって進む。十字板（|y|≤30）にさえぎられた所が右のガラス面の影になる
+      if (negA && !hp) {
+        c.strokeStyle = glow; c.lineWidth = 1.2; c.globalAlpha = 0.45;
+        for (let y0 = -44; y0 <= 44; y0 += 5.5) {
+          const yd = y0 * 1.3, xw = capsuleX(yd) - 3, yAt = y0 + (yd - y0) * (-40 + 266) / (xw + 266);
+          const end = Math.abs(yAt) <= 25 ? [-43, yAt] : [xw, yd];
+          seg(c, M(-266, y0), M(...end));
+        }
+        c.globalAlpha = 1;
+        const [lx, ly] = M(-160, -54); text(c, '陰極線', lx, ly, { size: 12, w: 700, col: glow, halo: false });
+      }
+      if (hs) { const [hx, hy] = M(282, 0); text(c, 'ガラス面は？', hx, hy, { size: 13, w: 700, col: LIGHT, halo: false, align: 'right' }); }
+      else if (negA) {
+        // 光るガラス面と影
+        c.strokeStyle = glow; c.lineWidth = Math.max(4, 8 * s); c.lineCap = 'round';
+        const [rx, ry] = M(225, 0), R = 75 * s - 5 * s;
+        for (const sg of [-1, 1]) { c.beginPath(); c.arc(rx, ry, R, sg * Math.asin(29 / 70), sg * Math.asin(57 / 70), sg < 0); c.stroke(); }
+        c.lineCap = 'butt';
+        c.strokeStyle = '#4a5563'; c.lineWidth = Math.max(4, 8 * s); c.beginPath(); c.arc(rx, ry, R, -Math.asin(29 / 70), Math.asin(29 / 70)); c.stroke();
+        const [hx, hy] = M(282, 0); text(c, '十字板の影', hx, hy, { size: 12, w: 700, col: LIGHT, halo: false, align: 'right' });
+      } else {
+        const [tx, ty] = M(140, 0); text(c, '十字板の影はできない', tx, ty, { size: 12, w: 700, col: LIGHT, halo: false });
+      }
+      metal(-273, -45, -267, 45);                                          // 電極 A
+      metal(-43, -25, -37, 25); metal(-41, 25, -39, 75);                    // 十字板と支え
+      capsule(c, M, s); c.strokeStyle = muted; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = muted; c.lineWidth = 1.5; seg(c, M(-273, 0), M(-318, 0)); seg(c, M(-40, 75), M(-40, 92));
+      if (hp) for (const [x, y] of [[-326, 0], [-40, 100]]) { const [X, Y] = M(x, y); c.fillStyle = css('--panel'); c.beginPath(); c.arc(X, Y, 9, 0, Math.PI * 2); c.fill(); c.strokeStyle = muted; c.lineWidth = 1.5; c.stroke(); askMark(c, X, Y, '？', 12); }
+      else { terminal(c, M, -326, 0, negA ? -1 : 1, '', false); terminal(c, M, -40, 100, negA ? 1 : -1, '', true); }
+      const [ax, ay] = M(-300, -95); text(c, '電極 A', ax, ay, { size: 12, w: 700 });
+      const [bx, by] = M(-40, -95); text(c, '十字板（電極 B）', bx, by, { size: 12, w: 700 });
+      const [b2x, b2y] = M(-40, 100); text(c, hp ? '？極へ' : negA ? '＋極へ' : '−極へ', b2x + 16, b2y, { size: 12, align: 'left' });
+      const [a2x, a2y] = M(-326, 0); if (!isNarrow()) text(c, hp ? '？極へ' : negA ? '−極へ' : '＋極へ', a2x, a2y + 22, { size: 12 });
+    } else {
+      // 蛍光板（管の中の板。陰極線が当たった所が光る）
+      const [sx0, sy0] = M(-200, -48), [sx1, sy1] = M(290, 48);
+      c.save(); capsule(c, M, s); c.clip();
+      c.fillStyle = 'rgba(255,255,255,0.07)'; c.fillRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
+      // 陰極線
+      const xEnd = hid('bend') && state.bend !== 'none' ? (state.bend === 'plate' ? -110 : 110) : 290;
+      const pts = []; for (let x = -212; x <= xEnd; x += 4) { const y = beamY(x); if (Math.abs(y) > 48) break; pts.push(M(x, y)); }
+      c.strokeStyle = glow; c.globalAlpha = 0.3; c.lineWidth = Math.max(5, 9 * s); path(c, pts); c.stroke();
+      c.globalAlpha = 1; c.lineWidth = Math.max(2, 3 * s); path(c, pts); c.stroke();
+      if (!reduced) { c.fillStyle = '#ffffff'; for (let k = 0; k < 8; k++) { const i = Math.floor(((phase * 0.12 + k / 8) % 1) * (pts.length - 1)); const p = pts[i]; c.beginPath(); c.arc(p[0], p[1], Math.max(1.5, 2.2 * s), 0, Math.PI * 2); c.fill(); } }
+      c.restore();
+      metal(-273, -30, -267, 30);                                          // 電極 A
+      metal(-218, -58, -212, -5); metal(-218, 5, -212, 58); metal(-216, 58, -214, 75);   // スリットのある電極 B
+      metal(-110, -61, 70, -55); metal(-110, 55, 70, 61);                  // 電極板 C・D
+      capsule(c, M, s); c.strokeStyle = muted; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = muted; c.lineWidth = 1.5; seg(c, M(-273, 0), M(-318, 0)); seg(c, M(-215, 75), M(-215, 92));
+      terminal(c, M, -326, 0, -1, '', false); terminal(c, M, -215, 100, 1, '', true);
+      const [ax, ay] = M(-300, -95); text(c, '電極 A', ax, ay, { size: 12, w: 700 });
+      const [a2x, a2y] = M(-326, 0); if (!isNarrow()) text(c, '−極へ', a2x, a2y + 22, { size: 12 });
+      const [bx, by] = M(-215, 100); text(c, isNarrow() ? '電極 B・＋極へ' : '電極 B（スリット）・＋極へ', bx + 16, by, { size: 12, align: 'left' });
+      const [lx, ly] = M(-160, -18); text(c, '陰極線', lx, ly, { size: 12, w: 700, col: glow, halo: false });
+      const [fx, fy] = M(-150, 34); if (!isNarrow()) text(c, '蛍光板', fx, fy, { size: 11, col: LIGHT, halo: false });
+      const [cx0, cy0] = M(-118, -58), [dx0, dy0] = M(-118, 58);
+      text(c, isNarrow() ? 'C' : '電極板 C', cx0, cy0, { size: 11, col: LIGHT, halo: false, align: 'right' });
+      text(c, isNarrow() ? 'D' : '電極板 D', dx0, dy0, { size: 11, col: LIGHT, halo: false, align: 'right' });
+      if (state.bend === 'plate') {
+        const [px, py] = M(84, -58), [qx, qy] = M(84, 58);
+        sign(c, px, py, 9, state.bdir > 0 ? 1 : -1); sign(c, qx, qy, 9, state.bdir > 0 ? -1 : 1);
+      }
+      if (state.bend === 'mag') {
+        // U 字形磁石：手前の極だけ見える（管の後ろの陰極線が透けるよう薄く塗る）。N 極は墨で塗る（5章と同じ）
+        const [X0, Y0] = M(110, -66), [X1, Y1] = M(200, 104), front = state.bdir > 0 ? 'N' : 'S', ink = css('--ink');
+        c.globalAlpha = front === 'N' ? 0.32 : 0.12; c.fillStyle = ink; c.fillRect(X0, Y0, X1 - X0, Y1 - Y0); c.globalAlpha = 1;
+        c.strokeStyle = ink; c.lineWidth = 1.5; c.strokeRect(X0, Y0, X1 - X0, Y1 - Y0);
+        const [tx, ty] = M(155, -95); text(c, isNarrow() ? `${front} 極が手前` : `磁石の ${front} 極（手前）・奥に ${front === 'N' ? 'S' : 'N'} 極`, tx, ty, { size: 12, w: 700 });
+        const [qx, qy] = M(155, 92); text(c, front, qx, qy, { size: 14, w: 700, num: true });
+      }
+      if (xEnd < 290) { const [qx, qy] = M(xEnd + 26, 0); text(c, '？', qx, qy, { size: 18, w: 700, col: LIGHT, halo: false }); }
+    }
+  }
+  function fieldMark(c, X, Y, into, col) {
+    c.strokeStyle = col; c.lineWidth = 1.2; c.beginPath(); c.arc(X, Y, 8, 0, Math.PI * 2); c.stroke();
+    if (into) { seg(c, [X - 5, Y - 5], [X + 5, Y + 5]); seg(c, [X - 5, Y + 5], [X + 5, Y - 5]); }
+    else { c.fillStyle = col; c.beginPath(); c.arc(X, Y, 2.5, 0, Math.PI * 2); c.fill(); }
+  }
+  function drawCrookesSub(c) {
+    const ink = css('--ink'), muted = css('--muted'), glow = css('--glow'), warm = css('--warm'), cool = css('--cool');
+    if (state.tube === 'cross') {
+      const X = 240, Y = 165, R = 112, negA = state.neg === 'A';
+      c.fillStyle = DARK; c.beginPath(); c.arc(X, Y, R, 0, Math.PI * 2); c.fill();
+      if (hid('shadow')) {
+        text(c, '？', X, Y, { size: 22, w: 700, col: LIGHT, halo: false });
+        text(c, 'ガラス面はどうなるか', X, 310, { size: 13, w: 700 });
+      } else if (negA) {
+        c.fillStyle = glow; c.globalAlpha = 0.85; c.beginPath(); c.arc(X, Y, R - 6, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
+        c.fillStyle = '#3a4350'; const a = 64, w = 15; c.fillRect(X - w, Y - a, 2 * w, 2 * a); c.fillRect(X - a, Y - w, 2 * a, 2 * w);
+        text(c, '十字板の影', X, 310, { size: 13, w: 700 });
+        text(c, '陰極線が当たったガラスが光り、十字板の形の影ができる', X, 336, { size: 12, col: muted });
+      } else {
+        text(c, '影はできない', X, Y, { size: 14, w: 700, col: LIGHT, halo: false });
+        text(c, '−極が十字板のとき', X, 310, { size: 13, w: 700 });
+        text(c, '陰極線は十字板から出るので、十字板の後ろに影はできない', X, 336, { size: 12, col: muted });
+      }
+      c.strokeStyle = muted; c.lineWidth = 2; c.beginPath(); c.arc(X, Y, R, 0, Math.PI * 2); c.stroke();
+      return;
+    }
+    const ex = 190, ey = 180;
+    if (state.bend === 'plate') {
+      const up = state.bdir > 0 ? 1 : -1;
+      c.fillStyle = METAL; c.fillRect(90, 70, 300, 7); c.fillRect(90, 283, 300, 7);
+      text(c, '電極板 C', 70, 73, { size: 12, align: 'right' }); text(c, '電極板 D', 70, 287, { size: 12, align: 'right' });
+      sign(c, 410, 73, 11, up); sign(c, 410, 287, 11, -up);
+      arrow(c, [ex - 70, ey], [ex + 90, ey], cool, 2.5, 11); electron(c, ex, ey, 10);
+      text(c, '電子の進む向き', ex + 60, ey + 22, { size: 12, col: cool });
+      if (hid('bend')) askMark(c, ex, ey - 56, '力の向きは？', 13);
+      else { arrow(c, [ex, ey - up * 16], [ex, ey - up * 78], ink, 3.5, 13); text(c, '力', ex + 16, ey - up * 60, { size: 13, w: 700, align: 'left' }); }
+      text(c, hid('bend') ? '電極板の＋と−を見て、どちらへ曲がるか考える' : '−の電気は＋の電極板に引かれ、−の電極板としりぞけ合う', 240, 334, { size: 12, col: muted });
+    } else if (state.bend === 'mag') {
+      const into = state.bdir > 0;                                         // N 極が手前 → 磁界は手前から奥（⊗）
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const X = 70 + i * 85, Y = 80 + j * 100; if (Math.abs(X - ex) < 50 && Math.abs(Y - ey) < 40) continue; fieldMark(c, X, Y, into, muted); }
+      text(c, into ? '磁界：手前から奥へ（⊗）' : '磁界：奥から手前へ（⊙）', 240, 26, { size: 12, col: muted });
+      arrow(c, [ex - 70, ey], [ex + 90, ey], cool, 2.5, 11); electron(c, ex, ey, 10);
+      text(c, '電子の進む向き', ex + 64, ey - 16, { size: 12, col: cool });
+      if (hid('bend')) { askMark(c, ex + 10, ey + 50, '電流の向きは？', 13); askMark(c, ex + 170, ey - 50, '力の向きは？', 13); }
+      else {
+        arrow(c, [ex + 90, ey + 40], [ex - 70, ey + 40], warm, 2.5, 11);
+        text(c, '電流の向き（電子と逆）', ex + 10, ey + 60, { size: 12, col: warm });
+        const dn = bendSign() > 0 ? 1 : -1;
+        arrow(c, [ex + 150, ey + dn * 6], [ex + 150, ey + dn * 74], ink, 3.5, 13);
+        text(c, '力', ex + 166, ey + dn * 50, { size: 13, w: 700, align: 'left' });
+      }
+      text(c, '5章の「磁界の中の電流が受ける力」と同じ決まりで曲がる', 240, 338, { size: 12, col: muted });
+    } else {
+      arrow(c, [ex - 70, ey], [ex + 120, ey], cool, 2.5, 11); electron(c, ex, ey, 10);
+      text(c, '電子の進む向き', ex + 60, ey + 22, { size: 12, col: cool });
+      text(c, '進む向きを曲げる力がはたらかないので、まっすぐ進む', 240, 300, { size: 13, w: 700 });
+      text(c, '「曲げるもの」で電極板か磁石を選ぶ', 240, 326, { size: 12, col: muted });
+    }
+  }
+
+  // ---------- 図：電子と電流の向き ----------
+  // 回路：x −260〜260、y −120〜120。電池は下の辺のまん中、電熱線は上の辺、スイッチは左の辺。はじめは＋極が右
+  const LOOP = [[20, 120], [260, 120], [260, -120], [-260, -120], [-260, 120], [-20, 120]];
+  const LOOP_LEN = LOOP.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - LOOP[i][0], p[1] - LOOP[i][1]), 0);
+  function onLoop(d) {
+    d = ((d % LOOP_LEN) + LOOP_LEN) % LOOP_LEN;
+    for (let i = 1; i < LOOP.length; i++) { const a = LOOP[i - 1], b = LOOP[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d <= L) return lerp(a, b, d / L); d -= L; }
+    return LOOP[LOOP.length - 1];
+  }
+  function drawElectron(c, f) {
+    const M = mapper(f), s = f.s, ink = css('--ink'), warm = css('--warm'), cool = css('--cool'), muted = css('--muted'), map = css('--map'), on = !!state.sw, e = state.edir;
+    // 導線（電子が通る管のように太く描く）
+    const pw = 26 * s;
+    path(c, [...LOOP.map(p => M(...p))]); c.lineJoin = 'round';
+    c.strokeStyle = css('--line'); c.lineWidth = pw + 3; c.stroke();
+    path(c, [...LOOP.map(p => M(...p))]); c.strokeStyle = css('--cell'); c.lineWidth = pw - 1; c.stroke();
+    // 電子：はじめ（＋極が右）は、電流が LOOP の順に流れ、電子はその逆に動く
+    const hf = hid('flow'), sp = 34, nE = Math.floor(LOOP_LEN / sp), off = on && !hf ? -e * phase : 0;
+    for (let k = 0; k < nE; k++) { const p = onLoop(k * sp + off); if (!on && p[0] < -240 && Math.abs(p[1]) < 24) continue; const [X, Y] = M(...p); electron(c, X, Y, Math.max(4, 7 * s)); }
+    // スイッチ
+    const [swx, swy0] = M(-260, -22), [, swy1] = M(-260, 22);
+    c.fillStyle = map; c.fillRect(swx - pw / 2 - 3, swy0, pw + 6, swy1 - swy0);
+    c.strokeStyle = ink; c.lineWidth = 2.5;
+    if (on) seg(c, [swx, swy1], [swx, swy0]); else seg(c, [swx, swy1], M(-232, -18));
+    c.fillStyle = ink; for (const y of [swy0, swy1]) { c.beginPath(); c.arc(swx, y, 3, 0, Math.PI * 2); c.fill(); }
+    text(c, `スイッチ（${on ? '入' : '切'}）`, swx + 16 + pw / 2, (swy0 + swy1) / 2, { size: 12, align: 'left' });
+    // 電熱線
+    const [r0x, r0y] = M(-60, -136), [r1x, r1y] = M(60, -104);
+    c.fillStyle = css('--panel'); c.fillRect(r0x, r0y, r1x - r0x, r1y - r0y); c.strokeStyle = ink; c.lineWidth = 1.5; c.strokeRect(r0x, r0y, r1x - r0x, r1y - r0y);
+    text(c, '電熱線', (r0x + r1x) / 2, r0y - 12, { size: 12, w: 700 });
+    // 電池（長い線が＋極）
+    const [gx0, gy] = M(-20, 120), [gx1] = M(20, 0);
+    c.fillStyle = map; c.fillRect(gx0, gy - pw / 2 - 3, gx1 - gx0, pw + 6);
+    c.strokeStyle = ink; c.lineWidth = 1.5; seg(c, [gx0, gy], M(-8, 120)); seg(c, [gx1, gy], M(8, 120));
+    const [plx] = M(8 * e, 0), [mnx] = M(-8 * e, 0);
+    c.lineWidth = 2; seg(c, [plx, gy - 26 * s], [plx, gy + 26 * s]); c.lineWidth = 5; seg(c, [mnx, gy - 13 * s], [mnx, gy + 13 * s]);
+    text(c, '＋極', plx + e * 12, gy + 26 * s + 12, { size: 12, w: 700, align: e > 0 ? 'left' : 'right' });
+    text(c, '−極', mnx - e * 12, gy + 26 * s + 12, { size: 12, w: 700, align: e > 0 ? 'right' : 'left' });
+    // 電流の向き（外側、--warm）と電子の向き（内側、--cool）
+    if (on && !hf) {
+      const mids = [[[140, 120], [1, 0]], [[260, 0], [0, -1]], [[-160, -120], [-1, 0]], [[160, -120], [-1, 0]], [[-140, 120], [1, 0]]];
+      for (const [[x, y], [ux, uy]] of mids) {
+        if (x === -260) continue;                                           // 左の辺はスイッチの字があるので省く
+        const nx = Math.abs(x) === 260 ? Math.sign(x) : 0, ny = Math.abs(y) === 120 ? Math.sign(y) : 0;
+        const o = 44, ci = [x + nx * o, y + ny * o], ei = [x - nx * o, y - ny * o], L = 34;
+        // 上の辺は 1 本ずつ：電流は右、電子は左（左上の凡例に電流の矢印が重ならないように）
+        if (!(x === -160 && y === -120)) arrow(c, M(ci[0] - ux * e * L, ci[1] - uy * e * L), M(ci[0] + ux * e * L, ci[1] + uy * e * L), warm, 3, 11);
+        if (!(x === 160 && y === -120)) arrow(c, M(ei[0] + ux * e * L, ei[1] + uy * e * L), M(ei[0] - ux * e * L, ei[1] - uy * e * L), cool, 2.5, 10);
+      }
+    }
+    // 凡例（左上）
+    if (hf) { electron(c, 22, 18, 6); text(c, '青い点は電子。電子と電流の向きは？', 36, 18, { size: 12, align: 'left', w: 700, col: muted }); }
+    else {
+      c.strokeStyle = warm; arrow(c, [14, 18], [46, 18], warm, 3, 10); text(c, '電流の向き（＋極 → −極）', 54, 18, { size: 12, align: 'left', col: warm });
+      electron(c, 22, 40, 6); arrow(c, [32, 40], [46, 40], cool, 2, 8); text(c, '電子の動く向き（−極 → ＋極）', 54, 40, { size: 12, align: 'left', col: cool });
+    }
+    if (!on) text(c, 'スイッチが切れているので、電子は移動しない', f.W / 2, f.H - 14, { size: 12, w: 700, col: muted });
+  }
+  function drawElectronSub(c) {
+    const ink = css('--ink'), warm = css('--warm'), cool = css('--cool'), muted = css('--muted');
+    // 管
+    c.beginPath(); c.arc(150, 160, 40, Math.PI / 2, Math.PI * 1.5); c.arc(330, 160, 40, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fillStyle = DARK; c.fill(); c.strokeStyle = muted; c.lineWidth = 2; c.stroke();
+    c.fillStyle = METAL; c.fillRect(124, 135, 5, 50); c.fillRect(351, 135, 5, 50);
+    if (!reduced && !hid('flow')) for (let k = 0; k < 6; k++) { const u = (phase * 0.012 + k / 6) % 1; electron(c, 140 + u * 200, 160, 6); }
+    else for (let k = 0; k < 6; k++) electron(c, 150 + k * 36, 160, 6);
+    // 導線と誘導コイル
+    c.strokeStyle = ink; c.lineWidth = 1.5;
+    path(c, [[124, 160], [80, 160], [80, 290], [190, 290]]); c.stroke();
+    path(c, [[356, 160], [400, 160], [400, 290], [290, 290]]); c.stroke();
+    c.fillStyle = css('--panel'); c.fillRect(190, 274, 100, 32); c.strokeRect(190, 274, 100, 32);
+    text(c, '誘導コイル', 240, 290, { size: 12, w: 700, halo: false });
+    sign(c, 190, 290, 9, -1); sign(c, 290, 290, 9, 1);
+    text(c, '−極', 116, 112, { size: 12, w: 700 }); text(c, '＋極', 364, 112, { size: 12, w: 700 });
+    // 電流（＋極 → 管の中を＋極側から−極側へ → −極）と電子
+    if (hid('flow')) { askMark(c, 240, 96, '電流の向きは？', 13); askMark(c, 240, 232, '電子の動く向きは？', 13); return; }
+    arrow(c, [400, 250], [400, 196], warm, 3, 11);
+    arrow(c, [80, 196], [80, 250], warm, 3, 11);
+    arrow(c, [320, 96], [160, 96], warm, 3, 11);
+    text(c, '電流（＋極 → −極）', 240, 80, { size: 12, w: 700, col: warm });
+    arrow(c, [170, 222], [310, 222], cool, 2.5, 10);
+    text(c, '電子（−極 → ＋極）', 240, 244, { size: 12, w: 700, col: cool });
+    text(c, '管の中でも、電子の動く向きと電流の向きは逆', 240, 336, { size: 12, col: muted });
+  }
+
+  // ---------- 図：放射線 ----------
+  // 透過する力（文部科学省『放射線副読本』p.6 の図）：α線は紙で止まる、β線はアルミニウムなどの薄い金属板で止まる、γ線・X線は鉛や鉄の厚い板で弱める、中性子線は水やコンクリートで弱める
+  const RAYS = { a: 'α線', b: 'β線', g: 'γ線・X線', n: '中性子線' };
+  const STOP = { a: 0, b: 1, g: 2, n: 3 };                                 // 止まる（弱まる）しきいの番号
+  function drawRad(c, f) {
+    const n = isNarrow(), ink = css('--ink'), muted = css('--muted'), line = css('--line');
+    const L = n
+      ? { src: [8, 40], bx: [128, 208, 290, 372], bw: [3, 7, 16, 26], rows: [112, 172, 232, 292], top: 56, bot: 330, y0: 84, y1: 312, nameX: 52, start: 46,
+          tl: [['紙'], ['アルミ', 'ニウム'], ['鉛・鉄の', '厚い板'], ['水・コン', 'クリート']] }
+      : { src: [20, 96], bx: [250, 380, 520, 660], bw: [4, 10, 26, 40], rows: [104, 162, 220, 278], top: 40, bot: 316, y0: 74, y1: 300, nameX: 150, start: 104,
+          tl: [['紙'], ['アルミニウム等の', '薄い金属板'], ['鉛や鉄の', '厚い板'], ['水や', 'コンクリート']] };
+    const bl = [['α線を', '止める'], ['β線を', '止める'], ['γ線・X線', 'を弱める'], ['中性子線', 'を弱める']];
+    // 放射線を出すもの
+    c.fillStyle = css('--cell'); c.fillRect(L.src[0], L.y0, L.src[1] - L.src[0], L.y1 - L.y0); c.strokeStyle = muted; c.lineWidth = 1; c.strokeRect(L.src[0], L.y0, L.src[1] - L.src[0], L.y1 - L.y0);
+    text(c, '放射線を', (L.src[0] + L.src[1]) / 2, L.y0 - 30, { size: 11, col: muted }); text(c, '出すもの', (L.src[0] + L.src[1]) / 2, L.y0 - 15, { size: 11, col: muted });
+    // しきい
+    L.bx.forEach((x, i) => {
+      const w = L.bw[i];
+      c.fillStyle = i === 3 ? css('--cold-air') : i === 0 ? css('--panel') : css('--line'); c.fillRect(x - w / 2, L.y0, w, L.y1 - L.y0);
+      c.strokeStyle = muted; c.lineWidth = 1; c.strokeRect(x - w / 2, L.y0, w, L.y1 - L.y0);
+      L.tl[i].forEach((t, j) => text(c, t, x, L.top - (L.tl[i].length - 1 - j) * 15, { size: 12, w: 700 }));
+      if (!hid('stop')) bl[i].forEach((t, j) => text(c, t, x, L.bot + j * 15, { size: 11, col: muted }));
+    });
+    // 放射線の矢印（選んだものは墨で太く）
+    Object.keys(RAYS).forEach((key, i) => {
+      const hs = hid('stop'), y = L.rows[i], on = key === state.ray && !hs, col = on ? ink : muted, w = on ? 4 : 2, k = STOP[key], bx = L.bx[k] - L.bw[k] / 2;
+      text(c, RAYS[key], L.nameX, y - 14, { size: on ? 13 : 12, w: 700, col, align: n ? 'left' : 'center' });
+      if (hs) { const x0 = L.bx[0] - L.bw[0] / 2; arrow(c, [L.start, y], [x0 - 30, y], col, w, 10); askMark(c, x0 - 16, y + (n ? 4 : 0), '？', 13); }
+      else if (k < 2) arrow(c, [L.start, y], [bx - 2, y], col, w, on ? 13 : 10);
+      else {
+        c.strokeStyle = col; c.lineWidth = w; seg(c, [L.start, y], [L.bx[k] + L.bw[k] / 2, y]);
+        const end = Math.min(f.W - 8, L.bx[k] + L.bw[k] / 2 + (n ? 34 : 60));
+        c.setLineDash([4, 4]); c.lineWidth = Math.max(1, w / 2); seg(c, [L.bx[k] + L.bw[k] / 2, y], [end - 6, y]); c.setLineDash([]);
+        head(c, [end, y], [end - 10, y], on ? 9 : 7, col);
+      }
+    });
+    c.strokeStyle = line;
+  }
+  function drawRadSub(c) {
+    const ink = css('--ink'), muted = css('--muted'), cool = css('--cool');
+    // 透過する性質
+    text(c, '透過する性質', 120, 30, { size: 13, w: 700 });
+    c.fillStyle = css('--line'); c.fillRect(104, 70, 32, 200); c.strokeStyle = muted; c.lineWidth = 1; c.strokeRect(104, 70, 32, 200);
+    for (const y of [110, 170, 230]) arrow(c, [24, y], [214, y], ink, 2.5, 10);
+    text(c, '物質を通りぬける', 120, 300, { size: 12 });
+    text(c, '（種類で力が違う）', 120, 322, { size: 11, col: muted });
+    c.strokeStyle = css('--line'); c.lineWidth = 1; seg(c, [240, 50], [240, 330]);
+    // 電離する性質：原子の電子がはじき出される
+    text(c, '電離する性質', 360, 30, { size: 13, w: 700 });
+    const X = 380, Y = 170;
+    c.strokeStyle = muted; c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.arc(X, Y, 52, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+    sign(c, X, Y, 14, 1);
+    electron(c, X - 52, Y, 7); electron(c, X + 26, Y + 45, 7);
+    c.strokeStyle = cool; c.setLineDash([3, 3]); seg(c, [X + 26, Y - 45], [X + 70, Y - 92]); c.setLineDash([]);
+    electron(c, X + 74, Y - 96, 7);
+    arrow(c, [262, 100], [X + 18, Y - 40], ink, 2.5, 10);
+    text(c, '放射線', 282, 86, { size: 12, w: 700 });
+    text(c, '電子がはじき出される', 360, 300, { size: 12 });
+    text(c, '（原子の電子が増減する）', 360, 322, { size: 11, col: muted });
+  }
+
+  // ---------- 問題の「図をこの状態にして見る」の強調枠（--focus の点線、塗り 12%） ----------
+  // state.focus：parts（目玉の図の部分の名前の配列：A・B・T・neon／elecA・cross・glass・beam・plates・mag／loop・heater・bat／bar0〜bar3）、
+  // sub（横の図の部分の名前の配列：row0〜row2／face・force・cur／tube／pass・ion）。el（要素の id、配列可）は下の全幅の表・文に .hl
+  function focusBoxes(c, boxes) {
+    const col = css('--focus');
+    for (const [x, y, w, h] of boxes) {
+      c.globalAlpha = 0.12; c.fillStyle = col; c.fillRect(x, y, w, h); c.globalAlpha = 1;
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(x, y, w, h); c.setLineDash([]);
+    }
+  }
+  const bbox = (pts, pad) => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad; return [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad - y0]; };
+  function drawFocusMain(c, f) {
+    const F = state.focus; if (!F || !F.parts) return;
+    const M = mapper(f), s = f.s, B = [], on = (k) => F.parts.includes(k);
+    if (state.mode === 'static') {
+      const th = swing * D2R, at = (L) => [ST.P0[0] + Math.sin(th) * L, ST.P0[1] + Math.cos(th) * L], [ax, ay] = M(...ST.P0), end = M(...at(ST.thread + ST.len));
+      if (on('A')) B.push(bbox([[ax - 70 * Math.max(s, 0.8), ay - 22], [ax + 70 * Math.max(s, 0.8), ay - 22], end], 12));
+      if (on('B')) { const Bc = lerp(ST.B[0], ST.B[1], pB); B.push(bbox([M(Bc[0], Bc[1] - ST.len / 2), M(Bc[0], Bc[1] + ST.len / 2 + 22)], 34 * Math.max(s, 0.8))); }
+      if (on('T')) { const [tX, tY] = M(...tissuePos()); B.push(bbox([[tX - 35 * s, tY - 40 * s], [tX + 35 * s, tY + 40 * s + 22]], 10)); }
+      if (on('neon')) B.push(bbox([[end[0] - 20, end[1]], [end[0] + 150 * Math.max(s, 0.8), end[1] + 86 * s]], 8));
+    }
+    if (state.mode === 'crookes') {
+      if (on('elecA')) B.push(bbox([M(-340, -108), M(-262, 50)], 6));
+      if (on('cross')) B.push(bbox([M(-100, -108), M(20, 112)], 6));
+      if (on('glass')) B.push(bbox([M(222, -80), M(304, 80)], 6));
+      if (on('beam')) B.push(bbox([M(-220, -52), M(292, 52)], 4));
+      if (on('plates')) B.push(bbox([M(-170, -70), M(96, 70)], 6));
+      if (on('mag')) B.push(bbox([M(102, -108), M(208, 108)], 6));
+    }
+    if (state.mode === 'electron') {
+      if (on('loop')) B.push(bbox([M(-300, -170), M(300, 168)], 4));
+      if (on('heater')) B.push(bbox([M(-205, -182), M(205, -64)], 4));   // 電熱線と、その左右の電流・電子の矢印
+      if (on('bat')) B.push(bbox([M(-80, 86), M(80, 120 + 26 + 24)], 4));
+    }
+    if (state.mode === 'rad') {
+      const n = isNarrow(), bx = n ? [128, 208, 290, 372] : [250, 380, 520, 660], hw = n ? 38 : 62, top = n ? 56 : 40, bot = n ? 330 : 316;
+      bx.forEach((x, i) => { if (on('bar' + i)) B.push([x - hw, top - 24, hw * 2, bot - top + 44]); });
+    }
+    focusBoxes(c, B);
+  }
+  function drawFocusSub(c) {
+    const F = state.focus; if (!F || !F.sub) return;
+    const B = [], on = (k) => F.sub.includes(k), ex = 190, ey = 180;
+    if (state.mode === 'static') [0, 1, 2].forEach(i => { if (on('row' + i)) B.push([4, 70 + i * 110 - 46, 472, 92]); });
+    if (state.mode === 'crookes') {
+      if (on('face')) B.push([104, 40, 272, 310]);
+      if (on('force')) B.push(state.bend === 'mag' ? [ex + 118, ey - 92, 96, 184] : [ex - 44, ey - 96, 110, 192]);
+      if (on('cur')) B.push([ex - 86, ey + 24, 196, 50]);
+    }
+    if (state.mode === 'electron' && on('tube')) B.push([66, 64, 348, 252]);
+    if (state.mode === 'rad') { if (on('pass')) B.push([10, 12, 222, 324]); if (on('ion')) B.push([250, 12, 222, 324]); }
+    focusBoxes(c, B);
+  }
+
+  // ---------- 描く ----------
+  const fits = [fitCanvas(mc, mx, () => frame(state.mode).W), fitCanvas(sc, sx, () => 480)];
+  function drawMain() {
+    const f = frame(state.mode);
+    sizeCanvas(mc, f.W, f.H); fits[0]();
+    const c = mx; c.setTransform(SCALE, 0, 0, SCALE, 0, 0); c.fillStyle = css('--map'); c.fillRect(0, 0, f.W, f.H);
+    ({ static: drawStatic, crookes: drawCrookes, electron: drawElectron, rad: drawRad })[state.mode](c, f);
+    drawFocusMain(c, f);
+  }
+  function drawSub() {
+    sizeCanvas(sc, 480, 360); fits[1]();
+    const c = sx; c.setTransform(SCALE, 0, 0, SCALE, 0, 0); c.fillStyle = css('--map'); c.fillRect(0, 0, 480, 360);
+    ({ static: drawStaticSub, crookes: drawCrookesSub, electron: drawElectronSub, rad: drawRadSub })[state.mode](c);
+    drawFocusSub(c);
+  }
+
+  // ---------- 記録 ----------
+  const tr = (h, v, cls = '') => `<tr><th>${h}</th><td class="${cls}">${v}</td></tr>`;
+  const NEAR = { none: 'なし', B: 'ストロー B', T: 'ティッシュ' };
+  function chargeWord(pn) { const q = net(pn); return q < 0 ? [`−の電気（−の印が ${-q} 個多い）`, 'b'] : q > 0 ? [`＋の電気（−の印が ${q} 個足りない）`, 'i'] : ['電気を帯びていない（＋と−が同じ数）', '']; }
+  const bendWord = (bend, bdir) => { const sg = bendSign(bend, bdir); return sg > 0 ? '下へ曲がる' : sg < 0 ? '上へ曲がる' : 'まっすぐ進む'; };
+  const BDIR = { plate: ['C（上）を＋', 'D（下）を＋'], mag: ['N極を手前', 'N極を奥'] };
+  function pathWords(e) {
+    const cur = e > 0 ? '＋極 → 右の導線 → 電熱線（右から左）→ スイッチ → −極' : '＋極 → スイッチ → 電熱線（左から右）→ 右の導線 → −極';
+    const ele = e > 0 ? '−極 → スイッチ → 電熱線（左から右）→ 右の導線 → ＋極' : '−極 → 右の導線 → 電熱線（右から左）→ スイッチ → ＋極';
+    return [cur, ele];
+  }
+  function renderRecord() {
+    let N = '', C = '', R = [], Wy = '', cap = 'くらべると';
+    if (state.mode === 'static') {
+      const c = counts(), k = forceKind();
+      const [wa, ca] = chargeWord(c.A), [wb, cb] = chargeWord(c.B), [wt, ct] = chargeWord(c.T);
+      N = tr('ストロー A', wa, ca) + tr('ストロー B', wb, cb) + tr('ティッシュ', wt, ct) + tr('A に近づけたもの', NEAR[state.near])
+        + tr('A の動き', k === 'repel' ? 'B からはなれる（しりぞけ合う）' : k === 'attract' ? 'ティッシュに引き寄せられる（引き合う）' : Math.abs(swing) > 0.5 ? '元の位置に戻る（力がはたらいていない）' : '動かない（力がはたらいていない）')
+        + (state.dis ? tr('ネオン管', disT !== null ? '光っている（A にたまった電気が流れ出している＝放電）' : '一瞬光った（A にたまった電気が流れ出した＝放電）') : '');
+      cap = '組み合わせと力';
+      C = `<thead><tr><th>近づけたもの</th><th>電気の種類</th><th>力</th></tr></thead><tbody>`
+        + [['B', 'ストロー B', '−と−（同じ）', 'しりぞけ合う'], ['T', 'ティッシュ', '−と＋（違う）', '引き合う']].map(([nk, a, b, d]) => `<tr class="${state.near === nk && k ? 'on' : ''}"><th>${a}</th><td>${b}</td><td>${d}</td></tr>`).join('') + '</tbody>';
+      R = ['ちがう物質をこすり合わせると、−の電気をもつ電子が一方から他方へ移る。電子を受けとった方は−、失った方は＋の電気を帯びる（静電気）。', '同じ種類の電気はしりぞけ合い、違う種類の電気は引き合う。はなれていても力がはたらく。', 'たまっていた電気が流れ出したり、空間を移動したりする現象を放電という。雷も放電。'];
+      Wy = state.dis
+        ? '<strong>なぜネオン管が光ったのか</strong>ネオン管の反対の端を手で持って A にふれさせると、ストロー A にたまっていた−の電気（電子）が、ネオン管を通って手の方へ流れ出した（放電）。電気が流れたので、ネオン管が一瞬光った。静電気も、回路を流れる電気と同じ電気だとわかる。'
+        : '<strong>なぜストローは−の電気を帯びるのか</strong>こすったとき、ティッシュの電子がストローへ移る。ストローは電子が多くなって−、ティッシュは電子が足りなくなって＋の電気を帯びる。どちらが＋になるかは物質の組み合わせで決まる。';
+    } else if (state.mode === 'crookes' && state.tube === 'cross') {
+      const negA = state.neg === 'A';
+      N = tr('管', '十字板が入った管') + tr('−極につないだ電極', negA ? '電極 A' : '十字板（電極 B）') + tr('陰極線が出る所', negA ? '電極 A（−極）' : '十字板（−極）')
+        + tr('右の端のガラス面', negA ? '光って、十字板の影ができる' : '十字板の影はできない');
+      C = `<thead><tr><th>−極</th><th>＋極</th><th>十字板の影</th></tr></thead><tbody>`
+        + [['A', '電極 A', '十字板', 'できる'], ['B', '十字板', '電極 A', 'できない']].map(([nk, a, b, d]) => `<tr class="${state.neg === nk ? 'on' : ''}"><th>${a}</th><td>${b}</td><td>${d}</td></tr>`).join('') + '</tbody>';
+      R = ['気圧を低くした気体の中を電流が流れる現象を真空放電という。クルックス管（真空放電管）では、−極から出た陰極線が当たったガラスや蛍光板が光るので、陰極線の道すじや影がわかる。', '陰極線は−極から出て、まっすぐ進む。だから、物体の影ができる側と反対の電極が−極。'];
+      Wy = '<strong>十字板を−極にすると、なぜ影ができないのか</strong>陰極線は−極から出る。十字板が−極のときは、陰極線は十字板から出るので、十字板の後ろのガラス面に十字板の影はできない。';
+    } else if (state.mode === 'crookes') {
+      N = tr('管', '蛍光板が入った管') + tr('陰極線', '電極 A（−極）から出て、スリットを通り、蛍光板を光らせる')
+        + tr('曲げるもの', state.bend === 'none' ? 'なし' : state.bend === 'plate' ? `電極板に電圧（${BDIR.plate[state.bdir > 0 ? 0 : 1]}）` : `磁石（${BDIR.mag[state.bdir > 0 ? 0 : 1]}）`)
+        + tr('陰極線の曲がり方', bendWord(state.bend, state.bdir));
+      C = `<thead><tr><th>曲げるもの</th><th>向き</th><th>陰極線</th></tr></thead><tbody>`
+        + [['plate', 1], ['plate', -1], ['mag', 1], ['mag', -1]].map(([b, d]) => `<tr class="${state.bend === b && state.bdir === d ? 'on' : ''}"><th>${b === 'plate' ? '電極板' : '磁石'}</th><td>${BDIR[b][d > 0 ? 0 : 1]}</td><td>${bendWord(b, d)}</td></tr>`).join('') + '</tbody>';
+      R = ['陰極線は、電圧を加えた電極板の＋極の側へ曲がる。だから陰極線は−の電気をもっている。', '陰極線は磁石を近づけても曲がる。磁石の向きを逆にすると、逆に曲がる。', '陰極線の正体は、−の電気をもつ小さな粒子（電子）の流れ。電子線ともいう。'];
+      Wy = state.bend === 'mag'
+        ? '<strong>磁石で曲がるのはなぜか</strong>電子の流れは電流と同じはたらきをする（電流の向きは電子と逆）。磁界の中の電流は力を受ける（5章）ので、陰極線も磁界から力を受けて曲がる。'
+        : '<strong>なぜ＋の電極板の側へ曲がるのか</strong>陰極線は−の電気をもつ電子の流れ。−の電気は＋の電気と引き合い、−の電気としりぞけ合うので、＋の電極板の側へ曲がる。';
+    } else if (state.mode === 'electron') {
+      const [cur, ele] = pathWords(state.edir), on = !!state.sw;
+      N = tr('電源の向き', state.edir > 0 ? 'はじめ（＋極が右）' : '逆（＋極が左）') + tr('スイッチ', on ? '入' : '切')
+        + (on ? tr('電子の動く向き', ele, 'b') + tr('電流の向き', cur, 'i') : tr('電流', '流れない（電子は導線の中にあるが、−極から＋極への移動は起こらない）'));
+      cap = '電子と電流';
+      C = `<thead><tr><th></th><th>電子</th><th>電流</th></tr></thead><tbody><tr><th>もの</th><td>−の電気をもつ粒子</td><td>電子の流れ</td></tr><tr><th>向き</th><td class="b">−極 → ＋極</td><td class="i">＋極 → −極</td></tr></tbody>`;
+      R = ['電流の正体は、−の電気をもつ電子の流れ。電源の−極から出た電子が、導線の中を＋極へ移動する。', '電流の向きは＋極から−極へと決めてあるので、電子の動く向きは電流の向きと逆。', '電源の＋と−を入れかえると、電子の動く向きも電流の向きも逆になる。'];
+      Wy = '<strong>なぜ電子は−極から＋極へ動くのか</strong>電源につないだ導線の中では、−の電気をもつ電子に、−極の側から＋極の側へ動かす力がはたらく（−の電気は＋の電気に引かれる）。だから電子は−極から＋極へ移動する。電流の向きは＋極から−極と決めてあるので、ちょうど逆になる。';
+    } else {
+      const who = { a: ['ヘリウムの原子核（原子核から飛び出る）', '粒子線'], b: ['電子（原子核から飛び出る）', '粒子線'], g: ['γ線は原子核から、X線は原子核の外で出る', '電磁波'], n: ['中性子（原子炉や加速器などでつくられる）', '粒子線'] }[state.ray];
+      const stop = { a: '紙 1 枚で止まる', b: '紙は通りぬけ、アルミニウムなどの薄い金属板で止まる', g: '紙・アルミニウムは通りぬけ、鉛や鉄の厚い板で弱まる', n: '紙・アルミニウム・鉛は通りぬけ、水やコンクリート（水素を含む物質）で弱まる' }[state.ray];
+      N = tr('放射線', RAYS[state.ray]) + tr('正体', who[0]) + tr('種類', who[1]) + tr('止める・弱めるもの', stop);
+      cap = '透過する力のくらべ';
+      const T = { a: ['止まる', '—', '—', '—'], b: ['通る', '止まる', '—', '—'], g: ['通る', '通る', '弱まる', '—'], n: ['通る', '通る', '通る', '弱まる'] };
+      C = `<thead><tr><th></th><th>紙</th><th>アルミ</th><th>鉛・鉄</th><th>水</th></tr></thead><tbody>` + Object.keys(RAYS).map(k => `<tr class="${k === state.ray ? 'on' : ''}"><th>${RAYS[k]}</th>${T[k].map(v => `<td>${v}</td>`).join('')}</tr>`).join('') + '</tbody>';
+      R = ['放射線は目に見えないが、物質を透過する性質と、原子を電離する（原子の電子が増えたり減ったりする）性質がある。', '透過する力は種類によって違う。種類に合わせて材料や厚さを選ぶと、さえぎることができる。', '放射線を出す物質を放射性物質、放射線を出す能力を放射能という。放射線は人から人へうつらない。'];
+      Wy = '<strong>真空放電と放射線</strong>クルックス管では、電気を使って電子の流れをつくった。電気を使って X 線を出す装置（X 線発生装置）もある。X 線は目に見える光より物質を透過しやすいので、体の中を写す X 線撮影に使われる。';
+    }
+    $('now').innerHTML = `<tbody>${N}</tbody>`; $('cmp').innerHTML = C; $('cmp-cap').textContent = cap;
+    $('rules').innerHTML = R.map(s => `<p>${s}</p>`).join(''); $('why').innerHTML = Wy;
+    document.querySelectorAll('#sum-table tr[data-row]').forEach(r => r.classList.toggle('on', r.dataset.row === state.mode));
+  }
+
+  // ---------- 文字（見出し・説明） ----------
+  const CAPS = {
+    static: () => ['静電気（ストローとティッシュ）', '赤は＋、青は−の電気の印。印の数は帯びている電気のめやす', '電気の種類と力', '同じ種類の電気はしりぞけ合い、違う種類は引き合う。いまの組み合わせの行に色がつく'],
+    crookes: () => state.tube === 'cross'
+      ? ['クルックス管（十字板入り）', '電極は誘導コイル（高い電圧の電源）につなぐ。管の中は空気をぬいて気圧を低くしてある', '右の端のガラス面（正面から見た図）', '陰極線が当たるとガラスが光る。十字板にさえぎられた所が影になる']
+      : ['クルックス管（蛍光板入り）', '電極 A を−極、電極 B を＋極につなぐ。陰極線はスリットを通り、蛍光板を光らせて道すじが見える', '陰極線の電子にはたらく力', '横から見た図。黒い矢印が電子にはたらく力'],
+    electron: () => ['回路の中の電子と電流の向き', '青い点は電子。点の速さは実際の電子の速さを表さない', 'クルックス管と電流の向き', '管の中でも、電子は−極から＋極へ、電流は＋極から−極へ'],
+    rad: () => ['放射線の種類と透過する力', '選んだ放射線を太く描く。点線は弱まりながら進むこと', '放射線の 2 つの性質', '目に見えない放射線を利用したり、身を守ったりするときに大切な性質'],
+  };
+
+  // ---------- 操作 ----------
+  function renderAll() {
+    const [mt, mcap, st, snote] = CAPS[state.mode]();
+    $('main-title').textContent = mt; $('main-cap').textContent = mcap; $('sub-title').textContent = st; $('sub-note').textContent = state.mode === 'electron' && hid('flow') ? '電極の＋と−を見て、電子と電流の向きを考える' : snote;
+    document.querySelectorAll('[data-for]').forEach(g => {
+      const w = (g.dataset.when || '').split(' ').filter(Boolean);
+      g.hidden = !g.dataset.for.split(' ').includes(state.mode) || (w.includes('cross') && state.tube !== 'cross') || (w.includes('slit') && state.tube !== 'slit') || (w.includes('bend') && state.bend === 'none');
+    });
+    const press = (attr, v) => document.querySelectorAll(`[data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(v))));
+    press('mode', state.mode); press('near', state.near); press('tube', state.tube); press('neg', hid('pole') ? null : state.neg); press('bend', state.bend); press('bdir', state.bdir); press('edir', state.edir); press('sw', state.sw); press('ray', state.ray);
+    if (state.bend !== 'none') document.querySelectorAll('[data-bdir]').forEach(b => { b.textContent = BDIR[state.bend][b.dataset.bdir === '1' ? 0 : 1]; });
+    $('bdir-name').textContent = state.bend === 'mag' ? '磁石の向き' : '電圧のかけ方';
+    const busy = rubT !== null || disT !== null;
+    $('rub').disabled = busy || !!state.rub; $('reset').disabled = busy;
+    $('rub').title = state.rub ? 'もう一度こするときは「はじめに戻す」を押す' : '';
+    $('neon').disabled = busy || net(counts().A) === 0;
+    document.querySelectorAll('[data-near]').forEach(b => { b.disabled = busy || !!state.dis; });
+    $('near-name').title = state.dis ? 'A の電気が流れ出したので、もう一度こすってから近づける' : '';
+    drawMain(); drawSub(); renderRecord();
+  }
+  const set = (o) => { Object.assign(state, o); renderAll(); kick(); };
+  const bind = (attr, key, conv = (v) => v) => document.querySelectorAll(`[data-${attr}]`).forEach(b => b.addEventListener('click', () => set({ [key]: conv(b.dataset[attr]) })));
+  bind('mode', 'mode'); bind('near', 'near'); bind('tube', 'tube'); bind('neg', 'neg'); bind('bdir', 'bdir', Number); bind('edir', 'edir', Number); bind('sw', 'sw', Number); bind('ray', 'ray');
+  document.querySelectorAll('[data-bend]').forEach(b => b.addEventListener('click', () => set({ bend: b.dataset.bend, bdir: 1 })));
+  $('rub').addEventListener('click', () => { Object.assign(state, { rub: 1, dis: 0, near: 'none' }); pB = pT = 0; swing = 0; rubT = reduced ? null : 0; renderAll(); kick(); });
+  $('neon').addEventListener('click', () => { Object.assign(state, { dis: 1, near: 'none' }); disT = reduced ? null : 0; renderAll(); kick(); });
+  $('reset').addEventListener('click', () => { Object.assign(state, { rub: 0, dis: 0, near: 'none' }); rubT = disT = null; renderAll(); kick(); });
+
+  // 動き：こする・ネオン管の光（決まった時間）、近づける・ストロー A のふれ（目標へ近づく）、回路の電子と陰極線の点（流れ続ける）。reduced motion では止める
+  let ticking = false, lastNow = null;
+  const flowing = () => !reduced && ((state.mode === 'electron' && state.sw) || (state.mode === 'crookes' && state.tube === 'slit'));
+  function settle() {                                         // reduced motion：動かさずに行き着いた形にする
+    pB = state.near === 'B' ? 1 : 0; pT = state.near === 'T' ? 1 : 0; swing = swingTarget();
+  }
+  function kick() { if (reduced) { settle(); drawMain(); drawSub(); return; } if (ticking) return; ticking = true; lastNow = null; requestAnimationFrame(loop); }
+  function loop(now) {
+    const dt = lastNow === null ? 0 : Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+    let busy = false, ended = false;
+    if (rubT !== null) { rubT += dt; busy = true; if (rubT >= RUB_T) { rubT = null; ended = true; } }
+    if (disT !== null) { disT += dt; busy = true; if (disT >= DIS_T) { disT = null; ended = true; } }
+    const toward = (p, t) => { if (Math.abs(p - t) < 0.002) return t; busy = true; return p + Math.sign(t - p) * Math.min(Math.abs(t - p), dt * 2.2); };
+    pB = toward(pB, state.near === 'B' ? 1 : 0); pT = toward(pT, state.near === 'T' ? 1 : 0);
+    const tgt = swingTarget() * Math.pow(nearProg(), 3);
+    if (Math.abs(swing - tgt) > 0.05) { swing += (tgt - swing) * Math.min(1, dt * 5); busy = true; } else swing = tgt;
+    phase += dt * 40;
+    if (!document.hidden) { drawMain(); drawSub(); if (state.mode === 'static') renderRecord(); }
+    if (ended) renderAll();
+    if (busy || flowing()) requestAnimationFrame(loop); else { ticking = false; renderAll(); }
+  }
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAll(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+  renderAll(); kick();
+
+  // ---------- 問題（難易度は3段階、各 7 問） ----------
+  // 問題を開くと図が setup の状態になる（INIT に上書き。こする・放電は動き終えた形）。hide は答えになるものを隠す（hid）。
+  // reveal は「図をこの状態にして見る」のときだけ上書きする値で、anim（'rub' こする・'neon' ネオン管をふれさせる）はその動きを見せる。
+  // focus は drawFocusMain・drawFocusSub の枠（parts・sub）、el（下の全幅の表の行・文の id）は .hl。scroll はスクロール先（'main'・'sub' か id、省くと el の先頭か目玉の図）。
+  // 静電気・陰極線・放射線（g・h・i）は「よく出る」の印がつかない小単元（docs/reference/nyushi-denryu.md）なので freq は付けない。
+  // 答えはモデル（counts・moved・forceKind・bendWord・pathWords・STOP）から計算する
+  const KEYS = ['ア', 'イ', 'ウ', 'エ'];
+  const LEVELS = [['easy', 'イージー', '用語・決まり・しくみの一問一答（入試の小問1〜2の型）'], ['std', 'スタンダード', '図と表の読み取りと、決まりの当てはめ（入試の標準的な小問の型）'], ['hard', 'ハード', '電気の種類や向きの組み合わせと理由（正答率が下がる小問の型）']];
+  function withState(o, fn) { const keep = { ...state }; Object.assign(state, INIT, o); try { return fn(); } finally { Object.assign(state, keep); } }
+  const put = (ok, wrong, k) => { const a = wrong.slice(); a.splice(k, 0, ok); return a; };
+  // 静電気：こすったあとの電気の種類と力
+  const fk = (o) => withState({ mode: 'static', rub: 1, ...o }, forceKind);
+  const chg = (who) => withState({ mode: 'static', rub: 1 }, () => { const q = net(counts()[who]); return q < 0 ? '−' : q > 0 ? '＋' : 'なし'; });
+  const opp = (q) => q === '−' ? '＋' : '−';
+  const qA = chg('A'), qB = chg('B'), qT = chg('T'), MV = withState({ mode: 'static', rub: 1 }, moved);
+  const fB = fk({ near: 'B' }), fT = fk({ near: 'T' });
+  const fBT = qB === qT ? 'repel' : 'attract';                           // B とティッシュ（A を使わずに、電気の種類から）
+  const KINDP = { repel: 'しりぞけ合った', attract: '引き合った' };
+  const S1C = [['attract', 1], ['repel', 1], ['attract', 0], ['repel', 0]];   // [結果, 同じ種類か]（神奈川 R7 の選択肢の並び）
+  const eOut = qA === '−' ? 'A → 手' : '手 → A', eIn = qA === '−' ? '手 → A' : 'A → 手';   // ネオン管の中の電子の向き、その逆
+  // 陰極線
+  const UPDN = ['上へ曲がる', '下へ曲がる', 'まっすぐ進む', '手前に曲がる'];
+  const past = (w) => w.replace('曲がる', '曲がった');
+  const bP = bendWord('plate', 1), bM1 = bendWord('mag', 1), bM2 = bendWord('mag', -1);
+  const shadowWith = (neg) => withState({ mode: 'crookes', tube: 'cross', neg }, () => state.neg === 'A');   // 影ができるのは電極 A が−極のとき（drawCrookes と同じ条件）
+  const H2C = [['下へ', '左向き'], ['上へ', '左向き'], ['上へ', '右向き'], ['下へ', '右向き']];
+  const H2A = H2C.findIndex(([b, cu]) => bM2.startsWith(b) && cu === '左向き');     // 電子は左から右へ進むので、電流は左向き
+  // 回路の電子
+  const hd = (w) => w.match(/電熱線（(.+?)）/)[1];
+  const [cS6w, eS6w] = pathWords(-1), cS6 = hd(cS6w), eS6 = hd(eS6w);
+  const S6D = ['左から右', '右から左'], S6C = [];
+  for (const e of S6D) for (const cu of S6D) S6C.push([e, cu]);
+  const S6A = S6C.findIndex(([e, cu]) => e === eS6 && cu === cS6);
+  // 放射線
+  const BARN = ['紙', 'アルミニウム等の薄い金属板', '鉛や鉄の厚い板', '水やコンクリート'];
+  const S7K = Object.keys(STOP).find(k => STOP[k] === 1), S7C = ['γ線・X線', 'β線', 'α線', '中性子線'];
+  const QUIZ = [
+    // ---- イージー ----
+    { level: 'easy', setup: { mode: 'static', rub: 1 }, reveal: { anim: 'rub' },
+      q: 'ちがう物質どうしをこすり合わせると静電気が生じる。このとき、一方の物体からもう一方の物体へ移動するものは何か。',
+      choices: () => ['＋の電気をもつ粒子', '−の電気をもつ電子', '空気中の水蒸気', '熱'], answer: 1,
+      explain: () => `ちがう物質どうしをこすり合わせると、−の電気をもつ電子が一方から他方へ移る。図では、ティッシュの電子がストロー A・B へ移り、ストローは${qA}、ティッシュは${qT}の電気を帯びる（どちらが＋になるかは物質の組み合わせで決まる）。＋の電気が移るのではない。「図をこの状態にして見る」でこすると、ティッシュの−の印が減り、ストローの−の印がふえる。`,
+      focus: { parts: ['A', 'B', 'T'], el: 'row-static', scroll: 'main' } },
+    { level: 'easy', setup: { mode: 'static', rub: 1, near: 'B', hide: ['swing'] }, reveal: { hide: [] },
+      q: 'ストロー A・B を同じティッシュでこすった。糸でつるしたストロー A にストロー B を近づけると、A はどうなるか。',
+      choices: () => put(fB === 'repel' ? 'B からはなれる（しりぞけ合う）' : 'B に引き寄せられる（引き合う）', [fB === 'repel' ? 'B に引き寄せられる（引き合う）' : 'B からはなれる（しりぞけ合う）', '動かない（力がはたらかない）', '上下にゆれ続ける'], 0), answer: 0,
+      explain: () => `同じティッシュでこすった 2 本のストローは、どちらも${qA}の電気（同じ種類の電気）を帯びる。同じ種類の電気はしりぞけ合うので、A は B からはなれる。はなれていても力がはたらく。横の図の「${qA}と${qA}」の行。`,
+      focus: { parts: ['A', 'B'], sub: ['row1'], scroll: 'main' } },
+    { level: 'easy', setup: { mode: 'static', rub: 1 }, reveal: { anim: 'neon' },
+      q: '雷のように、たまっていた電気が流れ出したり、電気が空間を移動したりする現象を何というか。',
+      choices: () => ['電磁誘導', '電離', '放電', '真空放電'], answer: 2,
+      explain: () => '放電という。雷は、雲にたまった静電気の放電。図では、−の電気を帯びたストロー A にネオン管をふれさせると、たまっていた電気が流れ出してネオン管が一瞬光る（これも放電）。真空放電は、気圧を低くした気体の中を電流が流れる現象で、雷はふつうの気圧の空気の中で起こる。',
+      focus: { parts: ['A', 'neon'], el: ['row-discharge', 'note-use'], scroll: 'main' } },
+    { level: 'easy', setup: { mode: 'crookes', tube: 'slit' },
+      q: 'クルックス管（真空放電管）に高い電圧を加えると、−極から陰極線が出る。陰極線の正体は何か。',
+      choices: () => ['＋の電気をもつ粒子の流れ', '電気をもたない光', '管に残った空気の流れ', '−の電気をもつ電子の流れ'], answer: 3,
+      explain: () => '陰極線は、−の電気をもつ小さな粒子（電子）の流れで、電子線ともいう。陰極線そのものは見えないが、当たった蛍光板やガラスが光るので道すじがわかる。管の中は空気をぬいて気圧を低くしてある。',
+      focus: { parts: ['beam', 'elecA'], el: 'row-crookes', scroll: 'main' } },
+    { level: 'easy', setup: { mode: 'electron', hide: ['flow'] }, reveal: { hide: [] },
+      q: '電池と電熱線をつないだ回路のスイッチを入れると、導線の中を電子が移動する。電子が移動する向きと、電流の向きの関係として正しいものはどれか。',
+      choices: () => ['電子は＋極から−極へ移動し、電流と同じ向き', '電子は−極から＋極へ移動し、電流と逆の向き', '電子は−極から＋極へ移動し、電流と同じ向き', '電子は移動せず、電流だけが流れる'], answer: 1,
+      explain: () => '電流は＋極から−極へ流れると決めてある。電子は−の電気をもち、−極から＋極へ移動するので、向きは電流と逆になる。「図をこの状態にして見る」で、青い点（電子）と赤い矢印（電流）の向きが逆なのを確かめる。',
+      focus: { parts: ['loop'], el: 'row-electron', scroll: 'main' } },
+    { level: 'easy', setup: { mode: 'rad' },
+      q: '放射線を出す物質を放射性物質という。では、放射線を出す能力を何というか。',
+      choices: () => ['放射線', '電離', '放射能', 'X 線'], answer: 2,
+      explain: () => '放射線を出す能力を放射能という。電球にたとえると、出てくる光が放射線、電球が放射性物質、光を出す能力が放射能。放射能の大きさの単位はベクレル（Bq）、人の体が受けた放射線による影響の度合いの単位はシーベルト（Sv）。',
+      focus: { el: ['row-rad', 'unit-table'], scroll: 'row-rad' } },
+    { level: 'easy', setup: { mode: 'rad', ray: 'a', hide: ['stop'] }, reveal: { hide: [] },
+      q: '放射線を出すものの前に、図の 4 種類の板を置いた。このうち、α線を止めることができるいちばん薄い板はどれか。',
+      choices: () => BARN, answer: STOP.a,
+      explain: () => 'α線は紙 1 枚で止まる。β線は紙を通りぬけ、アルミニウムなどの薄い金属板で止まる。γ線・X線は鉛や鉄の厚い板で、中性子線は水やコンクリートで弱められる。放射線の種類によって透過する力が違う。',
+      focus: { parts: ['bar0'], scroll: 'main' } },
+
+    // ---- スタンダード ----
+    { level: 'std', setup: { mode: 'static', rub: 1 },
+      q: () => `ストロー A・B を同じティッシュでこすった。糸でつるしたストロー A に、ストロー B とティッシュをそれぞれ近づけて、引き合うかしりぞけ合うかを調べた。表はその結果をまとめている途中のものである。B とティッシュを近づけたときの結果と、B とティッシュが帯びている電気の説明の組み合わせとして正しいものはどれか。<table class="qt"><tr><th>組み合わせ</th><th>結果</th></tr><tr><th>A と B</th><td>${KINDP[fB]}</td></tr><tr><th>A とティッシュ</th><td>${KINDP[fT]}</td></tr><tr><th>B とティッシュ</th><td></td></tr></table>`,
+      choices: () => S1C.map(([k, same]) => `結果：${KINDP[k]}。説明：B とティッシュは${same ? '同じ' : '異なる'}種類の電気を帯びている。`), answer: S1C.findIndex(([k, same]) => k === fBT && !!same === (qB === qT)),
+      explain: () => `A と B が${KINDP[fB]}ので、A と B は${fB === 'repel' ? '同じ' : '異なる'}種類の電気。A とティッシュが${KINDP[fT]}ので、A とティッシュは${fT === 'repel' ? '同じ' : '異なる'}種類の電気。だから B とティッシュは${qB === qT ? '同じ' : '異なる'}種類の電気で、近づけると${KIND_WORD(fBT)}（神奈川 R7 と同じ考え方）。図では、ストローは${qA}、ティッシュは${qT}の電気を帯びている。`,
+      focus: { parts: ['B', 'T'], sub: [fBT === 'attract' ? 'row2' : 'row1'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'static', rub: 1, near: 'T', hide: ['tissue'] }, reveal: { hide: [] },
+      q: () => `${qA}の電気を帯びたストロー A に、こすったティッシュを近づけると、A はティッシュに${fT === 'attract' ? '引き寄せられた' : 'はなれた'}。ティッシュが帯びている電気と、そうなる理由の組み合わせとして正しいものはどれか。`,
+      choices: () => put(`${qT}の電気。違う種類の電気は引き合うから`, [`${opp(qT)}の電気。同じ種類の電気は引き合うから`, `${qT}の電気。同じ種類の電気は引き合うから`, `${opp(qT)}の電気。違う種類の電気は引き合うから`], 0), answer: 0,
+      explain: () => `A とティッシュが引き合ったので、ティッシュは A と違う種類の電気を帯びている。A が${qA}なので、ティッシュは${qT}。ティッシュは電子をストローにわたして電子が足りなくなり、${qT}の電気を帯びた。「図をこの状態にして見る」で、ティッシュの＋の印が−の印より多いのを確かめる。`,
+      focus: { parts: ['A', 'T'], sub: ['row2'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'crookes', tube: 'cross', neg: 'A', hide: ['pole'] }, reveal: { hide: [] },
+      q: '十字板の入ったクルックス管の電極を誘導コイルにつないで電圧を加えると、右の端のガラス面が光り、十字板の影ができた。−極につないだ電極と、その理由の組み合わせとして正しいものはどれか。',
+      choices: () => ['十字板。陰極線は＋極から出るから', '電極 A。陰極線は＋極から出るから', '十字板。陰極線は−極から出るから', '電極 A。陰極線は−極から出るから'], answer: shadowWith('A') ? 3 : 2,
+      explain: () => '影は、陰極線が十字板にさえぎられてできる。影が十字板の後ろ（右の端のガラス面）にできたので、陰極線は左の電極 A から出ている。陰極線は−極から出るので、電極 A が−極（鹿児島 R6 と同じ考え方）。',
+      focus: { parts: ['elecA', 'glass'], sub: ['face'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'crookes', tube: 'cross', neg: 'B', hide: ['shadow'] }, reveal: { hide: [] },
+      q: '同じクルックス管で、つなぎかえて十字板（電極 B）を−極、電極 A を＋極にした。右の端のガラス面のようすとして正しいものはどれか。',
+      choices: () => ['十字板の影ができる', '十字板の影はできない', '影が上下逆さまにできる', '影が大きくなる'], answer: shadowWith('B') ? 0 : 1,
+      explain: () => '陰極線は−極から出る。十字板を−極にすると、陰極線は十字板から出るので、十字板が陰極線をさえぎることはなく、十字板の後ろに影はできない（長野県の確認問題の実験と同じ）。影ができるかどうかで、どちらが−極かがわかる。',
+      focus: { parts: ['cross', 'glass'], sub: ['face'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'crookes', tube: 'slit', bend: 'plate', bdir: 1, hide: ['bend'] }, reveal: { hide: [] },
+      q: '蛍光板の入ったクルックス管で陰極線を出し、上の電極板 C を＋極、下の電極板 D を−極につないで電圧を加えた。陰極線はどうなるか。',
+      choices: () => UPDN, answer: UPDN.indexOf(bP),
+      explain: () => `陰極線は−の電気をもつ電子の流れなので、＋の電極板 C に引かれ、−の電極板 D としりぞけ合って、${bP.replace('へ曲がる', '')}（C の側）へ曲がる。電圧のかけ方を逆にすると、逆に${bendWord('plate', -1)}。`,
+      focus: { parts: ['plates', 'beam'], sub: ['force'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'electron', edir: -1, hide: ['flow'] }, reveal: { hide: [] },
+      q: '電源の＋極と−極を入れかえて、図のように＋極を左にした。スイッチを入れたとき、上の電熱線の中を電子が動く向きと、電流の向きの組み合わせとして正しいものはどれか（左右は図で見た向き）。',
+      choices: () => S6C.map(([e, cu]) => `電子：${e}・電流：${cu}`), answer: S6A,
+      explain: () => `電流は＋極から出て−極へ流れる。＋極が左なので、電流は ${cS6w}。電子はその逆に、${eS6w} と動く。だから電熱線の中では、電子は${eS6}、電流は${cS6}。`,
+      focus: { parts: ['heater', 'bat'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'rad', hide: ['stop'] }, reveal: { ray: S7K, hide: [] },
+      q: '紙は通りぬけるが、アルミニウムなどの薄い金属板で止まる放射線はどれか。',
+      choices: () => S7C, answer: S7C.indexOf(RAYS[S7K]),
+      explain: () => `${RAYS[S7K]}は紙を通りぬけ、アルミニウムなどの薄い金属板で止まる。α線は紙 1 枚で止まり、γ線・X線は紙もアルミニウムも通りぬけて鉛や鉄の厚い板で弱められる。中性子線は水やコンクリートで弱められる。`,
+      focus: { parts: ['bar0', 'bar1'], scroll: 'main' } },
+
+    // ---- ハード ----
+    { level: 'hard', setup: { mode: 'crookes', tube: 'slit', bend: 'plate', bdir: 1 },
+      q: () => `上の電極板 C を＋極、下の電極板 D を−極にして電圧を加えると、陰極線は図のように${past(bP)}。ここからわかる陰極線の性質と、その理由の組み合わせとして正しいものはどれか。`,
+      choices: () => ['＋の電気をもつ。＋の電気は＋の電極板に引かれるから', '電気をもたない。電圧で光の進む向きが変わるから', '−の電気をもつ。−の電気は＋の電気と引き合うから', '−の電気をもつ。−の電気は＋の電気としりぞけ合うから'], answer: bP === '上へ曲がる' ? 2 : 0,
+      explain: () => `陰極線は＋の電極板 C の側へ曲がった。−の電気と＋の電気は引き合い、−の電気どうしはしりぞけ合うので、陰極線は−の電気をもっているとわかる（陰極線の正体は電子）。<br><strong>記述で答えるなら：</strong>陰極線が＋極の電極板の側へ曲がったので、陰極線は−の電気をもっている。`,
+      focus: { parts: ['plates', 'beam'], sub: ['force'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'crookes', tube: 'slit', bend: 'mag', bdir: -1, hide: ['bend'] }, reveal: { hide: [] },
+      q: () => `U 字形磁石の N 極を手前にして管をはさむと、陰極線は${past(bM1)}。磁石を逆にして N 極を奥にすると、陰極線はどうなるか。また、そのとき管の中の電流の向き（図で見た向き）はどちらか。`,
+      choices: () => H2C.map(([b, cu]) => `${b}曲がる・電流は${cu}`), answer: H2A,
+      explain: () => `陰極線は電子の流れで、電子は左の電極 A から右へ進むので、電流の向きは逆の左向き。磁界の中の電流は力を受け、磁界の向きを逆にすると力の向きも逆になる（5章の決まり）。N 極を奥にすると磁界の向きが逆になるので、陰極線は${bM2}。`,
+      focus: { parts: ['mag', 'beam'], sub: ['force', 'cur'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'electron', hide: ['flow'] }, reveal: { hide: [] },
+      q: '誘導コイルにつないだクルックス管（横の図）で、管の中を電子が動く向きと、電流の向きの組み合わせとして正しいものはどれか。',
+      choices: () => ['電子も電流も、−極側の電極から＋極側の電極へ', '電子も電流も、＋極側の電極から−極側の電極へ', '電子は＋極側の電極から−極側の電極へ、電流は−極側から＋極側へ', '電子は−極側の電極から＋極側の電極へ、電流は＋極側から−極側へ'], answer: 3,
+      explain: () => '管の中でも、電子は−極につないだ電極から出て、＋極につないだ電極へ動く（陰極線）。電流の向きは＋極から−極と決めてあるので、管の中では＋極側の電極から−極側の電極へ。導線の中（目玉の図）と同じく、電子と電流は逆向き。',
+      focus: { sub: ['tube'], scroll: 'sub' } },
+    { level: 'hard', setup: { mode: 'static' }, reveal: { anim: 'rub' },
+      q: 'はじめ電気を帯びていないストロー A・B を、同じティッシュでこすった。このとき、ティッシュの電子がストロー A・B へ移ったとする。こすったあとのストロー A・B とティッシュが帯びている電気の組み合わせとして正しいものはどれか。',
+      choices: () => put(`A：${qA}・B：${qB}・ティッシュ：${qT}`, [`A：${opp(qA)}・B：${opp(qB)}・ティッシュ：${opp(qT)}`, `A：${qA}・B：${opp(qB)}・ティッシュ：${qT}`, `A：${qA}・B：${qB}・ティッシュ：帯びていない`], 0), answer: 0,
+      explain: () => `電子は−の電気をもつ。電子を受けとった A・B は電子が多くなって${qA}、電子を失ったティッシュは電子が足りなくなって${qT}の電気を帯びる。図では電子が ${MV[0]} 個ずつ A・B へ移り、ティッシュは ${MV[0] + MV[1]} 個足りなくなる（印の数はめやす）。ティッシュが失った電子の数と、A・B が受けとった電子の数の合計は同じ。`,
+      focus: { parts: ['A', 'B', 'T'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'static', rub: 1, near: 'B' },
+      q: '同じティッシュでこすった 2 本のストローを近づけると、しりぞけ合った。その理由として正しいものはどれか。',
+      choices: () => put(`2 本とも${qA}の電気を帯び、同じ種類の電気はしりぞけ合うから`, [`2 本とも${opp(qA)}の電気を帯び、違う種類の電気はしりぞけ合うから`, '2 本は違う種類の電気を帯び、違う種類の電気はしりぞけ合うから', '2 本とも電気を帯びておらず、電気を帯びていないものはしりぞけ合うから'], 1), answer: 1,
+      explain: () => `同じティッシュでこすったので、2 本のストローはどちらもティッシュから電子を受けとり、${qA}の電気（同じ種類）を帯びる。同じ種類の電気はしりぞけ合う。<br><strong>記述で答えるなら：</strong>2 本のストローが同じ種類の電気を帯び、同じ種類の電気はしりぞけ合うから。`,
+      focus: { parts: ['A', 'B'], sub: ['row1'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'rad', ray: 'g' },
+      q: 'X 線は、体の中を写す X 線撮影に使われている。X 線撮影に利用している X 線の性質と、図の X 線のようすの組み合わせとして正しいものはどれか。',
+      choices: () => ['電離する性質。紙で止まる', '物質を透過する性質。紙で止まる', '人から人へうつる性質。鉛や鉄の厚い板を通りぬける', `物質を透過する性質。${BARN[0]}や${BARN[1].replace('等の薄い金属板', '')}は通りぬけ、${BARN[STOP.g]}で弱まる`], answer: 3,
+      explain: () => 'X 線は目に見える光より物質を透過しやすいので、体の中を写すのに使われる。γ線・X線は紙もアルミニウムも通りぬけ、鉛や鉄の厚い板で弱められる。放射線は人から人へうつらない。電気を使って X 線を出す装置（X 線発生装置）もあり、真空放電とつながっている。',
+      focus: { parts: ['bar0', 'bar1', 'bar2'], sub: ['pass'], el: 'row-rad', scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'static', rub: 1 }, reveal: { anim: 'neon' },
+      q: () => `${qA}の電気を帯びたストロー A に、反対の端を手で持ったネオン管をふれさせると、ネオン管が一瞬光った。このとき、ネオン管の中を電子が動いた向きと、電流が流れた向きの組み合わせとして正しいものはどれか。`,
+      choices: () => ['電子：手 → A・電流：手 → A', '電子：A → 手・電流：A → 手', `電子：${eOut}・電流：${eIn}`, `電子：${eIn}・電流：${eOut}`], answer: 2,
+      explain: () => `A にたまっていた${qA}の電気（電子）が、ネオン管を通って手の方へ流れ出した（放電）。電子は ${eOut} と動き、電流の向きは電子と逆なので ${eIn}。静電気が流れ出すと電流になり、静電気と回路を流れる電気は同じ電気だとわかる。`,
+      focus: { parts: ['A', 'neon'], el: 'row-discharge', scroll: 'main' } },
+  ];
+  const KIND_WORD = (k) => k === 'repel' ? 'しりぞけ合う' : '引き合う';
+  const txt = (v) => typeof v === 'function' ? v() : v;
+  const quizEl = $('panel-quiz');
+  const quiz = { level: 'easy', i: { easy: 0, std: 0, hard: 0 }, picked: QUIZ.map(() => null) };
+  const levelList = () => QUIZ.map((q, k) => [q, k]).filter(([q]) => q.level === quiz.level);
+  const current = () => levelList()[quiz.i[quiz.level]];
+  function clearFocus() { state.focus = null; document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); drawMain(); drawSub(); }
+  function applySetup(s, animate = false) {
+    const { anim, ...rest } = s;
+    Object.assign(state, INIT, rest);
+    rubT = disT = null;
+    if (animate && anim === 'rub') { Object.assign(state, { rub: 1, dis: 0, near: 'none' }); pB = pT = 0; swing = 0; rubT = reduced ? null : 0; }
+    else if (animate && anim === 'neon') { Object.assign(state, { dis: 1, near: 'none' }); disT = reduced ? null : 0; }
+    else if (!animate) settle();
+    renderAll(); kick();
+  }
+  function showFocus(q) {
+    clearFocus();
+    applySetup({ ...q.setup, ...(q.reveal || {}) }, true);
+    state.focus = q.focus; drawMain(); drawSub();
+    [].concat(q.focus.el || []).forEach(id => $(id).classList.add('hl'));
+    const to = q.focus.scroll || [].concat(q.focus.el || 'main')[0];
+    (to === 'main' ? mc : to === 'sub' ? sc : $(to)).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+  function renderQuiz() {
+    const list = levelList(), n = list.length, i = quiz.i[quiz.level], [q, qi] = list[i], picked = quiz.picked[qi];
+    const answered = list.filter(([, k]) => quiz.picked[k] !== null).length, correct = list.filter(([qq, k]) => quiz.picked[k] === qq.answer).length;
+    const levels = LEVELS.map(([id, name]) => { const c = QUIZ.filter((qq, k) => qq.level === id && quiz.picked[k] === qq.answer).length, m = QUIZ.filter(qq => qq.level === id).length; return `<button type="button" role="tab" data-level="${id}" aria-selected="${id === quiz.level}">${name}<small>${c}/${m}</small></button>`; }).join('');
+    const dots = list.map(([qq, k], j) => { const p = quiz.picked[k], cls = p === null ? '' : p === qq.answer ? 'ok' : 'ng'; return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j === i}" aria-label="問${j + 1}">${j + 1}</button>`; }).join('');
+    const choices = q.choices().map((c, k) => { const mark = picked === null ? '' : k === q.answer ? 'ok' : k === picked ? 'ng' : ''; return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked === null ? '' : ' disabled'}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`; }).join('');
+    const explain = picked === null ? '' : `<div class="explain"><div class="verdict ${picked === q.answer ? 'ok' : 'ng'}">${picked === q.answer ? '正解' : `ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML = `<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l => l[0] === quiz.level)[2]}</p><div class="qnav"><span>問 ${i + 1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i === 0 ? ' disabled' : ''}>← 前</button><button type="button" class="qbtn" data-step="1"${i === n - 1 ? ' disabled' : ''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered ? '' : ' disabled'}>やり直す</button></div>`;
+  }
+  function goQuestion(j) { const list = levelList(); quiz.i[quiz.level] = Math.max(0, Math.min(list.length - 1, j)); clearFocus(); applySetup(current()[0].setup); renderQuiz(); }
+  quizEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.pick !== undefined) { quiz.picked[current()[1]] = +d.pick; renderQuiz(); }
+    else if (d.level) { quiz.level = d.level; goQuestion(quiz.i[quiz.level]); }
+    else if (d.go !== undefined) goQuestion(+d.go);
+    else if (d.step !== undefined) goQuestion(quiz.i[quiz.level] + +d.step);
+    else if (d.retry) { levelList().forEach(([, k]) => { quiz.picked[k] = null; }); goQuestion(0); }
+    else if (d.focus) showFocus(current()[0]);
+  });
+
+  // タブ。問題を開く前の実験の状態は取っておき、「記録」に戻したら元に戻す（こする・放電の動きの途中なら、動き終えた形で戻す）
+  let saved = null;
+  const tabs = [['tab-rec', 'panel-rec'], ['tab-quiz', 'panel-quiz']];
+  tabs.forEach(([t, p]) => $(t).addEventListener('click', () => {
+    tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-selected', String(t2 === t)); $(p2).hidden = p2 !== p; });
+    if (p === 'panel-quiz') { if (!saved) saved = { ...state, focus: null }; goQuestion(quiz.i[quiz.level]); }
+    else {
+      clearFocus();
+      if (saved) { Object.assign(state, saved); rubT = disT = null; settle(); saved = null; renderAll(); kick(); }
+    }
+  }));
+  renderQuiz();
+
+  const NAV = window.UNIT_NAV || [];
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href, todo]) => href ? `<a href="${href}">${label}</a>` : `<span${todo ? ' class="todo" title="準備中"' : ''}>${label}</span>`).join('');
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

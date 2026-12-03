@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>力学的エネルギー｜中3 理科 運動とエネルギー</title>
+<meta name="description" content="小球を木片に当てる実験から、位置エネルギーと運動エネルギーの移り変わりと保存を調べる。中3理科「運動とエネルギー」5章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-undo/energy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 運動とエネルギー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="力学的エネルギー｜中3 理科 運動とエネルギー">
+<meta property="og:description" content="小球を木片に当てる実験から、位置エネルギーと運動エネルギーの移り変わりと保存を調べる。中3理科「運動とエネルギー」5章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-undo/energy.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-undo/ogp/energy.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --glow: #f2c230;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .controls .modes { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .group[hidden], .stepper[hidden] { display: none; }
+  .seg { display: inline-flex; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 300px; min-width: 0; flex-wrap: wrap; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1 1 120px; min-width: 120px; accent-color: var(--focus); }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 3.6em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn.go { border: 2px solid var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  select { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  select:focus-visible { outline: 2px solid var(--focus); }
+
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure { margin: 0; }
+  figure.panel, .info, .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  figcaption { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+  figcaption span, .note, .hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; background: var(--map); }
+  .wide { width: 100%; }
+  .srow { display: flex; gap: 8px; align-items: center; width: 100%; min-width: 0; }
+  .srow input[type="range"] { min-width: 60px; flex: 1 1 80px; accent-color: var(--focus); }
+  .control { flex: 1 1 300px; min-width: 0; }
+  .control label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 4px; font-size: 14px; }
+  output { white-space: nowrap; min-width: 6em; }
+  .n { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  .u { font-family: var(--font-body); font-weight: 400; }
+  .seg button, .btn { border-radius: 0 !important; }
+  .seg { max-width: 100%; row-gap: 6px; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  /* 記録／問題のタブと問題（4 章 shigoto.html と同じ型） */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel[hidden] { display: none; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .qt td { font-family: var(--font-num); }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .model { padding-left: 8px; border-left: 3px solid var(--line); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+  .info h3 { margin: 0; font-size: 13px; color: var(--muted); }
+  p { margin: 0; }
+  .rules { padding: 10px 12px; background: var(--cell); font-size: 14px; display: grid; gap: 6px; }
+  .why { padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); font-size: 14px; }
+  .rt, .sym { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 14px; table-layout: fixed; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  thead th { font-size: 12px; color: var(--muted); font-weight: 500; }
+  tbody th { font-weight: 500; }
+  .rt td.n { text-align: right; }
+  .rt th:first-child { width: 15%; }
+  tr.on { background: var(--cell); }
+  .mark { display: block; font: 11px var(--font-body); color: var(--muted); }
+  .refs { display: grid; gap: 14px; }
+  .refs h2 { margin: 0; font-size: 18px; }
+  .refs p, .refs li { font-size: 14px; }
+  .refs ul { margin: 0; padding-left: 1.5em; }
+  .force-key { display: flex; flex-wrap: wrap; gap: 5px 18px; font-size: 13px; }
+  .warm { color: var(--warm); }
+  #sub-panel { min-width: 0; }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (min-width: 761px) { #sub-panel { position: sticky; top: 12px; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 430px) { .app { padding-inline: 12px; } .controls { padding: 12px; } .panel { padding: 10px; } .rt { font-size: 12px; } th, td { padding-inline: 4px; } .cartouche { padding-inline: 12px; } }
+  @media (pointer: coarse) {
+    button, .btn, .seg button { min-height: 44px; height: auto; min-width: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    input[type="range"] { height: 44px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+  [hidden] { display: none !important; }
+  .ctl { width: 100%; }
+  .control output { font-family: var(--font-num); }
+  .status-table th { width: 55%; }
+  .records-wrap { max-width: 100%; overflow-x: auto; }
+  #trial-table { font-size: 12px; }
+  #trial-table th, #trial-table td { padding: 7px 3px; text-align: center; }
+  td.on { background: var(--cell); font-weight: 700; outline: 1px solid var(--ink); outline-offset: -1px; }
+  .key { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:13px; }
+  .cool { color:var(--cool); }
+  .muted { color:var(--muted); }
+  .cartouche h1 { flex-wrap:wrap; font-size:clamp(22px,3vw,28px); }
+  .rt th:first-child { width:auto; }
+  @media (max-width:560px) { .control label { flex-basis:100%; } }
+</style>
+<div class="app">
+<nav class="crumbs" aria-label="章の一覧"><a href="./">← 目次</a><a href="furyoku.html">1 水圧と浮力</a><a href="chikara.html">2 力の合成と分解</a><a href="undo.html">3 物体の運動</a><a href="shigoto.html">4 仕事</a><span aria-current="page">5 力学的エネルギー</span></nav>
+<header><div class="cartouche"><p>中3 運動とエネルギー</p><h1><span class="num">5</span><span>章 力学的エネルギー</span></h1></div><div class="intro"><p>ほかの物体に仕事をすることができる物体はエネルギーをもっている。高い所にある物体がもつ位置エネルギーと、運動している物体がもつ運動エネルギーの移り変わりを、小球と振り子で確かめる。</p></div></header>
+<section class="controls ctl" aria-label="実験の条件">
+<div class="group modes"><span class="name">実験</span><div class="seg" role="group" aria-label="実験"><button type="button" data-mode="block" aria-pressed="true">木片に当てる</button><button type="button" data-mode="rail" aria-pressed="false">斜面とレール</button><button type="button" data-mode="pend" aria-pressed="false">振り子</button></div></div>
+<div class="group" data-for="block"><span class="name">小球の質量</span><div class="seg" role="group" aria-label="小球の質量"><button type="button" data-m="10" aria-pressed="true"><span class="n">10 g</span></button><button type="button" data-m="20" aria-pressed="false"><span class="n">20 g</span></button><button type="button" data-m="30" aria-pressed="false"><span class="n">30 g</span></button></div></div>
+<div class="control"><label for="height">はなす高さ<output id="height-out" for="height">20 cm</output></label><div class="srow"><button class="btn num" type="button" data-step="height:-5" aria-label="はなす高さを 5 cm 下げる">−</button><input id="height" type="range" min="5" max="30" step="5" value="20"><button class="btn num" type="button" data-step="height:5" aria-label="はなす高さを 5 cm 上げる">＋</button></div></div>
+<div class="group" data-for="rail" hidden><span class="name">左の斜面</span><div class="seg" role="group" aria-label="左の斜面"><button type="button" data-sl="25" aria-pressed="false">ゆるい</button><button type="button" data-sl="45" aria-pressed="true">急</button></div></div>
+<div class="group" data-for="rail" hidden><span class="name">右の斜面</span><div class="seg" role="group" aria-label="右の斜面"><button type="button" data-sr="25" aria-pressed="true">ゆるい</button><button type="button" data-sr="45" aria-pressed="false">急</button></div></div>
+<div class="group" data-for="rail pend" hidden><span class="name" id="fr-label">摩擦</span><div class="seg" role="group" aria-labelledby="fr-label"><button type="button" data-fr="0" aria-pressed="true">なし</button><button type="button" data-fr="1" aria-pressed="false">あり</button></div></div>
+<div class="control" data-for="rail pend" hidden><label for="position"><span id="position-label">小球の位置</span><output id="position-out" for="position"></output></label><div class="srow"><button class="btn num" type="button" data-step="position:-5" aria-label="位置を少しもどす">−</button><input id="position" type="range" min="0" max="100" step="1" value="50"><button class="btn num" type="button" data-step="position:5" aria-label="位置を少し進める">＋</button></div></div>
+<div class="group"><button type="button" class="btn go" id="play">はなす</button><button type="button" class="btn" id="reset">はじめに戻す</button><span class="hint" id="play-note"></span></div>
+</section>
+<figure class="panel wide" id="main-panel"><figcaption><span id="scene-title">小球を静かにはなして木片に当てる</span><span id="scene-state"></span></figcaption><canvas id="main" width="760" height="420" role="img" aria-label="小球の運動とエネルギー。値は記録欄にも表示。"></canvas><p class="note" id="scene-note">細い矢印は速さを表す。</p></figure>
+<main class="grid">
+<figure class="panel" id="sub-panel"><figcaption>記録をグラフにする</figcaption><div class="seg" role="group" aria-label="グラフ"><button type="button" data-for="block" data-gv="h" aria-pressed="true">高さと木片の距離</button><button type="button" data-for="block" data-gv="m" aria-pressed="false">質量と木片の距離</button><button type="button" data-for="rail pend" data-gv="line" aria-pressed="false" hidden>道のりとエネルギー</button><button type="button" data-for="rail pend" data-gv="bars" aria-pressed="false" hidden>点ごとのエネルギー</button></div><canvas id="sub" width="480" height="360" role="img" aria-label="実験結果のグラフ。数値は記録表にも表示。"></canvas><div id="graph-key" class="key"></div><p class="note" id="graph-note"></p></figure>
+<aside class="panel info"><div class="tabs" role="tablist" aria-label="調べる"><button type="button" id="tab-rec" role="tab" aria-selected="true" aria-controls="panel-rec">記録</button><button type="button" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">問題</button></div><div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec"><h3>いまのようす</h3><table class="sym status-table"><tbody id="status"></tbody></table><p id="transfer" class="note"></p><h3 id="record-title">試した結果</h3><div class="records-wrap" id="records"></div><p class="note" id="record-note"></p><h3>決まり</h3><div class="rules" id="rules"></div><h3>なぜ</h3><p class="why" id="why"></p></div><div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div></aside>
+</main>
+<section class="panel refs" id="note-energy"><h2>エネルギー</h2><p>ほかの物体に仕事をすることができる状態にある物体は、エネルギーをもっているという。高い所にあるおもり、引きのばされたばね、運動している物体はエネルギーをもっている。</p></section>
+<section class="panel refs"><h2>位置エネルギーと運動エネルギー</h2><table class="sym" id="energy-table"><thead><tr><th scope="col">名前</th><th scope="col">大きいのは</th><th scope="col">確かめる実験</th></tr></thead><tbody><tr id="row-pe"><th scope="row">位置エネルギー</th><td>高い所にあるほど・質量が大きいほど</td><td>木片に当てる</td></tr><tr id="row-ke"><th scope="row">運動エネルギー</th><td>速さが大きいほど・質量が大きいほど</td><td>木片に当てる（高くからはなすほど速い）</td></tr><tr id="row-me"><th scope="row">力学的エネルギー</th><td>位置エネルギーと運動エネルギーの和。摩擦や空気の抵抗がなければ一定</td><td>斜面とレール・振り子</td></tr></tbody></table></section>
+<section class="panel refs" id="note-friction"><h2>摩擦や空気の抵抗があると</h2><p>実際の運動では摩擦力や空気の抵抗などがはたらき、力学的エネルギーの一部が音や熱などに変わるので、力学的エネルギーは保存されない。</p></section>
+<footer><span class="n">100 g</span> の物体にはたらく重力を <span class="n">1 N</span> とする。「摩擦なし」では摩擦・空気の抵抗を考えない（振り子の「空気の抵抗など：なし」も同じ）。斜面と水平面はなめらかにつながる。エネルギーは、はじめの位置エネルギーを <span class="n">100</span> とした割合で示す。木片の動いた距離と摩擦ありの減り方は、この教材のめやすの値。小球の衝突で音や熱になる分は考えない。</footer>
+</div>
+<script id="energy-model">
+(function(root) {
+  'use strict';
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  const blockDist=(m,h)=>0.016*m*h;
+  // q は水平な接続点から斜面の外向きに測る道のり。短い円弧で接続する。
+  function ramp(deg) {
+    const a=deg*Math.PI/180,R=5,arc=R*a,hy=R*(1-Math.cos(a));
+    const qAt=y=>y<=hy?R*Math.acos(clamp(1-y/R,-1,1)):arc+(y-hy)/Math.sin(a);
+    const at=q=>{const t=Math.min(q/R,a),tail=Math.max(0,q-arc);return {x:R*Math.sin(t)+tail*Math.cos(a),y:R*(1-Math.cos(t))+tail*Math.sin(a),dx:Math.cos(t),dy:Math.sin(t)};};
+    return {qAt,at};
+  }
+  function rootAt(f,lo,hi) {for(let i=0;i<80;i++){const mid=(lo+hi)/2;if(f(mid)>0)lo=mid;else hi=mid;}return (lo+hi)/2;}
+  // 両端の近くで刻みを細かくする変数変換。中点積分なので端の 0/0 は評価しない。
+  function timing(S,at) {
+    const N=1600,rows=[{u:0,t:0}],pi=Math.PI;let total=0;
+    for(let i=1;i<=N;i++){
+      const z=(i-.5)/N,u=(1-Math.cos(pi*z))/2;
+      const ds=S*pi*Math.sin(pi*z)/2;
+      total+=ds/Math.sqrt(at(u).ke)/N;
+      rows.push({u:(1-Math.cos(pi*i/N))/2,t:total});
+    }
+    rows.forEach(r=>r.t/=total);
+    function interp(value,key,target){const v=clamp(value);let lo=0,hi=N;while(hi-lo>1){const mid=(lo+hi)>>1;if(rows[mid][key]<v)lo=mid;else hi=mid;}const a=rows[lo],b=rows[hi];return a[target]+(b[target]-a[target])*(v-a[key])/(b[key]-a[key]);}
+    return {timeTable:rows,duration:total,uAtTime:t=>interp(t,'t','u'),timeAtU:u=>interp(u,'u','t')};
+  }
+  function track(mode,opts={}) {
+    const h=opts.h??(mode==='pend'?15:20),m=opts.m??10,sl=opts.sl??45,sr=opts.sr??25,fr=!!opts.fr;
+    if(!['block','rail','pend'].includes(mode))throw new Error('unknown mode');
+    const loss=fr&&mode!=='block'?.3:0,left=ramp(mode==='block'?45:sl),right=ramp(sr);
+    let geom,S,sC,sB,sD,sFloor,sRight,releaseAngle=0,collision=0,d=0;
+    if(mode==='pend') {
+      const L=60;releaseAngle=Math.acos(1-h/L);sC=L*releaseAngle;sFloor=sRight=sC;
+      geom=s=>{const a=s/L-releaseAngle;return {x:L*Math.sin(a),y:L*(1-Math.cos(a)),dx:Math.cos(a),dy:Math.sin(a)};};
+      S=fr?rootAt(s=>100-loss*s-100*geom(s).y/h,sC,2*sC):2*sC;
+      const half=L*Math.acos(1-h/(2*L));sB=sC-half;sD=sC+half;
+    } else {
+      sFloor=left.qAt(h);sRight=sFloor+40;sC=sFloor+20;sB=sFloor-left.qAt(h/2);
+      geom=s=>{if(s<sFloor){const p=left.at(sFloor-s);return {x:-p.x,y:p.y,dx:p.dx,dy:-p.dy};}if(mode==='block'||s<=sRight)return {x:s-sFloor,y:0,dx:1,dy:0};const p=right.at(s-sRight);return {x:40+p.x,y:p.y,dx:p.dx,dy:p.dy};};
+      if(mode==='block'){collision=sFloor+24;d=blockDist(m,h);S=collision+d;sD=collision;}else{S=fr?rootAt(s=>100-loss*s-100*geom(s).y/h,sRight,sRight+right.qAt(h)):sRight+right.qAt(h);sD=sRight+right.qAt(h/2);}
+    }
+    function at(u) {
+      u=clamp(u);const s=u*S,p=geom(s);
+      let pe=clamp(100*p.y/h,0,100),heat=loss*s,work=mode==='block'?100*clamp((s-collision)/d):0;
+      const sum=100-heat-work;let ke=Math.max(0,sum-pe);
+      if(u===0){pe=100;ke=0;}if(u===1){ke=0;pe=sum;}
+      return {u,s,...p,height:p.y,pe,ke,sum,heat,work,speed:Math.sqrt(ke/100),blockMoved:mode==='block'?clamp(s-collision,0,d):0};
+    }
+    const points=[0,sB,sC,sD,S].map((s,i)=>({name:'ABCDE'[i],...at(s/S)}));
+    // 摩擦がある振り子・接続円弧では速さ最大が C より少し手前になる。
+    let maxU=0;for(let i=1;i<=4000;i++)if(at(i/4000).ke>at(maxU).ke)maxU=i/4000;
+    const maxKe=at(maxU).ke;
+    return {mode,h,m,sl,sr,fr,S,d,collision,sFloor,sRight,sC,releaseAngle,points,at,geom,left,right,maxU,maxKe,...timing(S,at)};
+  }
+  root.EnergyModel=Object.freeze({blockDist,track});
+})(typeof window==='undefined'?globalThis:window);
+</script>
+<script id="energy-view">
+(function(){
+  'use strict';
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const defaults=mode=>({mode,m:10,h:mode==='pend'?15:20,sl:45,sr:25,fr:false,gv:mode==='block'?'h':'line',u:1});
+  let state={...defaults('block'),hide:[],focus:null},model,playing=false,frame=0,startTime=0,startT=0;
+  // hide（問題タブ）：bars エネルギーの棒／stop 止まる高さ（字・E の点・はなす高さの点線）／graph 横の図／key 横の図の凡例と注
+  const hid=k=>state.hide.includes(k);
+  // focus の枠：drawMain・drawSub が描いた部品の位置を FB・SB にためる（[x,y,w,h]）
+  let FB={},SB={};
+  const union=(...bs)=>{bs=bs.filter(Boolean);const x=Math.min(...bs.map(b=>b[0])),y=Math.min(...bs.map(b=>b[1]));return [x,y,Math.max(...bs.map(b=>b[0]+b[2]))-x,Math.max(...bs.map(b=>b[1]+b[3]))-y];};
+  const lastBox=pad=>{const b=sceneInk.boxes[sceneInk.boxes.length-1];return [b.x-pad,b.y-pad,b.w+2*pad,b.h+2*pad];};
+  function focusBoxes(c,boxes,keys) {
+    if(!keys)return;const col=css('--focus');
+    for(const k of keys){const b=boxes[k];if(!b)continue;const [x,y,w,h]=b;
+      c.save();c.globalAlpha=.12;c.fillStyle=col;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x,y,w,h);c.restore();}
+  }
+  const trials=new Map(),fmt=(v,d=1)=>(Math.abs(v)<1e-9?0:v).toFixed(d),num=(v,d=1)=>'<span class="n">'+fmt(v,d)+'</span>';
+  const canvases=['main','sub'].map(id=>{const cv=$('#'+id);return {cv,c:cv.getContext('2d'),w:0,h:0};});
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', {configurable: true, get() {return fd.get.call(this);}, set(v) {fd.set.call(this, v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px'));}});
+    Object.defineProperty(ctx, 'lineWidth', {configurable: true, get() {return ld.get.call(this);}, set(v) {ld.set.call(this, v * (1+k)/2);}});
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x-w : a === 'center' ? x-w/2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width-m.e)/m.a-4;
+      if (x < Lm-8 || x > R+8) return null;
+      return w > R-Lm ? x+Lm-left : x+Math.max(0,Lm-left)-Math.max(0,left+w-R);
+    };
+    ctx.fillText = function(t,x,y,mw) {const x2=inside(this,t,x); if(x2!==null) P.fillText.call(this,t,x2,y,mw);};
+    return () => {k=Math.min(2,Math.max(1,logicalW()/(cv.clientWidth||logicalW())));};
+  }
+  for (const o of canvases) o.fit = fitCanvas(o.cv,o.c,()=>o.w);
+  function prepare(o,w,h) {
+    o.w=w; o.h=h;
+    const ratio=Math.max(1,window.devicePixelRatio||1), cw=Math.round(w*ratio), ch=Math.round(h*ratio);
+    if(o.cv.width!==cw) o.cv.width=cw;
+    if(o.cv.height!==ch) o.cv.height=ch;
+    o.cv.style.aspectRatio=w+'/'+h;
+    o.fit();
+    o.c.setTransform(ratio,0,0,ratio,0,0); o.c.clearRect(0,0,w,h);
+    o.c.textBaseline='alphabetic'; o.c.lineCap='round'; o.c.lineJoin='round'; o.c.setLineDash([]);
+    return o.c;
+  }
+  let sceneInk=null;
+  function text(c,s,x,y,size=12,color='--ink',align='left',numeric=false) {
+    c.fillStyle=css(color); c.font=size+'px '+css(numeric?'--font-num':'--font-body'); c.textAlign=align; c.fillText(s,x,y);
+    if(sceneInk)sceneInk.boxes.push(labelBox(x,y,c.measureText(s).width,parseFloat(c.font),align));
+  }
+  function line(c,x,y,X,Y,color='--ink',width=1,dash=[]) {
+    if(sceneInk)sceneInk.segments.push([{x,y},{x:X,y:Y}]);
+    c.strokeStyle=css(color); c.lineWidth=width; c.setLineDash(dash); c.beginPath(); c.moveTo(x,y); c.lineTo(X,Y); c.stroke(); c.setLineDash([]);
+  }
+  function dot(c,x,y,r=2,color='--ink') {c.fillStyle=css(color); c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();}
+  function arrow(c,x,y,dx,dy,color='--ink',width=1.6,dash=[]) {
+    if(Math.hypot(dx,dy)<0.01) return;
+    line(c,x,y,x+dx,y+dy,color,width,dash);
+    const theta=Math.atan2(dy,dx), z=Math.min(7,Math.hypot(dx,dy)*0.35);
+    c.fillStyle=css(color); c.beginPath(); c.moveTo(x+dx,y+dy);
+    c.lineTo(x+dx-z*Math.cos(theta-0.45),y+dy-z*Math.sin(theta-0.45));
+    c.lineTo(x+dx-z*Math.cos(theta+0.45),y+dy-z*Math.sin(theta+0.45)); c.closePath(); c.fill();
+  }
+  function path(c,pts,color='--muted',width=1.5,dash=[]) {if(sceneInk)for(let i=1;i<pts.length;i++)sceneInk.segments.push([pts[i-1],pts[i]]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.strokeStyle=css(color);c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);}
+  function ball(c,x,y,r,label='') {if(sceneInk)sceneInk.circles.push({x,y,r});c.fillStyle=css('--map');c.strokeStyle=css('--ink');c.lineWidth=1.7;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();c.stroke();if(label)text(c,label,x,y+4,11,'--ink','center',true);}
+  function dimension(c,x,y,X,Y,label,tx,ty,align='center') {line(c,x,y,X,Y);const vertical=x===X;line(c,x-(vertical?5:0),y-(vertical?0:5),x+(vertical?5:0),y+(vertical?0:5));line(c,X-(vertical?5:0),Y-(vertical?0:5),X+(vertical?5:0),Y+(vertical?0:5));text(c,label,tx,ty,12,'--ink',align,true);}
+  // 描画用の座標。EnergyModel の数値・軌道には手を加えない。
+  function sceneLayout(model,state,clientWidth) {
+    const narrow=clientWidth<560,W=narrow?420:760,block=state.mode==='block',pend=state.mode==='pend';
+    const top=narrow?state.h+4:35;let r=block?21+(state.m-10)/10*2:pend?11:9;
+    let scale,ox,base=326;
+    if(pend){
+      const reach=60*Math.sin(model.releaseAngle);
+      scale=narrow?Math.min(4.6,(W-76)/(2*reach)):3.4;ox=narrow?W/2:310;
+      if(narrow)base=102+60*scale;
+    }else if(block){
+      const left=model.left.at(model.left.qAt(top)).x;
+      scale=narrow?(W-64-24-r-35)/(left+24+model.d):5;
+      ox=narrow?64+left*scale:270;
+      if(narrow)base=96+top*scale;
+    }else{
+      const left=model.left.at(model.left.qAt(top)).x,right=model.right.at(model.right.qAt(top)).x,extent=left+40+right;
+      scale=narrow?(W-76)/extent:Math.min(4.1,(W-130)/extent);
+      ox=narrow?52+left*scale:(W-extent*scale)/2+left*scale;
+      if(narrow)base=108+top*scale;
+    }
+    // 接続円弧の内側にも収まる半径。スマホの質量は小球の外に記す。
+    if(!pend)r=Math.min(r,4.8*scale);
+    const barY=narrow?base+(block?116:82):26;
+    const H=narrow?Math.ceil(barY+45+(state.fr&&!block?3:2)*29+28):420;
+    return {narrow,W,H,r,top,scale,ox,base,barY};
+  }
+  function ballPose(p,layout,pend) {
+    const {ox,base,scale,r}=layout,n=Math.hypot(p.dx,p.dy),tx=p.dx/n,ty=-p.dy/n;
+    const contact={x:ox+p.x*scale,y:base-p.y*scale};
+    return {x:contact.x+(pend?0:ty*r),y:contact.y-(pend?0:tx*r),r,tx,ty,contact};
+  }
+  function speedArrow(ball,speed,narrow) {
+    const gap=5,len=(narrow?64:95)*speed;
+    return {x:ball.x+ball.tx*(ball.r+gap),y:ball.y+ball.ty*(ball.r+gap),dx:ball.tx*len,dy:ball.ty*len,len};
+  }
+  function labelBox(x,y,w,h,align='left') {return {x:x-(align==='center'?w/2:align==='right'?w:0),y:y-h,w,h:h*1.25};}
+  function boxesTouch(a,b,pad=3) {return a.x+a.w+pad>b.x && b.x+b.w+pad>a.x && a.y+a.h+pad>b.y && b.y+b.h+pad>a.y;}
+  function circleTouches(box,circle,pad=3) {
+    const x=Math.max(box.x,Math.min(circle.x,box.x+box.w)),y=Math.max(box.y,Math.min(circle.y,box.y+box.h));
+    return Math.hypot(x-circle.x,y-circle.y)<circle.r+pad;
+  }
+  function segmentTouches(box,a,b,pad=3) {
+    let lo=0,hi=1;
+    for(const [v,d,min,max] of [[a.x,b.x-a.x,box.x-pad,box.x+box.w+pad],[a.y,b.y-a.y,box.y-pad,box.y+box.h+pad]]){
+      if(Math.abs(d)<1e-10){if(v<min||v>max)return false;}
+      else{let t=(min-v)/d,u=(max-v)/d;if(t>u)[t,u]=[u,t];lo=Math.max(lo,t);hi=Math.min(hi,u);if(lo>hi)return false;}
+    }
+    return true;
+  }
+  function speedLabel(a,ball,w,h,ink,W,bottom) {
+    if(a.len<28)return null;
+    // 接線の上側を優先し、文字の実測幅で小球・レール・既存の文字を避ける。
+    for(const offset of [18,32,48,64,80])for(const along of [.55,1,.15,1.35])for(const side of [1,-1]){
+      const x=a.x+a.dx*along+ball.ty*offset*side,y=a.y+a.dy*along-ball.tx*offset*side+h*.35;
+      const box=labelBox(x,y,w,h,'center');
+      if(box.x<8||box.x+box.w>W-8||box.y<8||box.y+box.h>bottom)continue;
+      if(ink.boxes.some(b=>boxesTouch(box,b))||ink.circles.some(b=>circleTouches(box,b))||ink.segments.some(([p,q])=>segmentTouches(box,p,q)))continue;
+      return {x,y,box};
+    }
+    return null;
+  }
+  function barColumns(x,w,labelWidth,numberWidth) {
+    const gap=14,bx=x+labelWidth+gap,numberX=x+w,numberLeft=numberX-numberWidth;
+    return {bx,bw:numberLeft-gap-bx,numberX,numberLeft,gap};
+  }
+  function energyBars(c,p,x,y,w) {
+    const block=state.mode==='block';
+    text(c,block?'小球のエネルギー':'エネルギー',x,y,14);
+    const nRows=block?3:state.fr?4:3;FB.energy=[x-8,y-20,w+16,20+45+(nRows-1)*29+14];
+    if(hid('bars')){text(c,'？',x+w/2,y+45+nRows*29/2-8,26,'--muted','center');return;}
+    text(c,'はじめの位置エネルギーを 100',x,y+23,11,'--muted');
+    const rows=block?[['位置',p.pe,'--cool'],['運動',p.ke,'--warm'],['木片にした仕事',p.work,'--muted']]:[['位置',p.pe,'--cool'],['運動',p.ke,'--warm'],['力学的（和）',p.sum,'--ink'],...(state.fr?[['熱や音など',p.heat,'--muted']]:[])];
+    c.font='12px '+css('--font-body');const labelWidth=Math.max(...rows.map(([name])=>c.measureText(name).width));
+    c.font='12px '+css('--font-num');const numberWidth=c.measureText('100.0').width;
+    const {bx,bw,numberX}=barColumns(x,w,labelWidth,numberWidth);
+    rows.forEach(([name,v,col],i)=>{const yy=y+45+i*29;text(c,name,x,yy+4,12);c.fillStyle=css('--line');c.fillRect(bx,yy-9,bw,13);if(name==='力学的（和）'){c.strokeStyle=css('--ink');c.lineWidth=1.5;c.strokeRect(bx,yy-9,bw*v/100,13);}else{c.fillStyle=css(col);c.fillRect(bx,yy-9,bw*v/100,13);}text(c,fmt(v),numberX,yy+4,12,col,'right',true);});
+  }
+  function nearest(){return model.points.reduce((a,b)=>Math.abs(a.u-state.u)<=Math.abs(b.u-state.u)?a:b);}
+  function drawMain() {
+    const o=canvases[0],layout=sceneLayout(model,state,o.cv.clientWidth),{narrow,W,H,r,top,scale,ox,base,barY}=layout;
+    const c=prepare(o,W,H),p=model.at(state.u),block=state.mode==='block',pend=state.mode==='pend',pose=ballPose(p,layout,pend);
+    const xy=p=>({x:ox+p.x*scale,y:base-p.y*scale});
+    sceneInk={boxes:[],circles:[],segments:[]};FB={ball:[pose.x-r-6,pose.y-r-6,2*r+12,2*r+12]};
+    // 図の部品名（将来の問題 focus 用）：track, ruler, A〜E, ball, velocity, height, stopHeight, block, distance, energy。
+    if(pend) {
+      const pivot={x:ox,y:base-60*scale};
+      line(c,ox-52,pivot.y-12,ox+52,pivot.y-12,'--muted',3);line(c,ox,pivot.y-12,ox,pivot.y,'--muted',2);dot(c,ox,pivot.y,4,'--muted');
+      const arc=[];for(let i=0;i<=120;i++){const a=-model.releaseAngle+2*model.releaseAngle*i/120;arc.push(xy({x:60*Math.sin(a),y:60*(1-Math.cos(a))}));}path(c,arc,'--muted',1,[4,5]);
+      line(c,24,base,W-24,base,'--muted',1,[6,4]);text(c,'基準面（最下点）',W-24,base+52,12,'--muted','right');
+      line(c,pivot.x,pivot.y,pose.x,pose.y,'--muted',1.7);ball(c,pose.x,pose.y,r);
+      text(c,'糸の長さは一定',24,75,12,'--muted');
+    } else {
+      const rail=[];
+      for(let i=0;i<=90;i++){const q=model.left.qAt(top)*(1-i/90),v=model.left.at(q);rail.push(xy({x:-v.x,y:v.y}));}
+      rail.push(xy({x:block?24+model.d:40,y:0}));
+      if(block)rail.push({x:ox+(24+model.d)*scale+r+(narrow?35:48)+12,y:base});
+      else for(let i=1;i<=90;i++){const v=model.right.at(model.right.qAt(top)*i/90);rail.push(xy({x:40+v.x,y:v.y}));}
+      path(c,rail,'--muted',2.2);
+      const rulerX=narrow?28:42;line(c,rulerX,base,rulerX,base-top*scale,'--muted');
+      for(let h=0;h<=top;h+=5){const y=base-h*scale;line(c,rulerX-4,y,rulerX+4,y,'--muted');if(h%10===0)text(c,String(h),rulerX-7,y+4,11,'--muted','right',true);}
+      text(c,'cm',rulerX,base-top*scale-14,11,'--muted','center',true);
+      if(block) {
+        const woodW=narrow?35:48,woodH=38,contact=xy(model.geom(model.collision)),start=contact.x+r,woodX=start+p.blockMoved*scale;
+        c.strokeStyle=css('--muted');c.lineWidth=1;c.setLineDash([4,4]);c.strokeRect(start,base-woodH,woodW,woodH);c.setLineDash([]);
+        c.fillStyle='#dbc5a2';c.fillRect(woodX,base-woodH,woodW,woodH);c.strokeStyle='#695744';c.strokeRect(woodX,base-woodH,woodW,woodH);
+        sceneInk.boxes.push({x:woodX,y:base-woodH,w:woodW,h:woodH});
+        FB.block=[start-6,base-woodH-26,p.blockMoved*scale+woodW+12,woodH+26+86];
+        const release=ballPose(model.points[0],layout,false);
+        // 動作中・停止形とも、接点から同じ法線でずらした出発位置を残す。
+        c.strokeStyle=css('--muted');c.lineWidth=1;c.setLineDash([3,4]);c.beginPath();c.arc(release.x,release.y,r,0,Math.PI*2);c.stroke();c.setLineDash([]);
+        sceneInk.circles.push(release);
+        text(c,'はなした所',release.x+r+12,release.y-8,11,'--muted');
+        ball(c,pose.x,pose.y,r,narrow?'':state.m+' g');
+        if(narrow)text(c,state.m+' g',pose.x,pose.y-r-10,11,'--ink','center',true);
+        text(c,'木片',woodX+woodW/2,base-woodH-12,12,'--ink','center');
+        text(c,'はじめの位置（点線）',narrow?W-22:start,base+28,11,'--muted',narrow?'right':'left');
+        dimension(c,start,base+52,start+p.blockMoved*scale,base+52,'木片の動いた距離 '+fmt(p.blockMoved)+' cm',W/2,base+79);
+        const A=xy(model.points[0]),dimX=A.x-18;
+        dimension(c,dimX,A.y,dimX,base,'はなす高さ '+state.h+' cm',release.x+r+12,A.y+14,'left');
+        FB.height=union(lastBox(4),[dimX-8,A.y-4,16,base-A.y+8]);
+        line(c,dimX,A.y,A.x,A.y,'--muted',1,[3,3]);
+      } else {ball(c,pose.x,pose.y,r);text(c,'基準面（水平面）',ox+20*scale,base+50,12,'--muted','center');}
+    }
+    if(!block) {
+      const A=xy(model.points[0]),E=xy(model.points[4]);
+      if(!hid('stop'))line(c,35,A.y,W-28,A.y,'--muted',1,[4,5]);
+      if(state.fr&&!hid('stop'))line(c,35,E.y,W-28,E.y,'--muted',1,[2,5]);
+      text(c,'はなす高さ '+state.h+' cm',24,28,12,'--ink','left',true);FB.height=lastBox(4);
+      if(!hid('stop')){text(c,'止まる高さ '+fmt(model.points[4].height)+' cm',24,51,12,'--ink','left',true);FB.stop=lastBox(4);}
+      for(const pt of model.points){if(pt.name==='E'&&hid('stop'))continue;const q=xy(pt);dot(c,q.x,q.y,2.4);text(c,pt.name,q.x,q.y+(pt.name==='C'?25:pt.name==='B'||pt.name==='D'?29:-22),13,'--ink','center');FB[pt.name]=union(lastBox(4),[q.x-9,q.y-9,18,18]);}
+    }
+    // 先に棒も登録し、速さの文字がその欄に入らないようにする。
+    energyBars(c,p,narrow?22:480,barY,narrow?376:252);
+    if(p.speed>1e-5) {
+      const a=speedArrow(pose,p.speed,narrow);arrow(c,a.x,a.y,a.dx,a.dy,'--muted',1.2);
+      c.font='11px '+css('--font-body');
+      const label=speedLabel(a,pose,c.measureText('速さ').width,parseFloat(c.font),sceneInk,W,narrow?barY-20:H-12);
+      if(label)text(c,'速さ',label.x,label.y,11,'--muted','center');
+    }
+    focusBoxes(c,FB,state.focus&&state.focus.parts);
+    sceneInk=null;
+  }
+  function marker(c,x,y,index,r=4) {
+    c.strokeStyle=css('--ink');c.fillStyle=css('--ink');c.lineWidth=1.3;c.beginPath();
+    if(index===0){c.arc(x,y,r,0,Math.PI*2);}else if(index===1){c.rect(x-r,y-r,2*r,2*r);}else if(index===2){c.moveTo(x,y-r-1);c.lineTo(x+r+1,y+r);c.lineTo(x-r-1,y+r);c.closePath();}else if(index===3){c.moveTo(x,y-r-1);c.lineTo(x+r+1,y);c.lineTo(x,y+r+1);c.lineTo(x-r-1,y);c.closePath();}else if(index===4){line(c,x-r,y-r,x+r,y+r);line(c,x-r,y+r,x+r,y-r);return;}else{line(c,x-r,y,x+r,y);line(c,x,y-r,x,y+r);return;}c.fill();
+  }
+  function drawSub() {
+    const o=canvases[1],small=o.cv.clientWidth<440,W=small?340:480,H=small?300:360,c=prepare(o,W,H),L=48,R=W-24,T=48,B=H-53,block=state.mode==='block',max=block?16:100;
+    const X=v=>L+(R-L)*v,Y=v=>B-(B-T)*v/max;
+    SB={graph:[4,4,W-8,H-8]};
+    if(hid('graph')){text(c,'？',W/2,H/2+9,26,'--muted','center');focusBoxes(c,SB,state.focus&&state.focus.sub);return;}
+    text(c,block?'木片の動いた距離〔cm〕':'エネルギーの割合',12,22,12);
+    for(let v=0;v<=max;v+=block?4:25){line(c,L,Y(v),R,Y(v),'--line');text(c,String(v),L-9,Y(v)+4,11,'--muted','right',true);}
+    line(c,L,T,L,B,'--muted');line(c,L,B,R,B,'--muted');
+    if(block) {
+      const groups=state.gv==='h'?[10,20,30]:[5,10,15,20,25,30];
+      for(let i=0;i<groups.length;i++){
+        const g=groups[i],pts=[...trials.values()].filter(t=>state.gv==='h'?t.m===g:t.h===g).sort((a,b)=>state.gv==='h'?a.h-b.h:a.m-b.m);
+        if(!pts.length)continue;
+        const list=[{x:L,y:B},...pts.map(t=>({x:X((state.gv==='h'?t.h:t.m)/30),y:Y(t.d)}))];path(c,list,'--ink',1,[...(i>2?[2,3]:[])]);
+        pts.forEach(t=>{const x=X((state.gv==='h'?t.h:t.m)/30),y=Y(t.d);marker(c,x,y,i);if(t.m===state.m&&t.h===state.h){c.strokeStyle=css('--ink');c.lineWidth=1;c.beginPath();c.arc(x,y,9,0,Math.PI*2);c.stroke();}});
+      }
+      for(let v=0;v<=30;v+=10)text(c,String(v),X(v/30),B+20,11,'--muted','center',true);
+      text(c,state.gv==='h'?'はなす高さ〔cm〕':'小球の質量〔g〕',(L+R)/2,H-9,12,'--ink','center');
+    } else if(state.gv==='line') {
+      const keys=[['pe','--cool'],['ke','--warm'],['sum','--ink'],...(state.fr?[['heat','--muted']]:[])];
+      for(const [key,col] of keys){const pts=[];for(let i=0;i<=400;i++)pts.push({x:X(i/400),y:Y(model.at(i/400)[key])});path(c,pts,col,key==='sum'?1.6:1.8,key==='heat'?[4,4]:[]);}
+      const p=model.at(state.u);line(c,X(state.u),T,X(state.u),B,'--muted',1,[2,4]);keys.forEach(([key,col])=>dot(c,X(state.u),Y(p[key]),3,col));
+      model.points.forEach(pt=>{line(c,X(pt.u),B,X(pt.u),B+5,'--muted');text(c,pt.name,X(pt.u),B+22,12,'--ink','center');});
+      text(c,'A からの道のり',(L+R)/2,H-9,12,'--ink','center');
+    } else {
+      const current=nearest().name;
+      model.points.forEach((pt,i)=>{const x=L+(R-L)*(i+.5)/5,w=(R-L)/8;let v=0;for(const [key,col] of [['pe','--cool'],['ke','--warm'],...(state.fr?[['heat','--muted']]:[])]){c.fillStyle=css(col);c.fillRect(x-w/2,Y(v+pt[key]),w,(B-T)*pt[key]/100);v+=pt[key];}c.strokeStyle=css('--ink');c.lineWidth=1;c.strokeRect(x-w/2,Y(pt.sum),w,(B-T)*pt.sum/100);text(c,pt.name,x,B+22,12,'--ink','center');if(current===pt.name){c.font='700 13px '+css('--font-body');c.fillText(pt.name,x,B+22);line(c,x-9,B+28,x+9,B+28);}});
+      text(c,'点 A〜E',(L+R)/2,H-9,12,'--ink','center');
+    }
+    focusBoxes(c,SB,state.focus&&state.focus.sub);
+  }
+  function recordTrial(){trials.set(state.m+':'+state.h,{m:state.m,h:state.h,d:model.d});}
+  function speedText(p) {
+    if(p.ke<1e-7)return '0（止まる）';
+    if(Math.abs(p.ke-model.maxKe)<1e-4)return 'いちばん大きい';
+    const before=model.at(Math.max(0,state.u-1e-5)).ke,after=model.at(Math.min(1,state.u+1e-5)).ke;
+    if(Math.abs(after-before)<1e-9)return '一定';return after>before?'大きくなっている':'小さくなっている';
+  }
+  function renderRecords() {
+    const block=state.mode==='block',p=model.at(state.u),near=nearest();
+    const row=(label,value)=>'<tr><th scope="row">'+label+'</th><td>'+value+'</td></tr>';
+    $('#status').innerHTML=block?row('小球の質量',num(state.m,0)+' g')+row('はなす高さ',num(state.h,0)+' cm')+row('木片の動いた距離',num(p.blockMoved)+' cm'):
+      row('いまの位置',near.name+' の近く')+row('高さ',num(p.height)+' cm')+row('位置エネルギー',num(p.pe))+row('運動エネルギー',num(p.ke))+row('力学的エネルギー',num(p.sum))+(state.fr?row('熱や音など',num(p.heat)):'')+row('速さ',speedText(p));
+    $('#transfer').textContent=block?'小球の位置エネルギー → 運動エネルギー → 木片にした仕事':'はじめの位置エネルギーを 100 とした割合。';
+    $('#record-title').textContent=block?'試した結果':'点 A〜E の記録';
+    if(block) {
+      $('#records').innerHTML='<table class="sym" id="trial-table"><caption>木片の動いた距離〔cm〕</caption><thead><tr><th scope="col">質量 ＼ 高さ</th>'+[5,10,15,20,25,30].map(h=>'<th scope="col"><span class="n">'+h+' cm</span></th>').join('')+'</tr></thead><tbody>'+[10,20,30].map(m=>'<tr><th scope="row"><span class="n">'+m+' g</span></th>'+[5,10,15,20,25,30].map(h=>{const t=trials.get(m+':'+h);return '<td class="n'+(m===state.m&&h===state.h?' on':'')+'">'+(t?fmt(t.d):'—')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table>';
+      $('#record-note').textContent='条件を変えると止まった形を記録する。「はなす」では、止まってから記録する。';
+      $('#rules').innerHTML='<p>はなす高さが高いほど、小球の質量が大きいほど、木片は遠くまで動く。位置エネルギーは、高い所にあるほど、質量が大きいほど大きい。</p><p>高い所からはなすほど水平面での速さは大きい。運動エネルギーは、速さが大きいほど、質量が大きいほど大きい。</p><p class="note">高さを比べるときは質量を、質量を比べるときは高さをそろえて試そう。</p>';
+      $('#why').innerHTML='小球が木片に力を加えて動かしたので、小球は木片に仕事をした。仕事をすることができる物体はエネルギーをもっている（<a href="shigoto.html">4章 仕事</a>）。この実験では、木片の動いた距離から、小球が木片にした仕事の大きさ、つまり小球がもっていたエネルギーの大きさを比べている。';
+    } else {
+      $('#records').innerHTML='<table class="sym" id="points-table"><thead><tr><th scope="col">点</th><th scope="col">高さ<br>〔cm〕</th><th scope="col">位置</th><th scope="col">運動</th><th scope="col">力学的</th>'+(state.fr?'<th scope="col">熱や音など</th>':'')+'</tr></thead><tbody>'+model.points.map(pt=>'<tr id="point-'+pt.name+'"'+(pt.name===near.name?' class="on"':'')+'><th scope="row">'+pt.name+'</th>'+['height','pe','ke','sum',...(state.fr?['heat']:[])].map(k=>'<td class="n">'+fmt(pt[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+      $('#record-note').textContent='位置・運動・力学的は、それぞれのエネルギーの割合。A はなす所／B 下る途中／C '+(state.mode==='pend'?'最下点':'水平面のまん中')+'／D 上る途中／E 止まる所。';
+      $('#rules').innerHTML='<p>位置エネルギーと運動エネルギーは移り変わる。その和を力学的エネルギーという。</p>'+(state.fr?'<p>摩擦や空気の抵抗などがあると力学的エネルギーの一部が熱や音などに変わり、力学的エネルギーは減る。はなした高さまでは上がらない。</p>':'<p>摩擦や空気の抵抗がなければ、力学的エネルギーは一定に保たれる（力学的エネルギーの保存）。</p>'+(state.mode==='rail'?'<p>同じ高さからはなすと、斜面の傾きによらず水平面での速さは同じ。反対側の斜面の傾きによらず、はなした高さと同じ高さまで上がる。</p>':''));
+      $('#why').textContent=state.fr?'下ると位置エネルギーが運動エネルギーへ移り変わり、上るときはその逆になる。ただし、道のりが増える間に一部が熱や音などに変わる。いちばん速い所は C より少し手前になる。':'下るほど高さが低くなって位置エネルギーが減り、そのぶん運動エネルギーがふえて速くなる。上るときはその逆。';
+    }
+    $('#graph-key').innerHTML=block?(state.gv==='h'?['● 10 g','■ 20 g','▲ 30 g']:['● 5 cm','■ 10 cm','▲ 15 cm','◆ 20 cm','× 25 cm','＋ 30 cm']).map(s=>'<span class="n">'+s+'</span>').join(''):'<span class="cool">位置</span><span class="warm">運動</span><span>力学的（和・墨'+(state.gv==='bars'?'の枠':'')+'）</span>'+(state.fr?'<span class="muted">熱や音など'+(state.gv==='line'?'（点線）':'')+'</span>':'');
+    $('#graph-note').textContent=block?'試した点だけを結んでいる。輪は、いまの条件。原点は木片が動かない基準。':state.gv==='line'?'縦線と点は、いまの位置。A〜E の間隔は道のりに合わせている。':'位置の上に運動を重ねている。墨の枠はその和。太字は、いまの位置にいちばん近い点。';
+    if(hid('graph')||hid('key')){$('#graph-key').innerHTML='';$('#graph-note').textContent=hid('graph')?'問題に答えると見られる。':'';}
+    for(const id of ['row-pe','row-ke','row-me'])$('#'+id).classList.toggle('on',block?id!=='row-me':id==='row-me');
+  }
+  function render() {
+    const block=state.mode==='block';
+    $$('[data-for]').forEach(el=>el.hidden=!el.dataset.for.split(' ').includes(state.mode));
+    for(const key of ['mode','m','sl','sr','fr','gv'])$$('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(key==='fr'?Number(state.fr):state[key]))));
+    $('#height').min=state.mode==='rail'?10:5;$('#height').max=state.mode==='pend'?25:30;$('#height').value=state.h;$('#height-out').textContent=state.h+' cm';
+    $('#position').value=state.u*100;$('#position-out').textContent=nearest().name+' の近く';$('#position-label').textContent=state.mode==='pend'?'おもりの位置':'小球の位置';
+    $('#fr-label').textContent=state.mode==='pend'?'空気の抵抗など':'摩擦';
+    $('#play').textContent=block?(playing?'止める':'はなす'):reduced.matches?'少し進める':playing?'止める':state.u>0&&state.u<1&&startT>0?'続ける':'動かす';
+    $('#play').setAttribute('aria-pressed',String(playing));
+    $('#play-note').textContent=reduced.matches?(block?'止まった形を表示':'1 回押すと少し進む'):(block?'約 3 秒で実験':'A から E まで約 3.6 秒');
+    $('#scene-title').textContent=block?'小球を静かにはなして木片に当てる':state.mode==='rail'?'斜面とレールを進む小球':'A からはなした振り子';
+    $('#scene-state').textContent=state.u>=1?'止まった所':state.u<=0?'はなす所':block?'木片に当てる実験':nearest().name+' の近く';
+    $('#scene-note').textContent='細い矢印は速さを表す。'+(hid('stop')?'':block?'木片の距離は、はじめの位置から測る。':state.fr?'摩擦や空気の抵抗などがあると、E は A より低くなる。':'摩擦や空気の抵抗がなければ、E は A と同じ高さになる。');
+    $$('.controls [data-step]').forEach(b=>{const [id,step]=b.dataset.step.split(':'),el=$('#'+id),v=id==='position'?state.u*100:state.h;b.disabled=+step<0?v<=+el.min:v>=+el.max;});
+    renderRecords();drawMain();drawSub();
+    $('#main').setAttribute('aria-label',state.hide.length?'小球の運動とエネルギー（問題の答えになるものは隠している）':'小球の運動とエネルギー。値は記録欄にも表示。');
+  }
+  function stop(){playing=false;cancelAnimationFrame(frame);frame=0;}
+  function condition(changes={}){stop();Object.assign(state,changes);model=EnergyModel.track(state.mode,state);state.u=state.mode==='block'?1:model.points[2].u;startT=0;if(state.mode==='block')recordTrial();render();}
+  $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>condition(defaults(b.dataset.mode))));
+  for(const key of ['m','sl','sr','fr'])$$('[data-'+key+']').forEach(b=>b.addEventListener('click',()=>condition({[key]:key==='fr'?b.dataset.fr==='1':+b.dataset[key]})));
+  $$('[data-gv]').forEach(b=>b.addEventListener('click',()=>{state.gv=b.dataset.gv;render();}));
+  $('#height').addEventListener('input',()=>condition({h:+$('#height').value}));
+  $('#position').addEventListener('input',()=>{stop();state.u=+$('#position').value/100;startT=model.timeAtU(state.u);render();});
+  $$('.controls [data-step]').forEach(b=>b.addEventListener('click',()=>{const [id,step]=b.dataset.step.split(':'),el=$('#'+id),v=id==='position'?state.u*100:state.h;el.value=Math.max(+el.min,Math.min(+el.max,v+(+step)));el.dispatchEvent(new Event('input',{bubbles:true}));}));
+  $('#reset').addEventListener('click',()=>condition(defaults(state.mode)));
+  $('#play').addEventListener('click',()=>{
+    if(reduced.matches){stop();state.u=state.mode==='block'?1:state.u>=1?0:Math.min(1,state.u+1/12);if(state.mode==='block')recordTrial();render();return;}
+    if(playing){startT=model.timeAtU(state.u);stop();render();return;}
+    // 条件変更後の C は観察用。「動かす」は A から。手動指定・一時停止後は続きから。
+    if(state.mode==='block'||state.u>=1||startT===0)state.u=0;
+    startT=model.timeAtU(state.u);startTime=performance.now();playing=true;render();frame=requestAnimationFrame(tick);
+  });
+  function tick(now){if(!playing)return;const t=Math.min(1,startT+(now-startTime)/(state.mode==='block'?3000:3600));state.u=model.uAtTime(t);if(t>=1){state.u=1;stop();startT=0;if(state.mode==='block')recordTrial();}render();if(playing)frame=requestAnimationFrame(tick);}
+  window.EnergyView=Object.freeze({snapshot:()=>({...state,playing,point:nearest().name,energy:model.at(state.u),trials:[...trials.values()]})});
+  reduced.addEventListener('change',()=>{stop();if(state.mode==='block'){state.u=1;recordTrial();}startT=0;render();});
+  addEventListener('resize',render);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(document.fonts)document.fonts.ready.then(render);
+  condition();
+  // ---------- 問題（難易度は 3 段階、各 7 問。i 位置エネルギー・運動エネルギー／j 力学的エネルギーの保存） ----------
+  // 問題を開くと図が setup の状態になる（defaults(mode) に上書き）。u は点の名前（'A'〜'E'）か 0〜1。trials は木片の記録 [[質量, 高さ], …]。
+  // hide は答えになるものを隠す（hid）。reveal は「図をこの状態にして見る」のときだけ上書きする値。
+  // focus は parts（目玉の図：ball・block・height・stop・energy・A〜E）、sub（横の図：graph）、el（下の全幅の note-energy・energy-table・row-pe・row-ke・row-me・note-friction）。scroll は 'main'・'sub' か id。
+  // i・j は「よく出る」の印がつかない小単元（docs/reference/nyushi-undo.md）なので freq は付けない。答えは EnergyModel から計算する。
+  // 高さ・質量・速さとの数の関係（W06 の言い方）、エネルギーの単位の値、宮城 R8 の数（問題文が未確認）は問わない（docs/reference/undo-shigoto.md の W05・W06）。
+  const KEYS=['ア','イ','ウ','エ'];
+  const LEVELS=[['easy','イージー','エネルギーの名前と、大きさを決めるものの一問一答（入試の小問1〜2の型）'],['std','スタンダード','実験の表・グラフ・図の読み取りと、条件のそろえ方（入試の標準的な小問の型）'],['hard','ハード','力学的エネルギーの保存を使って比べる・条件を変える・理由（正答率が下がる小問の型）']];
+  const put=(ok,wrong,k)=>{const a=wrong.filter(w=>w!==ok).slice(0,3);a.splice(k,0,ok);if(new Set(a).size!==4)console.error('選択肢が重なる',a);return a;};
+  const near=(a,b,t=.05)=>Math.abs(a-b)<t;
+  const M=EnergyModel, dB=(m,h)=>M.blockDist(m,h), cm=v=>fmt(v)+' cm';
+  const R0=M.track('rail',{h:20,sl:45,sr:25}), RL=M.track('rail',{h:20,sl:25,sr:25}), RR=M.track('rail',{h:20,sl:45,sr:45}), RF=M.track('rail',{h:20,sl:45,sr:25,fr:true}), P0=M.track('pend',{h:15});
+  const pt=(t,n)=>t.points['ABCDE'.indexOf(n)];
+  // 鹿児島 R8 の形：質量 10 g・30 g × 高さ 10・20・30 cm
+  const KH=[10,20,30], KM=[10,30], KT=KM.flatMap(m=>KH.map(h=>[m,h]));
+  const kTable=`<table class="qt"><thead><tr><th>小球の基準面からの高さ</th>${KH.map(h=>`<th>${h} cm</th>`).join('')}</tr></thead><tbody>${KM.map(m=>`<tr><th>質量 ${m} g の小球</th>${KH.map(h=>`<td>${cm(dB(m,h))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  // 前提の確かめ（モデルを変えて答えがずれたら console に出す）
+  const incH=KM.every(m=>dB(m,10)<dB(m,20)&&dB(m,20)<dB(m,30)), incM=KH.every(h=>dB(10,h)<dB(30,h));
+  const sameKey=KT.filter(([m,h])=>!(m===10&&h===30)&&near(dB(m,h),dB(10,30),1e-9)).map(([m,h])=>`質量 ${m} g・高さ ${h} cm`);
+  const d20=dB(20,30), lo=dB(10,30), hi=dB(30,30);
+  const slopeSame=near(pt(R0,'C').ke,pt(RL,'C').ke), keC=pt(R0,'C').ke, peA=pt(R0,'A').pe;
+  const pendOk=pt(P0,'C').ke>pt(P0,'B').ke&&pt(P0,'C').pe<pt(P0,'A').pe&&near(pt(P0,'E').height,P0.h);
+  const gentleLonger=R0.right.qAt(20)>RR.right.qAt(20);
+  if(!incH||!incM||sameKey.length!==1||!(lo<d20&&d20<hi)||!slopeSame||!near(keC,peA)||!near(pt(R0,'B').ke,pt(R0,'D').ke)||!near(pt(R0,'E').height,20)||!(pt(RF,'E').height<20)||!pendOk||!gentleLonger)console.error('モデルが問題の前提と合わない');
+  const QUIZ=[
+    // ---- イージー ----
+    { level:'easy', setup:{mode:'block',u:'A',hide:['bars']}, reveal:{hide:[]},
+      q:'斜面の上に静止している小球のように、高い所にある物体がもっているエネルギーを何というか。',
+      choices:()=>put('位置エネルギー',['運動エネルギー','電気エネルギー','力学的エネルギー'],2), answer:2,
+      explain:()=>'高い所にある物体がもつエネルギーを位置エネルギーという。図は、はなす前の小球（高さ '+state.h+' cm）で、棒は位置エネルギーだけが 100 になっている。下の表「位置エネルギーと運動エネルギー」の 1 行目。',
+      focus:{parts:['ball','height','energy'],el:'row-pe',scroll:'main'} },
+    { level:'easy', setup:{mode:'block',u:'C',hide:['bars']}, reveal:{hide:[]},
+      q:'水平面を転がっている小球のように、運動している物体がもっているエネルギーを何というか。',
+      choices:()=>put('運動エネルギー',['位置エネルギー','電気エネルギー','熱や音などのエネルギー'],0), answer:0,
+      explain:()=>'運動している物体がもつエネルギーを運動エネルギーという。図の小球は水平面を進んでいて（細い矢印が速さ）、棒は運動エネルギーが '+fmt(model.at(state.u).ke)+' になっている。',
+      focus:{parts:['ball','energy'],el:'row-ke',scroll:'main'} },
+    { level:'easy', setup:{mode:'rail',u:'B',hide:['bars']}, reveal:{hide:[]},
+      q:'位置エネルギーと運動エネルギーの和を何というか。',
+      choices:()=>put('力学的エネルギー',['位置エネルギー','運動エネルギー','電気エネルギー'],3), answer:3,
+      explain:()=>'位置エネルギーと運動エネルギーの和を力学的エネルギーという。図の点 B では位置 '+fmt(pt(R0,'B').pe)+'、運動 '+fmt(pt(R0,'B').ke)+'、和（墨の枠）'+fmt(pt(R0,'B').sum)+'。',
+      focus:{parts:['ball','energy'],el:'row-me',scroll:'main'} },
+    { level:'easy', setup:{mode:'block',u:1},
+      q:'物体が「エネルギーをもっている」とは、どのような状態のことか。',
+      choices:()=>put('ほかの物体に仕事をすることができる状態',['ほかの物体から力を受けている状態','一定の速さで動いている状態','重力がはたらいていない状態'],1), answer:1,
+      explain:()=>'ほかの物体に仕事をすることができる状態にある物体は、エネルギーをもっているという。図では、高い所にあった小球が木片に当たって木片を動かした（仕事をした）。下の「エネルギー」の文。',
+      focus:{parts:['ball','block'],el:'note-energy',scroll:'main'} },
+    { level:'easy', setup:{mode:'block',u:1,hide:['bars']}, reveal:{hide:[]},
+      q:'斜面から転がした小球が水平面の木片に当たり、木片が動いた。このとき、小球は木片に何をしたといえるか。',
+      choices:()=>put('仕事',['圧力','浮力','合力'],2), answer:2,
+      explain:()=>'小球は木片に力を加え、その力の向きに木片を動かしたので、小球は木片に仕事をした（鹿児島 R8 の会話文の形）。図の棒は「木片にした仕事」が '+fmt(model.at(1).work)+'。',
+      focus:{parts:['block','energy'],scroll:'main'} },
+    { level:'easy', setup:{mode:'block',u:'C',m:10,h:20}, reveal:{m:30},
+      q:'運動エネルギーが大きいのはどのようなときか。',
+      choices:()=>put('速さが大きいほど・質量が大きいほど大きい',['速さが大きいほど大きく、質量にはよらない','速さが小さいほど・質量が大きいほど大きい','質量が大きいほど大きく、速さにはよらない'],1), answer:1,
+      explain:()=>'運動エネルギーは、物体の速さが大きいほど、質量が大きいほど大きい。高い所からはなした小球ほど水平面で速く、木片を遠くまで動かす。同じ高さなら、質量の大きい小球の方が木片を遠くまで動かす（10 g で '+cm(dB(10,20))+'、30 g で '+cm(dB(30,20))+'）。',
+      focus:{parts:['ball','block'],el:'row-ke',scroll:'main'} },
+    { level:'easy', setup:{mode:'rail',fr:true,u:'C',hide:['bars','stop']}, reveal:{hide:[]},
+      q:'実際の運動では摩擦力や空気の抵抗などがはたらく。このとき、力学的エネルギーはどうなるか。',
+      choices:()=>put('一部が音や熱などに変わり、保存されない',['一定に保たれる','位置エネルギーだけが減り、運動エネルギーはふえる','ふえていく'],0), answer:0,
+      explain:()=>'摩擦力や空気の抵抗などがはたらくと、力学的エネルギーの一部が音や熱などに変わるので、力学的エネルギーは保存されない。図の棒の「熱や音など」がふえ、力学的（和）が減っている。下の「摩擦や空気の抵抗があると」。',
+      focus:{parts:['energy'],el:'note-friction',scroll:'main'} },
+    // ---- スタンダード ----
+    { level:'std', setup:{mode:'block',m:10,h:20,gv:'h',trials:KT,hide:['graph']}, reveal:{hide:[]},
+      q:()=>'斜面と水平面がなめらかにつながったレールで、小球を基準面からの高さを変えて静かにはなし、水平面の木片に当てた。表は木片の動いた距離である。表からわかる、レールの上に置いた小球の位置エネルギーについて正しいものはどれか。'+kTable,
+      choices:()=>put('手をはなした位置が高いほど大きく、質量が大きいほど大きい',['手をはなした位置が高いほど大きく、質量にはよらない','手をはなした位置が低いほど大きく、質量が大きいほど大きい','質量が大きいほど大きく、手をはなした位置にはよらない'],3), answer:3,
+      explain:()=>'同じ質量の行を見ると、高さが高いほど木片の距離が大きい。同じ高さの列を見ると、30 g の方が大きい。木片の距離が大きいほど、小球が木片にした仕事が大きく、もとの位置エネルギーが大きい（鹿児島 R8）。横の図のグラフでも、どの質量の線も右ほど高く、30 g の線が上にある。',
+      focus:{sub:['graph'],el:'row-pe',scroll:'sub'} },
+    { level:'std', setup:{mode:'block',m:10,h:30,gv:'h',trials:KT,hide:['graph']}, reveal:{m:30,h:10,hide:[]},
+      q:()=>'前の問の表（下）で、木片の動いた距離が「質量 10 g・高さ 30 cm」のときと同じになるのはどれか。'+kTable,
+      choices:()=>put(sameKey[0],['質量 30 g・高さ 20 cm','質量 10 g・高さ 20 cm','質量 30 g・高さ 30 cm'],1), answer:1,
+      explain:()=>'表で質量 10 g・高さ 30 cm は '+cm(dB(10,30))+'。同じ値は質量 30 g・高さ 10 cm の '+cm(dB(30,10))+'。質量が小さくても高い所からはなせば、質量の大きい小球を低い所からはなしたときと同じ位置エネルギーになることがある。',
+      focus:{parts:['block','height'],scroll:'main'} },
+    { level:'std', setup:{mode:'block',m:10,h:20,gv:'m',trials:[[10,20],[20,20],[30,20]],hide:['graph']}, reveal:{hide:[]},
+      q:'小球の質量と位置エネルギーの関係を調べたい。木片の動いた距離を比べる 2 回の実験の組として、最も適切なものはどれか。',
+      choices:()=>put('質量 10 g・高さ 20 cm と、質量 30 g・高さ 20 cm',['質量 10 g・高さ 10 cm と、質量 30 g・高さ 20 cm','質量 10 g・高さ 20 cm と、質量 10 g・高さ 30 cm','質量 10 g・高さ 10 cm と、質量 30 g・高さ 30 cm'],0), answer:0,
+      explain:()=>'質量との関係を調べるときは、質量だけを変え、はなす高さはそろえる。高さも変えると、距離の違いがどちらによるのかわからない。横の図は高さ 20 cm にそろえて質量だけを変えたグラフ（10 g '+cm(dB(10,20))+'・20 g '+cm(dB(20,20))+'・30 g '+cm(dB(30,20))+'）。',
+      focus:{sub:['graph'],scroll:'sub'} },
+    { level:'std', setup:{mode:'rail',sl:45,u:'C',hide:['bars']}, reveal:{sl:25,hide:[]},
+      q:'摩擦や空気の抵抗がないとき、小球を同じ高さ 20 cm から静かにはなし、左の斜面の傾きだけを急にしたりゆるくしたりした。水平面での小球の速さはどうなるか。',
+      choices:()=>put(slopeSame?'傾きによらず同じ':'（そろわない）',['斜面が急な方が大きい','斜面がゆるい方が大きい','斜面が急な方が小さい'],2), answer:2,
+      explain:()=>'同じ高さからはなすと、もとの位置エネルギーは同じ。水平面では位置エネルギーがすべて運動エネルギーに移り変わるので、傾きによらず運動エネルギーは同じ（急 '+fmt(pt(R0,'C').ke)+'・ゆるい '+fmt(pt(RL,'C').ke)+'）で、速さも同じ（神奈川 R7 の形）。「図をこの状態にして見る」では、左の斜面をゆるくした図にする。',
+      focus:{parts:['ball','energy','height'],scroll:'main'} },
+    { level:'std', setup:{mode:'rail',sl:45,sr:25,u:'C',hide:['stop']}, reveal:{u:'E',hide:[]},
+      q:'摩擦や空気の抵抗がないとき、左の急な斜面の高さ 20 cm から小球を静かにはなした。右のゆるい斜面で、小球は基準面からどの高さまで上がるか。',
+      choices:()=>put(fmt(pt(R0,'E').height,0)+' cm（はなした高さと同じ）',['20 cm より低い','右の斜面がゆるいので 20 cm より高い','右の斜面がゆるいので上がらない'],1), answer:1,
+      explain:()=>'力学的エネルギーは一定に保たれる。止まる所 E では運動エネルギーが 0 なので、位置エネルギーは A と同じになり、高さもはなした高さと同じ '+cm(pt(R0,'E').height)+'。斜面の傾きにはよらない。',
+      focus:{parts:['stop','E','height','A'],el:'row-me',scroll:'main'} },
+    { level:'std', setup:{mode:'pend',u:'B',gv:'line',hide:['bars','graph']}, reveal:{hide:[]},
+      q:'空気の抵抗などがないとき、A で静かにはなした振り子のおもりについて、正しいものはどれか。C は最下点、E は反対側で止まる所である。',
+      choices:()=>put('A から C へ動く間、位置エネルギーが運動エネルギーに移り変わる',['C で位置エネルギーがいちばん大きい','C から E へ動く間、運動エネルギーがふえる','E は A より高い'],3), answer:3,
+      explain:()=>'おもりは低くなるほど速くなり、最下点 C で運動エネルギーがいちばん大きい（'+fmt(pt(P0,'C').ke)+'）。C から E へは高くなるほど遅くなり、運動エネルギーが位置エネルギーに移り変わる。E は A と同じ高さ（'+cm(pt(P0,'E').height)+'）。横の図の線で、位置（青）と運動（赤）が入れかわる。',
+      focus:{parts:['energy'],sub:['graph'],scroll:'main'} },
+    { level:'std', setup:{mode:'rail',u:'B',gv:'line',hide:['bars','key']}, reveal:{hide:[]},
+      q:'横の図は、摩擦や空気の抵抗がないとき、小球の A からの道のりと、エネルギーの割合をグラフにしたものである。A から E まで一定で変わらない線は何を表しているか。',
+      choices:()=>put('力学的エネルギー',['位置エネルギー','運動エネルギー','小球の速さ'],2), answer:2,
+      explain:()=>'位置エネルギーは A で '+fmt(pt(R0,'A').pe)+'、C で '+fmt(pt(R0,'C').pe)+' に減り、運動エネルギーはその逆に変わる。和の力学的エネルギーはどこでも '+fmt(pt(R0,'C').sum)+' で一定（力学的エネルギーの保存）。墨の線がそれ。',
+      focus:{sub:['graph'],el:'row-me',scroll:'sub'} },
+    // ---- ハード ----
+    { level:'hard', setup:{mode:'rail',u:'C',hide:['bars']}, reveal:{hide:[]},
+      q:'摩擦や空気の抵抗がないとき、A で静かにはなした小球について、A で小球がもっていた位置エネルギーと、水平面の C での小球の運動エネルギーの大きさの関係はどれか。',
+      choices:()=>put(near(keC,peA)?'等しい':'（そろわない）',['C の運動エネルギーの方が大きい','A の位置エネルギーの方が大きい','C の運動エネルギーは A の位置エネルギーの半分'],0), answer:0,
+      explain:()=>'力学的エネルギーは一定に保たれる。水平面（基準面）の C では位置エネルギーが 0 になり、A の位置エネルギーがすべて運動エネルギーに移り変わっている（A の位置 '+fmt(peA)+'、C の運動 '+fmt(keC)+'）。',
+      focus:{parts:['A','C','energy'],scroll:'main'} },
+    { level:'hard', setup:{mode:'rail',sl:45,sr:25,u:'C',hide:['bars']}, reveal:{u:'D',hide:[]},
+      q:'摩擦や空気の抵抗がないとき、左の急な斜面の A で小球を静かにはなした。左の斜面の B と、右のゆるい斜面の D は、基準面からの高さが同じである。B と D での小球の速さを比べるとどうなるか。',
+      choices:()=>put(near(pt(R0,'B').ke,pt(R0,'D').ke)?'等しい':'（そろわない）',['急な斜面の B の方が大きい','ゆるい斜面の D の方が大きい','D では止まっている'],3), answer:3,
+      explain:()=>'B と D は高さが同じなので位置エネルギーが同じ。力学的エネルギーは一定なので、運動エネルギーも同じになり、速さも等しい（B の運動 '+fmt(pt(R0,'B').ke)+'・D の運動 '+fmt(pt(R0,'D').ke)+'）。斜面の傾きにはよらない。',
+      focus:{parts:['B','D','energy'],scroll:'main'} },
+    { level:'hard', setup:{mode:'rail',fr:true,u:'C',hide:['stop','bars']}, reveal:{u:'E',hide:[]},
+      q:'レールに摩擦があるとき、A で静かにはなした小球は、右の斜面ではなした高さより低い所で止まった。その理由として最も適切なものはどれか。',
+      choices:()=>put('力学的エネルギーの一部が熱や音などに変わったから',['位置エネルギーが運動エネルギーに移り変わらなかったから','右の斜面がゆるく、上るのに多くのエネルギーが要るから','小球の質量が運動の途中で小さくなったから'],1), answer:1,
+      explain:()=>'摩擦力がはたらくと、力学的エネルギーの一部が熱や音などに変わる。止まる所 E での力学的エネルギーは '+fmt(pt(RF,'E').sum)+' に減り、そのぶん位置エネルギーも小さいので、止まる高さは '+cm(pt(RF,'E').height)+' になる。'+'<div class="model"><strong>記述で答えるなら：</strong>摩擦力によって力学的エネルギーの一部が熱や音などに変わり、力学的エネルギーが減ったから。</div>',
+      focus:{parts:['stop','E','energy'],el:'note-friction',scroll:'main'} },
+    { level:'hard', setup:{mode:'block',m:10,h:30,gv:'h',trials:KT}, reveal:{m:20,h:30},
+      q:()=>'次の表の実験で、質量 20 g の小球を高さ 30 cm から静かにはなすと、木片の動いた距離はどうなると考えられるか。'+kTable,
+      choices:()=>put(cm(lo)+' より大きく、'+cm(hi)+' より小さい',[cm(lo)+' より小さい',cm(hi)+' より大きい',cm(lo)+' と同じ'],2), answer:2,
+      explain:()=>'高さが同じ 30 cm の列では、質量が大きいほど木片の距離が大きい。20 g は 10 g と 30 g の間なので、距離も '+cm(lo)+' と '+cm(hi)+' の間になる。図のモデルでは '+cm(d20)+'。',
+      focus:{parts:['block'],sub:['graph'],scroll:'main'} },
+    { level:'hard', setup:{mode:'block',m:10,h:20}, reveal:{mode:'rail',sl:25,u:'C'},
+      q:'斜面から転がした小球を木片に当てる実験で、木片の動いた距離を大きくする方法として正しくないものはどれか。ただし、摩擦や空気の抵抗は考えない。',
+      choices:()=>put(slopeSame?'はなす高さは変えずに、斜面の傾きだけを急にする':'（そろわない）',['質量は変えずに、はなす高さを高くする','はなす高さは変えずに、質量の大きい小球にかえる','質量の大きい小球を、より高い所からはなす'],3), answer:3,
+      explain:()=>'はなす高さが同じなら位置エネルギーは同じなので、斜面の傾きを変えても水平面での運動エネルギー（速さ）は同じで、木片の距離も変わらない。「図をこの状態にして見る」では斜面とレールで左の斜面をゆるくした図にする（C の運動 '+fmt(pt(RL,'C').ke)+'、急なときも '+fmt(pt(R0,'C').ke)+'）。',
+      focus:{parts:['ball','energy'],el:'row-pe',scroll:'main'} },
+    { level:'hard', setup:{mode:'rail',sl:45,sr:45,u:'C',hide:['stop']}, reveal:{sr:25,u:'E',hide:[]},
+      q:'摩擦や空気の抵抗がないとき、右の斜面を急な斜面からゆるい斜面にかえて、同じ高さから小球をはなした。右の斜面を上る間に小球が進む道のりはどうなるか。',
+      choices:()=>put(gentleLonger?'長くなる':'（そろわない）',['短くなる','変わらない','右の斜面を上らなくなる'],0), answer:0,
+      explain:()=>'右の斜面の傾きによらず、小球ははなした高さと同じ高さ（'+cm(pt(R0,'E').height)+'）まで上がる。ゆるい斜面では同じ高さまで上がるのに長い道のりを進むので、道のりは長くなる。',
+      focus:{parts:['stop','E'],scroll:'main'} },
+    { level:'hard', setup:{mode:'pend',u:'C',hide:['stop','bars']}, reveal:{u:'E',hide:[]},
+      q:'空気の抵抗などがないとき、A で静かにはなした振り子のおもりは、反対側で A と同じ高さの E まで上がる。その理由として最も適切なものはどれか。',
+      choices:()=>put('力学的エネルギーが保存され、E で運動エネルギーが 0 になると位置エネルギーが A と同じになるから',['おもりにはたらく重力が、A から E まで 0 になるから','糸がおもりを引く力が、おもりに仕事をし続けるから','最下点で運動エネルギーがすべて熱や音などに変わるから'],2), answer:2,
+      explain:()=>'空気の抵抗などがなければ力学的エネルギーは一定（'+fmt(pt(P0,'E').sum)+'）。止まる E では運動エネルギーが 0 なので、位置エネルギーは A と同じになり、高さも A と同じ（'+cm(pt(P0,'E').height)+'）。'+'<div class="model"><strong>記述で答えるなら：</strong>位置エネルギーと運動エネルギーの和である力学的エネルギーが一定に保たれ、E で運動エネルギーが 0 になると、位置エネルギーが A と同じ大きさになるから。</div>',
+      focus:{parts:['stop','E','energy'],el:'row-me',scroll:'main'} },
+  ];
+  const txt=v=>typeof v==='function'?v():v;
+  const quizEl=$('#panel-quiz'), mc=$('#main'), sc=$('#sub');
+  const quiz={level:'easy',i:{easy:0,std:0,hard:0},picked:QUIZ.map(()=>null)};
+  const levelList=()=>QUIZ.map((q,k)=>[q,k]).filter(([q])=>q.level===quiz.level);
+  const current=()=>levelList()[quiz.i[quiz.level]];
+  function clearFocus() {state.focus=null;$$('.hl').forEach(e=>e.classList.remove('hl'));render();}
+  function applySetup(s) {
+    stop();const {u,trials:tr,...rest}=s;
+    Object.assign(state,defaults(rest.mode||'block'),{hide:[],focus:null},rest);
+    model=EnergyModel.track(state.mode,state);startT=0;
+    state.u=typeof u==='string'?model.points['ABCDE'.indexOf(u)].u:u??(state.mode==='block'?1:model.points[2].u);
+    trials.clear();(tr||[]).forEach(([m,h])=>trials.set(m+':'+h,{m,h,d:EnergyModel.blockDist(m,h)}));if(state.mode==='block')recordTrial();
+    render();
+  }
+  function showFocus(q) {
+    clearFocus();
+    applySetup({...q.setup,...(q.reveal||{})});
+    state.focus=q.focus;render();
+    [].concat(q.focus.el||[]).forEach(id=>$('#'+id).classList.add('hl'));
+    const to=q.focus.scroll||[].concat(q.focus.el||'main')[0];
+    (to==='main'?mc:to==='sub'?sc:$('#'+to)).scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'center'});
+  }
+  function renderQuiz() {
+    const list=levelList(),n=list.length,i=quiz.i[quiz.level],[q,qi]=list[i],picked=quiz.picked[qi];
+    const answered=list.filter(([,k])=>quiz.picked[k]!==null).length,correct=list.filter(([qq,k])=>quiz.picked[k]===qq.answer).length;
+    const levels=LEVELS.map(([id,name])=>{const c=QUIZ.filter((qq,k)=>qq.level===id&&quiz.picked[k]===qq.answer).length,m=QUIZ.filter(qq=>qq.level===id).length;return `<button type="button" role="tab" data-level="${id}" aria-selected="${id===quiz.level}">${name}<small>${c}/${m}</small></button>`;}).join('');
+    const dots=list.map(([qq,k],j)=>{const p=quiz.picked[k],cls=p===null?'':p===qq.answer?'ok':'ng';return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j===i}" aria-label="問${j+1}">${j+1}</button>`;}).join('');
+    const choices=q.choices().map((c,k)=>{const mark=picked===null?'':k===q.answer?'ok':k===picked?'ng':'';return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked===null?'':' disabled'}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`;}).join('');
+    const explain=picked===null?'':`<div class="explain"><div class="verdict ${picked===q.answer?'ok':'ng'}">${picked===q.answer?'正解':`ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML=`<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l=>l[0]===quiz.level)[2]}</p><div class="qnav"><span>問 ${i+1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i===0?' disabled':''}>← 前</button><button type="button" class="qbtn" data-step="1"${i===n-1?' disabled':''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered?'':' disabled'}>やり直す</button></div>`;
+  }
+  function goQuestion(j) {const list=levelList();quiz.i[quiz.level]=Math.max(0,Math.min(list.length-1,j));clearFocus();applySetup(current()[0].setup);renderQuiz();}
+  quizEl.addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(d.pick!==undefined){quiz.picked[current()[1]]=+d.pick;renderQuiz();}
+    else if(d.level){quiz.level=d.level;goQuestion(quiz.i[quiz.level]);}
+    else if(d.go!==undefined)goQuestion(+d.go);
+    else if(d.step!==undefined)goQuestion(quiz.i[quiz.level]+ +d.step);
+    else if(d.retry){levelList().forEach(([,k])=>{quiz.picked[k]=null;});goQuestion(0);}
+    else if(d.focus)showFocus(current()[0]);
+  });
+  // タブ。問題を開く前の実験の状態と木片の記録は取っておき、「記録」に戻したら元に戻す
+  let saved=null;
+  const tabs=[['tab-rec','panel-rec'],['tab-quiz','panel-quiz']];
+  tabs.forEach(([t,p])=>$('#'+t).addEventListener('click',()=>{
+    tabs.forEach(([t2,p2])=>{$('#'+t2).setAttribute('aria-selected',String(t2===t));$('#'+p2).hidden=p2!==p;});
+    if(p==='panel-quiz'){if(!saved){stop();saved={state:{...state,focus:null,hide:[]},trials:new Map(trials)};}goQuestion(quiz.i[quiz.level]);}
+    else{clearFocus();if(saved){Object.assign(state,saved.state);model=EnergyModel.track(state.mode,state);startT=0;trials.clear();saved.trials.forEach((v,k)=>trials.set(k,v));saved=null;render();}}
+  }));
+  renderQuiz();
+})();
+</script>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

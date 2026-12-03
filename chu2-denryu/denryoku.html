@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>電力と熱｜中2 理科 電流とその利用</title>
+<meta name="description" content="電力・熱量・電力量（J・Wh・kWh）。電熱線で水を温めると、水の上昇温度は電力と時間に比例する。中2理科「電流とその利用」3章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu2-denryu/denryoku.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中2 理科 電流とその利用">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="電力と熱｜中2 理科 電流とその利用">
+<meta property="og:description" content="電力・熱量・電力量（J・Wh・kWh）。電熱線で水を温めると、水の上昇温度は電力と時間に比例する。中2理科「電流とその利用」3章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu2-denryu/denryoku.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu2-denryu/ogp/denryoku.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 2章と同じ見開き。上に操作、回路図とビーカーを幅いっぱい、下に水温のグラフと記録、最後に直列と並列の比べ・電力量の単位・家庭の電気器具 */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  /* 表題枠：気象の章と同じ墨線の枠。右に章の問いと説明 */
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .seg { display: inline-flex; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .seg.small button { font-size: 12px; height: 28px; padding: 0 10px; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 320px; min-width: 0; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--focus); }
+  #time-step { flex-wrap: wrap; }
+  #time-step input[type="range"] { flex: 1 1 120px; }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 4.2em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn.go { border: 2px solid var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  select, input[type="number"] { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  input[type="number"] { width: 6.5em; text-align: right; }
+  select:focus-visible, input[type="number"]:focus-visible { outline: 2px solid var(--focus); }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hint { font-size: 12px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure.panel { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+  figcaption span { font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; }
+  #circuit { cursor: default; }
+  .wide { grid-column: 1 / -1; }
+
+  /* 回路図の下の計器の値 */
+  .readout { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; font-size: 13px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .readout b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 600; margin-left: 4px; }
+  .readout small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+  .readout .i b { color: var(--warm); }
+  .readout .v b { color: var(--cool); }
+
+  .info { display: flex; flex-direction: column; gap: 12px; }
+  .info h3 { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .tw { overflow-x: auto; }
+  table.rt { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.rt th, table.rt td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+  table.rt thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.rt thead th + th { text-align: right; }
+  table.rt tbody th { font-weight: 500; font-size: 13px; white-space: nowrap; }
+  table.rt td.v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
+  table.rt td.v.i { color: var(--warm); }
+  table.rt td.v.u { color: var(--cool); }
+  table.rt td.w { font-size: 13px; color: var(--muted); }
+  table.rt.tt { font-size: 13px; }
+  table.rt.tt th, table.rt.tt td { padding-inline: 3px; }
+  table.rt.tt td.v { padding-inline: 3px; }
+  #rec tbody th { white-space: normal; }
+  .u { font-family: var(--font-body); font-weight: 500; }
+  .mk { display: inline-block; width: 1.2em; }
+  .rules { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 13px; display: grid; gap: 4px; }
+  .rules strong { color: var(--ink); }
+  .eq { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  .why { margin: 0; padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); border-radius: 0 6px 6px 0; font-size: 13px; }
+  .why strong { display: block; margin-bottom: 2px; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+
+  /* 記録／問題のタブと問題（1章・気象の章と同じ型） */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  .tabpanel[hidden] { display: none; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button img.gr { width: 120px; height: 76px; display: block; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+  .freq { margin: 0 0 -8px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .fnote { margin: 0; font-size: 11px; color: var(--muted); }
+
+
+  /* 直列と並列の比べ・電力量の単位・家庭の電気器具 */
+  .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .refs > div { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .refs h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  .calc { display: grid; gap: 4px; font-size: 14px; }
+  .calc p { margin: 0; }
+  .calc .eq b { font-size: 16px; }
+  .inrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 14px; }
+  .inrow label { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+  table.sym { border-collapse: collapse; width: 100%; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.sym th, table.sym td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  table.sym th { font-weight: 700; white-space: nowrap; }
+  table.sym thead th { color: var(--muted); font-weight: 500; font-size: 12px; white-space: normal; }
+  table.sym thead th.r { text-align: right; }
+  table.sym td.v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; }
+  table.sym td.c { color: var(--muted); }
+  table.sym tr.on td, table.sym tr.on th { background: var(--cell); }
+  table.sym td.big { color: var(--ink); }
+  .tog { font: inherit; font-size: 13px; font-weight: 600; min-width: 4.6em; height: 28px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
+  .tog[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+  .tog:focus-visible { outline: 2px solid var(--focus); }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
+  footer { font-size: 12px; color: var(--muted); }
+  /* 記録の表が長くなっても、グラフは上に寄せて見えたままにする（2 列のときだけ） */
+  @media (min-width: 761px) { #graph-panel { align-self: start; position: sticky; top: 12px; } }
+  @media (max-width: 960px) { .refs { grid-template-columns: 1fr 1fr; } .refs > .home { grid-column: 1 / -1; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    .refs { grid-template-columns: 1fr; }
+    .refs > .home { grid-column: auto; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .btn, .seg button, select, input[type="number"] { height: 44px; }
+    .seg.small button { height: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    .seg button { min-width: 44px; }
+    .stepper input[type="range"] { height: 44px; min-width: 80px; }
+    .tog { height: 44px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+</style>
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><h1><span class="num">3</span>電力と熱</h1><p>中学2年 理科　第1分野　電流とその利用</p></div>
+    <div class="intro"><h2>電熱線で水を温めると、水温はどれだけ上がるか</h2><p>電熱線をビーカーの水に入れて電流を流す。電力（電圧 × 電流）が大きいほど、電流を流した時間が長いほど、水温は大きく上がる。「動かす」で時間を進め、「測る」で水温の変わり方をグラフに残す。直列と並列にすると、どちらの電熱線がよく発熱するかが入れかわる。</p></div>
+  </header>
+
+  <section class="controls" aria-label="操作">
+    <div class="group"><span class="name">つなぎ方</span>
+      <div class="seg" role="group" aria-label="つなぎ方">
+        <button type="button" data-mode="single">1個</button><button type="button" data-mode="series">直列</button><button type="button" data-mode="parallel">並列</button>
+      </div>
+    </div>
+    <div class="stepper">
+      <label for="volt">電源の電圧</label>
+      <button type="button" class="btn num" id="v-minus" aria-label="0.5 V 下げる">−</button>
+      <input type="range" id="volt" min="0" max="6" step="0.5" value="6">
+      <button type="button" class="btn num" id="v-plus" aria-label="0.5 V 上げる">＋</button>
+      <output id="volt-out" for="volt">6.0 V</output>
+    </div>
+    <div class="group">
+      <label class="name" for="ra">電熱線 a</label><select id="ra"></select>
+      <label class="name" for="rb">電熱線 b</label><select id="rb"></select>
+    </div>
+    <div class="group"><span class="name">水の量</span>
+      <div class="seg" role="group" aria-label="水の量">
+        <button type="button" data-mass="100">100 g</button><button type="button" data-mass="150">150 g</button><button type="button" data-mass="200">200 g</button>
+      </div>
+    </div>
+    <div class="stepper" id="time-step">
+      <label for="time">時間</label>
+      <button type="button" class="btn num" id="t-minus" aria-label="30 秒もどす">−</button>
+      <input type="range" id="time" min="0" max="10" step="0.5" value="0">
+      <button type="button" class="btn num" id="t-plus" aria-label="30 秒進める">＋</button>
+      <output id="time-out" for="time">0 分 00 秒</output>
+      <button type="button" class="btn go" id="play">動かす</button>
+    </div>
+    <div class="group"><span class="name">はかる部分</span>
+      <div class="seg" role="group" aria-label="はかる部分">
+        <button type="button" data-tg="a">a</button><button type="button" data-tg="b">b</button><button type="button" data-tg="all">回路全体</button>
+      </div>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn go" id="measure">測る</button>
+      <button type="button" class="btn" id="clear">記録を消す</button>
+      <button type="button" class="btn" id="reset">はじめに戻す</button>
+    </div>
+  </section>
+
+  <main class="grid">
+    <figure class="panel wide">
+      <figcaption>回路図とビーカー<span id="cir-cap">赤い点は電流の向き（＋極から出て −極へ）。点の速さは電流の大きさに比例</span></figcaption>
+      <canvas id="circuit" width="1520" height="520" aria-label="回路図。電源・スイッチ・電熱線、電流計と電圧計"></canvas>
+      <div class="readout" id="readout" aria-live="polite"></div>
+      <canvas id="beaker" width="1520" height="470" aria-label="電熱線を入れたビーカーと温度計。いまの水温と電力"></canvas>
+    </figure>
+    <figure class="panel" id="graph-panel">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="graph-title">時間と上昇温度</span>
+        <div class="seg small" role="group" aria-label="グラフ"><button type="button" data-gv="time">時間</button><button type="button" data-gv="power">電力</button></div>
+      </figcaption>
+      <canvas id="graph" width="960" height="720" aria-label="水の上昇温度のグラフ。測った電熱線の線と、いまの値"></canvas>
+      <p class="hint" id="graph-note"></p>
+    </figure>
+    <aside class="panel info">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-rec" aria-selected="true" aria-controls="panel-rec">記録</button>
+        <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">問題</button>
+      </div>
+      <div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
+      <h3 id="now-cap">いまの値</h3>
+      <div class="tw"><table class="rt" id="now"></table></div>
+      <p class="note" id="now-eq"></p>
+      <h3>1 分ごとの水温</h3>
+      <div class="tw"><table class="rt tt" id="per-min"></table></div>
+      <h3>記録（測った電熱線）</h3>
+      <div class="tw"><table class="rt" id="rec"></table></div>
+      <div class="rules" id="rules"></div>
+      </div>
+      <div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div>
+    </aside>
+  </main>
+  <section class="panel" aria-label="直列と並列の比べ・電力量の単位・家庭の電気器具">
+      <div class="refs">
+        <div>
+          <h3>直列と並列で、電熱線の電力を比べる</h3>
+          <table class="sym" id="cmp"></table>
+          <p class="note" id="cmp-note"></p>
+          <p class="why" id="why-cmp"><strong>なぜ、大きい方が入れかわるのか</strong>直列では a と b に同じ大きさの電流が流れるので、電圧が大きくかかる（抵抗の大きい）電熱線の方が電力が大きい。並列では a と b に同じ電圧がかかるので、電流が大きく流れる（抵抗の小さい）電熱線の方が電力が大きい。</p>
+        </div>
+        <div>
+          <h3>電力量の単位（J・Wh・kWh）</h3>
+          <p class="note" id="note-energy">電流からは熱・光・音・運動を取り出せるので、電気はエネルギーをもつ（電気エネルギー）。電熱線は電気エネルギーをおもに熱に、豆電球や LED はおもに光に、モーターはおもに運動に変える。電力量は、使われた電気エネルギーの量を表す。</p>
+          <div class="inrow">
+            <label>電力 <input type="number" id="u-w" min="0" max="100000" step="any" value="1200" aria-label="電力（W）"> <span>W</span></label>
+            <label>時間 <input type="number" id="u-t" min="0" max="100000" step="any" value="30" aria-label="時間"></label>
+            <select id="u-unit" aria-label="時間の単位"><option value="s">秒</option><option value="min" selected>分</option><option value="h">時間</option></select>
+          </div>
+          <div class="calc" id="units"></div>
+          <p class="note">1 W の電力で 1 秒間に使う電力量が 1 J。1 W で 1 時間なら 1 Wh で、1 Wh ＝ 3600 J、1 kWh ＝ 1000 Wh。分は 60 で割って時間に、秒は 3600 で割って時間に直す。</p>
+        </div>
+        <div class="home">
+          <h3>家庭の電気器具（コンセントは 100 V）</h3>
+          <table class="sym" id="home"></table>
+          <div class="calc" id="home-sum"></div>
+          <p class="note">コンセントにつないだ電気器具は並列につながっているので、どの器具にも同じ 100 V がかかり、器具ごとにつけたり消したりできる。同時に使うときの電力は、それぞれの電力の和。「100 V-1000 W」は、100 V で使うと 1000 W の電力を消費するという意味。器具の電力は例の値。</p>
+        </div>
+      </div>
+  </section>
+
+  <footer>電熱線で発生した熱はすべて水に移るとみなしている。このモデルでは、水の量が同じなら上昇温度は電力と時間に比例する。実際の実験では熱が容器や空気にも逃げるので、上昇温度はこれより小さくなり、比例からずれることもある（入試の表の値はこのページの値と合わないことが多い）。1 g の水の温度を 1 ℃上げるのに必要な熱量を 4.2 J、水のはじめの温度を 20.0 ℃とした。条件を変えると、はじめからその条件で温めたときの水温を表示する。電熱線の抵抗は一定とみなしている（実際は温度で少し変わる）。導線と電流計の抵抗は 0、電圧計には電流が流れないとみなしている。計器の目盛りの読み方は1章、オームの法則と合成抵抗は2章で扱う。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（電流とその利用）", "./"], ["1 回路と電流・電圧", "kairo.html"], ["2 電圧と電流と抵抗", "teiko.html"], ["3 電力と熱", null], ["4 電流の正体", "shotai.html"], ["5 電流と磁界", "jikai.html"]];
+</script>
+<script>
+(() => {
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KANA = 'アイウエオカキクケコサシ';
+  const RS = [2, 3, 4, 6, 12];                       // 選べる電熱線の抵抗（Ω）。6 V で 18・12・9・6・3 W
+  const T0 = 20, C_WATER = 4.2, T_MAX = 10;          // はじめの水温（℃）、1 g の水を 1 ℃上げる熱量（J）、時間の最大（分）
+  const INIT = { mode: 'single', V: 6, Ra: 4, Rb: 2, m: 100, t: 0, tg: 'a', gv: 'time', hide: [] };
+  const state = { ...INIT };
+  // 問題で答えになるものを隠す：hide に 'a'・'b' があればその電熱線の抵抗、'cmp' があれば直列と並列の比べの表を「？」にする（「図をこの状態にして見る」で表示）
+  const hid = (id) => state.hide.includes(id);
+  let runs = [];                                      // 測った電熱線 { key, kind: 'a'・'b', R, V, I, P, m, name }
+  const MAX_LINES = 6;                                // グラフに残す線の数（古いものから消す）
+  let playing = false;
+
+  // ---------- 回路のモデル（1章 kairo.html から写す） ----------
+  // 回路は部品（el）を直列（ser）・並列（par）に組んだ木。solve(根, 電圧) が木のすべての節について { V, I, R, P } を Map で返す。
+  const el = (id, R, kind = 'r') => ({ t: 'el', id, R, kind, open: false });
+  const ser = (...c) => ({ t: 'ser', c });
+  const par = (...c) => ({ t: 'par', c });
+  function req(n) {
+    if (n.t === 'el') return n.open ? Infinity : n.R;
+    if (n.t === 'ser') return n.c.reduce((s, k) => s + req(k), 0);
+    const g = n.c.reduce((s, k) => s + 1 / req(k), 0);
+    return g === 0 ? Infinity : 1 / g;
+  }
+  function solve(root, V) { const out = new Map(); spread(root, V, out); return out; }
+  function spread(n, V, out) {
+    const R = req(n), I = R === Infinity ? 0 : V / R;
+    out.set(n, { V, I, R, P: V * I });
+    if (n.t === 'ser') {
+      if (R === Infinity) {
+        const opens = n.c.filter(k => req(k) === Infinity);
+        n.c.forEach(k => spread(k, opens.includes(k) ? V / opens.length : 0, out));
+      } else n.c.forEach(k => spread(k, I * req(k), out));
+    }
+    if (n.t === 'par') n.c.forEach(k => spread(k, V, out));
+  }
+  const names = (n) => n.t === 'el' ? n.id : n.c.map(names).join('・');
+
+  // ---------- 回路図の配置（1章から写す） ----------
+  const GEO = { wide: { W: 760, x0: 60, EW: 150, JM: 70 }, narrow: { W: 380, x0: 44, EW: 100, JM: 36 } };
+  const YT = 84, DY = 132, RH = 124, PO = 24;
+  const natW = (n, g) => n.t === 'el' ? g.EW : n.t === 'ser' ? n.c.reduce((s, k) => s + natW(k, g), 0) : Math.max(...n.c.map(k => natW(k, g))) + 2 * g.JM;
+  const rows = (n) => n.t === 'el' ? 1 : n.t === 'ser' ? Math.max(...n.c.map(rows)) : n.c.reduce((s, k) => s + rows(k), 0);
+  function place(n, xR, xL, y, L, g) {
+    if (n.t === 'el') {
+      const cx = (xR + xL) / 2, hw = 30;
+      L.parts.push({ n, cx, y, hw });
+      L.segs.push({ a: [xR, y], b: [cx + hw, y], ns: [n] }, { a: [cx + hw, y], b: [cx - hw, y], ns: [n], body: true }, { a: [cx - hw, y], b: [xL, y], ns: [n] });
+      return;
+    }
+    if (n.t === 'ser') {
+      const ws = n.c.map(k => natW(k, g)), extra = (xR - xL - ws.reduce((s, w) => s + w, 0)) / n.c.length;
+      let x = xR;
+      n.c.forEach((k, i) => {
+        if (i > 0) L.points.push({ x, y, d: [-1, 0], ns: [n], where: `${names(n.c[i - 1])} と ${names(k)} の間` });
+        const w = ws[i] + extra; place(k, x, x - w, y, L, g); x -= w;
+      });
+      return;
+    }
+    const jR = xR - g.JM, jL = xL + g.JM, ys = [];
+    L.segs.push({ a: [xR, y], b: [jR, y], ns: [n] });
+    let yy = y;
+    n.c.forEach((k) => {
+      ys.push(yy);
+      L.points.push({ x: jR - PO, y: yy, d: [-1, 0], ns: [k], where: `${names(k)} に入る前（枝）` });
+      place(k, jR, jL, yy, L, g);
+      L.points.push({ x: jL + PO, y: yy, d: [-1, 0], ns: [k], where: `${names(k)} を出た後（枝）` });
+      yy += rows(k) * RH;
+    });
+    for (let i = 0; i < ys.length - 1; i++) {
+      const below = n.c.slice(i + 1);
+      L.segs.push({ a: [jR, ys[i]], b: [jR, ys[i + 1]], ns: below }, { a: [jL, ys[i + 1]], b: [jL, ys[i]], ns: below });
+      L.junctions.push([jR, ys[i]], [jL, ys[i]]);
+    }
+    L.segs.push({ a: [jL, y], b: [xL, y], ns: [n] });
+  }
+  function layoutCircuit(load, g) {
+    const x0 = g.x0, x1 = g.W - g.x0, y0 = YT + DY, ym = (YT + y0) / 2;
+    const bx = x0 + (x1 - x0) * 0.36, sx = x0 + (x1 - x0) * 0.72;
+    const L = { W: g.W, H: y0 + (rows(load) - 1) * RH + 58, x0, x1, y0, bx, sx, segs: [], points: [], parts: [], junctions: [] };
+    const main = [load];
+    L.segs.push({ a: [x0, YT], b: [bx - 5, YT], ns: main }, { a: [bx + 5, YT], b: [sx - 20, YT], ns: main }, { a: [sx - 20, YT], b: [sx + 20, YT], ns: main, body: true },
+      { a: [sx + 20, YT], b: [x1, YT], ns: main }, { a: [x1, YT], b: [x1, y0], ns: main });
+    L.points.push({ x: x1, y: ym, d: [0, 1], ns: main, where: '電源の＋極から出た所' });
+    place(load, x1, x0, y0, L, g);
+    L.points.push({ x: x0, y: ym, d: [0, -1], ns: main, where: '電源の −極にもどる所' });
+    L.segs.push({ a: [x0, y0], b: [x0, YT], ns: main });
+    L.points.forEach((p, i) => { p.k = KANA[i]; });
+    return L;
+  }
+
+  // ---------- いまの回路と、はかる部分（2章から写す） ----------
+  function build(st = state) {                             // st を渡すと、その状態の回路を計算する
+    const a = el('a', st.Ra), b = el('b', st.Rb);
+    const load = st.mode === 'single' ? a : st.mode === 'series' ? ser(a, b) : par(a, b);
+    const root = ser(el('sw', 0, 'sw'), load);
+    return { a, b, load, root, sol: solve(root, st.V), L: layoutCircuit(load, isNarrow() ? GEO.narrow : GEO.wide) };
+  }
+  const heaters = (m, st = state) => st.mode === 'single' ? [m.a] : [m.a, m.b];
+  const Iof = (ns, sol) => ns.reduce((s, n) => s + sol.get(n).I, 0);
+  function target(m, st = state) {
+    const P = m.L.points;
+    if (st.tg === 'all') { const s = m.sol.get(m.load); return { tg: 'all', am: 0, V: st.V, I: s.I, P: s.P }; }
+    const n = m[st.tg], s = m.sol.get(n), i = P.findIndex(p => p.ns.includes(n));
+    return { tg: st.tg, am: i < 0 ? 0 : i, V: s.V, I: s.I, P: s.P };
+  }
+
+  // ---------- 熱と水温 ----------
+  // 電熱線の熱量〔J〕＝ 電力〔W〕× 時間〔s〕。熱はすべて水に移り、上昇温度 ＝ 熱量 ÷（4.2 × 水の質量〔g〕）
+  const heatJ = (P, tMin) => P * tMin * 60;
+  const riseOf = (P, m, tMin) => heatJ(P, tMin) / (C_WATER * m);
+
+  // ---------- 数の書き方 ----------
+  const trim1 = (s) => s.replace(/(\.\d)0$/, '$1');
+  const fmtV = (v) => trim1(v.toFixed(2));
+  const fmtI = (i) => i === 0 ? '0' : i >= 1 ? i.toFixed(2) : i.toFixed(3).replace(/(\.\d\d)0$/, '$1');
+  // 小数 d 桁までで表し、割り切れないときは前に「≒」。整数の電力は「6.0」のように小数 1 桁をつける
+  const near = (x, d) => Math.abs(x - parseFloat(x.toFixed(d))) < 1e-9;
+  const fmtN = (x, d) => (near(x, d) ? '' : '≒') + String(parseFloat(x.toFixed(d)));
+  const fmtP = (p) => near(p, 0) ? p.toFixed(1) : fmtN(p, 2);
+  const fmtJ = (j) => fmtN(j, 1);
+  const fmtT = (x) => x.toFixed(1);
+  const fmtR = (r) => Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1);
+  const fmtTime = (t) => { const s = Math.round(t * 60); return `${Math.floor(s / 60)} 分 ${String(s % 60).padStart(2, '0')} 秒`; };
+  const U = (s) => `<span class="u">${s}</span>`;    // IBM Plex Mono に ℃ がないので本文の字にする
+  const label6 = (r) => `${r} Ω（6 V-${36 / r} W）`;
+
+  // ---------- スマホ幅：Canvas の文字と線を拡大し、文字を図の内側に収める（気象の章と同じ） ----------
+  const TEXT_MIN = 11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); };
+    update(); return update;
+  }
+  // 回路図とビーカーは表示幅が NARROW px 未満なら論理幅 380 の配置に組み替える。グラフは表示幅 GNARROW px 未満なら論理幅 340
+  const NARROW = 560, GNARROW = 440;
+  const cv = document.getElementById('circuit'), ctx = cv.getContext('2d');
+  const bc = document.getElementById('beaker'), bctx = bc.getContext('2d');
+  const isNarrow = () => cv.clientWidth > 0 && cv.clientWidth < NARROW;
+
+  // ---------- 回路図を描く（2章から写す。計器は「はかる部分」に置く） ----------
+  const SCALE = 2;
+  let model = build();
+  function sizeCanvas(c, w, h) { if (c.width !== w * SCALE) c.width = w * SCALE; if (c.height !== Math.round(h * SCALE)) c.height = Math.round(h * SCALE); }
+  function line(c, a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function disc(c, x, y, r) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+  function meterSym(c, x, y, mark, col) {
+    c.fillStyle = css('--map'); disc(c, x, y, 14);
+    c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 14, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = col; c.font = '700 15px ' + css('--font-body'); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(mark, x, y + 1);
+  }
+  function arrow(c, x, y, d, col) {
+    const [dx, dy] = d, px = -dy, py = dx;
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(x + dx * 6, y + dy * 6); c.lineTo(x - dx * 4 + px * 5, y - dy * 4 + py * 5); c.lineTo(x - dx * 4 - px * 5, y - dy * 4 - py * 5); c.closePath(); c.fill();
+  }
+  function drawCircuit(t) {
+    const L = model.L, sol = model.sol, c = ctx, tg = target(model);
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    const ink = css('--ink'), muted = css('--muted'), warm = css('--warm'), cool = css('--cool'), map = css('--map'), font = css('--font-body'), num = css('--font-num');
+    c.fillStyle = map; c.fillRect(0, 0, L.W, L.H);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.strokeStyle = ink; c.lineWidth = 2;
+    for (const s of L.segs) if (!s.body) line(c, s.a, s.b);
+    // 電流の点（速さは電流に比例）
+    if (!reduced && Iof([model.load], sol) > 0) {
+      c.fillStyle = warm;
+      for (const s of L.segs) {
+        const I = Iof(s.ns, sol); if (I <= 0) continue;
+        const len = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), d = [(s.b[0] - s.a[0]) / len, (s.b[1] - s.a[1]) / len];
+        const ua = d[0] * s.a[0] + d[1] * s.a[1], SP = 22, ph = (t * 50 * I) % SP;
+        for (let u = ua + ((ph - ua) % SP + SP) % SP; u < ua + len; u += SP) disc(c, s.a[0] + d[0] * (u - ua), s.a[1] + d[1] * (u - ua), 2.6);
+      }
+    }
+    c.fillStyle = ink; for (const [x, y] of L.junctions) disc(c, x, y, 4);
+    // 電源（＋極が右の長い線）とスイッチ（入れたまま）
+    const bx = L.bx, sx = L.sx;
+    c.strokeStyle = ink; c.lineWidth = 2; line(c, [bx + 5, YT - 16], [bx + 5, YT + 16]);
+    c.lineWidth = 4; line(c, [bx - 5, YT - 8], [bx - 5, YT + 8]);
+    c.fillStyle = muted; c.font = '600 12px ' + font; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillText('＋', bx + 15, YT - 12); c.fillText('−', bx - 15, YT - 12);
+    c.fillStyle = ink; c.font = '700 13px ' + font; c.fillText('電源', bx - 22, YT + 34);
+    c.font = '600 13px ' + num; c.textAlign = 'left'; c.fillText(fmtV(state.V) + ' V', bx - 4, YT + 34);
+    c.strokeStyle = ink; c.lineWidth = 2; line(c, [sx - 20, YT], [sx + 20, YT]);
+    c.fillStyle = ink; disc(c, sx - 20, YT, 3); disc(c, sx + 20, YT, 3);
+    c.fillStyle = muted; c.font = '500 12px ' + font; c.textAlign = 'center'; c.fillText('スイッチ', sx, YT + 34);
+    // 電熱線
+    for (const p of L.parts) {
+      const { n, cx, y, hw } = p;
+      c.lineWidth = 2; c.fillStyle = map; c.fillRect(cx - hw, y - 9, hw * 2, 18);
+      c.strokeStyle = ink; c.strokeRect(cx - hw, y - 9, hw * 2, 18);
+      c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      c.font = '700 14px ' + font; c.fillText(n.id, cx - 20, y + 34);
+      c.font = '600 13px ' + num; c.fillStyle = muted; c.textAlign = 'left'; c.fillText((hid(n.id) ? '？' : n.R) + ' Ω', cx - 10, y + 34);
+    }
+    // 測る点（電流の向きの矢印）と電流計
+    L.points.forEach((p, i) => {
+      const I = Iof(p.ns, sol), here = i === tg.am;
+      if (here) meterSym(c, p.x, p.y, 'A', warm);
+      else {
+        if (I > 0) arrow(c, p.x + p.d[0] * 16, p.y + p.d[1] * 16, p.d, warm);
+        c.fillStyle = map; disc(c, p.x, p.y, 5); c.strokeStyle = muted; c.lineWidth = 1.5; c.beginPath(); c.arc(p.x, p.y, 5, 0, Math.PI * 2); c.stroke();
+      }
+      c.fillStyle = here ? warm : muted; c.font = '700 14px ' + font; c.textBaseline = 'middle';
+      if (p.d[1] === 0) { c.textAlign = 'center'; c.fillText(p.k, p.x, p.y - (here ? 26 : 16)); }
+      else { const right = p.x > L.W / 2; c.textAlign = right ? 'left' : 'right'; c.fillText(p.k, p.x + (right ? 1 : -1) * (here ? 20 : 11), p.y); }
+    });
+    // 電圧計（はかる部分の両端に並列。回路全体は電源の両端）
+    let ex0, ex1, ey, vx;
+    if (tg.tg === 'all') { ex0 = bx - 30; ex1 = bx + 30; ey = YT; vx = bx; }
+    else { const p = L.parts.find(q => q.n.id === tg.tg); ex0 = p.cx - p.hw - 14; ex1 = p.cx + p.hw + 14; ey = p.y; vx = p.cx; }
+    const yv = ey - 50;
+    c.strokeStyle = cool; c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(ex0, ey); c.lineTo(ex0, yv); c.lineTo(vx - 14, yv); c.moveTo(vx + 14, yv); c.lineTo(ex1, yv); c.lineTo(ex1, ey); c.stroke();
+    c.fillStyle = cool; disc(c, ex0, ey, 3.5); disc(c, ex1, ey, 3.5);
+    meterSym(c, vx, yv, 'V', cool);
+    drawFocus(c, L, tg, { ex0, ex1, yv, ey });
+  }
+  // 問題の「図をこの状態にして見る」：state.focus の部品（parts）・電源（bat）・電流計（am）・電圧計（vm）を点線枠で（2章から写す）
+  function focusBoxes(c, box) {
+    const col = css('--focus');
+    for (const [x, y, w, h] of box) {
+      c.globalAlpha = 0.12; c.fillStyle = col; c.fillRect(x, y, w, h); c.globalAlpha = 1;
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(x, y, w, h); c.setLineDash([]);
+    }
+  }
+  function drawFocus(c, L, tg, vg) {
+    const f = state.focus; if (!f) return;
+    const box = [];
+    (f.parts || []).forEach(id => { const p = L.parts.find(q => q.n.id === id); if (p) box.push([p.cx - p.hw - 12, p.y - 22, 2 * p.hw + 24, 66]); });
+    if (f.bat) box.push([L.bx - 34, YT - 28, 68, 72]);
+    if (f.am) { const p = L.points[tg.am]; box.push(p.d[1] === 0 ? [p.x - 22, p.y - 42, 44, 60] : p.x > L.W / 2 ? [p.x - 20, p.y - 22, 60, 44] : [p.x - 40, p.y - 22, 60, 44]); }
+    if (f.vm) box.push([vg.ex0 - 8, vg.yv - 20, vg.ex1 - vg.ex0 + 16, vg.ey - vg.yv + 28]);
+    focusBoxes(c, box);
+  }
+
+  // ---------- ビーカー（電熱線ごとに 1 つ。水の色は水温で --cold-air から --warm-air へ） ----------
+  const hex = (h) => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, f) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * f)).join(',')})`; };
+  const BH = 236;
+  // 数値は IBM Plex Mono、℃ は本文の字で続けて描く
+  function numUnit(c, s, unit, x, y, size, col) {
+    const num = css('--font-num'), font = css('--font-body');
+    c.font = `600 ${size}px ${num}`; const w1 = c.measureText(s).width;
+    c.font = `500 ${size}px ${font}`; const w2 = c.measureText(unit).width;
+    const x0 = x - (w1 + w2) / 2;
+    c.fillStyle = col; c.textAlign = 'left';
+    c.font = `600 ${size}px ${num}`; c.fillText(s, x0, y);
+    c.font = `500 ${size}px ${font}`; c.fillText(unit, x0 + w1, y);
+  }
+  function drawBeakers() {
+    const L = model.L, W = L.W, c = bctx, hs = heaters(model), narrow = W < 500;
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    const ink = css('--ink'), muted = css('--muted'), map = css('--map'), font = css('--font-body'), lineC = css('--line');
+    c.fillStyle = map; c.fillRect(0, 0, W, BH);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.fillStyle = muted; c.font = '500 12px ' + font; c.textBaseline = 'alphabetic';
+    c.textAlign = 'left'; c.fillText(`経過時間 ${fmtTime(state.t)}`, 10, 18);
+    c.textAlign = 'right'; c.fillText(`水 ${state.m} g・はじめ ${fmtT(T0)} ℃`, W - 10, 18);
+    const bw = narrow ? 96 : 120, top = 54, bot = 162, lvl = 72;
+    hs.forEach((n, i) => {
+      const cx = W * (i + 1) / (hs.length + 1), s = model.sol.get(n), rise = riseOf(s.P, state.m, state.t), T = T0 + rise;
+      // 名前
+      c.fillStyle = ink; c.font = '700 14px ' + font; c.textAlign = 'center'; c.fillText(`${n.id}（${hid(n.id) ? '？' : n.R} Ω）`, cx, 38);
+      // 水（温度で色を変える。20 ℃ で --cold-air、50 ℃ で --warm-air）
+      const f = Math.max(0, Math.min(1, rise / 30));
+      c.fillStyle = mix(css('--cold-air'), css('--warm-air'), f);
+      c.beginPath(); c.moveTo(cx - bw / 2 + 4, lvl); c.lineTo(cx + bw / 2 - 4, lvl); c.lineTo(cx + bw / 2 - 6, bot - 6); c.quadraticCurveTo(cx + bw / 2 - 6, bot, cx + bw / 2 - 12, bot);
+      c.lineTo(cx - bw / 2 + 12, bot); c.quadraticCurveTo(cx - bw / 2 + 6, bot, cx - bw / 2 + 6, bot - 6); c.closePath(); c.fill();
+      // 容器
+      c.strokeStyle = ink; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(cx - bw / 2 - 4, top); c.lineTo(cx - bw / 2 + 4, top + 4); c.lineTo(cx - bw / 2 + 6, bot - 6); c.quadraticCurveTo(cx - bw / 2 + 6, bot, cx - bw / 2 + 12, bot);
+      c.lineTo(cx + bw / 2 - 12, bot); c.quadraticCurveTo(cx + bw / 2 - 6, bot, cx + bw / 2 - 6, bot - 6); c.lineTo(cx + bw / 2 - 4, top + 4); c.lineTo(cx + bw / 2 + 4, top); c.stroke();
+      c.strokeStyle = lineC; c.lineWidth = 1; line(c, [cx - bw / 2 + 5, lvl], [cx + bw / 2 - 5, lvl]);
+      // 電熱線（底の近くのコイル）と導線
+      const hx = cx - bw * 0.12, hy = bot - 26;
+      c.strokeStyle = ink; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(hx - 16, top - 4); c.lineTo(hx - 16, hy);
+      for (let k = 0; k <= 8; k++) c.lineTo(hx - 16 + k * 4, hy + (k % 2 ? 8 : -2));
+      c.lineTo(hx + 16, top - 4); c.stroke();
+      // 温度計（液だめと液の柱。目盛りは 0〜60 ℃）
+      const tx = cx + bw * 0.24, ty0 = top - 6, ty1 = bot - 12, colTop = ty1 - (ty1 - ty0 - 10) * Math.min(1, T / 60);
+      c.fillStyle = map; c.fillRect(tx - 4, ty0, 8, ty1 - ty0);
+      c.strokeStyle = muted; c.lineWidth = 1.2; c.strokeRect(tx - 4, ty0, 8, ty1 - ty0);
+      c.fillStyle = ink; c.fillRect(tx - 1.5, colTop, 3, ty1 - colTop); disc(c, tx, ty1 + 2, 5);
+      // 水温と電力
+      numUnit(c, fmtT(T), ' ℃', cx, bot + 30, narrow ? 18 : 20, ink);
+      c.fillStyle = muted; c.font = '500 12px ' + font; c.textAlign = 'center';
+      if (narrow) { c.fillText(`電力 ${fmtP(s.P)} W`, cx, bot + 50); c.fillText(`上昇 ${fmtT(rise)} ℃`, cx, bot + 68); }
+      else c.fillText(`電力 ${fmtP(s.P)} W　上昇 ${fmtT(rise)} ℃`, cx, bot + 52);
+    });
+    // 問題の強調：focus.beaker の電熱線のビーカー（名前から下の字まで）
+    const f = state.focus;
+    if (f && f.beaker) focusBoxes(c, hs.map((n, i) => [n, W * (i + 1) / (hs.length + 1)]).filter(([n]) => f.beaker.includes(n.id))
+      .map(([, cx]) => { const w = Math.min(W / (hs.length + 1) - 8, bw + 70); return [cx - w / 2, 22, w, BH - 22 - 4]; }));
+  }
+
+  // ---------- 水温のグラフ（時間と上昇温度／電力と上昇温度） ----------
+  // 時間：横軸 0〜10 分、縦軸は上昇温度。測った電熱線は原点を通る直線（a は墨の実線と ●、b は墨の破線と ■）で、1 分ごとに印。
+  // 電力：横軸は電力、縦軸は 5 分間の上昇温度。測った点と、水の量ごとに原点を通る直線。いまの値は白抜きの印。
+  const gc = document.getElementById('graph'), gx = gc.getContext('2d');
+  const NICE = [[1, 0.2], [2, 0.5], [3, 0.5], [4, 1], [5, 1], [6, 1], [8, 2], [10, 2], [12, 2], [15, 3], [18, 3], [20, 4], [25, 5], [30, 5], [40, 10], [50, 10]];
+  const nice = (v) => NICE.find(([m]) => m >= v - 1e-9) || NICE[NICE.length - 1];
+  let GW = 480, GH = 360;
+  const gNarrow = () => gc.clientWidth > 0 && gc.clientWidth < GNARROW;
+  const MK = { a: '●', b: '■' };
+  function marker(c, kind, x, y, r) {
+    c.beginPath();
+    if (kind === 'a') c.arc(x, y, r, 0, Math.PI * 2);
+    else c.rect(x - r * 0.85, y - r * 0.85, r * 1.7, r * 1.7);
+  }
+  const tickFmt = (v, step) => v.toFixed(Math.max(0, Math.ceil(-Math.log10(step) - 1e-9)));
+  function axes(c, xm, xs, ym, ys, xl, yl, GL, GT, pw, ph, xEvery = 1) {
+    const ink = css('--ink'), muted = css('--muted'), font = css('--font-body'), num = css('--font-num');
+    const X = (v) => GL + pw * v / xm, Y = (v) => GT + ph - ph * v / ym;
+    c.lineWidth = 1; c.strokeStyle = css('--line'); c.font = '400 11px ' + num; c.fillStyle = muted;
+    c.textAlign = 'center'; c.textBaseline = 'top';
+    let k = 0;
+    for (let v = 0; v <= xm + 1e-9; v += xs, k++) { line(c, [X(v), GT], [X(v), GT + ph]); if (k % xEvery === 0) c.fillText(tickFmt(v, xs), X(v), GT + ph + 5); }
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (let v = 0; v <= ym + 1e-9; v += ys) { line(c, [GL, Y(v)], [GL + pw, Y(v)]); c.fillText(tickFmt(v, ys), GL - 6, Y(v)); }
+    c.strokeStyle = ink; c.lineWidth = 1.5; line(c, [GL, GT], [GL, GT + ph]); line(c, [GL, GT + ph], [GL + pw, GT + ph]);
+    c.fillStyle = ink; c.font = '700 12px ' + font;
+    c.textAlign = 'left'; c.textBaseline = 'bottom'; c.fillText(yl, GL - 30, GT - 8);
+    c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText(xl, GL + pw, GT + ph + 22);
+    return { X, Y };
+  }
+  // 線の名前：右の枠から出る線は枠の外の右に、上の枠から出る線は枠のすぐ内側に。重ならないようにずらす
+  function lineLabels(c, labels, GL, GT, pw) {
+    c.font = '600 12px ' + css('--font-num'); c.textBaseline = 'middle'; c.textAlign = 'left';
+    const right = labels.filter(l => !l.top).sort((p, q) => p.y - q.y), top = labels.filter(l => l.top).sort((p, q) => p.x - q.x);
+    for (let i = 1; i < right.length; i++) if (right[i].y - right[i - 1].y < 15) right[i].y = right[i - 1].y + 15;
+    for (const l of right) { c.fillStyle = l.col; c.fillText(l.text, GL + pw + 10, l.y); l.fx = GL + pw + 10; l.fy = l.y; l.w = c.measureText(l.text).width; }
+    let end = -Infinity, row = 0;
+    for (const l of top) {
+      const x = l.x + 6, w = c.measureText(l.text).width;
+      row = x < end + 4 ? row + 1 : 0; end = Math.max(row ? end : -Infinity, x + w);
+      c.fillStyle = l.col; c.fillText(l.text, x, GT + 10 + row * 15); l.fx = x; l.fy = GT + 10 + row * 15; l.w = w;
+    }
+  }
+  function drawGraph() {
+    GW = gNarrow() ? 340 : 480; GH = gNarrow() ? 300 : 360; sizeCanvas(gc, GW, GH);
+    const c = gx, ink = css('--ink'), muted = css('--muted'), map = css('--map'), font = css('--font-body');
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    const GL = 50, GR = gNarrow() ? 78 : 96, GT = 32, GB = 42, pw = GW - GL - GR, ph = GH - GT - GB;
+    c.fillStyle = map; c.fillRect(0, 0, GW, GH);
+    const cur = heaters(model).map(n => ({ kind: n.id, P: model.sol.get(n).P }));
+    const masses = new Set(runs.map(r => r.m)); masses.add(state.m);
+    const lab = (r) => `${r.kind} ${fmtP(r.P)} W` + (masses.size > 1 ? `・${r.m} g` : '');
+    const labels = [], gf = state.focus && state.focus.graph;
+    if (state.gv === 'time') {
+      const ymax = Math.max(1, ...runs.map(r => riseOf(r.P, r.m, T_MAX)), ...cur.map(q => riseOf(q.P, state.m, T_MAX)));
+      const [ym, ys] = nice(ymax);
+      const { X, Y } = axes(c, T_MAX, 1, ym, ys, '時間〔分〕', '上昇温度〔℃〕', GL, GT, pw, ph, gNarrow() ? 2 : 1);
+      c.save(); c.beginPath(); c.rect(GL, GT - 2, pw + 2, ph + 2); c.clip();
+      for (const r of runs) {
+        const k = riseOf(r.P, r.m, 1), tEnd = Math.min(T_MAX, ym / k || T_MAX);
+        c.strokeStyle = ink; c.lineWidth = 2; c.setLineDash(r.kind === 'b' ? [7, 5] : []);
+        line(c, [X(0), Y(0)], [X(tEnd), Y(k * tEnd)]); c.setLineDash([]);
+        c.fillStyle = ink;
+        for (let t = 0; t <= T_MAX; t++) if (k * t <= ym + 1e-9) { marker(c, r.kind, X(t), Y(k * t), 3.6); c.fill(); }
+        labels.push({ x: X(tEnd), y: Y(k * tEnd), top: tEnd < T_MAX - 1e-9, text: lab(r), col: ink, kind: r.kind });
+      }
+      c.restore();
+      lineLabels(c, labels, GL, GT, pw);
+      // いまの値（0 分からいまの時間までの細い線と、白抜きの印）
+      for (const q of cur) {
+        const k = riseOf(q.P, state.m, 1), x = X(state.t), y = Y(k * state.t);
+        c.strokeStyle = muted; c.lineWidth = 1.2; c.setLineDash(q.kind === 'b' ? [4, 4] : []); line(c, [X(0), Y(0)], [x, y]); c.setLineDash([]);
+        c.strokeStyle = ink; c.lineWidth = 2; marker(c, q.kind, x, y, 7); c.stroke();
+      }
+      if (cur.length) {
+        const q = cur.reduce((p, r) => r.P > p.P ? r : p), x = X(state.t), y = Y(riseOf(q.P, state.m, state.t));
+        c.fillStyle = muted; c.font = '500 11px ' + font; c.textAlign = x > GL + pw - 40 ? 'right' : 'left'; c.textBaseline = 'top';
+        c.fillText('いま', x + (c.textAlign === 'right' ? -10 : 10), y + 6);
+      }
+      // 問題の強調：graph.kinds の線の名前と、時間 t の点。cur はいまの値の印
+      if (gf) {
+        const box = [];
+        for (const l of labels) if (gf.kinds.includes(l.kind) && l.fx !== undefined) box.push([l.fx - 4, l.fy - 10, l.w + 8, 20]);
+        if (gf.t !== undefined) for (const r of runs) { const y = riseOf(r.P, r.m, gf.t); if (gf.kinds.includes(r.kind) && y <= ym + 1e-9) box.push([X(gf.t) - 10, Y(y) - 10, 20, 20]); }
+        if (gf.cur) for (const q of cur) box.push([X(state.t) - 12, Y(riseOf(q.P, state.m, state.t)) - 12, 24, 24]);
+        focusBoxes(c, box);
+      }
+      document.getElementById('graph-title').textContent = '時間と上昇温度';
+      document.getElementById('graph-note').textContent = `いまの水の量 ${state.m} g。● a　■ b　輪はいまの値（0 分からいまの時間まで）。線は 1 本の電熱線を 10 分間測ったときの上昇温度。`;
+    } else {
+      const xmax = Math.max(1, ...runs.map(r => r.P), ...cur.map(q => q.P));
+      const ymax = Math.max(1, ...runs.map(r => riseOf(r.P, r.m, 5)), ...cur.map(q => riseOf(q.P, state.m, 5)));
+      const [xm, xs] = nice(xmax), [ym, ys] = nice(ymax);
+      const { X, Y } = axes(c, xm, xs, ym, ys, '電力〔W〕', '5 分間の上昇温度〔℃〕', GL, GT, pw, ph, gNarrow() && xm / xs > 6 ? 2 : 1);
+      // 水の量ごとに原点を通る直線（傾きは 300 ÷（4.2 × 水の量））
+      c.save(); c.beginPath(); c.rect(GL, GT - 2, pw + 2, ph + 2); c.clip();
+      for (const m of [...new Set(runs.map(r => r.m))].sort((p, q) => p - q)) {
+        const k = riseOf(1, m, 5), pEnd = Math.min(xm, ym / k);
+        c.strokeStyle = ink; c.lineWidth = 1.5; line(c, [X(0), Y(0)], [X(pEnd), Y(k * pEnd)]);
+        labels.push({ x: X(pEnd), y: Y(k * pEnd), top: pEnd < xm - 1e-9, text: `水 ${m} g`, col: ink });
+      }
+      c.restore();
+      lineLabels(c, labels, GL, GT, pw);
+      c.fillStyle = ink;
+      for (const r of runs) { marker(c, r.kind, X(r.P), Y(riseOf(r.P, r.m, 5)), 4.5); c.fill(); }
+      for (const q of cur) { c.strokeStyle = ink; c.lineWidth = 2; marker(c, q.kind, X(q.P), Y(riseOf(q.P, state.m, 5)), 7); c.stroke(); }
+      // 問題の強調：graph.kinds の測った点。cur はいまの値の印
+      if (gf) {
+        const box = [];
+        for (const r of runs) if (gf.kinds.includes(r.kind)) box.push([X(r.P) - 9, Y(riseOf(r.P, r.m, 5)) - 9, 18, 18]);
+        if (gf.cur) for (const q of cur) box.push([X(q.P) - 12, Y(riseOf(q.P, state.m, 5)) - 12, 24, 24]);
+        focusBoxes(c, box);
+      }
+      document.getElementById('graph-title').textContent = '電力と 5 分間の上昇温度';
+      document.getElementById('graph-note').textContent = `● a　■ b（測った電熱線）　輪はいまの値（水 ${state.m} g）。電熱線や電圧を変えて測ると、点は水の量ごとに原点を通る直線にのる。`;
+    }
+    if (!runs.length) {
+      c.fillStyle = muted; c.font = '500 13px ' + font; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('「測る」を押すと、いまの電熱線が', GL + pw / 2, GT + ph * 0.3);
+      c.fillText('線や点で残る', GL + pw / 2, GT + ph * 0.3 + 20);
+    }
+  }
+
+  // ---------- 測る（いまの回路の電熱線を、それぞれ 1 本の線として残す） ----------
+  function measure(st = state) {                           // st を渡すと、その状態の回路を測る（いまの状態は変えない）
+    const mdl = st === state ? model : build(st);
+    for (const n of heaters(mdl, st)) {
+      const s = mdl.sol.get(n), key = `${n.id}|${n.R}|${fmtV(s.V)}|${st.m}`;
+      if (s.P <= 0) continue;
+      runs = runs.filter(r => r.key !== key);
+      if (runs.length >= MAX_LINES) runs.shift();
+      const how = st.mode === 'single' ? '1個' : st.mode === 'series' ? '直列' : '並列';
+      runs.push({ key, kind: n.id, R: n.R, V: s.V, I: s.I, P: s.P, m: st.m, name: `${n.id} ${n.R} Ω・${fmtV(s.V)} V・${how}` });
+    }
+  }
+  function setRuns(list) { runs = []; for (const o of list || []) measure({ ...state, ...o }); }
+
+  // ---------- 計器の値・記録 ----------
+  function renderReadout() {
+    const t = target(model), p = model.L.points[t.am], who = t.tg === 'all' ? '回路全体' : t.tg;
+    document.getElementById('readout').innerHTML =
+      `<span class="i">電流計（点${p.k}）<b>${fmtI(t.I)} A</b><small>${who === '回路全体' ? '回路全体' : who + ' '}に流れる電流</small></span>` +
+      `<span class="v">電圧計<b>${fmtV(t.V)} V</b><small>${who === '回路全体' ? '回路全体（電源）' : who + ' '}の両端</small></span>` +
+      `<span>電力 ＝ 電圧 × 電流 ＝<b>${fmtP(t.P)} W</b><small>${who === '回路全体' ? '回路全体で消費する電力' : who + ' が消費する電力'}</small></span>` +
+      `<span>熱量 ＝ 電力 × 時間 ＝<b>${fmtJ(heatJ(t.P, state.t))} J</b><small>${fmtTime(state.t)}で${who === '回路全体' ? '回路全体' : ' ' + who + ' '}が発生する熱量</small></span>`;
+  }
+  function renderNow() {
+    const hs = heaters(model), sec = state.t * 60;
+    const cols = hs.map(n => ({ n, s: model.sol.get(n) }));
+    const row = (name, f, cls = '') => `<tr><th>${name}</th>${cols.map(o => `<td class="v ${cls}">${f(o)}</td>`).join('')}</tr>`;
+    document.getElementById('now-cap').textContent = `いまの値（${fmtTime(state.t)}、水 ${state.m} g）`;
+    document.getElementById('now').innerHTML = `<thead><tr><th scope="col"></th>${cols.map(o => `<th scope="col">${o.n.id}（${o.n.R} Ω）</th>`).join('')}</tr></thead><tbody>` +
+      row('電圧', o => fmtV(o.s.V) + ' V', 'u') + row('電流', o => fmtI(o.s.I) + ' A', 'i') + row('電力', o => fmtP(o.s.P) + ' W') +
+      row('熱量（電力 × 時間）', o => fmtJ(heatJ(o.s.P, state.t)) + ' J') + row('電力量', o => fmtN(o.s.P * state.t / 60, 3) + ' Wh') +
+      row('水温', o => fmtT(T0 + riseOf(o.s.P, state.m, state.t)) + U(' ℃')) + row('上昇温度', o => fmtT(riseOf(o.s.P, state.m, state.t)) + U(' ℃')) + '</tbody>';
+    const o = cols.reduce((p, q) => q.s.P > p.s.P ? q : p);
+    const J = heatJ(o.s.P, state.t), bare = (x, d) => String(parseFloat(x.toFixed(d)));
+    const ok = near(o.s.P, 2) && near(sec, 0) && near(J, 1), eqs = ok ? '＝' : '≒', r = riseOf(o.s.P, state.m, state.t);
+    document.getElementById('now-eq').innerHTML = o.s.P <= 0
+      ? '電圧が 0 V なので電流が流れず、時間を進めても発熱しない（水温は変わらない）。'
+      : state.t <= 0 ? '時間を進めると（「動かす」か時間のスライダー）、熱量と水温が増えていく。'
+      : `${o.n.id}：熱量 ＝ ${bare(o.s.P, 2)} W × ${bare(sec, 0)} s ${eqs} ${bare(J, 1)} J。熱はすべて水に移るとみなすので、上昇温度 ＝ 熱量 ÷（4.2 J × ${state.m} g）${near(r, 1) ? '＝' : '≒'} ${fmtT(r)} ${U('℃')}。`;
+    // 1 分ごとの水温（神奈川 R8 の表の形。0〜5 分）
+    document.getElementById('per-min').innerHTML = '<thead><tr><th scope="col">水温＼時間〔分〕</th>' + [0, 1, 2, 3, 4, 5].map(t => `<th scope="col">${t}</th>`).join('') + '</tr></thead><tbody>' +
+      cols.map(o => `<tr><th>${o.n.id}${U('〔℃〕')}</th>${[0, 1, 2, 3, 4, 5].map(t => `<td class="v">${fmtT(T0 + riseOf(o.s.P, state.m, t))}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  }
+  function renderRecord() {
+    let body = runs.map(r => `<tr><th><span class="mk">${MK[r.kind]}</span>${r.name}</th><td class="v">${fmtP(r.P)} W</td><td class="v">${r.m} g</td><td class="v">${fmtT(riseOf(r.P, r.m, 5))}${U(' ℃')}</td></tr>`).join('');
+    if (!runs.length) body = '<tr><td colspan="4" class="w">まだ測っていない。電熱線・電圧・つなぎ方を変えながら「測る」を押す。</td></tr>';
+    document.getElementById('rec').innerHTML = '<thead><tr><th scope="col">電熱線</th><th scope="col">電力</th><th scope="col">水</th><th scope="col">5 分間の上昇温度</th></tr></thead><tbody>' + body + '</tbody>';
+    // 決まり（いまの値と測った値から）
+    const out = [], q = heaters(model).map(n => ({ n, P: model.sol.get(n).P })).find(o => o.P > 0);
+    if (q) {
+      const k = riseOf(q.P, state.m, 1);
+      const ab = (x) => (near(x, 1) ? '' : '約 ') + fmtT(x);
+      out.push(`<strong>上昇温度は電流を流した時間に比例する</strong><span>${q.n.id}（${fmtP(q.P)} W、水 ${state.m} g）：1 分で ${ab(k)} ℃、2 分で ${ab(2 * k)} ℃、4 分で ${ab(4 * k)} ℃（小数 1 けたに四捨五入）。四捨五入する前の値は、時間が 2 倍、4 倍になると上昇温度もちょうど 2 倍、4 倍。</span>`);
+    } else out.push('<strong>電圧が 0 V なので電流が流れず、水温は上がらない</strong>');
+    const eqP = (p, q) => Math.abs(p - q) < 1e-9 * Math.max(1, p, q);
+    const sameM = [...new Set(runs.map(r => r.m))].map(m => runs.filter(r => r.m === m)).find(g => g.some(r => !eqP(r.P, g[0].P)));
+    if (sameM) {
+      const lo = sameM.reduce((p, r) => r.P < p.P ? r : p), hi = sameM.reduce((p, r) => r.P > p.P ? r : p);
+      out.push(`<strong>上昇温度は電力に比例する</strong><span>水 ${lo.m} g、5 分間：${fmtP(lo.P)} W で約 ${fmtT(riseOf(lo.P, lo.m, 5))} ℃、${fmtP(hi.P)} W で約 ${fmtT(riseOf(hi.P, hi.m, 5))} ℃。電力が ${fmtN(hi.P / lo.P, 2).replace('≒', '約 ')} 倍なら上昇温度も ${fmtN(hi.P / lo.P, 2).replace('≒', '約 ')} 倍。</span>`);
+    } else out.push('<span>電熱線や電圧を変えて 2 回以上「測る」と、電力と上昇温度の関係がわかる（グラフの「電力」）。</span>');
+    const byP = runs.map(r0 => runs.filter(r => eqP(r.P, r0.P))).find(g => new Set(g.map(r => r.m)).size >= 2);
+    if (byP) {
+      const lo = byP.reduce((p, r) => r.m < p.m ? r : p), hi = byP.reduce((p, r) => r.m > p.m ? r : p);
+      out.push(`<strong>水の量が多いほど、水温は上がりにくい</strong><span>${fmtP(lo.P)} W、5 分間：水 ${lo.m} g で約 ${fmtT(riseOf(lo.P, lo.m, 5))} ℃、${hi.m} g で約 ${fmtT(riseOf(hi.P, hi.m, 5))} ℃（上昇温度は水の量に反比例）。</span>`);
+    }
+    out.push('<span class="eq">電力〔W〕＝ 電圧〔V〕× 電流〔A〕</span><span class="eq">熱量〔J〕＝ 電力〔W〕× 時間〔s〕</span>');
+    document.getElementById('rules').innerHTML = out.join('');
+  }
+
+  // ---------- 直列と並列の比べ（いまの a・b と電源の電圧で） ----------
+  function renderCmp() {
+    const V = state.V;
+    const rowsC = [['single', '1 個（a だけ）'], ['series', '直列（a と b）'], ['parallel', '並列（a と b）']].map(([mode, name]) => {
+      const m = build({ ...state, mode }), s = m.sol;
+      return { mode, name, Pa: s.get(m.a).P, Pb: mode === 'single' ? null : s.get(m.b).P, Pall: s.get(m.load).P };
+    });
+    const big = (r) => r.Pb === null || Math.abs(r.Pa - r.Pb) < 1e-9 ? '' : r.Pa > r.Pb ? 'a' : 'b';
+    if (hid('cmp')) {
+      document.getElementById('cmp').innerHTML = `<thead><tr><th scope="col">つなぎ方</th><th scope="col" class="r">a ${hid('a') ? '？' : state.Ra} Ω</th><th scope="col" class="r">b ${hid('b') ? '？' : state.Rb} Ω</th><th scope="col" class="r">回路全体</th></tr></thead><tbody>` +
+        rowsC.map(r => `<tr class="${r.mode === state.mode ? 'on' : ''}"><th>${r.name}</th><td class="v c">？ W</td><td class="v c">${r.Pb === null ? '—' : '？ W'}</td><td class="v c">？ W</td></tr>`).join('') + '</tbody>';
+      document.getElementById('cmp-note').textContent = '問題の答えになるので隠している。「図をこの状態にして見る」で表示される。';
+      return;
+    }
+    document.getElementById('cmp').innerHTML = `<thead><tr><th scope="col">つなぎ方</th><th scope="col" class="r">a ${hid('a') ? '？' : state.Ra} Ω</th><th scope="col" class="r">b ${hid('b') ? '？' : state.Rb} Ω</th><th scope="col" class="r">回路全体</th></tr></thead><tbody>` +
+      rowsC.map(r => `<tr class="${r.mode === state.mode ? 'on' : ''}"><th>${r.name}</th><td class="v ${big(r) === 'a' ? 'big' : 'c'}">${fmtP(r.Pa)} W</td><td class="v ${big(r) === 'b' ? 'big' : 'c'}">${r.Pb === null ? '—' : fmtP(r.Pb) + ' W'}</td><td class="v">${fmtP(r.Pall)} W</td></tr>`).join('') + '</tbody>';
+    const s = rowsC[1], p = rowsC[2];
+    let note;
+    if (V <= 0) note = '電源の電圧を 0 V より大きくすると比べられる。';
+    else if (state.Ra === state.Rb) note = 'a と b の抵抗が同じなので、直列でも並列でも a と b の電力は等しい。抵抗をちがう値にして比べる。';
+    else note = `電源 ${fmtV(V)} V のとき、直列では ${big(s)}（抵抗の${state[big(s) === 'a' ? 'Ra' : 'Rb'] > state[big(s) === 'a' ? 'Rb' : 'Ra'] ? '大きい' : '小さい'}方）、並列では ${big(p)}（抵抗の${state[big(p) === 'a' ? 'Ra' : 'Rb'] > state[big(p) === 'a' ? 'Rb' : 'Ra'] ? '大きい' : '小さい'}方）の電力が大きい。回路全体の電力は並列（${fmtP(p.Pall)} W）の方が直列（${fmtP(s.Pall)} W）より大きい。水温の上がり方も同じ順になる。`;
+    document.getElementById('cmp-note').textContent = note;
+  }
+
+  // ---------- 電力量の単位 ----------
+  function renderUnits() {
+    const W = +document.getElementById('u-w').value, tv = +document.getElementById('u-t').value, u = document.getElementById('u-unit').value;
+    const box = document.getElementById('units');
+    if (document.getElementById('u-w').value === '' || document.getElementById('u-t').value === '') { box.innerHTML = '<p class="hint">電力と時間を入れると、電力量を J・Wh・kWh で出す。</p>'; return; }
+    if (!(W >= 0 && tv >= 0 && W <= 100000 && tv <= 100000)) { box.innerHTML = '<p class="hint">電力と時間には 0〜100000 の数を入れる。</p>'; return; }
+    const num = (x) => String(+x.toPrecision(12));                  // 入れた数とその積を、計算の誤差だけ消して書く
+    const res = (x, d) => (near(x, d) ? '＝ ' : '≒ ') + parseFloat(x.toFixed(d));
+    const sec = u === 's' ? tv : u === 'min' ? tv * 60 : tv * 3600, h = sec / 3600, J = W * sec, Wh = W * h;
+    const uName = { s: '秒', min: '分', h: '時間' }[u];
+    // 秒への換算は割り算がないので割り切れる。時間への換算は ÷ 60・÷ 3600 のまま式に残し、答えだけ丸める
+    const toS = u === 's' ? '' : `<p class="eq">${num(tv)} ${uName} ＝ ${num(tv)} × ${u === 'min' ? 60 : 3600} ＝ ${num(sec)} 秒</p>`;
+    const hExpr = u === 'h' ? num(tv) : near(h, 6) ? num(h) : `${num(tv)} ÷ ${u === 'min' ? 60 : 3600}`;
+    const toH = u === 'h' ? '' : `<p class="eq">${num(tv)} ${uName} ＝ ${num(tv)} ÷ ${u === 'min' ? 60 : 3600} ${near(h, 6) ? '＝ ' + num(h) : ''} 時間</p>`;
+    box.innerHTML = toS +
+      `<p class="eq">電力量 ＝ ${num(W)} W × ${num(sec)} s ＝ ${num(J)} <b>J</b></p>` + toH +
+      `<p class="eq">電力量 ＝ ${num(W)} W × ${hExpr} h ${res(Wh, 3)} <b>Wh</b> ${res(Wh / 1000, 4)} <b>kWh</b></p>` +
+      `<p class="hint">${uName}で入れた時間を、J では秒に、Wh では時間に直す。</p>`;
+  }
+
+  // ---------- 家庭の電気器具（100 V の並列） ----------
+  const HOME = [['照明', 60, false], ['テレビ', 200, false], ['電気ポット', 800, true], ['電子レンジ', 1000, true], ['ドライヤー', 1200, false]];
+  const homeOn = HOME.map(x => x[2]);
+  function renderHome() {
+    document.getElementById('home').innerHTML = '<thead><tr><th scope="col">器具</th><th scope="col" class="r">電力</th><th scope="col" class="r">電流</th><th scope="col" class="r">使う</th></tr></thead><tbody>' +
+      HOME.map(([name, W], i) => `<tr class="${homeOn[i] ? 'on' : ''}"><th>${name}</th><td class="v">${W} W</td><td class="v">${fmtN(W / 100, 2)} A</td><td style="text-align:right"><button type="button" class="tog" data-home="${i}" aria-pressed="${homeOn[i]}" aria-label="${name}を使う">${homeOn[i] ? '使う' : '使わない'}</button></td></tr>`).join('') + '</tbody>';
+    const on = HOME.filter((_, i) => homeOn[i]), W = on.reduce((s, x) => s + x[1], 0);
+    document.getElementById('home-sum').innerHTML = on.length
+      ? `<p class="eq">全体の電力 ＝ ${on.map(x => x[1]).join(' ＋ ')} ＝ <b>${W} W</b></p><p class="eq">全体の電流 ＝ ${W} W ÷ 100 V ＝ <b>${fmtN(W / 100, 2)} A</b></p><p class="eq">1 時間使ったときの電力量 ＝ ${W} W × 1 h ＝ ${W} Wh ＝ <b>${fmtN(W / 1000, 3)} kWh</b></p>`
+      : '<p class="hint">「使う」にした器具の電力と電流の合計を出す。</p>';
+  }
+  document.getElementById('home').addEventListener('click', (e) => { const b = e.target.closest('[data-home]'); if (!b) return; homeOn[+b.dataset.home] = !homeOn[+b.dataset.home]; renderHome(); });
+  ['u-w', 'u-t', 'u-unit'].forEach(id => document.getElementById(id).addEventListener('input', renderUnits));
+
+  // ---------- 全体の描画 ----------
+  let lastT = 0;
+  function renderTime() {                                   // 時間で変わるもの（ビーカー・グラフ・いまの値・時間の表示）
+    drawBeakers(); drawGraph(); renderNow(); renderRecord(); renderReadout();
+    document.getElementById('time-out').value = fmtTime(state.t);
+    document.getElementById('t-minus').disabled = state.t <= 0; document.getElementById('t-plus').disabled = state.t >= T_MAX;
+    document.getElementById('play').textContent = reduced ? '1 分進める' : playing ? '止める' : state.t >= T_MAX ? '0 分から動かす' : '動かす';
+  }
+  function renderAll() {
+    if (state.mode === 'single' && state.tg === 'b') state.tg = 'a';
+    model = build();
+    sizeCanvas(cv, model.L.W, model.L.H); sizeCanvas(bc, model.L.W, BH); fits.forEach(f => f());
+    drawCircuit(lastT); renderReadout(); renderCmp(); renderTime();
+    document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
+    document.querySelectorAll('[data-mass]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.mass === state.m)));
+    document.querySelectorAll('[data-gv]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gv === state.gv)));
+    document.querySelectorAll('[data-tg]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.tg === state.tg)); b.disabled = b.dataset.tg === 'b' && state.mode === 'single'; });
+    document.getElementById('volt-out').value = fmtV(state.V) + ' V';
+    document.getElementById('v-minus').disabled = state.V <= 0; document.getElementById('v-plus').disabled = state.V >= 6;
+    for (const [id, key, part] of [['ra', 'Ra', 'a'], ['rb', 'Rb', 'b']]) {
+      const s = document.getElementById(id), q = s.querySelector('option[value=""]');
+      if (hid(part)) { if (!q) s.insertAdjacentHTML('afterbegin', '<option value="">？ Ω</option>'); s.value = ''; }
+      else { if (q) q.remove(); s.value = state[key]; }
+      s.disabled = hid(part) || (part === 'b' && state.mode === 'single');
+    }
+    document.getElementById('clear').disabled = !runs.length;
+    document.getElementById('cir-cap').textContent = reduced ? '赤い矢印は電流の向き（＋極から出て −極へ）' : '赤い点は電流の向き（＋極から出て −極へ）。点の速さは電流の大きさに比例';
+  }
+  const fits = [fitCanvas(cv, ctx, () => model.L.W), fitCanvas(bc, bctx, () => model.L.W), fitCanvas(gc, gx, () => GW)];
+
+  // ---------- 操作 ----------
+  const set = (o) => { Object.assign(state, o); renderAll(); };
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => set({ mode: b.dataset.mode })));
+  document.querySelectorAll('[data-mass]').forEach(b => b.addEventListener('click', () => set({ m: +b.dataset.mass })));
+  document.querySelectorAll('[data-gv]').forEach(b => b.addEventListener('click', () => set({ gv: b.dataset.gv })));
+  document.querySelectorAll('[data-tg]').forEach(b => b.addEventListener('click', () => set({ tg: b.dataset.tg })));
+  const slider = document.getElementById('volt'), tslider = document.getElementById('time');
+  const setV = (v) => { const V = Math.max(0, Math.min(6, Math.round(v * 2) / 2)); slider.value = V; set({ V }); };
+  slider.addEventListener('input', () => set({ V: +slider.value }));
+  document.getElementById('v-minus').addEventListener('click', () => setV(state.V - 0.5));
+  document.getElementById('v-plus').addEventListener('click', () => setV(state.V + 0.5));
+  const setT = (t) => { state.t = Math.max(0, Math.min(T_MAX, t)); tslider.value = state.t; renderTime(); };
+  const stop = () => { playing = false; };
+  tslider.addEventListener('input', () => { stop(); setT(+tslider.value); });
+  document.getElementById('t-minus').addEventListener('click', () => { stop(); setT(Math.ceil(state.t * 2 - 1e-9) / 2 - 0.5); });
+  document.getElementById('t-plus').addEventListener('click', () => { stop(); setT(Math.floor(state.t * 2 + 1e-9) / 2 + 0.5); });
+  document.getElementById('play').addEventListener('click', () => {
+    if (reduced) { setT(Math.floor(state.t + 1e-9) + 1); return; }
+    if (playing) { stop(); renderTime(); return; }
+    if (state.t >= T_MAX) state.t = 0;
+    playing = true; playFrom = null; renderTime();
+  });
+  for (const [id, key] of [['ra', 'Ra'], ['rb', 'Rb']]) {
+    const s = document.getElementById(id);
+    s.innerHTML = RS.map(r => `<option value="${r}">${label6(r)}</option>`).join('');
+    s.value = state[key];
+    s.addEventListener('change', () => set({ [key]: +s.value }));
+  }
+  document.getElementById('measure').addEventListener('click', () => { measure(); renderAll(); });
+  document.getElementById('clear').addEventListener('click', () => { runs = []; renderAll(); });
+  const syncControls = () => { slider.value = state.V; tslider.value = state.t; document.getElementById('ra').value = state.Ra; document.getElementById('rb').value = state.Rb; };
+  document.getElementById('reset').addEventListener('click', () => { stop(); Object.assign(state, INIT); runs = []; syncControls(); renderAll(); });
+  // 回路図をタップ：電熱線 → その電熱線をはかる、電源 → 回路全体をはかる
+  function hit(e) {
+    const r = cv.getBoundingClientRect(), L = model.L, x = (e.clientX - r.left) * L.W / r.width, y = (e.clientY - r.top) * L.H / r.height;
+    for (const p of L.parts) if (Math.abs(x - p.cx) < p.hw + 12 && Math.abs(y - p.y) < 24) return { tg: p.n.id };
+    if (Math.abs(x - L.bx) < 26 && Math.abs(y - YT) < 26) return { tg: 'all' };
+    return null;
+  }
+  cv.addEventListener('click', (e) => { const h = hit(e); if (h) set(h); });
+  cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') cv.style.cursor = hit(e) ? 'pointer' : 'default'; });
+
+  // ---------- 問題（難易度は3段階、各 7 問） ----------
+  // 問題を開くと回路が setup の状態になる（INIT に上書き）。setup.runs はグラフと記録に残す測った電熱線（setRuns）。units は「電力量の単位」の入力 [電力, 時間, 単位]、
+  // home は家庭の電気器具の「使う」（どちらも省くと空・すべて使わない。答えが見えないように）。hide は答えになる抵抗・比べの表を「？」にする。reveal は「図をこの状態にして見る」のときだけ上書きする値。
+  // focus：parts（電熱線）・bat（電源）・am／vm（回路図の電流計・電圧計）は回路図に、beaker（電熱線の名前の配列）はビーカーに、graph { kinds: 線の種類 'a'・'b', t: その時間の点, cur: いまの値 } はグラフに、
+  // el（要素の id、配列可。問題を開いていても見える readout・cmp・units・home だけ）はその要素に枠。scroll はスクロール先（'cir'・'beaker'・'graph' か id、省くと el の先頭かグラフかビーカーか回路図）。
+  const KEYS = ['ア', 'イ', 'ウ', 'エ'];
+  const LEVELS = [['easy', 'イージー', '用語・単位・しくみの一問一答（入試の小問1〜2の型）'], ['std', 'スタンダード', 'グラフ・表の読み取りと 1 段の計算（入試の標準的な小問の型）'], ['hard', 'ハード', '単位の換算・2 段以上の計算・直列と並列の比べ・理由（正答率が下がる小問の型）']];
+  const at = (o) => build({ ...INIT, ...o });
+  const elS = (o, id) => { const m = at(o); return m.sol.get(m[id]); };     // その状態の電熱線の { V, I, P }
+  const whole = (o) => { const m = at(o); return m.sol.get(m.load); };
+  const A = (i) => fmtI(i) + ' A', Vt = (v) => fmtV(v) + ' V', Om = (r) => fmtR(r) + ' Ω', Wt = (p) => fmtP(p) + ' W';
+  const sig = (x) => String(+x.toPrecision(2));                         // 誤りの選択肢の数（有効数字 2 けた）
+  const num = (x) => String(+x.toPrecision(12));                        // 計算の誤差だけ消した数
+  const ab = (x) => (near(x, 1) ? '' : '約 ') + fmtT(x);
+  // 選択肢のグラフ（いまのテーマの色の SVG を img に）。横軸が時間、縦軸が上昇温度
+  const svgImg = (cls, w, h, body) => `<img class="${cls}" alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 2}" height="${h * 2}">${body}</svg>`)}">`;
+  function grChoice(kind) {
+    const ink = css('--ink'), muted = css('--muted');
+    const t = (x, y, s, a = 'middle') => `<text x="${x}" y="${y}" font-size="9" text-anchor="${a}" fill="${muted}" font-family="sans-serif">${s}</text>`;
+    const axes = `<path d="M18 6V62H114" stroke="${ink}" stroke-width="1.5" fill="none"/>` + t(18, 72, '0') + t(112, 72, '時間', 'end') + t(20, 9, '上昇温度', 'start');
+    const d = { line: 'M18 62L106 12', curve: 'M18 62Q40 14 106 12', offset: 'M18 44L106 10', flat: 'M18 30H106' }[kind];
+    return svgImg('gr', 120, 76, axes + `<path d="${d}" stroke="${ink}" stroke-width="2.4" fill="none"/>`);
+  }
+  const RA = INIT.Ra, RB = INIT.Rb, V0 = INIT.V, M0 = INIT.m;
+  const Sa = elS({}, 'a'), Ia = Sa.I, Pa = Sa.P, W6a = 36 / RA, W6b = 36 / RB;   // a だけ 6 V（6 V-9 W）
+  const r35 = riseOf(Pa, M0, 3.5), r7 = riseOf(Pa, M0, 7);
+  const SaP = elS({ mode: 'parallel' }, 'a'), SbP = elS({ mode: 'parallel' }, 'b'), PP = whole({ mode: 'parallel' }), IP = PP.I;
+  const SaS = elS({ mode: 'series' }, 'a'), SbS = elS({ mode: 'series' }, 'b'), PS = whole({ mode: 'series' }), Is = PS.I;
+  const bigOf = (x, y) => x.P > y.P ? 'a' : 'b';
+  const H1P = [['a', 'a'], ['b', 'a'], ['b', 'b'], ['a', 'b']], H1A = H1P.findIndex(([s, p]) => s === bigOf(SaS, SbS) && p === bigOf(SaP, SbP));
+  const S5R = [12, 6, 4, 3];                                            // 電力のグラフ：6 V で 3・6・9・12 W
+  const H3Q = C_WATER * M0 * r7, H3P = H3Q / 420, H3I = H3P / V0;       // 7 分の上昇温度から熱量 → 電力 → 電流 → 抵抗
+  const H4 = { Ra: 12 }, S4h = elS(H4, 'a'), mA4 = Math.round(S4h.I * 1000);
+  const P3 = elS({ V: 3 }, 'a').P, r8 = riseOf(P3, M0, 8), t6 = 8 * P3 / Pa;
+  const HOFF = HOME.map(() => false), HON = (...names) => HOME.map(([n]) => names.includes(n));
+  // freq: true ＝「よく出る」。公立高校入試 29 回のうち 10 回に出た小単元 f 電力量を主に問う問（docs/reference/nyushi-denryu.md の小単元表）。d 電力・e 熱量を主に問う問には付けない
+  const QUIZ = [
+    // ---- イージー：用語・単位・しくみ ----
+    { level: 'easy', setup: {},
+      q: '電熱線が消費する電力を求める式と、電力の単位の組み合わせとして正しいものはどれか。',
+      choices: () => ['電圧 × 電流、単位は W（ワット）', '電圧 ÷ 電流、単位は W（ワット）', '電圧 × 電流、単位は J（ジュール）', '電圧 ÷ 電流、単位は Ω（オーム）'], answer: 0,
+      explain: () => `回路図の下の数字：a に ${Vt(V0)} を加えると ${A(Ia)} 流れ、電力 ＝ ${fmtV(V0)} × ${fmtI(Ia)} ＝ ${Wt(Pa)}。電力の単位はワット（W）。電圧 ÷ 電流 は抵抗（Ω）、J（ジュール）は熱量・電力量の単位。`,
+      focus: { el: 'readout', parts: ['a'] } },
+    { level: 'easy', setup: {},
+      q: () => `電熱線 a には「6 V-${W6a} W」と書かれている。この表示の意味として正しいものはどれか。`,
+      choices: () => [`抵抗が 6 Ω で、${W6a} V まで電圧を加えてよい`, `電流を 6 分間流すと、${W6a} W の電力になる`, `6 V の電圧を加えると、${W6a} W の電力を消費する`, `6 V より大きい電圧を加えると、${W6a} W の熱が出る`], answer: 2,
+      explain: () => `回路図の下の数字：a に ${Vt(6)} を加えると ${A(Ia)} 流れ、電力 ＝ ${fmtV(6)} × ${fmtI(Ia)} ＝ ${Wt(Pa)}。「6 V-${W6a} W」は、6 V で使うと ${W6a} W の電力を消費するという意味。表示から 電流 ＝ ${W6a} ÷ 6 ＝ ${A(W6a / 6)}、抵抗 ＝ 6 ÷ ${fmtI(W6a / 6)} ＝ ${Om(RA)} と求められる。`,
+      focus: { el: 'readout', parts: ['a'] } },
+    { level: 'easy', setup: {}, reveal: { t: 1 },
+      q: '電熱線で発生する熱量〔J〕を求める式として正しいものはどれか。',
+      choices: () => ['電力〔W〕÷ 時間〔s〕', '電圧〔V〕× 時間〔s〕', '電力〔W〕× 時間〔分〕', '電力〔W〕× 時間〔s〕'], answer: 3,
+      explain: () => `熱量〔J〕＝ 電力〔W〕× 時間〔s〕。時間は秒に直す。1 W の電力で 1 秒間に発生する熱量が 1 J。「図をこの状態にして見る」で 1 分進めると、回路図の下の熱量が ${fmtP(Pa)} × 60 ＝ ${fmtJ(heatJ(Pa, 1))} J になる。`,
+      focus: { el: 'readout' } },
+    { level: 'easy', setup: { runs: [{}] },
+      q: '電熱線に一定の電圧を加えて水を温めた。電流を流した時間と水の上昇温度の関係を表すグラフはどれか。',
+      choices: () => [grChoice('flat'), grChoice('line'), grChoice('curve'), grChoice('offset')], answer: 1,
+      explain: () => `グラフの ● は原点を通る直線にのる。1 分で ${ab(riseOf(Pa, M0, 1))} ℃、2 分で ${ab(riseOf(Pa, M0, 2))} ℃、4 分で ${ab(riseOf(Pa, M0, 4))} ℃上がり、四捨五入する前の値は時間が 2 倍・4 倍になると上昇温度もちょうど 2 倍・4 倍（比例）。電流を流す前（0 分）は 0 ℃なので、線は原点を通る。`,
+      focus: { graph: { kinds: ['a'], t: 4 } } },
+    { level: 'easy', setup: { mode: 'parallel' }, reveal: { t: 7 },
+      q: () => `同じ量（${M0} g）の水を入れた 2 つのビーカーに「6 V-${W6a} W」の電熱線 a と「6 V-${W6b} W」の電熱線 b を入れ、並列につないで ${Vt(V0)} の電圧を加えた。同じ時間電流を流したときの水温の上がり方として正しいものはどれか。`,
+      choices: () => ['a の方が大きい', `b の方が大きく、a の ${num(SbP.P / SaP.P)} 倍`, 'a と b で同じ', `b の方が大きく、a の ${num((SbP.P / SaP.P) ** 2)} 倍`], answer: 1,
+      explain: () => `ビーカー：7 分で a は ${fmtT(riseOf(SaP.P, M0, 7))} ℃、b は ${fmtT(riseOf(SbP.P, M0, 7))} ℃上がる。並列では a にも b にも ${Vt(V0)} がかかり、電力は a ${Wt(SaP.P)}、b ${Wt(SbP.P)}。水の量が同じなら、上昇温度は電力に比例する。「図をこの状態にして見る」で 7 分進める。`,
+      focus: { beaker: ['a', 'b'] } },
+    { level: 'easy', freq: true, setup: {}, reveal: { units: [1, 1, 'h'] },
+      q: '電力量の単位 Wh（ワット時）と J（ジュール）の関係で、1 Wh は何 J か。',
+      choices: () => ['60 J', '1000 J', '3600 J', '100 J'], answer: 2,
+      explain: () => '下の「電力量の単位」：1 W の電力で 1 時間使ったときの電力量が 1 Wh。1 時間 ＝ 3600 秒なので、1 Wh ＝ 1 W × 3600 s ＝ 3600 J。1000 Wh が 1 kWh。「図をこの状態にして見る」で 1 W・1 時間の計算が出る。',
+      focus: { el: 'units' } },
+    { level: 'easy', setup: {}, reveal: { home: HON('テレビ', 'ドライヤー') },
+      q: '家庭のコンセントにつないだ電気器具どうしのつながり方と、それぞれの器具にかかる電圧として正しいものはどれか。',
+      choices: () => ['並列で、100 V を器具の数で分ける', '直列で、どの器具にも 100 V', '直列で、100 V を器具の数で分ける', '並列で、どの器具にも 100 V'], answer: 3,
+      explain: () => '下の「家庭の電気器具」：コンセントにつないだ電気器具は並列につながっているので、どの器具にも同じ 100 V がかかり、器具ごとにつけたり消したりできる。同時に使うときの電力は、それぞれの電力の和。',
+      focus: { el: 'home' } },
+    // ---- スタンダード：グラフ・表の読み取りと 1 段の計算 ----
+    { level: 'std', setup: { V: 0 }, reveal: { V: V0 },
+      q: () => `電熱線 a に ${Vt(V0)} の電圧を加えると、${A(Ia)} の電流が流れた。a が消費する電力は何 W か。`,
+      choices: () => [Wt(V0 / Ia), Wt(Pa), Wt(Ia / V0), Wt(V0 + Ia)], answer: 1,
+      explain: () => `電力 ＝ 電圧 × 電流 ＝ ${fmtV(V0)} × ${fmtI(Ia)} ＝ ${Wt(Pa)}。電圧 ÷ 電流（${sig(V0 / Ia)}）は抵抗〔Ω〕で、電力ではない。「図をこの状態にして見る」で電源が ${Vt(V0)} になり、回路図の下に電流 ${A(Ia)}・電力 ${Wt(Pa)} が出る。`,
+      focus: { el: 'readout', am: true, vm: true } },
+    { level: 'std', setup: { mode: 'parallel', V: 0 }, reveal: { V: V0 },
+      q: () => `${Om(RA)} の電熱線 a と ${Om(RB)} の電熱線 b を並列につなぎ、電源の電圧を ${Vt(V0)} にした。a と b が消費する電力を比べたとき、正しいものはどれか。`,
+      choices: () => ['b の方が大きい。同じ電圧で、流れる電流が大きいから', 'a の方が大きい。抵抗が大きく、熱が出やすいから', 'a と b で同じ。かかる電圧が同じだから', 'a の方が大きい。流れる電流が小さいから'], answer: 0,
+      explain: () => `並列では a にも b にも ${Vt(V0)} がかかる。a は ${fmtV(V0)} ÷ ${RA} ＝ ${A(SaP.I)} で電力 ${Wt(SaP.P)}、b は ${fmtV(V0)} ÷ ${RB} ＝ ${A(SbP.I)} で電力 ${Wt(SbP.P)}。電圧が同じなら、抵抗が小さく電流が大きい方が電力が大きい（直列にすると大きい方が入れかわる）。「図をこの状態にして見る」で電源が ${Vt(V0)} になる。`,
+      focus: { beaker: ['a', 'b'] } },
+    { level: 'std', setup: {}, reveal: { t: 5 },
+      q: () => `電力が ${Wt(Pa)} の電熱線 a に 5 分間電流を流した。発生した熱量は何 J か。`,
+      choices: () => [`${num(Pa * 5)} J`, `${num(Pa * 60)} J`, `${fmtJ(heatJ(Pa, 5))} J`, `${num(Pa * 5 * 3600)} J`], answer: 2,
+      explain: () => `5 分 ＝ 300 秒に直す。熱量 ＝ 電力 × 時間 ＝ ${fmtP(Pa)} × 300 ＝ ${fmtJ(heatJ(Pa, 5))} J。分のまま ${fmtP(Pa)} × 5 とすると ${num(Pa * 5)} J とまちがえる。「図をこの状態にして見る」で 5 分進め、回路図の下の熱量が ${fmtJ(heatJ(Pa, 5))} J になる。`,
+      focus: { el: 'readout' } },
+    { level: 'std', setup: { t: 3.5, runs: [{}] }, reveal: { t: 7 },
+      q: () => `グラフは、電熱線 a に ${Vt(V0)} の電圧を加え、${M0} g の水（はじめ ${fmtT(T0)} ℃）を温めたときの、時間と水の上昇温度の関係を表している。3.5 分で水温は ${fmtT(T0 + r35)} ℃になった。同じ条件で 7 分間電流を流すと、水温は何 ℃になるか。`,
+      choices: () => [`${fmtT(r7)} ℃`, `${fmtT(T0 + r35)} ℃`, `${fmtT(2 * (T0 + r35))} ℃`, `${fmtT(T0 + r7)} ℃`], answer: 3,
+      explain: () => `上昇温度は時間に比例する。3.5 分で ${fmtT(T0 + r35)} − ${fmtT(T0)} ＝ ${fmtT(r35)} ℃上がったので、7 分（2 倍）では ${fmtT(r7)} ℃上がり、水温は ${fmtT(T0)} ＋ ${fmtT(r7)} ＝ ${fmtT(T0 + r7)} ℃。グラフの 7 分の点も ${fmtT(r7)} ℃。水温の ${fmtT(T0 + r35)} ℃をそのまま 2 倍にすると ${fmtT(2 * (T0 + r35))} ℃、上昇温度の ${fmtT(r7)} ℃を水温と取りちがえやすい。`,
+      focus: { graph: { kinds: ['a'], t: 7, cur: true } } },
+    { level: 'std', setup: { gv: 'power', runs: S5R.map(R => ({ Ra: R })) },
+      q: () => `グラフは、電熱線と電圧をかえて ${M0} g の水を 5 分間温めたときの、電熱線の電力と水の上昇温度の関係を表している。このグラフからわかることとして正しいものはどれか。`,
+      choices: () => ['上昇温度は電力に反比例する', '上昇温度は電力に比例する', '電力が大きくなっても、上昇温度は変わらない', '上昇温度は電力の 2 乗に比例する'], answer: 1,
+      explain: () => `グラフの ● は原点を通る直線にのる：${S5R.map(R => elS({ Ra: R }, 'a').P).map(P => `${Wt(P)} で ${ab(riseOf(P, M0, 5))} ℃`).join('、')}。四捨五入する前の値は、電力が 2 倍・4 倍になると上昇温度もちょうど 2 倍・4 倍。水の量と時間が同じなら、上昇温度は電力に比例する。`,
+      focus: { graph: { kinds: ['a'] } } },
+    { level: 'std', freq: true, setup: {}, reveal: { units: [1200, 30, 'min'] },
+      q: '消費電力が 1200 W のドライヤーを 30 分間使った。電力量は何 Wh か。',
+      choices: () => ['600 Wh', '36000 Wh', '40 Wh', '0.6 Wh'], answer: 0,
+      explain: () => '下の「電力量の単位」：30 分 ＝ 30 ÷ 60 ＝ 0.5 時間に直す。電力量 ＝ 1200 W × 0.5 h ＝ 600 Wh（＝ 0.6 kWh）。分のまま 1200 × 30 とすると 36000、0.6 は kWh で表した値。「図をこの状態にして見る」で 1200 W・30 分の計算が出る。',
+      focus: { el: 'units' } },
+    { level: 'std', setup: {}, reveal: { home: HON('電気ポット', '電子レンジ') },
+      q: () => `家庭のコンセント（100 V）で、${HOME[2][1]} W の電気ポットと ${HOME[3][1]} W の電子レンジを同時に使った。2 つの器具に流れる電流の合計は何 A か。`,
+      choices: () => [`${HOME[3][1] / 100} A`, `${num((HOME[2][1] + HOME[3][1]) / 200)} A`, `${(HOME[2][1] + HOME[3][1]) / 100} A`, `${num((HOME[2][1] + HOME[3][1]) / 1000)} A`], answer: 2,
+      explain: () => `下の「家庭の電気器具」：並列なのでどちらにも 100 V がかかり、電流 ＝ 電力 ÷ 電圧 で、電気ポットは ${HOME[2][1]} ÷ 100 ＝ ${HOME[2][1] / 100} A、電子レンジは ${HOME[3][1]} ÷ 100 ＝ ${HOME[3][1] / 100} A。合計は ${(HOME[2][1] + HOME[3][1]) / 100} A（全体の電力 ${HOME[2][1] + HOME[3][1]} W ÷ 100 V でも同じ）。「図をこの状態にして見る」で 2 つを「使う」にする。`,
+      focus: { el: 'home' } },
+    // ---- ハード：単位の換算・2 段以上の計算・直列と並列の比べ・理由 ----
+    { level: 'hard', setup: { hide: ['cmp'] }, reveal: { hide: [], mode: 'series' },
+      q: () => `${Om(RA)} の電熱線 a と ${Om(RB)} の電熱線 b を、直列につないだ回路と並列につないだ回路をつくり、どちらも電源の電圧を ${Vt(V0)} にした。それぞれの回路で、a と b のうち消費する電力が大きい方の組み合わせとして正しいものはどれか。`,
+      choices: () => H1P.map(([s, p]) => `直列では ${s}、並列では ${p}`), answer: H1A,
+      explain: () => `直列：全体の抵抗 ${RA} ＋ ${RB} ＝ ${Om(RA + RB)}、電流 ${A(Is)} は a にも b にも同じ。電圧が大きくかかる a（${Vt(SaS.V)}）は ${Wt(SaS.P)}、b（${Vt(SbS.V)}）は ${Wt(SbS.P)}。並列：電圧はどちらも ${Vt(V0)} で、電流が大きい b（${A(SbP.I)}）は ${Wt(SbP.P)}、a（${A(SaP.I)}）は ${Wt(SaP.P)}。直列では抵抗の大きい方、並列では抵抗の小さい方の電力が大きくなり、入れかわる。「図をこの状態にして見る」で下の比べの表が出る。`,
+      focus: { el: 'cmp' } },
+    { level: 'hard', setup: { mode: 'series', tg: 'all', hide: ['cmp'] }, reveal: { mode: 'parallel', hide: [] },
+      q: () => `${Om(RA)} の電熱線 a と ${Om(RB)} の電熱線 b を、電源の電圧 ${Vt(V0)} で直列につないだときと並列につないだときで回路全体が消費する電力を比べると、並列の方が大きかった。その理由として正しいものはどれか。`,
+      choices: () => ['並列では a・b のどちらにも電源と同じ電圧がかかり、回路全体の抵抗が小さくなって、回路全体の電流が大きくなるから', '直列では、電流が a を通るときに使われて、b に流れる電流が小さくなるから', '並列では、電流が a と b に分かれて流れるので、電熱線 1 本あたりの電流が大きくなるから', '直列では、電源の電圧が a と b に分かれるが、電源から流れ出す電流は並列と変わらないから'], answer: 0,
+      explain: () => `直列：全体の抵抗 ${Om(RA + RB)}、全体の電流 ${A(Is)}、全体の電力 ${fmtV(V0)} × ${fmtI(Is)} ＝ ${Wt(PS.P)}。並列：a に ${A(SaP.I)}、b に ${A(SbP.I)}、全体の電流 ${A(IP)}、全体の電力 ${fmtV(V0)} × ${fmtI(IP)} ＝ ${Wt(PP.P)}。電源の電圧は同じなので、回路全体の電流が大きい並列の方が電力が大きい。直列で電流が「使われて減る」ことはない（1章）。記述で答えるなら：「並列では、どちらの電熱線にも電源の電圧がそのままかかり、回路全体の抵抗が小さくなるので、回路全体を流れる電流が大きくなり、電力（電圧 × 電流）が大きくなるから。」`,
+      focus: { el: ['readout', 'cmp'] } },
+    { level: 'hard', setup: { V: 0, hide: ['a'] }, reveal: { V: V0, t: 7, hide: [] },
+      q: () => `抵抗のわからない電熱線 a を ${M0} g の水に入れ、${Vt(V0)} の電圧を加えて 7 分間電流を流すと、水温が ${fmtT(r7)} ℃上がった。発生した熱はすべて水に移ったとすると、a の抵抗は何 Ω か。ただし、1 g の水の温度を 1 ℃上げるのに必要な熱量を 4.2 J とする。`,
+      choices: () => [`${sig(H3P)} Ω`, `${sig(V0 / H3P)} Ω`, Om(V0 / H3I), `${sig(H3I)} Ω`], answer: 2,
+      explain: () => `順に求める。水が得た熱量 ＝ 4.2 × ${M0} × ${fmtT(r7)} ＝ ${fmtJ(H3Q)} J。7 分 ＝ 420 秒なので、電力 ＝ ${fmtJ(H3Q)} ÷ 420 ＝ ${Wt(H3P)}。電流 ＝ 電力 ÷ 電圧 ＝ ${fmtP(H3P)} ÷ ${fmtV(V0)} ＝ ${A(H3I)}。抵抗 ＝ 電圧 ÷ 電流 ＝ ${fmtV(V0)} ÷ ${fmtI(H3I)} ＝ ${Om(V0 / H3I)}。${sig(H3P)} は電力〔W〕、${sig(H3I)} は電流〔A〕で、抵抗ではない。「図をこの状態にして見る」で 7 分進め、a の抵抗が表示される。`,
+      focus: { el: 'readout', beaker: ['a'] } },
+    { level: 'hard', freq: true, setup: { ...H4, V: 0 }, reveal: { V: V0, t: 2 },
+      q: () => `電熱線に ${Vt(V0)} の電圧を加えると、電流計は ${mA4} mA を示した。2 分間電流を流したとき、電熱線が消費した電力量は何 J か。`,
+      choices: () => [`${num(V0 * mA4 * 2)} J`, `${fmtJ(heatJ(S4h.P, 2))} J`, `${num(V0 * S4h.I * 2)} J`, `${num(V0 * mA4 * 120)} J`], answer: 1,
+      explain: () => `${mA4} mA ＝ ${A(S4h.I)}、2 分 ＝ 120 秒に直す。電力 ＝ ${fmtV(V0)} × ${fmtI(S4h.I)} ＝ ${Wt(S4h.P)}、電力量 ＝ ${fmtP(S4h.P)} × 120 ＝ ${fmtJ(heatJ(S4h.P, 2))} J。mA のまま・分のままで計算すると ${num(V0 * mA4 * 2)} J や ${num(V0 * S4h.I * 2)} J、${num(V0 * mA4 * 120)} J とまちがえる。「図をこの状態にして見る」で 2 分進め、回路図の下に電流・電力・熱量（＝ 電力量）が出る。`,
+      focus: { el: 'readout', am: true } },
+    { level: 'hard', freq: true, setup: {}, reveal: { t: 10, units: [W6a, 10, 'min'] },
+      q: () => `「6 V-${W6a} W」の電熱線 a に ${Vt(V0)} の電圧を加えて 10 分間電流を流した。消費した電力量は何 Wh か。`,
+      choices: () => [`${num(Pa * 10)} Wh`, `${num(Pa * 600)} Wh`, `${num(Pa / 6)} Wh`, `${num(Pa / 10)} Wh`], answer: 2,
+      explain: () => `10 分 ＝ 10 ÷ 60 時間に直す。電力量 ＝ ${fmtP(Pa)} W × 10 ÷ 60 h ＝ ${num(Pa / 6)} Wh。J で求めて ${fmtP(Pa)} × 600 ＝ ${num(Pa * 600)} J、3600 J ＝ 1 Wh なので ${num(Pa * 600)} ÷ 3600 ＝ ${num(Pa / 6)} Wh としても同じ。分のままかけると ${num(Pa * 10)} とまちがえる。「図をこの状態にして見る」で下の「電力量の単位」に計算が出る。`,
+      focus: { el: 'units' } },
+    { level: 'hard', freq: true, setup: { mode: 'parallel', tg: 'all', V: 0, hide: ['cmp'] }, reveal: { V: V0, hide: [] },
+      q: () => `${Om(RA)} の電熱線 a と ${Om(RB)} の電熱線 b を並列につなぎ、${Vt(V0)} の電圧を加えて 5 分間電流を流した。次に a と b を直列につなぎかえて同じ ${Vt(V0)} を加え、回路全体で消費する電力量を並列のときと同じにするには、何分間電流を流せばよいか。`,
+      choices: () => [`約 ${num(+(5 * PS.P / PP.P).toFixed(1))} 分`, '10 分', `${num(5 * PP.P)} 分`, `${num(5 * PP.P / PS.P)} 分`], answer: 3,
+      explain: () => `並列：回路全体の電力 ＝ ${fmtV(V0)} × ${fmtI(IP)} ＝ ${Wt(PP.P)}、5 分（300 秒）の電力量 ＝ ${fmtP(PP.P)} × 300 ＝ ${fmtJ(PP.P * 300)} J。直列：全体の抵抗 ${Om(RA + RB)}、電流 ${A(Is)}、全体の電力 ${Wt(PS.P)}。同じ電力量にするには ${fmtJ(PP.P * 300)} ÷ ${fmtP(PS.P)} ＝ ${num(PP.P * 300 / PS.P)} 秒 ＝ ${num(5 * PP.P / PS.P)} 分。電力が 1/${num(PP.P / PS.P)} なので、時間は ${num(PP.P / PS.P)} 倍。「図をこの状態にして見る」で下の比べの表に回路全体の電力が出る。`,
+      focus: { el: 'cmp' } },
+    { level: 'hard', setup: { V: 3, t: 8 }, reveal: { V: V0, t: t6 },
+      q: () => `電熱線 a に ${Vt(3)} の電圧を加えて ${M0} g の水を温めると、8 分間で水温が約 ${fmtT(r8)} ℃上がった。電圧を ${Vt(V0)} にして同じ量の水を温めると、同じだけ水温が上がるのは、電流を流しはじめてから何分後か。`,
+      choices: () => [`${num(8 * 3 / V0)} 分`, `${num(t6)} 分`, `${num(8 * V0 / 3)} 分`, `${num(8 / ((V0 / 3) ** 4))} 分`], answer: 1,
+      explain: () => `電圧が ${num(V0 / 3)} 倍になると電流も ${num(V0 / 3)} 倍になるので、電力 ＝ 電圧 × 電流 は ${num(Pa / P3)} 倍（${Wt(P3)} → ${Wt(Pa)}）。上昇温度は電力 × 時間に比例するので、同じ上昇温度にかかる時間は 1/${num(Pa / P3)} で、8 ÷ ${num(Pa / P3)} ＝ ${num(t6)} 分。電力が ${num(V0 / 3)} 倍と考えると ${num(8 * 3 / V0)} 分とまちがえる。「図をこの状態にして見る」で ${Vt(V0)}・${num(t6)} 分にすると、上昇温度は同じ ${ab(riseOf(Pa, M0, t6))} ℃。`,
+      focus: { el: 'readout', beaker: ['a'], scroll: 'beaker' } }
+  ];
+  const txt = (v) => typeof v === 'function' ? v() : v;
+  const quizEl = document.getElementById('panel-quiz');
+  const quiz = { level: 'easy', i: { easy: 0, std: 0, hard: 0 }, picked: QUIZ.map(() => null) };
+  const levelList = () => QUIZ.map((q, k) => [q, k]).filter(([q]) => q.level === quiz.level);
+  const current = () => levelList()[quiz.i[quiz.level]];
+  const UNIT_IDS = ['u-w', 'u-t', 'u-unit'];
+  function setUnits(u) { UNIT_IDS.forEach((id, k) => { document.getElementById(id).value = u[k]; }); renderUnits(); }
+  function setHome(h) { h.forEach((v, k) => { homeOn[k] = v; }); renderHome(); }
+  function clearFocus() {
+    state.focus = null;
+    document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl'));
+    drawCircuit(lastT); drawBeakers(); drawGraph();
+  }
+  function applySetup(s) {
+    const { runs: r, units: u, home: h, ...rest } = s;
+    stop(); Object.assign(state, INIT, rest); setRuns(r); setUnits(u || ['', '', 'min']); setHome(h || HOFF); syncControls(); renderAll();
+  }
+  function showFocus(q) {
+    clearFocus(); applySetup({ ...q.setup, ...(q.reveal || {}) }); state.focus = q.focus; drawCircuit(lastT); drawBeakers(); drawGraph();
+    [].concat(q.focus.el || []).forEach(id => document.getElementById(id).classList.add('hl'));
+    const sc = q.focus.scroll || [].concat(q.focus.el || (q.focus.graph ? 'graph' : q.focus.beaker ? 'beaker' : 'cir'))[0];
+    const to = sc === 'cir' ? cv : sc === 'beaker' ? bc : sc === 'graph' ? gc : document.getElementById(sc);
+    to.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+  const FREQ_NOTE = '<p class="fnote">よく出る：10 都府県の公立高校入試 29 回（2024〜2026 年）のうち 10 回に出た内容（電力量）</p>';
+  function renderQuiz() {
+    const list = levelList(), n = list.length, i = quiz.i[quiz.level], [q, qi] = list[i], picked = quiz.picked[qi];
+    const answered = list.filter(([, k]) => quiz.picked[k] !== null).length, correct = list.filter(([qq, k]) => quiz.picked[k] === qq.answer).length;
+    const levels = LEVELS.map(([id, name]) => { const c = QUIZ.filter((qq, k) => qq.level === id && quiz.picked[k] === qq.answer).length, m = QUIZ.filter(qq => qq.level === id).length; return `<button type="button" role="tab" data-level="${id}" aria-selected="${id === quiz.level}">${name}<small>${c}/${m}</small></button>`; }).join('');
+    const dots = list.map(([qq, k], j) => { const p = quiz.picked[k], cls = p === null ? '' : p === qq.answer ? 'ok' : 'ng'; return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j === i}" aria-label="問${j + 1}">${j + 1}</button>`; }).join('');
+    const choices = q.choices().map((c, k) => { const mark = picked === null ? '' : k === q.answer ? 'ok' : k === picked ? 'ng' : ''; return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked === null ? '' : ' disabled'}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`; }).join('');
+    const explain = picked === null ? '' : `<div class="explain"><div class="verdict ${picked === q.answer ? 'ok' : 'ng'}">${picked === q.answer ? '正解' : `ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML = `<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l => l[0] === quiz.level)[2]}</p><div class="qnav"><span>問 ${i + 1} / ${n}</span><div class="dots">${dots}</div></div>${q.freq ? '<p class="freq">よく出る</p>' : ''}<div class="q">${txt(q.q)}</div><div class="choices">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i === 0 ? ' disabled' : ''}>← 前</button><button type="button" class="qbtn" data-step="1"${i === n - 1 ? ' disabled' : ''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered ? '' : ' disabled'}>やり直す</button></div>${list.some(([qq]) => qq.freq) ? FREQ_NOTE : ''}`;
+  }
+  function goQuestion(j) { const list = levelList(); quiz.i[quiz.level] = Math.max(0, Math.min(list.length - 1, j)); clearFocus(); applySetup(current()[0].setup); renderQuiz(); }
+  quizEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.pick !== undefined) { quiz.picked[current()[1]] = +d.pick; renderQuiz(); }
+    else if (d.level) { quiz.level = d.level; goQuestion(quiz.i[quiz.level]); }
+    else if (d.go !== undefined) goQuestion(+d.go);
+    else if (d.step !== undefined) goQuestion(quiz.i[quiz.level] + +d.step);
+    else if (d.retry) { levelList().forEach(([, k]) => { quiz.picked[k] = null; }); goQuestion(0); }
+    else if (d.focus) showFocus(current()[0]);
+  });
+
+  // タブ。問題を開く前の回路・測った電熱線・電力量の単位の入力・家庭の電気器具は取っておき、「記録」に戻したら元に戻す
+  let saved = null;
+  const tabs = [['tab-rec', 'panel-rec'], ['tab-quiz', 'panel-quiz']];
+  tabs.forEach(([t, p]) => document.getElementById(t).addEventListener('click', () => {
+    tabs.forEach(([t2, p2]) => { document.getElementById(t2).setAttribute('aria-selected', String(t2 === t)); document.getElementById(p2).hidden = p2 !== p; });
+    if (p === 'panel-quiz') { if (!saved) saved = { st: { ...state, focus: null }, runs: [...runs], units: UNIT_IDS.map(id => document.getElementById(id).value), home: [...homeOn] }; goQuestion(quiz.i[quiz.level]); }
+    else { clearFocus(); if (saved) { stop(); Object.assign(state, saved.st); runs = saved.runs; setUnits(saved.units); setHome(saved.home); saved = null; syncControls(); renderAll(); } }
+  }));
+  renderQuiz();
+
+  // 動き：電流の点と、「動かす」の間の時間（1 秒で 1 分）。reduced motion では止める
+  let playFrom = null;
+  function loop(now) {
+    lastT = now / 1000;
+    if (!document.hidden) {
+      drawCircuit(lastT);
+      if (playing) {
+        if (playFrom === null) playFrom = { now: lastT, t: state.t };
+        const t = Math.min(T_MAX, playFrom.t + (lastT - playFrom.now));
+        if (t >= T_MAX) playing = false;
+        state.t = t; tslider.value = t; renderTime();
+      }
+    }
+    if (!playing) playFrom = null;
+    requestAnimationFrame(loop);
+  }
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAll(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+  renderAll(); renderUnits(); renderHome();
+  if (!reduced) requestAnimationFrame(loop);
+
+  const NAV = window.UNIT_NAV || [];
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href, todo]) => href ? `<a href="${href}">${label}</a>` : `<span${todo ? ' class="todo" title="準備中"' : ''}>${label}</span>`).join('');
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

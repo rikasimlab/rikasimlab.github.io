@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>酸・アルカリ｜中3 理科 化学変化とイオン</title>
+<meta name="description" content="酸性・中性・アルカリ性と指示薬の色、pH、酸とアルカリの正体（水素イオンと水酸化物イオン）。中3理科「化学変化とイオン」3章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-ion/san-alkali.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 化学変化とイオン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="酸・アルカリ｜中3 理科 化学変化とイオン">
+<meta property="og:description" content="酸性・中性・アルカリ性と指示薬の色、pH、酸とアルカリの正体（水素イオンと水酸化物イオン）。中3理科「化学変化とイオン」3章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-ion/san-alkali.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-ion/ogp/san-alkali.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 1章と同じ見開き。上に操作（水溶液・調べ方・電圧・時間）、目玉の図（酸・アルカリの正体を調べる実験）を幅いっぱい、下に横の図（指示薬などで調べた結果）と記録、最後に指示薬の表・酸とアルカリ */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --glow: #f2c230;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .controls .modes { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .group[hidden], .stepper[hidden] { display: none; }
+  .seg { display: inline-flex; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 300px; min-width: 0; flex-wrap: wrap; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1 1 120px; min-width: 120px; accent-color: var(--focus); }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 3.6em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn.go { border: 2px solid var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  select { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  select:focus-visible { outline: 2px solid var(--focus); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure.panel { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+  figcaption span { font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; }
+  .wide { grid-column: 1 / -1; }
+  .hint { margin: 0; font-size: 12px; color: var(--muted); }
+
+  .info { display: flex; flex-direction: column; gap: 12px; }
+  .info h3 { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .tw { overflow-x: auto; }
+  table.rt { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.rt th, table.rt td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+  table.rt thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.rt tbody th { font-weight: 500; font-size: 13px; white-space: nowrap; }
+  table.rt td { font-weight: 600; }
+  table.rt td.n { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.rt td.i { color: var(--warm); }
+  table.rt td.b { color: var(--cool); }
+  table.rt tr.on th, table.rt tr.on td { background: var(--cell); }
+  table.rt tr.on th:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .u { font-family: var(--font-body); font-weight: 500; }
+  .rules { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 13px; display: grid; gap: 4px; }
+  .rules p { margin: 0; }
+  .why { margin: 0; padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); border-radius: 0 6px 6px 0; font-size: 13px; }
+  .why strong { display: block; margin-bottom: 2px; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+
+  /* 記録／問題のタブと問題（電流の章と同じ） */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  .tabpanel[hidden] { display: none; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+  .freq { margin: 0 0 -8px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .fnote { margin: 0; font-size: 11px; color: var(--muted); }
+  .q .eq, .choices .eq { font-weight: inherit; }
+
+  /* 化学式の添え字（HTML の中。Canvas は chem() で描く） */
+  sub, sup { font-size: .72em; line-height: 0; }
+  .eq { font-weight: 700; white-space: nowrap; }
+  .controls .modes .seg { row-gap: 6px; }
+  .srow { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; }   /* −／＋ をスライダーと同じ行に */
+  .srow input[type="range"] { flex: 1 1 80px; min-width: 80px; accent-color: var(--focus); }
+
+  /* 原子の成り立ち・イオンの化学式 */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .atom-row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .atom-row canvas { flex: 0 0 auto; width: 260px; max-width: 100%; border: 1px solid var(--line); background: var(--map); }
+  .atom-row .tw { flex: 1 1 260px; min-width: 0; }
+  .refs > div { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .refs h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  table.sym { border-collapse: collapse; width: 100%; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.sym th, table.sym td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.sym th { font-weight: 700; }
+  table.sym thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.sym tr.on th, table.sym tr.on td { background: var(--cell); }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
+  table.rt th .sm { font-size: 11px; color: var(--muted); }
+  .hp { color: var(--warm); } .oh { color: var(--cool); }
+  table.sym tr.gen th, table.sym tr.gen td { color: var(--muted); font-weight: 500; }
+  .controls .hint { flex: 1 1 100%; }
+  .controls .hint:empty { display: none; }
+  .note b { color: var(--ink); }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (min-width: 761px) { #sub-panel { align-self: start; position: sticky; top: 12px; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    .refs { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .btn, .seg button, select { height: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    .seg button { min-width: 44px; }
+    .stepper input[type="range"] { height: 44px; min-width: 80px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+</style>
+
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><h1><span class="num">3</span>酸・アルカリ</h1><p>中学3年 理科　第1分野　化学変化とイオン</p></div>
+    <div class="intro"><h2>酸性・アルカリ性のもとは、何か</h2><p>酸性の水溶液は青色リトマス紙を赤色に、アルカリ性の水溶液は赤色リトマス紙を青色に変える。この性質のもとが何かを、電圧をかけて確かめる。色の変わった部分が陰極の方へ広がれば＋の電気を帯びた陽イオンが、陽極の方へ広がれば−の電気を帯びた陰イオンが、性質のもとである。</p></div>
+  </header>
+
+  <section class="controls" aria-label="操作">
+    <div class="group modes"><span class="name">水溶液</span>
+      <div class="seg" role="group" aria-label="水溶液">
+        <!-- [未確認] アンモニア水・石灰水・酢酸（3 社の実験に出る）は、アンモニウムイオン・カルシウムイオンなどの化学式と電離の式を出典で確かめていないので扱わない
+             （docs/reference/ion-suiyoeki.md の S07・S08、handoff/13 決めてほしいこと 6）。下の 5 つは電離の式を確かめた電解質。 -->
+        <button type="button" data-mode="HCl">うすい塩酸</button><button type="button" data-mode="H2SO4">うすい硫酸</button><button type="button" data-mode="NaCl">塩化ナトリウム水溶液</button><button type="button" data-mode="NaOH">水酸化ナトリウム水溶液</button><button type="button" data-mode="KOH">水酸化カリウム水溶液</button>
+      </div>
+    </div>
+    <div class="group"><span class="name" id="way-name">調べ方</span>
+      <div class="seg" role="group" aria-labelledby="way-name"><button type="button" data-way="btb">BTB 溶液の寒天</button><button type="button" data-way="lit">リトマス紙</button></div>
+    </div>
+    <div class="group"><span class="name" id="volt-name">電圧</span>
+      <div class="seg" role="group" aria-labelledby="volt-name"><button type="button" data-volt="0">かけない</button><button type="button" data-volt="1">かける</button></div>
+    </div>
+    <div class="stepper">
+      <label for="n">電流を流した時間</label>
+      <span class="srow">
+        <button type="button" class="btn num" id="n-dn" aria-label="時間を戻す">−</button>
+        <input type="range" id="n" min="0" max="4" step="1" value="0">
+        <button type="button" class="btn num" id="n-up" aria-label="時間を進める">＋</button>
+        <output id="n-out" for="n"></output>
+      </span>
+      <button type="button" class="btn go" id="play">動かす</button>
+      <button type="button" class="btn" id="reset">はじめに戻す</button>
+    </div>
+    <p class="hint" id="ctl-note"></p>
+  </section>
+
+  <main class="grid">
+    <figure class="panel wide">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="main-title"></span><span id="main-cap"></span></figcaption>
+      <!-- [未確認] 3 社の正体の実験の器具の並べ方（どこに何を置くか）は図を確かめていない（ion-san-alkali.md の A03）。
+           確かめたのは：寒天＝緑色の BTB 溶液と電解質を入れて固めた寒天の中央に、水溶液をつけたようじをさし、塩酸では黄色が陰極へ、
+           水酸化ナトリウム水溶液では青色が陽極へ動く（仙酸 p.3〜4）／リトマス紙＝青色紙を赤くするものが陰極へ、赤色紙を青くするものが陽極へ（教計旧 p.8）、
+           器材はろ紙・スライドガラス・金属製クリップ・電源装置・硝酸カリウム水溶液（東実 p.6・啓実 R18）。並べ方はこの教材の図。 -->
+      <canvas id="main" width="1520" height="800" aria-label="酸・アルカリの正体を調べる実験の図"></canvas>
+    </figure>
+    <figure class="panel" id="sub-panel">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="sub-title"></span></figcaption>
+      <canvas id="sub" width="960" height="720" aria-label="指示薬などで調べた結果の図"></canvas>
+      <p class="hint" id="sub-note"></p>
+    </figure>
+    <aside class="panel info">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-rec" aria-selected="true" aria-controls="panel-rec">記録</button>
+        <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">問題</button>
+      </div>
+      <div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
+      <h3>いまのようす</h3>
+      <div class="tw"><table class="rt" id="now"></table></div>
+      <h3>試した水溶液</h3>
+      <div class="tw"><table class="rt" id="cmp"></table></div>
+      <div class="rules" id="rules"></div>
+      <p class="why" id="why"></p>
+      </div>
+      <div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div>
+    </aside>
+  </main>
+
+  <section class="panel" aria-label="指示薬と酸性・中性・アルカリ性、酸とアルカリ">
+    <div class="refs">
+      <div id="ind-box">
+        <h3>指示薬と酸性・中性・アルカリ性</h3>
+        <!-- [未確認] 中性の水溶液での青色・赤色リトマス紙とマグネシウムリボンのようす、万能試験紙の名前と色、pH 試験紙の色見本、
+             身のまわりの物質の pH の値は、出典で確かめていない（ion-san-alkali.md の A01・A02）。表の「—」はそのため。 -->
+        <div class="tw"><table class="sym" id="ind-table">
+          <thead><tr><th>調べ方</th><th data-col="acid">酸性</th><th data-col="neutral">中性</th><th data-col="alkali">アルカリ性</th></tr></thead>
+          <tbody>
+            <tr><th>BTB 溶液</th><td data-col="acid">黄色</td><td data-col="neutral">緑色</td><td data-col="alkali">青色</td></tr>
+            <tr><th>フェノールフタレイン溶液</th><td data-col="acid">無色</td><td data-col="neutral">無色</td><td data-col="alkali">赤色</td></tr>
+            <tr><th>青色リトマス紙</th><td data-col="acid">赤色に変わる</td><td data-col="neutral">—</td><td data-col="alkali">変わらない</td></tr>
+            <tr><th>赤色リトマス紙</th><td data-col="acid">変わらない</td><td data-col="neutral">—</td><td data-col="alkali">青色に変わる</td></tr>
+            <tr><th>マグネシウムリボン</th><td data-col="acid">水素が発生する</td><td data-col="neutral">—</td><td data-col="alkali">変化しない</td></tr>
+            <tr><th>pH</th><td data-col="acid">7 より小さい</td><td data-col="neutral">7</td><td data-col="alkali">7 より大きい</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" id="note-ph"><b>pH</b> は酸性・アルカリ性の強さを表す。7 が中性で、7 より小さくなるほど酸性が強く、7 より大きくなるほどアルカリ性が強い。pH 試験紙や pH メーターで調べる。いまの水溶液の性質の列に色をつけている。「—」は、この教材では示さない。</p>
+      </div>
+      <div id="def-box">
+        <h3>酸とアルカリ</h3>
+        <div class="tw"><table class="sym" id="def-table">
+          <thead><tr><th></th><th>電離のようす</th></tr></thead>
+          <tbody>
+            <tr class="gen"><th>酸</th><td>酸 → <b>水素イオン</b> ＋ 陰イオン</td></tr>
+            <tr data-sol="HCl" id="def-HCl"><th>塩化水素</th><td class="eq">HCl → <span class="hp">H<sup>+</sup></span> ＋ Cl<sup>−</sup></td></tr>
+            <tr data-sol="H2SO4" id="def-H2SO4"><th>硫酸</th><td class="eq">H<sub>2</sub>SO<sub>4</sub> → 2<span class="hp">H<sup>+</sup></span> ＋ SO<sub>4</sub><sup>2−</sup></td></tr>
+            <tr class="gen"><th>アルカリ</th><td>アルカリ → 陽イオン ＋ <b>水酸化物イオン</b></td></tr>
+            <tr data-sol="NaOH" id="def-NaOH"><th>水酸化ナトリウム</th><td class="eq">NaOH → Na<sup>+</sup> ＋ <span class="oh">OH<sup>−</sup></span></td></tr>
+            <tr data-sol="KOH" id="def-KOH"><th>水酸化カリウム</th><td class="eq">KOH → K<sup>+</sup> ＋ <span class="oh">OH<sup>−</sup></span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" id="note-def">水溶液にしたとき、電離して<b>水素イオン</b>を生じる化合物を<b>酸</b>、<b>水酸化物イオン</b>を生じる化合物を<b>アルカリ</b>という。水素イオンが酸性を、水酸化物イオンがアルカリ性を決めている。酸性の水溶液もアルカリ性の水溶液も、電流が流れる電解質の水溶液である。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>粒子の数・イオンが動く速さはめやす（実際の数・速さではない）。電解質は水に溶けるとすべて電離するとみなす（酸・アルカリの強さは扱わない）。水の粒子と、寒天やろ紙にふくまれる電解質のイオンは描かない。器具の並べ方は教科書によって違う（この教材の図）。中性の水溶液でのリトマス紙・マグネシウムリボンのようすは示さない。pH は 7 との大小だけを示す。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（化学変化とイオン）", "./"], ["1 水溶液とイオン", "suiyoeki.html"], ["2 電池とイオン", "denchi.html"], ["3 酸・アルカリ", null], ["4 中和と塩", "chuwa.html"]];
+</script>
+<script>
+(() => {
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- スマホ幅：Canvas の文字と線を拡大し、文字を図の内側に収める（気象・電流・1章と同じ） ----------
+  const TEXT_MIN = 11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+  const NARROW = 560;
+  const mc = $('main'), mx = mc.getContext('2d'), sc = $('sub'), sx = sc.getContext('2d');
+  const isNarrow = () => mc.clientWidth > 0 && mc.clientWidth < NARROW;
+  const SCALE = 2;
+  function sizeCanvas(c, w, h) { if (c.width !== w * SCALE) c.width = w * SCALE; if (c.height !== Math.round(h * SCALE)) c.height = Math.round(h * SCALE); }
+
+  // ---------- 描く道具（1章と同じ） ----------
+  const K = (c) => c.kScale || 1;
+  function seg(c, a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function head(c, tip, from, size, col) {
+    const dx = tip[0] - from[0], dy = tip[1] - from[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, w = size * 0.55;
+    c.fillStyle = col; c.beginPath(); c.moveTo(tip[0], tip[1]);
+    c.lineTo(tip[0] - ux * size - uy * w, tip[1] - uy * size + ux * w); c.lineTo(tip[0] - ux * size + uy * w, tip[1] - uy * size - ux * w); c.closePath(); c.fill();
+  }
+  function arrow(c, a, b, col, w = 2, size = 10) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    seg(c, a, [b[0] - dx / L * size * 0.7, b[1] - dy / L * size * 0.7]); head(c, b, a, size, col); c.lineCap = 'butt';
+  }
+  function text(c, s, x, y, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${o.num ? css('--font-num') : css('--font-body')}`;
+    c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+    if (o.halo !== false) { c.strokeStyle = o.halo || css('--map'); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeText(s, x, y); }
+    c.fillStyle = o.col || css('--ink'); c.fillText(s, x, y);
+  }
+  function wrap(c, s, x, y, maxW, lh, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${css('--font-body')}`;
+    const lines = []; let cur = '';
+    for (const ch of s) { if (c.measureText(cur + ch).width > maxW && cur && !'、。）'.includes(ch)) { lines.push(cur); cur = ch; } else cur += ch; }
+    if (cur) lines.push(cur);
+    lines.forEach((l, i) => text(c, l, x, y + i * lh, { ...o, halo: false }));
+    return lines.length;
+  }
+
+  // ---------- 化学式（1章と同じ） ----------
+  function chemTokens(s) {
+    const [base, sup] = s.split('^'), t = [];
+    for (const ch of base) { const sub = /\d/.test(ch); const last = t[t.length - 1]; if (last && last.k === (sub ? 'sub' : 'n')) last.s += ch; else t.push({ k: sub ? 'sub' : 'n', s: ch }); }
+    if (sup) t.push({ k: 'sup', s: sup.replace('-', '−') });
+    return t;
+  }
+  const chemHTML = (s) => chemTokens(s).map(t => t.k === 'n' ? t.s : `<${t.k}>${t.s}</${t.k}>`).join('');
+  function chem(c, s, x, y, o = {}) {
+    const size = o.size || 13, small = size * 0.68, font = css('--font-body'), w = o.w || 700;
+    const toks = chemTokens(s).map(t => { const f0 = `${w} ${t.k === 'n' ? size : small}px ${font}`; c.font = f0; return { ...t, wd: c.measureText(t.s).width, font: f0 }; });
+    const total = toks.reduce((a, t) => a + t.wd, 0);
+    let px = o.align === 'left' ? x : x - total / 2;
+    c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = o.col || css('--ink');
+    for (const t of toks) {
+      c.font = t.font;
+      const dy = t.k === 'sup' ? -size * 0.38 : t.k === 'sub' ? size * 0.3 : 0;
+      c.fillText(t.s, px, y + dy); px += t.wd;
+    }
+    return total;
+  }
+
+  // =====================================================================
+  // ビーカーの中のイオン（1章 suiyoeki.html から写した部分。この章で使うのは ION・drawParticle・ionEq と化学式）
+  // ・粒子は「個」で数える（濃度・mol は出さない）。電解質は水に溶けるとすべて電離するとみなす。
+  // ・この章はビーカーではなく寒天・ろ紙の上を動くイオンなので、beakerGeo・layoutParticles の代わりに expGeo・ionPos（下）で置く。
+  // =====================================================================
+  const ION = {
+    'H^+': { name: '水素イオン', q: 1, atom: 'H', aname: '水素原子' },
+    'Na^+': { name: 'ナトリウムイオン', q: 1, atom: 'Na', aname: 'ナトリウム原子' },
+    'K^+': { name: 'カリウムイオン', q: 1, atom: 'K', aname: 'カリウム原子' },
+    'Cl^-': { name: '塩化物イオン', q: -1, atom: 'Cl', aname: '塩素原子' },
+    'OH^-': { name: '水酸化物イオン', q: -1, group: 'O 1 個と H 1 個' },
+    'SO4^2-': { name: '硫酸イオン', q: -2, group: 'S 1 個と O 4 個' },
+  };
+  const qOf = (k) => ION[k] ? ION[k].q : 0;
+  const radiusOf = (k, c) => (k.length > 5 ? 17 : 15) * (c ? K(c) : 1);
+  function drawParticle(c, k, x, y, alpha = 1, mark = false) {
+    const q = qOf(k), r = radiusOf(k, c);
+    c.globalAlpha = alpha;
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = mark ? css(q > 0 ? '--warm-soft' : '--cool-soft') : css('--panel'); c.fill();   // mark：性質のもとになるイオン（H⁺・OH⁻）を薄く塗る
+    c.strokeStyle = css(q > 0 ? '--warm' : '--cool'); c.lineWidth = mark ? 3 : 2.2; c.stroke();
+    chem(c, k, x, y + 0.5, { size: k.length > 5 ? 10.5 : 11.5 });
+    c.globalAlpha = 1;
+  }
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  function ionEq(sol) {
+    const g0 = sol.parts.reduce((a, [, n]) => gcd(a, n), 0);
+    return [sol.f, sol.parts.map(([k, n]) => [n / g0 === 1 ? '' : String(n / g0), k])];
+  }
+  const ionEqHTML = (sol) => { const [f, rhs] = ionEq(sol); return `${chemHTML(f)} → ${rhs.map(([c0, k]) => c0 + chemHTML(k)).join(' ＋ ')}`; };
+  // ===================================================================== ここまで
+
+  // ---------- 水溶液 ----------
+  // 電離の式は docs/reference/ion-suiyoeki.md「実際に式を確認できた電離」から（塩化水素・硫酸・塩化ナトリウム・水酸化ナトリウム・水酸化カリウム）。
+  // 酸・アルカリの定義と性質のもとのイオンは ion-san-alkali.md「5 酸・アルカリ」（仙酸 p.4、教計旧 p.8〜9、啓評 R38）。
+  // 中性の例は塩化ナトリウム水溶液だけ（中和でちょうど中性の液にナトリウムイオンと塩化物イオンが残る＝教計旧 p.10、入阪R8 の BTB が緑）。
+  const SOLS = {
+    HCl: { name: 'うすい塩酸', solute: '塩化水素', f: 'HCl', parts: [['H^+', 3], ['Cl^-', 3]], kind: 'acid' },
+    H2SO4: { name: 'うすい硫酸', solute: '硫酸', f: 'H2SO4', parts: [['H^+', 4], ['SO4^2-', 2]], kind: 'acid' },
+    NaCl: { name: '塩化ナトリウム水溶液', solute: '塩化ナトリウム', f: 'NaCl', parts: [['Na^+', 3], ['Cl^-', 3]], kind: 'neutral' },
+    NaOH: { name: '水酸化ナトリウム水溶液', solute: '水酸化ナトリウム', f: 'NaOH', parts: [['Na^+', 3], ['OH^-', 3]], kind: 'alkali' },
+    KOH: { name: '水酸化カリウム水溶液', solute: '水酸化カリウム', f: 'KOH', parts: [['K^+', 3], ['OH^-', 3]], kind: 'alkali' },
+  };
+  const ORDER = ['HCl', 'H2SO4', 'NaCl', 'NaOH', 'KOH'];
+  const KIND = { acid: '酸性', neutral: '中性', alkali: 'アルカリ性' };
+  const KEY = { acid: 'H^+', alkali: 'OH^-' };                   // 性質のもとになるイオン
+  const WAYS = { btb: 'BTB 溶液の寒天', lit: 'リトマス紙' };
+  // 指示薬・リトマス紙の色（物の色なので、ダークでも同じ）
+  const COL = { btbY: '#e2c23a', btbG: '#62a95c', btbB: '#3f7ccc', pp: '#d5487f', litB: '#6e93cf', litR: '#d6757d', mg: '#a9b1ba' };
+
+  // 横の図と下の表の結果（ion-san-alkali.md「5 酸・アルカリ」の表。中性のリトマス紙・マグネシウムリボンは［未確認］なので null）
+  const TESTS = [
+    { id: 'btb', name: 'BTB 溶液', res: { acid: '黄色', neutral: '緑色', alkali: '青色' } },
+    { id: 'pp', name: 'フェノールフタレイン溶液', res: { acid: '無色', neutral: '無色', alkali: '赤色' } },
+    { id: 'litB', name: '青色リトマス紙', res: { acid: '赤色に変わる', neutral: null, alkali: '変わらない' } },
+    { id: 'litR', name: '赤色リトマス紙', res: { acid: '変わらない', neutral: null, alkali: '青色に変わる' } },
+    { id: 'mg', name: 'マグネシウムリボン', res: { acid: '水素が発生する', neutral: null, alkali: '変化しない' } },
+    { id: 'ph', name: 'pH', res: { acid: '7 より小さい', neutral: '7', alkali: '7 より大きい' } },
+  ];
+
+  const MAXN = 4;
+  const INIT = { mode: 'HCl', way: 'btb', volt: 0, n: 0, hide: [], focus: null };
+  const state = { ...INIT };
+  const hid = (k) => state.hide.includes(k);                      // 問題タブで答えを隠す（'move' 矢印、'color' 色の変わった部分、'result' 横の図の結果、'kind' 性質の名前とイオンの塗り）
+  const tried = new Map();                                        // 「水溶液|調べ方」→ 色が広がった向き
+  let tt = 0, playing = false;
+  const sol = () => SOLS[state.mode];
+  const ease = (u) => u * u * (3 - 2 * u);
+  const allowed = (mode, way) => !(way === 'lit' && SOLS[mode].kind === 'neutral');   // 中性のリトマス紙は示さない
+
+  // ---------- 実験の図の位置 ----------
+  // 左が陰極（電源の−極）、右が陽極（＋極）。中央に水溶液をつける。寒天・ろ紙は横長の帯
+  function expGeo(narrow) {
+    const g = narrow
+      ? { W: 420, H: 490, cx: 210, xL: 34, xR: 386, bandT: 124, bandB: 334, rowsY: [184, 229, 274], S: 25, wireY: 44, boxW: 132, narrow: true }
+      : { W: 760, H: 410, cx: 380, xL: 96, xR: 664, bandT: 132, bandB: 292, rowsY: [182, 212, 242], S: 54, wireY: 44, boxW: 120, narrow: false };
+    const sg = narrow ? 30 : 22;                                  // イオンの輪（狭い幅では字といっしょに大きくなる）とリトマス紙が重ならない間
+    g.stripB = [g.bandT + 6, g.rowsY[0] - sg]; g.stripR = [g.rowsY[2] + sg, g.bandB - 6];   // リトマス紙：青色（上）と赤色（下）
+    return g;
+  }
+  // イオンの位置：はじめは中央に陽イオンと陰イオンが混ざって 2 列 × 3 段。D（動いた距離）だけ、陽イオンは陰極（左）へ、陰イオンは陽極（右）へ。先頭ほど遠くへ
+  const SLOTS = [[-1, 0], [1, 0], [1, 1], [-1, 1], [-1, 2], [1, 2]];
+  function ionPos(S, g, c, D) {
+    const cats = [], ans = [];
+    for (const [k, n] of S.parts) for (let j = 0; j < n; j++) (qOf(k) > 0 ? cats : ans).push(k);
+    const seq = []; for (let i = 0; i < Math.max(cats.length, ans.length); i++) { if (cats[i]) seq.push([cats[i], i, cats.length]); if (ans[i]) seq.push([ans[i], i, ans.length]); }
+    const gap = 15 * K(c) + 3;
+    return seq.map(([k, j, N], s) => {
+      const [sx0, row] = SLOTS[s], dir = qOf(k) > 0 ? -1 : 1;
+      return { k, j, x: g.cx + sx0 * gap + dir * D * (N - j) / N, y: g.rowsY[row] };
+    });
+  }
+  // 色の変わった部分（左端・右端）。酸性は H⁺ の先頭まで陰極の方へ、アルカリ性は OH⁻ の先頭まで陽極の方へ。中性は変わらない
+  function colorSpan(S, g, c, ps) {
+    if (S.kind === 'neutral') return null;
+    const r = 15 * K(c), gap = r + 3, key = KEY[S.kind], xs = ps.filter(p => p.k === key).map(p => p.x);
+    return S.kind === 'acid' ? [Math.min(...xs) - r - 3, g.cx + gap + r + 3] : [g.cx - gap - r - 3, Math.max(...xs) + r + 3];
+  }
+
+  // ---------- 目玉の図：正体を調べる実験 ----------
+  function drawMain() {
+    const g = expGeo(isNarrow()), S = sol(), c = mx;
+    sizeCanvas(mc, g.W, g.H); fits[0]();
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0); c.fillStyle = css('--map'); c.fillRect(0, 0, g.W, g.H);
+    const ink = css('--ink'), muted = css('--muted'), lit = state.way === 'lit';
+    // 導線・電源装置
+    c.strokeStyle = ink; c.lineWidth = 2;
+    seg(c, [g.cx - g.boxW / 2, g.wireY], [g.xL, g.wireY]); seg(c, [g.xL, g.wireY], [g.xL, g.bandT - 10]);
+    seg(c, [g.cx + g.boxW / 2, g.wireY], [g.xR, g.wireY]); seg(c, [g.xR, g.wireY], [g.xR, g.bandT - 10]);
+    c.fillStyle = css('--panel'); c.fillRect(g.cx - g.boxW / 2, g.wireY - 18, g.boxW, 36); c.strokeRect(g.cx - g.boxW / 2, g.wireY - 18, g.boxW, 36);
+    text(c, '電源装置', g.cx, g.wireY, { size: 12, halo: false });
+    text(c, '−', g.cx - g.boxW / 2 + 12, g.wireY, { size: 16, w: 700, col: css('--cool'), halo: false });
+    text(c, '＋', g.cx + g.boxW / 2 - 12, g.wireY, { size: 14, w: 700, col: css('--warm'), halo: false });
+    text(c, state.volt ? '電圧をかけている' : '電圧をかけていない', g.cx, g.wireY + 32, { size: 11, col: muted });
+    // 寒天（緑色の BTB 溶液）か、ろ紙と 2 枚のリトマス紙
+    const bw = g.xR - g.xL;
+    if (!lit) { c.globalAlpha = 0.78; c.fillStyle = COL.btbG; c.fillRect(g.xL, g.bandT, bw, g.bandB - g.bandT); c.globalAlpha = 1; }
+    else {
+      c.fillStyle = css('--panel'); c.fillRect(g.xL, g.bandT, bw, g.bandB - g.bandT);
+      c.fillStyle = COL.litB; c.fillRect(g.xL + 6, g.stripB[0], bw - 12, g.stripB[1] - g.stripB[0]);
+      c.fillStyle = COL.litR; c.fillRect(g.xL + 6, g.stripR[0], bw - 12, g.stripR[1] - g.stripR[0]);
+    }
+    c.strokeStyle = muted; c.lineWidth = 1.2; c.strokeRect(g.xL, g.bandT, bw, g.bandB - g.bandT);
+    // 色の変わった部分
+    const D = tt * g.S;                                          // 1 目盛りで g.S だけ動く（tt は連続）
+    const ps = ionPos(S, g, c, D), span = colorSpan(S, g, c, ps);
+    if (span && !hid('color')) {
+      const [a, b] = [Math.max(g.xL + 1, span[0]), Math.min(g.xR - 1, span[1])];
+      let y0, y1, col, word;
+      if (!lit) { y0 = g.bandT + 1; y1 = g.bandB - 1; col = S.kind === 'acid' ? COL.btbY : COL.btbB; word = S.kind === 'acid' ? '黄色' : '青色'; }
+      else if (S.kind === 'acid') { [y0, y1] = g.stripB; col = COL.litR; word = '赤色'; }
+      else { [y0, y1] = g.stripR; col = COL.litB; word = '青色'; }
+      c.fillStyle = col; c.globalAlpha = 0.95; c.fillRect(a, y0, b - a, y1 - y0); c.globalAlpha = 1;
+      const wy = lit ? (y0 + y1) / 2 : g.bandT + 16;
+      text(c, word, (a + b) / 2, wy, { size: 12, w: 700, halo: col, col: '#17202a' });   // 色の上の字はダークでも墨
+    }
+    if (lit) {
+      text(c, '青色リトマス紙', g.xR - 14, (g.stripB[0] + g.stripB[1]) / 2, { size: 11, w: 700, align: 'right', halo: COL.litB, col: '#17202a' });
+      text(c, '赤色リトマス紙', g.xL + 14, (g.stripR[0] + g.stripR[1]) / 2, { size: 11, w: 700, align: 'left', halo: COL.litR, col: '#17202a' });
+    }
+    // 金属製のクリップ（電極）
+    for (const x of [g.xL, g.xR]) { c.fillStyle = '#5a6470'; c.fillRect(x - 7, g.bandT - 10, 14, g.bandB - g.bandT + 20); }
+    // 水溶液をつけた所
+    c.strokeStyle = ink; c.globalAlpha = 0.55; c.lineWidth = 1.4; c.setLineDash([4, 4]); seg(c, [g.cx, g.bandT - 4], [g.cx, g.bandB + 4]); c.setLineDash([]); c.globalAlpha = 1;
+    text(c, lit ? '水溶液をつけた所' : 'ようじで水溶液をつけた所', g.cx, g.bandT - 14, { size: 11, w: 700 });
+    // イオン（性質のもとのイオンは薄く塗る）
+    const key = KEY[S.kind];
+    for (const p of ps) {
+      drawParticle(c, p.k, p.x, p.y, 1, p.k === key && !hid('kind'));   // 性質を隠す問題では塗らない
+      if (state.volt && !hid('move')) {
+        const d = qOf(p.k) > 0 ? -1 : 1, r = radiusOf(p.k, c);
+        arrow(c, [p.x + d * (r + 2), p.y], [p.x + d * (r + 15), p.y], css(qOf(p.k) > 0 ? '--warm' : '--cool'), 2, 7);
+      }
+    }
+    // 極の名前・寒天／ろ紙の名前・凡例
+    text(c, g.narrow ? '陰極' : '陰極（電源の−極につなぐ）', g.xL - 8, g.bandB + 22, { size: 12, w: 700, align: 'left' });
+    text(c, g.narrow ? '陽極' : '陽極（電源の＋極につなぐ）', g.xR + 8, g.bandB + 22, { size: 12, w: 700, align: 'right' });
+    const medium = lit ? '硝酸カリウム水溶液でしめらせたろ紙の上に、青色リトマス紙（上）と赤色リトマス紙（下）をのせる' : '緑色の BTB 溶液と電解質を入れて固めた寒天';
+    const nl = wrap(c, medium, g.cx, g.bandB + 50, g.W - 40, 18 * K(c), { size: 12, col: muted });
+    const leg = [['ion+', '陽イオン'], ['ion-', '陰イオン']];
+    if (span && !hid('color')) leg.push(['col', '色が変わった所']);
+    const ly = g.bandB + 50 + nl * 18 * K(c) + 10, step = g.narrow ? 130 : 160, lx0 = g.cx - (leg.length * step) / 2 + 14;
+    leg.forEach(([kind, a], i) => {
+      const lx = lx0 + i * step;
+      if (kind === 'col') { c.fillStyle = !lit ? (S.kind === 'acid' ? COL.btbY : COL.btbB) : (S.kind === 'acid' ? COL.litR : COL.litB); c.fillRect(lx - 9, ly - 7, 18, 14); }
+      else { c.beginPath(); c.arc(lx, ly, 9, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css(kind === 'ion+' ? '--warm' : '--cool'); c.lineWidth = 2.2; c.stroke(); }
+      text(c, a, lx + 16, ly, { size: 11, w: 700, align: 'left' });
+    });
+    drawFocusMain(c, g, span);
+  }
+
+  // ---------- 横の図：指示薬などで調べた結果 ----------
+  function tube(c, x, y, fill, k) {           // 試験管（下が丸い）。fill が null なら無色の液
+    const w = 9 * k, top = y - 18 * k, bot = y + 12 * k, lq = y - 6 * k;
+    c.beginPath(); c.moveTo(x - w, lq); c.lineTo(x - w, bot - w); c.arc(x, bot - w, w, Math.PI, 0, true); c.lineTo(x + w, lq); c.closePath();
+    c.fillStyle = fill || css('--panel'); c.fill();
+    c.strokeStyle = css('--muted'); c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(x - w, top); c.lineTo(x - w, bot - w); c.arc(x, bot - w, w, Math.PI, 0, true); c.lineTo(x + w, top); c.stroke();
+  }
+  function drawSub() {
+    sizeCanvas(sc, 480, 360); fits[1]();
+    const c = sx, S = sol(), k = K(c), muted = css('--muted'), ink = css('--ink');
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0); c.fillStyle = css('--map'); c.fillRect(0, 0, 480, 360);
+    const kd = S.kind, hideRes = hid('result');
+    // 名前の列の幅（狭い幅では長い名前を 2 行に）
+    const names = TESTS.map(t => (k > 1.15 && t.id === 'pp') ? ['フェノールフタレイン', '溶液'] : [t.name]);
+    c.font = `700 12px ${css('--font-body')}`;
+    const nameW = Math.max(...names.flat().map(s => c.measureText(s).width / k)) * k;
+    const ix = 16 + nameW + 26 * k, rx = ix + 30 * k;
+    const y0 = 28, gapY = 47;
+    c.strokeStyle = css('--line'); c.lineWidth = 1;
+    TESTS.forEach((t, i) => {
+      const y = y0 + gapY * i + gapY / 2, res = t.res[kd];
+      if (i) seg(c, [12, y - gapY / 2], [468, y - gapY / 2]);
+      names[i].forEach((s, j) => text(c, s, 16, y + (j - (names[i].length - 1) / 2) * 15 * k, { size: 12, w: 700, align: 'left' }));
+      const show = !hideRes;
+      // 絵
+      if (t.id === 'btb') tube(c, ix, y, !show ? null : kd === 'acid' ? COL.btbY : kd === 'alkali' ? COL.btbB : COL.btbG, k);
+      else if (t.id === 'pp') tube(c, ix, y, show && kd === 'alkali' ? COL.pp : null, k);
+      else if (t.id === 'litB' || t.id === 'litR') {
+        const base = t.id === 'litB' ? COL.litB : COL.litR, w = 26 * k, h = 9 * k;
+        c.fillStyle = base; c.fillRect(ix - w, y - h, 2 * w, 2 * h);
+        const turn = show && ((t.id === 'litB' && kd === 'acid') || (t.id === 'litR' && kd === 'alkali'));
+        if (res !== null) { c.beginPath(); c.arc(ix, y, 6.5 * k, 0, Math.PI * 2); c.fillStyle = turn ? (t.id === 'litB' ? COL.litR : COL.litB) : base; c.fill(); c.strokeStyle = 'rgba(23,32,42,.35)'; c.lineWidth = 1; c.stroke(); }
+      } else if (t.id === 'mg') {
+        tube(c, ix, y, null, k);
+        c.fillStyle = COL.mg; c.fillRect(ix - 2.5 * k, y - 10 * k, 5 * k, 18 * k);
+        if (show && kd === 'acid') for (const [dx, dy] of [[-5, -8], [5, -3], [-4, 2], [4, 6]]) { c.beginPath(); c.arc(ix + dx * k, y + dy * k, 2.2 * k, 0, Math.PI * 2); c.strokeStyle = ink; c.lineWidth = 1; c.stroke(); }
+      } else if (t.id === 'ph') {
+        const w = 26 * k, h = 6 * k;
+        c.fillStyle = css('--cell'); c.fillRect(ix - w, y - h, 2 * w, 2 * h); c.strokeStyle = muted; c.lineWidth = 1; c.strokeRect(ix - w, y - h, 2 * w, 2 * h);
+        if (show) {
+          c.fillStyle = css('--focus'); c.globalAlpha = 0.45;
+          if (kd === 'acid') c.fillRect(ix - w, y - h, w - 2, 2 * h); else if (kd === 'alkali') c.fillRect(ix + 2, y - h, w - 2, 2 * h);
+          c.globalAlpha = 1;
+        }
+        c.strokeStyle = ink; c.lineWidth = 1.6; seg(c, [ix, y - h - 3], [ix, y + h + 3]);
+        text(c, '7', ix, y + h + 9 * k, { size: 10, w: 700, num: true });
+      }
+      // 結果の字
+      const word = res === null ? '—（示さない）' : !show ? '？' : res;
+      text(c, word, rx, y, { size: 12, w: res === null ? 500 : 700, align: 'left', col: res === null ? muted : ink });
+    });
+    const yv = y0 + gapY * TESTS.length + 22;
+    c.strokeStyle = ink; c.lineWidth = 1.5; seg(c, [12, yv - 12], [468, yv - 12]);
+    if (hid('kind')) text(c, '→ この水溶液は ？', 16, yv + 4, { size: 13, w: 700, align: 'left' });
+    else if (kd === 'neutral') text(c, '→ 中性の水溶液（水素イオンも水酸化物イオンもない）', 16, yv + 4, { size: 12.5, w: 700, align: 'left' });
+    else {
+      const head0 = `→ ${KIND[kd]}の水溶液。もとは${ION[KEY[kd]].name}`;
+      text(c, head0, 16, yv + 4, { size: 12.5, w: 700, align: 'left' });
+      c.font = `700 12.5px ${css('--font-body')}`; const wd = c.measureText(head0).width;
+      chem(c, KEY[kd], 16 + wd + 6 * k, yv + 4, { size: 12.5, align: 'left', col: css(kd === 'acid' ? '--warm' : '--cool') });
+    }
+    drawFocusSub(c, y0, gapY, yv);
+  }
+
+  // ---------- 問題の「図をこの状態にして見る」の強調枠（--focus の点線、塗り 12%） ----------
+  // state.focus：parts（目玉の図：band・cat・an・center・power・front・stripB・stripR）、sub（横の図：btb・pp・litB・litR・mg・ph・verdict）。el（要素の id、配列可）は下の全幅の表・文に .hl
+  function focusBoxes(c, boxes) {
+    const col = css('--focus');
+    for (const [x, y, w, h] of boxes) {
+      c.globalAlpha = 0.12; c.fillStyle = col; c.fillRect(x, y, w, h); c.globalAlpha = 1;
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(x, y, w, h); c.setLineDash([]);
+    }
+  }
+  function drawFocusMain(c, g, span) {
+    const F = state.focus; if (!F || !F.parts) return;
+    const B = [], on = (k) => F.parts.includes(k), hb = g.bandB - g.bandT;
+    if (on('band')) B.push([g.xL - 12, g.bandT - 12, g.xR - g.xL + 24, hb + 24]);
+    if (on('cat')) B.push([g.xL - 30, g.bandT - 16, 60, hb + 52]);
+    if (on('an')) B.push([g.xR - 30, g.bandT - 16, 60, hb + 52]);
+    if (on('center')) B.push([g.cx - 46, g.bandT - 26, 92, hb + 32]);
+    if (on('power')) B.push([g.cx - g.boxW / 2 - 6, g.wireY - 24, g.boxW + 12, 48]);
+    if (on('front') && span) B.push([span[0] - 4, g.bandT - 4, span[1] - span[0] + 8, hb + 8]);
+    if (on('stripB')) B.push([g.xL, g.stripB[0] - 4, g.xR - g.xL, g.stripB[1] - g.stripB[0] + 8]);
+    if (on('stripR')) B.push([g.xL, g.stripR[0] - 4, g.xR - g.xL, g.stripR[1] - g.stripR[0] + 8]);
+    focusBoxes(c, B);
+  }
+  function drawFocusSub(c, y0, gapY, yv) {
+    const F = state.focus; if (!F || !F.sub) return;
+    const B = [];
+    TESTS.forEach((t, i) => { if (F.sub.includes(t.id)) B.push([6, y0 + gapY * i + 2, 468, gapY - 4]); });
+    if (F.sub.includes('verdict')) B.push([6, yv - 10, 468, 30]);
+    focusBoxes(c, B);
+  }
+
+  const fits = [fitCanvas(mc, mx, () => expGeo(isNarrow()).W), fitCanvas(sc, sx, () => 480)];
+
+  // ---------- 記録 ----------
+  const tr = (h, v, cls = '') => `<tr><th>${h}</th><td class="${cls}">${v}</td></tr>`;
+  function spreadWord(S, way) {                                  // 色の変わり方（電流を流したあと）
+    if (S.kind === 'neutral') return '色は変わらない（緑色のまま）';
+    if (way === 'btb') return S.kind === 'acid' ? '黄色の部分が陰極の方へ広がる' : '青色の部分が陽極の方へ広がる';
+    return S.kind === 'acid' ? '青色リトマス紙の赤色に変わった部分が陰極の方へ広がる' : '赤色リトマス紙の青色に変わった部分が陽極の方へ広がる';
+  }
+  function renderRecord() {
+    const S = sol(), nn = Math.min(state.n, Math.floor(tt + 1e-6)), kd = S.kind;
+    let N = tr('水溶液', S.name) + tr('溶質', `${S.solute}（<span class="eq">${chemHTML(S.f)}</span>）`);
+    N += tr('電離の式', `<span class="eq">${ionEqHTML(S)}</span>`);
+    N += tr('性質', hid('kind') ? '？' : KIND[kd], kd === 'acid' ? 'i' : kd === 'alkali' ? 'b' : '');
+    N += tr('性質のもとのイオン', hid('kind') ? '？' : kd === 'neutral' ? 'なし（水素イオンも水酸化物イオンもない）' : `${ION[KEY[kd]].name} <span class="eq">${chemHTML(KEY[kd])}</span>`);
+    N += tr('調べ方', WAYS[state.way]) + tr('電圧', state.volt ? 'かけている' : 'かけていない');
+    N += tr('色の変化', hid('color') ? '？' : !state.volt ? '電圧をかけていないので、動かない' : nn === 0 ? '時間を進めると変わる' : spreadWord(S, state.way));
+    if (state.volt && !hid('move')) N += tr('イオンが動く向き', S.parts.map(([k]) => `${chemHTML(k)} → ${qOf(k) > 0 ? '陰極' : '陽極'}`).join('、'));
+    $('now').innerHTML = `<tbody>${N}</tbody>`;
+    const rows = [...tried.entries()].sort((a, b) => ORDER.indexOf(a[0].split('|')[0]) - ORDER.indexOf(b[0].split('|')[0]));
+    $('cmp').innerHTML = rows.length
+      ? `<thead><tr><th>水溶液（調べ方）</th><th>色が広がった向き</th><th>色を変えたイオン</th></tr></thead><tbody>` + rows.map(([key, v]) => {
+          const [m, w] = key.split('|'), T = SOLS[m];
+          return `<tr class="${m === state.mode && w === state.way ? 'on' : ''}"><th>${T.name}<br><span class="sm">${WAYS[w]}</span></th><td class="${T.kind === 'acid' ? 'i' : T.kind === 'alkali' ? 'b' : ''}">${v}</td><td class="eq">${T.kind === 'neutral' ? '—' : chemHTML(KEY[T.kind])}</td></tr>`;
+        }).join('') + '</tbody>'
+      : '<tbody><tr><td style="font-weight:400;color:var(--muted)">電圧をかけて時間を進めると、ここに結果がたまる</td></tr></tbody>';
+    const R = ['酸性の水溶液は、青色リトマス紙を赤色に変え、緑色の BTB 溶液を黄色にする。マグネシウムと反応して水素を発生する。',
+      'アルカリ性の水溶液は、赤色リトマス紙を青色に変え、緑色の BTB 溶液を青色にする。フェノールフタレイン溶液を赤色にする。',
+      '水溶液にしたとき、電離して水素イオンを生じる化合物を酸、水酸化物イオンを生じる化合物をアルカリという。',
+      'pH は 7 が中性で、7 より小さいほど酸性が強く、7 より大きいほどアルカリ性が強い。'];
+    const acids = rows.filter(([key]) => SOLS[key.split('|')[0]].kind === 'acid'), alks = rows.filter(([key]) => SOLS[key.split('|')[0]].kind === 'alkali');
+    if (acids.length && alks.length) R.push('<b>試した結果から</b>：酸性の水溶液では＋のイオン（水素イオン）が、アルカリ性の水溶液では−のイオン（水酸化物イオン）が色を変えながら動いた。水素イオンが酸性を、水酸化物イオンがアルカリ性を決めている。');
+    $('rules').innerHTML = R.map(s => `<p>${s}</p>`).join('');
+    let Wy;
+    const other = (k0) => S.parts.map(([k]) => k).find(k => k !== k0);
+    if (!state.volt || nn === 0) Wy = '<strong>なぜ電圧をかけるのか</strong>酸性やアルカリ性のもとがイオンなら、電圧をかけると、＋の電気を帯びたものは陰極へ、−の電気を帯びたものは陽極へ動く。色の変わった部分がどちらへ広がるかを見れば、もとが陽イオンか陰イオンかがわかる。';
+    else if (kd === 'acid') Wy = `<strong>なぜ色を変えたのが水素イオンだとわかるのか</strong>色の変わった部分は陰極の方へ広がった。陰極に引かれるのは＋の電気を帯びた陽イオンで、${S.name.replace('うすい', '')}の陽イオンは水素イオンだけである。陰イオンの${ION[other('H^+')].name}は陽極の方へ動くが、そちらの色は変わらない。だから、酸性を示すもとは水素イオンだとわかる。`;
+    else if (kd === 'alkali') Wy = `<strong>なぜ色を変えたのが水酸化物イオンだとわかるのか</strong>色の変わった部分は陽極の方へ広がった。陽極に引かれるのは−の電気を帯びた陰イオンで、${S.name}の陰イオンは水酸化物イオンだけである。陽イオンの${ION[other('OH^-')].name}は陰極の方へ動くが、そちらの色は変わらない。だから、アルカリ性を示すもとは水酸化物イオンだとわかる。`;
+    else Wy = '<strong>なぜ塩化ナトリウム水溶液では色が変わらないのか</strong>ナトリウムイオンは陰極へ、塩化物イオンは陽極へ動くが、どちらも水素イオンでも水酸化物イオンでもない。塩化ナトリウム水溶液は中性で、BTB 溶液は緑色のまま。';
+    $('why').innerHTML = Wy;
+    // 下の表：いまの性質の列、いまの水溶液の行
+    document.querySelectorAll('#ind-table [data-col]').forEach(td => { const on = !hid('kind') && td.dataset.col === kd; td.style.background = on ? css('--cell') : ''; td.style.fontWeight = on ? '700' : ''; });
+    document.querySelectorAll('#def-table tr[data-sol]').forEach(r => r.classList.toggle('on', r.dataset.sol === state.mode));
+  }
+
+  // ---------- 文字（見出し・説明） ----------
+  function renderCaps() {
+    const S = sol();
+    $('main-title').textContent = `酸・アルカリの正体を調べる（${WAYS[state.way]}・${S.name}）`;
+    $('main-cap').textContent = (hid('kind') ? '赤い輪は陽イオン、青い輪は陰イオン。' : '赤い輪は陽イオン、青い輪は陰イオン（塗ったものが性質のもと）。') + '時間の 1 目盛りで、イオンと色の変わった部分が動く（数・速さはめやす）';
+    $('sub-title').textContent = `${S.name}を調べた結果`;
+    $('sub-note').textContent = '同じ水溶液を、指示薬・リトマス紙・マグネシウムリボン・pH で調べたときのようす。';
+    $('ctl-note').textContent = state.way === 'lit' ? '中性の水溶液でのリトマス紙のようすは示さないので、リトマス紙では塩化ナトリウム水溶液を選べない。' : '';
+  }
+
+  // ---------- 操作 ----------
+  const nIn = $('n');
+  function renderAll() {
+    const S = sol();
+    if (state.volt && state.n >= 1) tried.set(`${state.mode}|${state.way}`, S.kind === 'acid' ? '陰極の方へ' : S.kind === 'alkali' ? '陽極の方へ' : '変わらない');
+    renderCaps();
+    const press = (attr, v) => document.querySelectorAll(`[data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(v))));
+    press('mode', state.mode); press('way', state.way); press('volt', state.volt);
+    document.querySelectorAll('[data-mode]').forEach(b => { b.disabled = !allowed(b.dataset.mode, state.way); });
+    document.querySelectorAll('[data-way]').forEach(b => { b.disabled = !allowed(state.mode, b.dataset.way); });
+    nIn.max = MAXN; nIn.value = state.n;
+    $('n-out').textContent = `${state.n} / ${MAXN}`;
+    $('n-dn').disabled = state.n <= 0; $('n-up').disabled = state.n >= MAXN;
+    $('play').textContent = reduced ? '1 目盛り進める' : playing ? '止める' : '動かす';
+    $('play').disabled = !playing && state.n >= MAXN; $('reset').disabled = state.n === 0 && !playing;
+    drawMain(); drawSub(); renderRecord();
+  }
+  function setN(v) {
+    v = Math.max(0, Math.min(MAXN, v));
+    if (v > 0) state.volt = 1;                                  // 時間が進むのは電圧をかけている間だけ
+    if (v < state.n || reduced) tt = v;
+    state.n = v; renderAll(); kick();
+  }
+  const restart = () => { state.n = 0; tt = 0; playing = false; };
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { if (!allowed(b.dataset.mode, state.way)) return; state.mode = b.dataset.mode; restart(); renderAll(); kick(); }));
+  document.querySelectorAll('[data-way]').forEach(b => b.addEventListener('click', () => { if (!allowed(state.mode, b.dataset.way)) return; state.way = b.dataset.way; restart(); renderAll(); kick(); }));
+  document.querySelectorAll('[data-volt]').forEach(b => b.addEventListener('click', () => { state.volt = Number(b.dataset.volt); if (!state.volt) { restart(); } renderAll(); kick(); }));
+  nIn.addEventListener('input', () => { playing = false; setN(Number(nIn.value)); });
+  $('n-dn').addEventListener('click', () => { playing = false; setN(state.n - 1); });
+  $('n-up').addEventListener('click', () => { playing = false; setN(state.n + 1); });
+  $('play').addEventListener('click', () => {
+    if (reduced) { setN(state.n + 1); return; }
+    if (playing) { playing = false; renderAll(); return; }
+    playing = true; setN(state.n + 1);
+  });
+  $('reset').addEventListener('click', () => { restart(); renderAll(); kick(); });
+
+  // 動き：イオンと色の変わった部分が動く（tt が state.n へ 1 目盛り 1 秒で近づく）。reduced motion では動かさない
+  let ticking = false, lastNow = null;
+  function kick() { if (reduced) { tt = state.n; drawMain(); drawSub(); return; } if (ticking) return; ticking = true; lastNow = null; requestAnimationFrame(loop); }
+  function loop(now) {
+    const dt = lastNow === null ? 0 : Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+    const before = Math.floor(tt + 1e-6);
+    if (tt < state.n) tt = Math.min(state.n, tt + dt * 1.0);
+    if (playing && tt >= state.n) { if (state.n < MAXN) { state.n++; renderAll(); } else { playing = false; renderAll(); } }
+    if (!document.hidden) { drawMain(); if (Math.floor(tt + 1e-6) !== before) renderRecord(); }
+    if (tt < state.n || playing) requestAnimationFrame(loop); else { ticking = false; renderAll(); }
+  }
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAll(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => renderAll());
+  renderAll();
+
+  // ---------- 問題（難易度は3段階、各 7 問。型は電流の章 shotai.html・この単元の 1・4章と同じ） ----------
+  // 問題を開くと図が setup の状態になる（INIT に上書き。時間は動かさずにその目盛り）。hide は答えになるものを隠す（hid）：
+  //   move 矢印、color 色の変わった部分、result 横の図の結果、kind 性質の名前・性質のもとのイオンの塗り。
+  // reveal は「図をこの状態にして見る」のときだけ上書きする値（n が setup より大きいときは、その目盛りまで動かす）。
+  // focus は drawFocusMain（parts）・drawFocusSub（sub）の枠、el（下の全幅の表・文の id）は .hl。scroll はスクロール先（'main'・'sub' か id）。
+  // 小単元は e 酸・アルカリの性質と指示薬・pH、f 酸・アルカリの正体（docs/reference/nyushi-ion.md）。どちらも「よく出る」の線（29 回の 3 分の 1）の下なので freq はない。
+  // 答えはモデル（SOLS・TESTS・KEY・spreadWord・ionPos・colorSpan・ionEq）から計算する。選択肢はモデルから作った正解と、それと違う 3 つ（mk）。
+  // 問題に使わないもの：中性の水溶液でのリトマス紙・マグネシウムリボンのようす（A01 未確認）、塩酸と水酸化ナトリウムの化学反応式（A04 未確認）、
+  //   pH の数値・pH 試験紙の色（A02）、アンモニア水・石灰水・酢酸（イオンの化学式が未確認）、器具の並べ方そのもの（A03）。
+  const KEYS = ['ア', 'イ', 'ウ', 'エ'];
+  const LEVELS = [['easy', 'イージー', '用語・指示薬の色・しくみの一問一答（入試の小問1〜2の型）'], ['std', 'スタンダード', '実験の図・結果の表の読み取り（入試の標準的な小問の型）'], ['hard', 'ハード', '結果から言えること・理由・2 段階の推論（正答率が下がる小問の型）']];
+  // 正解 ok を k 番目に置き、pool から ok と違うものを 3 つ。pool に ok がない・3 つ取れないときは console.error（モデルを変えて答えがずれたら quizcheck で気づく）
+  function mk(ok, pool, k) {
+    const w = pool.filter(x => x !== ok);
+    if (!pool.includes(ok) || w.length !== 3) console.error('問題の選択肢が作れない', ok, pool);
+    const a = w.slice(0, 3); a.splice(k, 0, ok); return a;
+  }
+  const ion = (k) => `<span class="eq">${chemHTML(k)}</span>`;
+  const ionN = (k) => `${ION[k].name} ${ion(k)}`;
+  const res = (id, kd) => TESTS.find(t => t.id === id).res[kd];
+  const kindByTest = (id, word) => Object.keys(KIND).find(kd => res(id, kd) === word);
+  const catOf = (m) => SOLS[m].parts.find(([k]) => qOf(k) > 0)[0], anOf = (m) => SOLS[m].parts.find(([k]) => qOf(k) < 0)[0];
+  const toward = (m, way) => { const w = spreadWord(SOLS[m], way); return w.includes('陰極') ? '陰極' : w.includes('陽極') ? '陽極' : null; };
+  // 色の変わった部分が届いている向き（ionPos・colorSpan で 3 目盛り動かしたときに中央より左右どちらへ広がったか。広い幅の図で計算）
+  function reach(m) {
+    const g = expGeo(false), S = SOLS[m], ps = ionPos(S, g, {}, 3 * g.S), sp = colorSpan(S, g, {}, ps);
+    if (!sp) return { cat: false, an: false };
+    return { cat: g.cx - sp[0] > 2 * g.S, an: sp[1] - g.cx > 2 * g.S };
+  }
+  const rankPH = { acid: 0, neutral: 1, alkali: 2 };
+  // 性質の文（「〜にし、pH は〜」）：test の結果は kindA のもの、pH は kindP のもの
+  const PHR = {
+    btb: (r) => `緑色の BTB 溶液を${r}にし`,
+    pp: (r) => r === '赤色' ? 'フェノールフタレイン溶液を赤色にし' : 'フェノールフタレイン溶液を加えても無色のままで',
+    litB: (r) => r === '赤色に変わる' ? '青色リトマス紙を赤色に変え' : '青色リトマス紙の色を変えず',
+    litR: (r) => r === '青色に変わる' ? '赤色リトマス紙を青色に変え' : '赤色リトマス紙の色を変えず',
+    mg: (r) => r === '水素が発生する' ? 'マグネシウムリボンを入れると水素が発生し' : 'マグネシウムリボンを入れても変化せず',
+  };
+  const stmt = ([id, kA, kP]) => `${PHR[id](res(id, kA))}、pH は ${res('ph', kP)}。`;
+  const stmtTrue = ([id, kA, kP], kd) => res(id, kA) === res(id, kd) && res('ph', kP) === res('ph', kd);
+  function stmtQ(kd, okT, wrongT, k) {                           // 正しい文が 1 つだけになっているかを確かめて選択肢にする
+    const all = [okT, ...wrongT];
+    if (!stmtTrue(okT, kd) || wrongT.some(t => stmtTrue(t, kd))) console.error('正しい文が 1 つにならない', kd);
+    return mk(stmt(okT), all.map(stmt), k);
+  }
+  // 結果の表（問題文の中）
+  function resTable(cols, ids) {
+    const head = `<tr><th></th>${cols.map(([nm]) => `<th>${nm}</th>`).join('')}</tr>`;
+    const body = ids.map(id => `<tr><th>${TESTS.find(t => t.id === id).name}</th>${cols.map(([, m]) => `<td>${res(id, SOLS[m].kind)}</td>`).join('')}</tr>`).join('');
+    return `<table class="qt">${head}${body}</table>`;
+  }
+  // スタンダード 1：A〜C の pH の大きい順
+  const S1C = [['A', 'NaCl'], ['B', 'NaOH'], ['C', 'HCl']];
+  const S1ok = S1C.slice().sort((a, b) => rankPH[SOLS[b[1]].kind] - rankPH[SOLS[a[1]].kind]).map(c => c[0]).join(' ＞ ');
+  // スタンダード 2：A〜D のうち酸性（マグネシウムリボンで水素）
+  const S2C = [['A', 'H2SO4'], ['B', 'KOH'], ['C', 'HCl'], ['D', 'NaOH']];
+  const S2ok = S2C.filter(([, m]) => res('mg', SOLS[m].kind) === '水素が発生する').map(c => c[0]).join(' と ');
+  // スタンダード 3・4・6
+  const SP = { b: ['黄色の部分が陰極の方へ広がる', '青色の部分が陽極の方へ広がる', '黄色の部分が陽極の方へ広がる', '色は変わらない（緑色のまま）'],
+    l: ['青色リトマス紙の赤色に変わった部分が陰極の方へ広がる', '青色リトマス紙の赤色に変わった部分が陽極の方へ広がる', '赤色リトマス紙の青色に変わった部分が陰極の方へ広がる', '赤色リトマス紙の青色に変わった部分が陽極の方へ広がる'] };
+  // スタンダード 5：硫酸の陰イオンと、陽極の近くの寒天の色
+  const S5an = anOf('H2SO4'), S5col = reach('H2SO4').an ? res('btb', 'acid') : '緑色のまま';
+  const S5ok = `${ION[S5an].name}・${S5col}`;
+  // ハード 1：塩酸で陰極の方へ → ＋の電気、陽イオンは水素イオンだけ
+  const H1sign = toward('HCl', 'btb') === '陰極' ? '＋' : '−', H1ion = H1sign === '＋' ? catOf('HCl') : anOf('HCl');
+  const H1ok = `${H1sign}の電気を帯びたイオンで、${ION[H1ion].name}である`;
+  // ハード 2：塩酸と硫酸に共通するイオン
+  const common = (a, b) => SOLS[a].parts.map(([k]) => k).find(k => SOLS[b].parts.some(([k2]) => k2 === k));
+  const H2c = common('HCl', 'H2SO4');
+  const H2ok = `${ion(H2c)}：2 つの水溶液の陰イオンは ${ion(anOf('HCl'))} と ${ion(anOf('H2SO4'))} でちがうのに、どちらも同じように色が変わったから`;
+  // ハード 3：BTB 黄色・水素が発生する水溶液 X
+  const H3kd = kindByTest('btb', '黄色'), H3m = ORDER.find(m => SOLS[m].kind === H3kd);
+  const H3ok = `${toward(H3m, 'btb')}の方へ広がり、色を変えるのは${ION[KEY[H3kd]].name}`;
+  // ハード 4：赤色リトマス紙の青色の部分が陽極の方へ → アルカリ性
+  const H4kd = SOLS[ORDER.find(m => spreadWord(SOLS[m], 'lit') === SP.l[3])].kind;
+  // ハード 5：塩酸と塩化ナトリウム水溶液に共通のイオン
+  const H5c = common('HCl', 'NaCl');
+  if (SOLS.NaCl.kind !== 'neutral' || toward('NaCl', 'btb') !== null) console.error('ハード 5 の前提がちがう');
+  // ハード 6：酸でもアルカリでもない電離の式
+  const H6m = ['HCl', 'NaCl', 'NaOH', 'H2SO4'], H6ok = H6m.find(m => !SOLS[m].parts.some(([k]) => k === KEY.acid || k === KEY.alkali));
+  // ハード 7：硫酸でリトマス紙
+  const H7w = spreadWord(SOLS.H2SO4, 'lit'), H7r = res('litR', SOLS.H2SO4.kind);
+  const H7ok = `${H7w.replace(/る$/, 'り')}、赤色リトマス紙は${H7r === '変わらない' ? '色が変わらない' : '青色に変わる'}`;
+
+  const QUIZ = [
+    // ---- イージー ----
+    { level: 'easy', setup: { mode: 'HCl', hide: ['result', 'kind'] }, reveal: { hide: [] },
+      q: '酸性の水溶液に緑色の BTB 溶液を加えると、何色になるか。',
+      choices: () => mk(res('btb', 'acid'), ['青色', '緑色', '黄色', '赤色'], 2), answer: 2,
+      explain: () => `BTB 溶液は、酸性で${res('btb', 'acid')}、中性で${res('btb', 'neutral')}、アルカリ性で${res('btb', 'alkali')}になる。横の図のうすい塩酸（酸性）の 1 行目を見る。下の「指示薬と酸性・中性・アルカリ性」の表の 1 行目にもある。`,
+      focus: { sub: ['btb'], el: 'ind-table', scroll: 'sub' } },
+    { level: 'easy', setup: { mode: 'HCl', hide: ['result', 'kind'] }, reveal: { mode: 'KOH', hide: [] },
+      q: '次の水溶液のうち、フェノールフタレイン溶液を加えると赤色になるものはどれか。',
+      choices: () => mk(SOLS[['HCl', 'H2SO4', 'NaCl', 'KOH'].find(m => res('pp', SOLS[m].kind) === '赤色')].name, ['うすい塩酸', 'うすい硫酸', '塩化ナトリウム水溶液', '水酸化カリウム水溶液'], 3), answer: 3,
+      explain: () => `フェノールフタレイン溶液は、酸性・中性では${res('pp', 'acid')}で、アルカリ性で${res('pp', 'alkali')}になる。アルカリ性なのは水酸化カリウム水溶液。横の図の 2 行目（「図をこの状態にして見る」で水酸化カリウム水溶液にする）。`,
+      focus: { sub: ['pp'], scroll: 'sub' } },
+    { level: 'easy', setup: { mode: 'HCl', hide: ['result', 'kind'] }, reveal: { hide: [] },
+      q: 'pH について正しく述べたものはどれか。',
+      choices: () => mk('pH が 7 のとき中性で、7 より小さいほど酸性が強い', ['pH が 7 のとき中性で、7 より小さいほど酸性が強い', 'pH が 7 のとき中性で、7 より大きいほど酸性が強い', 'pH が 0 のとき中性で、値が大きいほど酸性が強い', 'pH が 7 のとき酸性で、7 より大きいほどアルカリ性が強い'], 0), answer: 0,
+      explain: () => 'pH は酸性・アルカリ性の強さを表す。7 が中性で、7 より小さくなるほど酸性が強く、7 より大きくなるほどアルカリ性が強い。横の図の最後の行は、うすい塩酸の pH が 7 より小さい側にあることを示している。下の pH の説明の文。',
+      focus: { sub: ['ph'], el: 'note-ph', scroll: 'sub' } },
+    { level: 'easy', setup: { mode: 'HCl', hide: ['result', 'kind'] }, reveal: { hide: [] },
+      q: 'うすい塩酸にマグネシウムリボンを入れると、気体が発生した。この気体は何か。',
+      choices: () => mk(res('mg', 'acid').replace('が発生する', ''), ['酸素', '水素', '二酸化炭素', '塩素'], 1), answer: 1,
+      explain: () => `酸性の水溶液にマグネシウムリボンを入れると${res('mg', 'acid')}。アルカリ性の水溶液では${res('mg', 'alkali')}。横の図の 5 行目（試験管の中の泡）を見る。`,
+      focus: { sub: ['mg'], scroll: 'sub' } },
+    { level: 'easy', setup: { mode: 'H2SO4' }, reveal: {},
+      q: '水溶液にしたとき、電離して水素イオンを生じる化合物を何というか。',
+      choices: () => mk('酸', ['アルカリ', '塩', '酸', '非電解質'], 2), answer: 2,
+      explain: () => `酸という（電離して水酸化物イオンを生じる化合物はアルカリ）。うすい硫酸の溶質の硫酸は、${ionEqHTML(SOLS.H2SO4)} と電離して水素イオンを生じるので酸。下の「酸とアルカリ」の表。`,
+      focus: { el: ['note-def', 'def-H2SO4'], scroll: 'def-box' } },
+    { level: 'easy', setup: { mode: 'NaOH', hide: ['result', 'kind'] }, reveal: { hide: [] },
+      q: 'アルカリ性を示すもとになるイオンはどれか。',
+      choices: () => mk(ion(KEY.alkali), ['H^+', 'Na^+', 'Cl^-', 'OH^-'].map(ion), 3), answer: 3,
+      explain: () => `${ionN(KEY.alkali)}。アルカリは水溶液にしたとき電離して水酸化物イオンを生じる。水酸化ナトリウム水溶液では ${ionEqHTML(SOLS.NaOH)}。図の青い輪のうち塗った方（「図をこの状態にして見る」で塗りを出す）と、横の図の最後の行。`,
+      focus: { sub: ['verdict'], el: 'def-NaOH', scroll: 'sub' } },
+    { level: 'easy', setup: { mode: 'HCl', hide: ['kind'] }, reveal: { hide: [] },
+      q: '塩酸は、何という物質が水に溶けた水溶液か。',
+      choices: () => mk(SOLS.HCl.solute, ['塩素', '塩化水素', '水素', '塩化ナトリウム'], 1), answer: 1,
+      explain: () => `塩酸は${SOLS.HCl.solute}（${ion(SOLS.HCl.f)}）の水溶液で、${ionEqHTML(SOLS.HCl)} と電離している。図の中央の粒子は水素イオンと塩化物イオン。下の「酸とアルカリ」の表の塩化水素の行。`,
+      focus: { parts: ['center'], el: 'def-HCl', scroll: 'main' } },
+
+    // ---- スタンダード ----
+    { level: 'std', setup: { mode: 'NaCl', hide: ['result', 'kind'] }, reveal: { hide: [] },
+      q: () => `3 つの水溶液 A〜C に、BTB 溶液とフェノールフタレイン溶液をそれぞれ加えたときの色を表にまとめた。A〜C を pH の大きい順に並べたものはどれか。${resTable(S1C, ['btb', 'pp'])}`,
+      choices: () => mk(S1ok, ['C ＞ A ＞ B', 'A ＞ B ＞ C', 'B ＞ A ＞ C', 'B ＞ C ＞ A'], 2), answer: 2,
+      explain: () => `BTB 溶液が青色でフェノールフタレイン溶液が赤色の B はアルカリ性（pH は 7 より大きい）、緑色の A は中性（pH 7）、黄色の C は酸性（pH は 7 より小さい）。だから ${S1ok}。フェノールフタレイン溶液は酸性でも中性でも無色なので、A と C はこれだけでは区別できず、BTB 溶液の色で分ける。`,
+      focus: { sub: ['btb', 'pp', 'ph'], el: 'ind-table', scroll: 'ind-table' } },
+    { level: 'std', setup: { mode: 'NaOH', way: 'btb', hide: ['result', 'kind'] }, reveal: { mode: 'H2SO4', hide: [] },
+      q: () => `4 つの水溶液 A〜D を、青色リトマス紙と赤色リトマス紙につけて色の変化を調べた。マグネシウムリボンを入れると水素が発生するのはどれとどれか。${resTable(S2C, ['litB', 'litR'])}`,
+      choices: () => mk(S2ok, ['A と C', 'B と D', 'A と B', 'C と D'], 0), answer: 0,
+      explain: () => `青色リトマス紙を赤色に変える A と C が酸性。酸性の水溶液にマグネシウムリボンを入れると水素が発生する。B と D は赤色リトマス紙を青色に変えるのでアルカリ性で、マグネシウムリボンを入れても${res('mg', 'alkali')}。横の図の 3〜5 行目（「図をこの状態にして見る」でうすい硫酸にする）。`,
+      focus: { sub: ['litB', 'litR', 'mg'], scroll: 'sub' } },
+    { level: 'std', setup: { mode: 'HCl', way: 'btb', volt: 1, n: 0, hide: ['color', 'move'] }, reveal: { n: 3, hide: [] },
+      q: '緑色の BTB 溶液と電解質を入れて固めた寒天の中央に、うすい塩酸をつけて電圧をかけた。しばらくすると、寒天の色はどうなるか。',
+      choices: () => mk(spreadWord(SOLS.HCl, 'btb'), SP.b, 1), answer: 1,
+      explain: () => `塩酸は酸性なので、つけた所は黄色になる。電圧をかけると、黄色の部分は${toward('HCl', 'btb')}の方へ広がる。図の左が陰極（電源の−極につなぐ）。「図をこの状態にして見る」で時間を 3 目盛り進める。`,
+      focus: { parts: ['front', 'cat'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'NaOH', way: 'lit', volt: 1, n: 0, hide: ['color', 'move'] }, reveal: { n: 3, hide: [] },
+      q: '硝酸カリウム水溶液でしめらせたろ紙の上に、青色リトマス紙と赤色リトマス紙をのせ、中央に水酸化ナトリウム水溶液をつけて電圧をかけた。しばらくすると、どうなるか。',
+      choices: () => mk(spreadWord(SOLS.NaOH, 'lit'), SP.l, 3), answer: 3,
+      explain: () => `水酸化ナトリウム水溶液はアルカリ性なので、赤色リトマス紙が青色に変わる（青色リトマス紙は${res('litB', 'alkali')}）。電圧をかけると、その青色の部分が陽極（右）の方へ広がる。図の下のリトマス紙を見る。`,
+      focus: { parts: ['stripR', 'an'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'H2SO4', way: 'btb', volt: 1, n: 0, hide: ['color', 'move'] }, reveal: { n: 3, hide: [] },
+      q: 'BTB 溶液の寒天の中央にうすい硫酸をつけて電圧をかけた。陽極の方へ動くイオンと、しばらくしたあとの陽極の近くの寒天の色の組み合わせはどれか。',
+      choices: () => mk(S5ok, [S5ok, `${ION[S5an].name}・${res('btb', 'acid')}`, '水素イオン・緑色のまま', `水素イオン・${res('btb', 'acid')}`], 1), answer: 1,
+      explain: () => `硫酸は ${ionEqHTML(SOLS.H2SO4)} と電離している。陽極へ動くのは−の電気を帯びた${ionN(S5an)}。色を変える水素イオンは陰極の方へ動くので、黄色の部分は陰極の方へ広がり、陽極の近くは${S5col}。図の右（陽極）の側を見る。`,
+      focus: { parts: ['an', 'front'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'NaCl', way: 'btb', volt: 1, n: 0, hide: ['color', 'move'] }, reveal: { n: 3, hide: [] },
+      q: 'BTB 溶液の寒天の中央に塩化ナトリウム水溶液をつけて電圧をかけた。しばらくすると、寒天の色はどうなるか。',
+      choices: () => mk(spreadWord(SOLS.NaCl, 'btb'), SP.b, 0), answer: 0,
+      explain: () => `塩化ナトリウム水溶液は中性で、BTB 溶液は${res('btb', 'neutral')}のまま。ナトリウムイオンは陰極へ、塩化物イオンは陽極へ動くが、どちらも水素イオンでも水酸化物イオンでもないので、色は変わらない。図の中央とイオンを見る。`,
+      focus: { parts: ['band'], scroll: 'main' } },
+    { level: 'std', setup: { mode: 'KOH', hide: ['result', 'kind'] }, reveal: { hide: [] },
+      q: '水酸化カリウム水溶液について正しく述べたものはどれか。',
+      choices: () => stmtQ(SOLS.KOH.kind, ['pp', 'alkali', 'alkali'], [['btb', 'acid', 'acid'], ['mg', 'acid', 'alkali'], ['litB', 'acid', 'alkali']], 2), answer: 2,
+      explain: () => `水酸化カリウム水溶液はアルカリ性。フェノールフタレイン溶液を${res('pp', 'alkali')}にし、pH は ${res('ph', 'alkali')}。BTB 溶液は${res('btb', 'alkali')}、青色リトマス紙は${res('litB', 'alkali')}、マグネシウムリボンは${res('mg', 'alkali')}。横の図の 6 行を見る。`,
+      focus: { sub: ['pp', 'ph'], scroll: 'sub' } },
+
+    // ---- ハード ----
+    { level: 'hard', setup: { mode: 'HCl', way: 'btb', volt: 1, n: 3, hide: ['kind', 'move'] }, reveal: { hide: [] },
+      q: 'BTB 溶液の寒天の中央にうすい塩酸をつけて電圧をかけると、黄色の部分が陰極の方へ広がった。このことから、酸性を示すもとについていえることとして最も適切なものはどれか。',
+      choices: () => mk(H1ok, ['−の電気を帯びたイオンで、塩化物イオンである', '＋の電気を帯びたイオンで、水素イオンである', '電気を帯びていない塩化水素の分子である', '＋の電気を帯びたイオンで、塩化物イオンである'], 1), answer: 1,
+      explain: () => `陰極に引かれるのは＋の電気を帯びた陽イオン。塩酸の陽イオンは水素イオンだけで、塩化物イオン（−）は陽極の方へ動く。<br><strong>記述で答えるなら：</strong>黄色の部分が陰極の方へ移動したので、酸性を示すもとは＋の電気を帯びた水素イオンである。<br>図の塗った赤い輪（${ion(KEY.acid)}）と黄色の部分の先を見る。`,
+      focus: { parts: ['front', 'cat'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'HCl', way: 'btb', volt: 1, n: 0, hide: ['color', 'move', 'kind'] }, reveal: { mode: 'H2SO4', n: 3, hide: [] },
+      q: 'うすい塩酸とうすい硫酸で同じ実験をすると、どちらも黄色の部分が陰極の方へ広がった。色を変えたイオンと、そう考えられる理由の組み合わせはどれか。',
+      choices: () => mk(H2ok, [H2ok, `${ion(anOf('HCl'))}：塩酸の陰イオンで、陰極に引かれるから`, `${ion(anOf('H2SO4'))}：硫酸の陰イオンで、電気が −2 と大きいから`, `${ion(H2c)}：2 つの水溶液の陰イオンが同じで、同じように色が変わったから`], 0), answer: 0,
+      explain: () => `2 つの水溶液に共通する陽イオンは ${ionN(H2c)}。陰イオンは ${ion(anOf('HCl'))} と ${ion(anOf('H2SO4'))} でちがい、どちらも陽極の方へ動くので、陰極の方へ色を変えたのは水素イオン。「図をこの状態にして見る」でうすい硫酸の結果を見る（${ionEqHTML(SOLS.H2SO4)}）。`,
+      focus: { parts: ['front', 'cat'], el: ['def-HCl', 'def-H2SO4'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'NaCl', way: 'btb', hide: ['result', 'kind'] }, reveal: { mode: H3m, volt: 1, n: 3, hide: [] },
+      q: '水溶液 X に BTB 溶液を加えると黄色になり、マグネシウムリボンを入れると水素が発生した。X を BTB 溶液の寒天の中央につけて電圧をかけると、色の変わった部分はどちらへ広がるか。また、色を変えるのは何というイオンか。',
+      choices: () => mk(H3ok, ['陽極の方へ広がり、色を変えるのは水素イオン', '陽極の方へ広がり、色を変えるのは水酸化物イオン', '陰極の方へ広がり、色を変えるのは水酸化物イオン', H3ok], 3), answer: 3,
+      explain: () => `BTB 溶液が${res('btb', H3kd)}になり水素が発生するので、X は${KIND[H3kd]}。${KIND[H3kd]}のもとは${qOf(KEY[H3kd]) > 0 ? '＋' : '−'}の電気を帯びた${ION[KEY[H3kd]].name}なので、色の変わった部分は${toward(H3m, 'btb')}の方へ広がる。「図をこの状態にして見る」でうすい塩酸の場合を見る。`,
+      focus: { parts: ['front'], sub: ['btb', 'mg', 'verdict'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'NaCl', way: 'btb', hide: ['result', 'kind'] }, reveal: { mode: 'KOH', way: 'lit', volt: 1, n: 3, hide: [] },
+      q: 'リトマス紙を使った実験で、水溶液 Y を中央につけて電圧をかけると、赤色リトマス紙の青色に変わった部分が陽極の方へ広がった。Y について正しく述べたものはどれか。',
+      choices: () => stmtQ(H4kd, ['btb', 'alkali', 'alkali'], [['btb', 'acid', 'alkali'], ['pp', 'alkali', 'acid'], ['litB', 'acid', 'alkali']], 2), answer: 2,
+      explain: () => `赤色リトマス紙を青色に変えるので Y は${KIND[H4kd]}（陽極の方へ動いた−のイオンは水酸化物イオン）。${KIND[H4kd]}の水溶液は緑色の BTB 溶液を${res('btb', H4kd)}にし、pH は ${res('ph', H4kd)}。フェノールフタレイン溶液は${res('pp', H4kd)}になり、青色リトマス紙は${res('litB', H4kd)}。「図をこの状態にして見る」で水酸化カリウム水溶液の場合を見る。`,
+      focus: { parts: ['stripR', 'an'], sub: ['btb', 'ph'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'NaCl', way: 'btb', volt: 1, n: 3, hide: ['move'] }, reveal: { hide: [] },
+      q: 'BTB 溶液の寒天で、うすい塩酸では黄色の部分が陰極の方へ広がり、塩化ナトリウム水溶液（図）では色が変わらなかった。2 つの結果を合わせていえることはどれか。',
+      choices: () => mk(`${ION[H5c].name}は、BTB 溶液の色を変えない`, [`${ION[H5c].name}は、BTB 溶液の色を変えない`, 'ナトリウムイオンが、BTB 溶液を黄色にする', '陽極の方へ動くイオンが、BTB 溶液を黄色にする', '電圧をかけると、どの電解質の水溶液でも BTB 溶液の色が変わる'], 0), answer: 0,
+      explain: () => `${ionN(H5c)}は 2 つの水溶液の両方にあり、どちらでも陽極の方へ動く。塩化ナトリウム水溶液では色が変わらないので、${ION[H5c].name}は色を変えない。塩酸で黄色にしたのは、塩化ナトリウム水溶液にはない水素イオン。図で、陽極の方へ動く ${ion(H5c)} のまわりが緑色のままなのを見る。`,
+      focus: { parts: ['an', 'center'], scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'NaCl', hide: ['kind'] }, reveal: { hide: [] },
+      q: '次の電離を表す式のうち、酸でもアルカリでもない物質のものはどれか。',
+      choices: () => mk(ionEqHTML(SOLS[H6ok]), H6m.map(m => ionEqHTML(SOLS[m])), 1), answer: 1,
+      explain: () => `電離して水素イオン ${ion(KEY.acid)} を生じれば酸、水酸化物イオン ${ion(KEY.alkali)} を生じればアルカリ。${ionEqHTML(SOLS[H6ok])} はどちらも生じないので、${SOLS[H6ok].solute}は酸でもアルカリでもない（水溶液は中性）。図の中央の 2 種類のイオンを見る。`,
+      focus: { parts: ['center'], sub: ['verdict'], el: 'def-table', scroll: 'main' } },
+    { level: 'hard', setup: { mode: 'H2SO4', way: 'lit', volt: 1, n: 0, hide: ['color', 'move'] }, reveal: { n: 3, hide: [] },
+      q: 'リトマス紙を使った実験で、中央にうすい硫酸をつけて電圧をかけた。しばらくしたあとのようすとして正しいものはどれか。',
+      choices: () => mk(H7ok, ['青色リトマス紙の赤色に変わった部分が陽極の方へ広がり、赤色リトマス紙は色が変わらない', '赤色リトマス紙の青色に変わった部分が陽極の方へ広がり、青色リトマス紙は色が変わらない', '青色リトマス紙の赤色に変わった部分が陰極の方へ広がり、赤色リトマス紙は青色に変わる', H7ok], 3), answer: 3,
+      explain: () => `うすい硫酸は酸性なので、青色リトマス紙が赤色に変わり、赤色リトマス紙は${res('litR', 'acid')}。色を変える水素イオン（＋）は陰極へ動くので、赤色の部分は陰極（左）の方へ広がる。陽極へ動く硫酸イオンは色を変えない。図の上のリトマス紙を見る。`,
+      focus: { parts: ['stripB', 'stripR', 'cat'], scroll: 'main' } },
+  ];
+  const txt = (v) => typeof v === 'function' ? v() : v;
+  const quizEl = $('panel-quiz');
+  const quiz = { level: 'easy', i: { easy: 0, std: 0, hard: 0 }, picked: QUIZ.map(() => null) };
+  const levelList = () => QUIZ.map((q, k) => [q, k]).filter(([q]) => q.level === quiz.level);
+  const current = () => levelList()[quiz.i[quiz.level]];
+  function clearFocus() { state.focus = null; document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); drawMain(); drawSub(); }
+  function applySetup(s, from = null) {
+    playing = false;
+    Object.assign(state, INIT, s);
+    tt = from !== null && !reduced ? Math.min(from, state.n) : state.n;
+    renderAll(); kick();
+  }
+  function showFocus(q) {
+    clearFocus();
+    applySetup({ ...q.setup, ...(q.reveal || {}) }, q.setup.n || 0);
+    state.focus = q.focus; drawMain(); drawSub();
+    [].concat(q.focus.el || []).forEach(id => $(id).classList.add('hl'));
+    const to = q.focus.scroll || [].concat(q.focus.el || 'main')[0];
+    (to === 'main' ? mc : to === 'sub' ? sc : $(to)).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+  function renderQuiz() {
+    const list = levelList(), n = list.length, i = quiz.i[quiz.level], [q, qi] = list[i], picked = quiz.picked[qi];
+    const answered = list.filter(([, k]) => quiz.picked[k] !== null).length, correct = list.filter(([qq, k]) => quiz.picked[k] === qq.answer).length;
+    const levels = LEVELS.map(([id, name]) => { const c = QUIZ.filter((qq, k) => qq.level === id && quiz.picked[k] === qq.answer).length, m = QUIZ.filter(qq => qq.level === id).length; return `<button type="button" role="tab" data-level="${id}" aria-selected="${id === quiz.level}">${name}<small>${c}/${m}</small></button>`; }).join('');
+    const dots = list.map(([qq, k], j) => { const p = quiz.picked[k], cls = p === null ? '' : p === qq.answer ? 'ok' : 'ng'; return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j === i}" aria-label="問${j + 1}">${j + 1}</button>`; }).join('');
+    const choices = q.choices().map((c, k) => { const mark = picked === null ? '' : k === q.answer ? 'ok' : k === picked ? 'ng' : ''; return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked === null ? '' : ' disabled'}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`; }).join('');
+    const explain = picked === null ? '' : `<div class="explain"><div class="verdict ${picked === q.answer ? 'ok' : 'ng'}">${picked === q.answer ? '正解' : `ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML = `<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l => l[0] === quiz.level)[2]}</p><div class="qnav"><span>問 ${i + 1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i === 0 ? ' disabled' : ''}>← 前</button><button type="button" class="qbtn" data-step="1"${i === n - 1 ? ' disabled' : ''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered ? '' : ' disabled'}>やり直す</button></div>`;
+  }
+  function goQuestion(j) { const list = levelList(); quiz.i[quiz.level] = Math.max(0, Math.min(list.length - 1, j)); clearFocus(); applySetup(current()[0].setup); renderQuiz(); }
+  quizEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.pick !== undefined) { quiz.picked[current()[1]] = +d.pick; renderQuiz(); }
+    else if (d.level) { quiz.level = d.level; goQuestion(quiz.i[quiz.level]); }
+    else if (d.go !== undefined) goQuestion(+d.go);
+    else if (d.step !== undefined) goQuestion(quiz.i[quiz.level] + +d.step);
+    else if (d.retry) { levelList().forEach(([, k]) => { quiz.picked[k] = null; }); goQuestion(0); }
+    else if (d.focus) showFocus(current()[0]);
+  });
+
+  // タブ。問題を開く前の実験の状態と「試した水溶液」は取っておき、「記録」に戻したら元に戻す
+  let saved = null;
+  const tabs = [['tab-rec', 'panel-rec'], ['tab-quiz', 'panel-quiz']];
+  tabs.forEach(([t, p]) => $(t).addEventListener('click', () => {
+    tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-selected', String(t2 === t)); $(p2).hidden = p2 !== p; });
+    if (p === 'panel-quiz') { if (!saved) saved = { st: { ...state, focus: null }, tried: new Map(tried) }; goQuestion(quiz.i[quiz.level]); }
+    else {
+      clearFocus();
+      if (saved) { playing = false; Object.assign(state, saved.st); tried.clear(); saved.tried.forEach((v, k) => tried.set(k, v)); tt = state.n; saved = null; renderAll(); }
+    }
+  }));
+  renderQuiz();
+
+  const NAV = window.UNIT_NAV || [];
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href, todo]) => href ? `<a href="${href}">${label}</a>` : `<span${todo ? ' class="todo" title="準備中"' : ''}>${label}</span>`).join('');
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

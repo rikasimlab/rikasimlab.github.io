@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>総まとめ（入試形式）｜中3 理科 化学変化とイオン</title>
+<meta name="description" content="入試形式の大問5つで「化学変化とイオン」の単元全体を確かめる。モデル・表・グラフの読み取りと理由を選ぶ問題。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-ion/matome.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 化学変化とイオン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="総まとめ（入試形式）｜中3 理科 化学変化とイオン">
+<meta property="og:description" content="入試形式の大問5つで「化学変化とイオン」の単元全体を確かめる。モデル・表・グラフの読み取りと理由を選ぶ問題。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-ion/matome.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-ion/ogp/matome.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 単元の総まとめ。上に表題枠と得点表、下に入試形式の大問 5 つ（文章 → 図 → 表 → 小問）を全幅で縦に並べる（気象の総まとめと同じ型） */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --glow: #f2c230;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --cell: #f3f5f7;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --glow: #ffd75e; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --glow: #ffd75e; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 960px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 56px;
+    display: flex; flex-direction: column; gap: 22px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  /* 表題枠：天気図の凡例枠に見立てた墨線の枠（目次・章ページと同じ形） */
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  /* 得点表：上に太罫、行は細罫 */
+  table.board { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.board th, table.board td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
+  table.board th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.board td.n, table.board td.s { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.board td.n { width: 2.4em; font-weight: 600; }
+  table.board td.s { text-align: right; width: 5em; }
+  table.board a { color: var(--focus); text-decoration: none; }
+  table.board a:hover { text-decoration: underline; }
+  table.board tr.total td { font-weight: 700; border-bottom: 0; }
+  .boardfoot { display: flex; justify-content: flex-end; margin-top: 6px; }
+
+  /* 大問 */
+  section.daimon { border-top: 2px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 12px; }
+  section.daimon > h2 { margin: 0; font-size: clamp(19px, 2.6vw, 23px); font-weight: 700; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .55em; }
+  section.daimon > h2 .num { font-family: var(--font-num); font-weight: 600; color: var(--muted); }
+  section.daimon > h2 small { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .lead { margin: 0; max-width: 62em; font-size: 15px; }
+  figure.fig { margin: 0; background: var(--panel); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  figcaption { font-size: 13px; font-weight: 700; }
+  figcaption span { font-weight: 400; color: var(--muted); margin-left: .6em; }
+  canvas { display: block; width: 100%; height: auto; }
+  .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .maps > div { min-width: 0; }
+  .fig2 { max-width: 560px; }
+  .tables { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .tblwrap { max-width: 100%; overflow-x: auto; }
+  .tblwrap p { margin: 0 0 4px; font-size: 13px; font-weight: 700; }
+  table.qt { border-collapse: collapse; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.qt th, table.qt td { border-bottom: 1px solid var(--line); padding: 4px 7px; text-align: center; white-space: nowrap; }
+  table.qt th { color: var(--muted); font-weight: 600; }
+  table.qt td { font-variant-numeric: tabular-nums; }
+  table.qt th.corner { text-align: left; font-weight: 500; font-size: 12px; }
+  table.qt tr > th:first-child { text-align: left; }
+
+  /* 小問 */
+  ol.qs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .sq { display: flex; flex-direction: column; gap: 8px; }
+  .q { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.55; max-width: 62em; }
+  .q .qn { font-family: var(--font-num); font-weight: 600; margin-right: .4em; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.45; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:hover:not(:disabled) { border-color: var(--ink); }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cold-air); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-air); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .choices.long { grid-template-columns: 1fr; }
+  .explain { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 14px; display: grid; gap: 6px; max-width: 62em; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .model { border-left: 3px solid var(--ink); padding-left: 10px; }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .dfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
+  .dfoot a { color: var(--focus); }
+  .dfoot .score { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+  .dfoot .retry { margin-left: auto; }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (max-width: 640px) {
+    table.qt { font-size: 12px; }
+    table.qt th, table.qt td { padding: 4px 4px; }
+    table.qt th.corner { white-space: normal; }
+    .maps { grid-template-columns: 1fr; }
+    .choices { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .choices button, .qbtn { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+    table.board a, .dfoot a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  .figm { max-width: 440px; }
+  .figg { max-width: 560px; }
+  .figw { max-width: 100%; }
+  .tblwrap .hl, table.qt .hl { outline: 3px dashed var(--focus); outline-offset: -2px; background: color-mix(in srgb, var(--focus) 12%, transparent); }
+  table.qt td.hl, table.qt th.hl { outline-offset: -3px; }
+  table.qt tr.hl > * { background: color-mix(in srgb, var(--focus) 12%, transparent); border-top: 2px dashed var(--focus); border-bottom: 2px dashed var(--focus); }
+  table.qt tr.hl { outline: 0; }
+  table.qt sub, table.qt sup, .q sub, .q sup, .choices sub, .choices sup, .explain sub, .explain sup, .lead sub, .lead sup { font-size: .72em; line-height: 0; }
+</style>
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><h1>総まとめ（入試形式）</h1><p>中学3年 理科　第1分野　化学変化とイオン</p></div>
+    <div class="intro"><h2>入試の大問 5 つで、単元全体を確かめる</h2><p>高校入試と同じ「文章・図・表・小問」の形。小問は、用語 → 図や表の読み取り → 計算 → 理由の順に難しくなる。選ぶとすぐに正誤と考え方が出る。理由を書く問題は選択式にして、記述で答えるときの模範解答をつけた。粒子の数はどれも各章と同じモデルで数えている。</p></div>
+  </header>
+
+  <section aria-label="得点">
+    <table class="board" id="board"></table>
+    <div class="boardfoot"><button type="button" class="qbtn" id="retry-all">すべてやり直す</button></div>
+  </section>
+
+  <main id="daimon"></main>
+
+  <footer>粒子の数はめやすで、実際の数ではない。電解質は水に溶けるとすべて電離するとみなした。硫酸バリウムは水に溶けにくく、水溶液の中で電離しないものとした。水の粒子は、中和でできたもの（大問4・5）だけを描いた。器具の形と並べ方は教材の図で、教科書によって違う。水溶液と付着物の色は、指示薬とリトマス紙のほかは示さない。電池の電圧の値は示さない。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（化学変化とイオン）", "./"], ["1 水溶液とイオン", "suiyoeki.html"], ["2 電池とイオン", "denchi.html"], ["3 酸・アルカリ", "san-alkali.html"], ["4 中和と塩", "chuwa.html"]];
+</script>
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const NAV = window.UNIT_NAV || [];
+  const CH = Object.fromEntries(NAV.slice(1).map(([label, href]) => [label[0], [label.slice(2), href]]));
+
+  // ---------- 描く道具（各章と同じ） ----------
+  const K = (c) => c.kScale || 1;                                // 字の拡大の倍率（粒子の輪も同じ倍率で大きくして、化学式が輪に収まるようにする）
+  function seg(c, a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function head(c, tip, from, size, col) {
+    const dx = tip[0] - from[0], dy = tip[1] - from[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, w = size * 0.55;
+    c.fillStyle = col; c.beginPath(); c.moveTo(tip[0], tip[1]);
+    c.lineTo(tip[0] - ux * size - uy * w, tip[1] - uy * size + ux * w); c.lineTo(tip[0] - ux * size + uy * w, tip[1] - uy * size - ux * w); c.closePath(); c.fill();
+  }
+  function arrow(c, a, b, col, w = 2, size = 10) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    seg(c, a, [b[0] - dx / L * size * 0.7, b[1] - dy / L * size * 0.7]); head(c, b, a, size, col); c.lineCap = 'butt';
+  }
+  function text(c, s, x, y, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${o.num ? css('--font-num') : css('--font-body')}`;
+    c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+    if (o.halo) { c.strokeStyle = o.halo; c.lineWidth = 4; c.lineJoin = 'round'; c.strokeText(s, x, y); }
+    c.fillStyle = o.col || css('--ink'); c.fillText(s, x, y);
+  }
+
+  // ---------- 化学式（1章と同じ。"Cu^2+"・"SO4^2-" の形） ----------
+  function chemTokens(s) {
+    const [base, sup] = s.split('^'), t = [];
+    for (const ch of base) { const sub = /\d/.test(ch); const last = t[t.length - 1]; if (last && last.k === (sub ? 'sub' : 'n')) last.s += ch; else t.push({ k: sub ? 'sub' : 'n', s: ch }); }
+    if (sup) t.push({ k: 'sup', s: sup.replace('-', '−') });
+    return t;
+  }
+  function chem(c, s, x, y, o = {}) {
+    const size = o.size || 13, small = size * 0.68, font = css('--font-body'), w = o.w || 700;
+    const toks = chemTokens(s).map(t => { const f0 = `${w} ${t.k === 'n' ? size : small}px ${font}`; c.font = f0; return { ...t, wd: c.measureText(t.s).width, font: f0 }; });
+    const total = toks.reduce((a, t) => a + t.wd, 0);
+    let px = o.align === 'left' ? x : x - total / 2;
+    c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = o.col || css('--ink');
+    for (const t of toks) { c.font = t.font; const dy = t.k === 'sup' ? -size * 0.38 : t.k === 'sub' ? size * 0.3 : 0; c.fillText(t.s, px, y + dy); px += t.wd; }
+    return total;
+  }
+
+  // ---------- 粒子（1章・4章の ION・drawParticle と同じ色：陽イオン --warm、陰イオン --cool、電気を帯びていない粒子は --cell と --muted） ----------
+  const ION = {
+    'Cu^2+': { name: '銅イオン', q: 2 }, 'H^+': { name: '水素イオン', q: 1 }, 'Na^+': { name: 'ナトリウムイオン', q: 1 },
+    'Ba^2+': { name: 'バリウムイオン', q: 2 },   // 4章と同じく図の字としてだけ使う（入神R6 問6 の粒子のモデル。電離の式は書かない）
+    'Cl^-': { name: '塩化物イオン', q: -1 }, 'OH^-': { name: '水酸化物イオン', q: -1 }, 'SO4^2-': { name: '硫酸イオン', q: -2 },
+  };
+  const NEUTRAL = { H2O: '水の粒子', BaSO4: '硫酸バリウム', CuCl2: '塩化銅' };
+  const qOf = (k) => ION[k] ? ION[k].q : 0;
+  const radiusOf = (k, c) => (k.length > 5 ? 17 : 15) * (c ? K(c) : 1);
+  function drawParticle(c, k, x, y) {
+    const q = qOf(k), r = radiusOf(k, c);
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
+    if (k === 'BaSO4') { c.fillStyle = '#fbfbf8'; c.fill(); c.strokeStyle = '#8a96a3'; c.lineWidth = 1.5; c.stroke(); chem(c, k, x, y + 0.5, { size: 9.5, col: '#17202a' }); return; }   // 白い沈殿（物の色なのでダークでも同じ）
+    if (NEUTRAL[k]) { c.fillStyle = css('--cell'); c.fill(); c.strokeStyle = css('--muted'); c.lineWidth = 1.5; c.stroke(); chem(c, k, x, y + 0.5, { size: k.length > 4 ? 9.5 : 10.5, col: css('--muted') }); return; }
+    c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css(q > 0 ? '--warm' : '--cool'); c.lineWidth = 2.2; c.stroke();
+    chem(c, k, x, y + 0.5, { size: k.length > 5 ? 10.5 : 11.5 });
+  }
+  function chargeSum(parts) { let p = 0, n = 0; for (const k of parts) { const q = qOf(k); if (q > 0) p += q; else n -= q; } return [p, n]; }
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const expand = (pairs) => pairs.flatMap(([k, n]) => Array(n).fill(k));
+  // 陽イオンと陰イオンを交互に並べてから、seed で混ぜる（同じ seed なら同じ並び）
+  function mixed(parts, seed) {
+    const a = [...parts], r = rng(seed);
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  const LIQ = 'rgba(110, 160, 210, 0.14)';                       // 水溶液の塗り（色の意味はない。章と同じ）
+  const ROD = '#5a6470';                                          // 炭素棒・クリップ（章と同じ）
+
+  // =====================================================================
+  // 大問1：1章のモデル（水溶液と電流、塩化銅水溶液の電気分解）
+  // =====================================================================
+  // 表1 の 5 つ。電解質はイオン（1章の SOLS と同じ組み合わせ）、非電解質は分子のまま
+  const SOLS1 = [
+    { name: '塩化銅水溶液', ions: ['Cu^2+', 'Cl^-'] }, { name: '砂糖水', ions: [] }, { name: 'うすい塩酸', ions: ['H^+', 'Cl^-'] },
+    { name: 'エタノール水溶液', ions: [] }, { name: '塩化ナトリウム水溶液', ions: ['Na^+', 'Cl^-'] }];
+  const flows1 = (s) => s.ions.length > 0;                        // イオンがあれば電流が流れる
+  const table1 = () => `<div class="tblwrap"><p>表1　実験1 の結果</p><table class="qt"><tr><th class="corner">水溶液</th><th>電流</th></tr>` +
+    SOLS1.map((s, i) => `<tr id="t1v-${i}"><th>${s.name}</th><td>${flows1(s) ? '流れた' : '流れなかった'}</td></tr>`).join('') + '</table></div>';
+  // 図2 のモデル（塩化銅が水に溶けたようす）。正解は銅イオン 2 個・塩化物イオン 4 個がばらばら（CuCl₂ → Cu²⁺ ＋ 2Cl⁻）
+  const M1 = [
+    { id: 'eq', parts: expand([['Cu^2+', 3], ['Cl^-', 3]]) },     // 1：1 でばらばら（電気の合計が合わない）
+    { id: 'mol', parts: expand([['CuCl2', 2]]) },                 // 塩化銅の粒子のまま（電離していない）
+    { id: 'ok', parts: expand([['Cu^2+', 2], ['Cl^-', 4]]) },     // 正解
+    { id: 'rev', parts: expand([['Cu^2+', 4], ['Cl^-', 2]]) }];   // 2：1 でばらばら
+  const M1_OK = M1.findIndex(m => m.id === 'ok');
+  const [P1, N1] = chargeSum(M1[M1_OK].parts);
+  if (P1 !== N1) console.error('大問1 の正解のモデルの電気が合わない');
+
+  // =====================================================================
+  // 大問2：2章のモデル（金属のイオンへのなりやすさ、ダニエル電池）
+  // =====================================================================
+  const METALS = [['Mg', 'マグネシウム'], ['Zn', '亜鉛'], ['Cu', '銅']];
+  const RANK = { Mg: 3, Zn: 2, Cu: 1 };                           // イオンへのなりやすさ（2章の reacts() と同じ順：マグネシウム ＞ 亜鉛 ＞ 銅）
+  const reacts = (ionMetal, piece) => RANK[piece] > RANK[ionMetal];   // 金属片の方がなりやすいときだけ、水溶液の中の金属のイオンが原子になって付着する
+  const SOLN2 = { Mg: '硫酸マグネシウム水溶液', Zn: '硫酸亜鉛水溶液', Cu: '硫酸銅水溶液' };
+  const table2 = () => `<div class="tblwrap"><p>表1　実験1 の結果（○ 金属が付着した、− 変化がなかった）</p><table class="qt"><tr><th class="corner">水溶液 ＼ 金属片</th>${METALS.map(([, n]) => `<th>${n}</th>`).join('')}</tr>` +
+    METALS.map(([s]) => `<tr><th>${SOLN2[s]}</th>${METALS.map(([p]) => `<td id="t2-${s}-${p}">${reacts(s, p) ? '○' : '−'}</td>`).join('')}</tr>`).join('') + '</table></div>';
+  const wins = (p) => METALS.filter(([s]) => reacts(s, p)).length;  // その金属片が反応した数
+  const ORDER2 = [...METALS].sort((a, b) => wins(b[0]) - wins(a[0])).map(([, n]) => n);
+  // ダニエル電池（2章の simulate と同じ数）：はじめ 左 Zn²⁺ 3・SO₄²⁻ 3、右 Cu²⁺ 5・SO₄²⁻ 5。1 目盛りで亜鉛原子 1 個が亜鉛イオンに、銅イオン 1 個が銅原子に。
+  // セロハンは奇数の目盛りで硫酸イオン 1 個が右 → 左（硫酸亜鉛水溶液側へ）、偶数で亜鉛イオン 1 個が左 → 右
+  const countAt = (n) => ({ zn: 3 + n, cu: 5 - n, so4: 8 });
+  const crossed = (n) => ({ so4: Math.ceil(n / 2), zn: Math.floor(n / 2) });
+  const N2 = 4, ZN_UP = countAt(N2).zn > countAt(0).zn, TO_ZN_SIDE = crossed(N2).so4 > 0 ? '硫酸イオン' : '亜鉛イオン';
+
+  // =====================================================================
+  // 大問3：3章のモデル（指示薬、酸・アルカリの正体）
+  // =====================================================================
+  const TESTS = { btb: { acid: '黄色', neutral: '緑色', alkali: '青色' }, pp: { acid: '無色', neutral: '無色', alkali: '赤色' }, ph: { acid: '7 より小さい', neutral: '7', alkali: '7 より大きい' } };
+  const SOLS3 = [{ name: 'うすい塩酸', kind: 'acid' }, { name: '塩化ナトリウム水溶液', kind: 'neutral' }, { name: '水酸化ナトリウム水溶液', kind: 'alkali' }];
+  const HIDE3 = { 'alkali|btb': 'X', 'neutral|pp': 'Y' };
+  const table3 = () => `<div class="tblwrap" id="t3"><p>表1　実験1 の結果（指示薬を加えたときの色）</p><table class="qt"><tr><th class="corner">水溶液</th><th>BTB 溶液</th><th>フェノールフタレイン溶液</th></tr>` +
+    SOLS3.map(s => `<tr><th>${s.name}</th>${['btb', 'pp'].map(t => `<td>${HIDE3[s.kind + '|' + t] || TESTS[t][s.kind]}</td>`).join('')}</tr>`).join('') + '</table></div>';
+  const KEY3 = { acid: 'H^+', alkali: 'OH^-' };                  // 性質のもとになるイオン（3章と同じ）
+  const COL = { litB: '#6e93cf', litR: '#d6757d' };               // リトマス紙の色（3章と同じ。物の色なのでダークでも同じ）
+  const toward = (k) => qOf(k) > 0 ? '陰極' : '陽極';             // イオンが引かれる極
+
+  // =====================================================================
+  // 大問4・5：4章のモデル（中和とイオンの数）。数は章と変えた
+  // =====================================================================
+  // 酸 10 cm³ にアルカリを 2 cm³ ずつ加える。加えた OH⁻ は残っている H⁺ と 1 個ずつ結びついて水に、Ba²⁺ は残っている SO₄²⁻ と結びついて硫酸バリウム（沈殿）に
+  function neut(acid, add, v) {
+    const n = v / 2, c = { 'H^+': 0, 'Cl^-': 0, 'SO4^2-': 0, 'Na^+': 0, 'Ba^2+': 0, 'OH^-': 0, H2O: 0, BaSO4: 0 };
+    for (const [k, m] of acid) c[k] += m;
+    for (let s = 0; s < n; s++) for (const [k, m] of add) for (let j = 0; j < m; j++) {
+      if (k === 'OH^-' && c['H^+'] > 0) { c['H^+']--; c.H2O++; continue; }
+      if (k === 'Ba^2+' && c['SO4^2-'] > 0) { c['SO4^2-']--; c.BaSO4++; continue; }
+      c[k]++;
+    }
+    return c;
+  }
+  const kindOf = (c) => c['H^+'] > 0 ? 'acid' : c['OH^-'] > 0 ? 'alkali' : 'neutral';
+  const ionsOnly = (c) => ['H^+', 'Cl^-', 'SO4^2-', 'Na^+', 'Ba^2+', 'OH^-'].reduce((s, k) => s + c[k], 0);
+  const partsOf = (c, keys) => expand(keys.map(k => [k, c[k]]));
+  // 大問4：うすい塩酸 10 cm³ に H⁺ 3・Cl⁻ 3、水酸化ナトリウム水溶液 2 cm³ に Na⁺ 1・OH⁻ 1 → 中性は 6 cm³
+  const A4 = [['H^+', 3], ['Cl^-', 3]], B4 = [['Na^+', 1], ['OH^-', 1]], VS4 = [0, 2, 4, 6, 8, 10, 12];
+  const c4 = (v) => neut(A4, B4, v);
+  const NV4 = VS4.find(v => kindOf(c4(v)) === 'neutral');
+  const Q4V = 4, C4Q = c4(Q4V);
+  // 大問5：うすい硫酸 10 cm³ に H⁺ 4・SO₄²⁻ 2、水酸化バリウム水溶液 2 cm³ に Ba²⁺ 1・OH⁻ 2 → 中性は 4 cm³
+  const A5 = [['H^+', 4], ['SO4^2-', 2]], B5 = [['Ba^2+', 1], ['OH^-', 2]], VS5 = [0, 2, 4, 6, 8];
+  const c5 = (v) => neut(A5, B5, v);
+  const NV5 = VS5.find(v => kindOf(c5(v)) === 'neutral');
+  const Q5V = 2, C5Q = c5(Q5V);
+  const colorTable = (id, acid, alk, vs, cf) => `<div class="tblwrap"><p>表1　加えた${alk}の体積と液の色</p><table class="qt"><tr><th class="corner">加えた体積〔cm³〕</th>${vs.map(v => `<th>${v}</th>`).join('')}</tr>` +
+    `<tr><th>液の色</th>${vs.map(v => `<td id="${id}-${v}">${TESTS.btb[kindOf(cf(v))]}</td>`).join('')}</tr></table></div>`;
+  // 図2 のモデル（加えた途中のようす）。正解はモデルから、誤りは決まった誤り方で作る
+  const M4 = [
+    { id: 'noNa', parts: partsOf({ ...C4Q, 'Na^+': 0 }, ['H^+', 'Cl^-', 'H2O']) },                                        // Na⁺ がない
+    { id: 'ok', parts: partsOf(C4Q, ['H^+', 'Cl^-', 'Na^+', 'H2O']) },                                                    // 正解
+    { id: 'none', parts: partsOf({ ...C4Q, 'H^+': C4Q['H^+'] + C4Q.H2O, 'OH^-': C4Q.H2O }, ['H^+', 'Cl^-', 'Na^+', 'OH^-']) },   // 中和していない
+    { id: 'cl', parts: partsOf({ ...C4Q, 'Cl^-': C4Q['H^+'] }, ['H^+', 'Cl^-', 'Na^+', 'H2O']) }];                          // Cl⁻ も減っている
+  const M5 = [
+    { id: 'baLeft', parts: partsOf({ ...C5Q, 'SO4^2-': C5Q['SO4^2-'] + C5Q.BaSO4, 'Ba^2+': C5Q.BaSO4 }, ['H^+', 'SO4^2-', 'Ba^2+', 'H2O']), precip: 0 },   // Ba²⁺ が液の中に残る
+    { id: 'none', parts: partsOf({ ...C5Q, 'H^+': C5Q['H^+'] + C5Q.H2O, 'OH^-': C5Q.H2O }, ['H^+', 'SO4^2-', 'OH^-']), precip: C5Q.BaSO4 },                   // 中和していない
+    { id: 'so4', parts: partsOf({ ...C5Q, 'SO4^2-': C5Q['SO4^2-'] + C5Q.BaSO4 }, ['H^+', 'SO4^2-', 'H2O']), precip: C5Q.BaSO4 },                              // SO₄²⁻ が減っていない
+    { id: 'ok', parts: partsOf(C5Q, ['H^+', 'SO4^2-', 'H2O']), precip: C5Q.BaSO4 }];                                                                         // 正解
+  // 図3 のグラフ（加えた体積とイオンの数）。どれも出典で確かめた形（4章の決め事：H⁺・Cl⁻・Na⁺・陽イオンの数の和、SO₄²⁻・Ba²⁺）
+  const G4 = [
+    { id: 'Cl', lines: [{ f: (v) => c4(v)['Cl^-'], dash: [] }] },
+    { id: 'cat', lines: [{ f: (v) => c4(v)['H^+'] + c4(v)['Na^+'], dash: [] }] },
+    { id: 'H', lines: [{ f: (v) => c4(v)['H^+'], dash: [] }] },
+    { id: 'Na', lines: [{ f: (v) => c4(v)['Na^+'], dash: [] }] }];
+  const lin = (v) => v / 2;                                       // 誤りの形：はじめから直線でふえる（2 cm³ ごとに 1 個）
+  const G5 = [
+    { id: 'ok', lines: [{ f: (v) => c5(v)['SO4^2-'], dash: [] }, { f: (v) => c5(v)['Ba^2+'], dash: [7, 5] }] },
+    { id: 'hcl', lines: [{ f: () => c5(0)['SO4^2-'], dash: [] }, { f: lin, dash: [7, 5] }] },
+    { id: 'baLin', lines: [{ f: (v) => c5(v)['SO4^2-'], dash: [] }, { f: lin, dash: [7, 5] }] },
+    { id: 'so4Flat', lines: [{ f: () => c5(0)['SO4^2-'], dash: [] }, { f: (v) => c5(v)['Ba^2+'], dash: [7, 5] }] }];
+  // グラフの形（4章の shapeOf と同じ考え方）：中性の前後で減る・一定・ふえる
+  function shapeOf(f, nv, xm) {
+    const d = (a, b) => Math.sign(f(b) - f(a));
+    return `${d(0, nv)}|${d(nv, xm)}|${f(nv) === 0 ? 0 : 1}`;
+  }
+  const idxOf = (arr, id) => arr.findIndex(m => m.id === id);
+  // 正解の記号をモデルから決める（図3 のグラフの形とモデルの数が合っているか確かめる）
+  const SHAPE_H = shapeOf((v) => c4(v)['H^+'], NV4, 12), SHAPE_CAT = shapeOf((v) => c4(v)['H^+'] + c4(v)['Na^+'], NV4, 12);
+  const G4_H = G4.findIndex(g => shapeOf(g.lines[0].f, NV4, 12) === SHAPE_H), G4_CAT = G4.findIndex(g => shapeOf(g.lines[0].f, NV4, 12) === SHAPE_CAT);
+  if (G4_H !== idxOf(G4, 'H') || G4_CAT !== idxOf(G4, 'cat')) console.error('大問4 のグラフの形が合わない');
+  // 比：塩酸 10 cm³ の H⁺ の数と、同じ体積の水酸化ナトリウム水溶液の OH⁻ の数
+  const H4 = c4(0)['H^+'], OH4_10 = H4 / NV4 * 10;
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const ratio = (a, b) => { const g = gcd(a, b); return `${a / g}：${b / g}`; };
+  // 沈殿の量（硫酸バリウムの粒の数）
+  const PRE5 = (v) => c5(v).BaSO4;
+
+  // ---------- 図を canvas に描く（スマホ幅：文字と線の拡大。ア〜エの 4 つの図は 2 × 2 に組み替える） ----------
+  // fillText / strokeText は、文字が canvas の左右の端からはみ出すとき内側へ押し戻す（章と同じ fitCanvas）。
+  const TEXT_MIN = 11, NARROW = 440, NARROW4 = 600;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, t, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(t).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const L = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < L - 8 || x > R + 8) return null;
+      return w > R - L ? x + L - left : x + Math.max(0, L - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const L = logicalW(), w = cv.clientWidth || L; k = Math.min(2, Math.max(1, TEXT_MIN * L / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+  // ---------- 電源装置（1章・3章と同じ形） ----------
+  function power(c, cx, y, w) {
+    c.strokeStyle = css('--ink'); c.lineWidth = 2; c.fillStyle = css('--panel'); c.fillRect(cx - w / 2, y - 16, w, 32); c.strokeRect(cx - w / 2, y - 16, w, 32);
+    text(c, '電源装置', cx, y, { size: 12 });
+    text(c, '−', cx - w / 2 + 11, y, { size: 16, w: 700, col: css('--cool') });
+    text(c, '＋', cx + w / 2 - 11, y, { size: 14, w: 700, col: css('--warm') });
+  }
+  function beaker(c, x0, x1, top, lt, bot) {
+    c.fillStyle = LIQ; c.fillRect(x0, lt, x1 - x0, bot - lt);
+    c.strokeStyle = css('--muted'); c.lineWidth = 1; seg(c, [x0, lt], [x1, lt]);
+    c.strokeStyle = css('--ink'); c.lineWidth = 2; c.beginPath(); c.moveTo(x0 - 6, top); c.lineTo(x0, top + 6); c.lineTo(x0, bot); c.lineTo(x1, bot); c.lineTo(x1, top + 6); c.lineTo(x1 + 6, top); c.stroke();
+  }
+  // 粒子をマス目に並べる（cols 列）。範囲 [x0, x1] × [y0, y1]
+  function grid(c, parts, x0, x1, y0, y1, cols) {
+    const rows = Math.max(1, Math.ceil(parts.length / cols)), cw = (x1 - x0) / cols, rh = (y1 - y0) / rows;
+    parts.forEach((k, i) => drawParticle(c, k, x0 + cw * (i % cols + 0.5) + (Math.floor(i / cols) % 2 ? cw * 0.12 : -cw * 0.12), y0 + rh * (Math.floor(i / cols) + 0.5)));
+  }
+
+  // ---------- 大問1 図1：塩化銅水溶液の電気分解の装置（粒子は描かない） ----------
+  const F1A = { W: 380, H: 270, x0: 70, x1: 310, top: 96, lt: 116, bot: 232, X: 140, Y: 240, rt: 104, rb: 214 };
+  function drawElectrolysis(c, W, H) {
+    const g = F1A, ink = css('--ink'), muted = css('--muted');
+    c.fillStyle = css('--map'); c.fillRect(0, 0, W, H);
+    c.strokeStyle = ink; c.lineWidth = 2;
+    seg(c, [190 - 56, 40], [g.X - 40, 40]); seg(c, [g.X - 40, 40], [g.X - 40, 70]); seg(c, [g.X - 40, 70], [g.X, 70]); seg(c, [g.X, 70], [g.X, g.rt]);
+    seg(c, [190 + 56, 40], [g.Y + 40, 40]); seg(c, [g.Y + 40, 40], [g.Y + 40, 70]); seg(c, [g.Y + 40, 70], [g.Y, 70]); seg(c, [g.Y, 70], [g.Y, g.rt]);
+    power(c, 190, 40, 112);
+    beaker(c, g.x0, g.x1, g.top, g.lt, g.bot);
+    for (const x of [g.X, g.Y]) { c.fillStyle = ROD; c.fillRect(x - 6, g.rt, 12, g.rb - g.rt); }
+    // 電極 X に付着した赤色の物質（銅色の小さな粒）、電極 Y 付近の気体の泡
+    c.fillStyle = '#b8733d'; for (let y = 150; y < g.rb - 4; y += 11) { c.beginPath(); c.arc(g.X - 7, y, 3.2, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(g.X + 7, y + 5, 3.2, 0, Math.PI * 2); c.fill(); }
+    c.strokeStyle = muted; c.lineWidth = 1.3; for (const [dx, y, r] of [[12, 196, 4], [16, 176, 3.4], [10, 160, 4.4], [17, 142, 3], [-12, 186, 3.6], [-15, 152, 3]]) { c.beginPath(); c.arc(g.Y + dx, y, r, 0, Math.PI * 2); c.stroke(); }
+    text(c, '電極 X', g.X - 12, 88, { size: 13, w: 700, align: 'right' });
+    text(c, '電極 Y', g.Y + 12, 88, { size: 13, w: 700, align: 'left' });
+    text(c, '赤色の物質', g.X - 14, g.rb - 6, { size: 11, col: muted, align: 'right' });
+    text(c, '気体', g.Y + 28, g.rb - 6, { size: 11, col: muted, align: 'left' });
+    text(c, '炭素棒', g.x1 + 8, 124, { size: 11, col: muted, align: 'left' });
+    text(c, '塩化銅水溶液', 190, g.bot + 22, { size: 13, w: 700 });
+  }
+
+  // ---------- 大問2 図1：ダニエル電池（粒子・電子の点・極の字は描かない。導線に矢印 P・Q） ----------
+  const F2A = { W: 380, H: 300, x0: 40, x1: 340, cx: 190, top: 116, lt: 136, bot: 262, zx: 82, ux: 298, wireY: 54, rt: 100, pw: 7 };
+  function drawDaniell(c, W, H) {
+    const g = F2A, ink = css('--ink'), muted = css('--muted');
+    c.fillStyle = css('--map'); c.fillRect(0, 0, W, H);
+    c.fillStyle = LIQ; c.fillRect(g.x0, g.lt, g.x1 - g.x0, g.bot - g.lt);
+    c.strokeStyle = muted; c.lineWidth = 1; seg(c, [g.x0, g.lt], [g.x1, g.lt]);
+    c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(g.x0, g.top); c.lineTo(g.x0, g.bot); c.lineTo(g.x1, g.bot); c.lineTo(g.x1, g.top); c.stroke();
+    c.strokeStyle = muted; c.lineWidth = 2.5; c.setLineDash([6, 4]); seg(c, [g.cx, g.top], [g.cx, g.bot]); c.setLineDash([]);
+    // 導線とモーター
+    c.strokeStyle = ink; c.lineWidth = 2; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(g.zx, g.rt); c.lineTo(g.zx, g.wireY); c.lineTo(g.ux, g.wireY); c.lineTo(g.ux, g.rt); c.stroke();
+    c.beginPath(); c.arc(g.cx, g.wireY, 17, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.stroke();
+    text(c, 'M', g.cx, g.wireY, { size: 12, w: 700 });
+    text(c, 'モーター', g.cx, g.wireY - 30, { size: 11, col: muted });
+    // 矢印 P（亜鉛板 → 銅板の向き）と Q（銅板 → 亜鉛板の向き）
+    arrow(c, [g.zx + 20, g.wireY - 18], [g.cx - 40, g.wireY - 18], ink, 2.2, 10); text(c, 'P', g.zx + 8, g.wireY - 18, { size: 15, w: 700 });
+    arrow(c, [g.cx - 40, g.wireY + 18], [g.zx + 20, g.wireY + 18], ink, 2.2, 10); text(c, 'Q', g.cx - 28, g.wireY + 18, { size: 15, w: 700 });
+    // 金属板（物の色。2章の METAL_COL と同じ）
+    for (const [x, f, s] of [[g.zx, '#8f98a2', '#58616b'], [g.ux, '#b8733d', '#7a4520']]) { c.fillStyle = f; c.fillRect(x - g.pw, g.rt, g.pw * 2, g.bot - 14 - g.rt); c.strokeStyle = s; c.lineWidth = 1.2; c.strokeRect(x - g.pw, g.rt, g.pw * 2, g.bot - 14 - g.rt); }
+    text(c, '亜鉛板', g.zx + 14, g.rt + 4, { size: 12, w: 700, align: 'left' });
+    text(c, '銅板', g.ux - 14, g.rt + 4, { size: 12, w: 700, align: 'right' });
+    text(c, 'セロハン', g.cx, g.top - 12, { size: 12, w: 700 });
+    text(c, '硫酸亜鉛水溶液', (g.x0 + g.cx) / 2, g.bot + 18, { size: 12, w: 700 });
+    text(c, '硫酸銅水溶液', (g.cx + g.x1) / 2, g.bot + 18, { size: 12, w: 700 });
+  }
+
+  // ---------- 大問3 図1：リトマス紙に電圧をかける実験（3章の lit の形。電圧をかける前で、イオンは描かない） ----------
+  const F3A = { W: 380, H: 270, cx: 190, xL: 36, xR: 344, bandT: 100, bandB: 206, sB: [106, 142], sR: [164, 200] };
+  function drawLitmus(c, W, H) {
+    const g = F3A, ink = css('--ink'), muted = css('--muted'), bw = g.xR - g.xL;
+    c.fillStyle = css('--map'); c.fillRect(0, 0, W, H);
+    c.strokeStyle = ink; c.lineWidth = 2;
+    seg(c, [g.cx - 56, 40], [g.xL, 40]); seg(c, [g.xL, 40], [g.xL, g.bandT - 10]);
+    seg(c, [g.cx + 56, 40], [g.xR, 40]); seg(c, [g.xR, 40], [g.xR, g.bandT - 10]);
+    power(c, g.cx, 40, 112);
+    c.fillStyle = css('--panel'); c.fillRect(g.xL, g.bandT, bw, g.bandB - g.bandT);
+    c.fillStyle = COL.litB; c.fillRect(g.xL + 6, g.sB[0], bw - 12, g.sB[1] - g.sB[0]);
+    c.fillStyle = COL.litR; c.fillRect(g.xL + 6, g.sR[0], bw - 12, g.sR[1] - g.sR[0]);
+    c.strokeStyle = muted; c.lineWidth = 1.2; c.strokeRect(g.xL, g.bandT, bw, g.bandB - g.bandT);
+    // 中央にうすい塩酸をつけた所（青色リトマス紙が赤色に変わっている）
+    c.fillStyle = COL.litR; c.fillRect(g.cx - 14, g.sB[0], 28, g.sB[1] - g.sB[0]);
+    c.strokeStyle = ink; c.globalAlpha = 0.55; c.lineWidth = 1.4; c.setLineDash([4, 4]); seg(c, [g.cx, g.bandT - 4], [g.cx, g.bandB + 4]); c.setLineDash([]); c.globalAlpha = 1;
+    text(c, '青色リトマス紙', g.xR - 12, (g.sB[0] + g.sB[1]) / 2, { size: 11, w: 700, align: 'right', halo: COL.litB, col: '#17202a' });
+    text(c, '赤色リトマス紙', g.xL + 12, (g.sR[0] + g.sR[1]) / 2, { size: 11, w: 700, align: 'left', halo: COL.litR, col: '#17202a' });
+    for (const x of [g.xL, g.xR]) { c.fillStyle = ROD; c.fillRect(x - 7, g.bandT - 10, 14, g.bandB - g.bandT + 20); }
+    text(c, 'うすい塩酸をつけた所', g.cx, g.bandT - 16, { size: 11, w: 700 });
+    text(c, '陰極', g.xL - 4, g.bandB + 24, { size: 12, w: 700, align: 'left' });
+    text(c, '陽極', g.xR + 4, g.bandB + 24, { size: 12, w: 700, align: 'right' });
+    text(c, '硝酸カリウム水溶液でしめらせたろ紙', g.cx, g.bandB + 24, { size: 11, col: muted });
+    text(c, '金属製のクリップ', g.cx, g.bandB + 46, { size: 11, col: muted });
+  }
+
+  // ---------- 大問4・5 図1：はじめの酸のモデル（大問5 は電極と豆電球つき） ----------
+  function drawStart(c, W, H, o) {
+    const ink = css('--ink'), muted = css('--muted');
+    c.fillStyle = css('--map'); c.fillRect(0, 0, W, H);
+    const x0 = 90, x1 = 290, top = o.dev ? 92 : 22, lt = top + 18, bot = H - 40;
+    if (o.dev) {
+      const XL = x0 + 20, XR = x1 - 20, bx = 262;
+      c.strokeStyle = ink; c.lineWidth = 2;
+      seg(c, [190 - 56, 36], [XL, 36]); seg(c, [XL, 36], [XL, top + 10]); seg(c, [190 + 56, 36], [XR + 36, 36]); seg(c, [XR + 36, 36], [XR + 36, 66]); seg(c, [XR + 36, 66], [XR, 66]); seg(c, [XR, 66], [XR, top + 10]);
+      power(c, 190, 36, 112);
+      c.fillStyle = css('--glow'); c.globalAlpha = 0.35; c.beginPath(); c.arc(XR + 36, 36, 18, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
+      c.beginPath(); c.arc(XR + 36, 36, 10, 0, Math.PI * 2); c.fillStyle = css('--glow'); c.fill(); c.strokeStyle = ink; c.lineWidth = 2; c.stroke();
+      c.lineWidth = 1.4; seg(c, [XR + 30, 30], [XR + 42, 42]); seg(c, [XR + 30, 42], [XR + 42, 30]);
+      text(c, '豆電球', XR + 36, 66 - 10 + 20, { size: 11, col: muted, align: 'left' });
+      beaker(c, x0, x1, top, lt, bot);
+      for (const x of [XL, XR]) { c.fillStyle = ROD; c.fillRect(x - 5, top + 10, 10, bot - 20 - top - 10); }
+      grid(c, o.parts, XL + 12, XR - 12, lt + 6, bot - 12, 3);
+      text(c, '電極', XL + 10, 78, { size: 11, col: muted, align: 'left' });
+    } else {
+      beaker(c, x0, x1, top, lt, bot);
+      grid(c, o.parts, x0 + 10, x1 - 10, lt + 6, bot - 8, 3);
+    }
+    text(c, o.label, 190, bot + 20, { size: 12.5, w: 700 });
+  }
+
+  // ---------- ア〜エ の 4 つの図（広い幅は横に 4 つ、狭い幅は 2 × 2） ----------
+  const KEYS = ['ア', 'イ', 'ウ', 'エ'], PW = 190;
+  const panelAt = (W, i, ph) => W >= 700 ? { x: i * PW, y: 0, w: PW, h: ph } : { x: (i % 2) * PW, y: Math.floor(i / 2) * ph, w: PW, h: ph };
+  function frame(c, p, i) {
+    c.strokeStyle = css('--line'); c.lineWidth = 1; c.strokeRect(p.x + 3, p.y + 3, p.w - 6, p.h - 6);
+    text(c, KEYS[i], p.x + 18, p.y + 20, { size: 15, w: 700 });
+  }
+  const MPH = 236;
+  function drawModels(c, W, H, list, seed) {
+    c.fillStyle = css('--map'); c.fillRect(0, 0, W, H);
+    list.forEach((m, i) => {
+      const p = panelAt(W, i, MPH), x0 = p.x + 24, x1 = p.x + p.w - 16, top = p.y + 36, lt = top + 14, bot = p.y + p.h - 14;
+      frame(c, p, i); beaker(c, x0, x1, top, lt, bot);
+      const pre = m.precip || 0, band = pre ? 34 * K(c) : 0;
+      grid(c, mixed(m.parts, seed + i * 7), x0 + 4, x1 - 4, lt + 4, bot - 4 - band, 3);
+      for (let j = 0; j < pre; j++) drawParticle(c, 'BaSO4', x0 + 22 * K(c) + j * 36 * K(c), bot - 18 * K(c));
+    });
+  }
+  const GPH = 200;
+  function drawGraphs(c, W, H, list, o) {
+    const ink = css('--ink'), muted = css('--muted');
+    c.fillStyle = css('--map'); c.fillRect(0, 0, W, H);
+    const vs = []; for (let v = 0; v <= o.xm; v += o.xs) vs.push(v);
+    o = { ...o, ym: Math.max(...list.flatMap(g => g.lines.flatMap(l => vs.map(l.f)))) + 1 };   // 4 つとも同じ縦の目盛り（形を比べられるように）
+    list.forEach((gph, i) => {
+      const p = panelAt(W, i, GPH), k = K(c), X0 = p.x + 26, X1 = p.x + p.w - 14, Y0 = p.y + 46, Y1 = p.y + p.h - 34 - 4 * (k - 1);
+      frame(c, p, i);
+      const X = (v) => X0 + (X1 - X0) * v / o.xm, Y = (n) => Y1 - (Y1 - Y0) * n / o.ym;
+      c.strokeStyle = css('--line'); c.lineWidth = 1; for (let v = o.xs; v <= o.xm; v += o.xs) seg(c, [X(v), Y0], [X(v), Y1]);
+      c.strokeStyle = ink; c.lineWidth = 1.5; seg(c, [X0, Y0 - 6], [X0, Y1]); seg(c, [X0, Y1], [X1 + 4, Y1]);
+      for (let v = 0; v <= o.xm; v += o.xs) text(c, String(v), X(v), Y1 + 11 * k, { size: 9.5, num: true, col: muted });
+      text(c, '0', X0 - 7, Y1, { size: 9.5, num: true, col: muted, align: 'right' });
+      text(c, 'イオンの数', X0 + 6, Y0 - 12, { size: 10, w: 700, align: 'left' });
+      for (const l of gph.lines) {
+        c.strokeStyle = ink; c.lineWidth = 2.4; c.setLineDash(l.dash); c.beginPath();
+        for (let v = 0; v <= o.xm; v += o.xs) { const q = [X(v), Y(l.f(v))]; v ? c.lineTo(...q) : c.moveTo(...q); }
+        c.stroke(); c.setLineDash([]);
+      }
+    });
+  }
+
+  const FIGS = {};
+  const FIG_DEFS = {
+    g1a: { lw: () => F1A.W, lh: () => F1A.H, draw: drawElectrolysis },
+    g1b: { four: true, ph: MPH, draw: (c, W, H) => drawModels(c, W, H, M1, 11) },
+    g2a: { lw: () => F2A.W, lh: () => F2A.H, draw: drawDaniell },
+    g3a: { lw: () => F3A.W, lh: () => F3A.H, draw: drawLitmus },
+    g4a: { lw: () => 380, lh: () => 230, draw: (c, W, H) => drawStart(c, W, H, { parts: mixed(expand(A4), 5), label: `うすい塩酸 10 cm³` }) },
+    g4b: { four: true, ph: MPH, draw: (c, W, H) => drawModels(c, W, H, M4, 21) },
+    g4c: { four: true, ph: GPH, draw: (c, W, H) => drawGraphs(c, W, H, G4, { xm: 12, xs: 2 }) },
+    g5a: { lw: () => 380, lh: () => 300, draw: (c, W, H) => drawStart(c, W, H, { parts: mixed(expand(A5), 9), label: `うすい硫酸 10 cm³`, dev: true }) },
+    g5b: { four: true, ph: MPH, draw: (c, W, H) => drawModels(c, W, H, M5, 31) },
+    g5c: { four: true, ph: GPH, draw: (c, W, H) => drawGraphs(c, W, H, G5, { xm: 8, xs: 2 }) }
+  };
+  for (const d of Object.values(FIG_DEFS)) if (d.four) { d.lw = (cv) => cv.clientWidth > 0 && cv.clientWidth < NARROW4 ? 380 : 760; d.lh = (cv) => d.ph * (d.lw(cv) === 760 ? 1 : 2); }
+  function setupFigs() {
+    for (const [id, d] of Object.entries(FIG_DEFS)) {
+      const cv = document.getElementById(id), ctx = cv.getContext('2d');
+      FIGS[id] = { cv, ctx, ...d, fit: fitCanvas(cv, ctx, () => d.lw(cv)) };
+    }
+  }
+  function renderFig(id) {
+    const f = FIGS[id], W = f.lw(f.cv), H = f.lh(f.cv), cw = Math.round(W * 2), h = Math.round(cw * H / W);
+    if (f.cv.width !== cw) f.cv.width = cw;
+    if (f.cv.height !== h) f.cv.height = h;
+    f.fit();
+    const s = f.cv.width / W; f.ctx.setTransform(s, 0, 0, s, 0, 0); f.ctx.clearRect(0, 0, W, H);
+    f.draw(f.ctx, W, H);
+    if (focus && focus.fig === id) {
+      if (f.four) { const p = panelAt(W, +focus.key.slice(1), f.ph); hlRect(f.ctx, p.x + 5, p.y + 5, p.w - 10, p.h - 10); }
+      else FOCUS[id][focus.key](f.ctx, W, H);
+    }
+  }
+  const renderAllFigs = () => Object.keys(FIGS).forEach(renderFig);
+
+  // ---------- 「図で確かめる」の強調（章と同じ --focus の点線枠。表は .hl） ----------
+  let focus = null;
+  function hl(ctx, draw) { ctx.save(); ctx.strokeStyle = css('--focus'); ctx.fillStyle = css('--focus'); ctx.lineWidth = 3; ctx.setLineDash([8, 6]); draw(); ctx.restore(); }
+  function hlRect(ctx, x, y, w, h) { hl(ctx, () => { ctx.globalAlpha = .12; ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1; ctx.strokeRect(x, y, w, h); }); }
+  const FOCUS = {
+    g1a: { x: (ctx) => hlRect(ctx, F1A.X - 66, 22, 90, F1A.rb - 10) },
+    g2a: {
+      wire: (ctx) => hlRect(ctx, F2A.zx - 8, F2A.wireY - 34, F2A.cx - F2A.zx - 14, 68),
+      membrane: (ctx) => hlRect(ctx, F2A.cx - 18, F2A.top - 4, 36, F2A.bot - F2A.top + 8)
+    },
+    g3a: {
+      center: (ctx) => hlRect(ctx, F3A.xL + 2, F3A.sB[0] - 4, F3A.cx + 20 - F3A.xL, F3A.sB[1] - F3A.sB[0] + 8),
+      stripR: (ctx) => hlRect(ctx, F3A.cx - 20, F3A.sR[0] - 4, F3A.xR - F3A.cx + 18, F3A.sR[1] - F3A.sR[0] + 8)
+    },
+    g5a: { bulb: (ctx) => hlRect(ctx, 240, 14, 80, 64) }
+  };
+
+  // ---------- 大問の文章・図・表・小問 ----------
+  // 小問は { q, choices[4], answer, explain, model?（記述の模範解答）, focus?: [図, 強調] か ['el', 要素の id], noKey? }。答えはモデルから計算する。
+  const fig = (id, no, cap, label, cls = '') => `<figure class="fig ${cls}"><figcaption>図${no}<span>${cap}</span></figcaption><canvas id="${id}" width="760" height="540" aria-label="${label}"></canvas></figure>`;
+  // 正解を pos の位置に入れた 4 つの選択肢
+  const put = (ok, wrong, pos) => { const a = [...wrong]; a.splice(pos, 0, ok); if (new Set(a).size !== 4) console.error('選択肢が重複', a); return a; };
+  const modelChoices = () => KEYS.map(k => `モデル ${k}`), graphChoices = () => KEYS.map(k => `グラフ ${k}`);
+  const nameOfCount = (c, keys) => keys.filter(k => c[k]).map(k => `${ION[k] ? ION[k].name : NEUTRAL[k]} ${c[k]} 個`).join('・');
+  const DAIMON = [
+    { title: '水溶液とイオン', ch: ['1'],
+      lead: '【実験1】表1 の 5 つの水溶液に 2 本の電極を入れて電圧をかけ、電流が流れるかどうかを調べた。電極は 1 つ調べるごとに蒸留水で洗った。【実験2】図1 のように、塩化銅水溶液に炭素棒の電極 X・Y を入れて電圧をかけると、電極 X の表面に赤色の物質が付着し、電極 Y の付近から刺激臭のある気体が発生した。図2 のア〜エは、塩化銅が水に溶けたようすを、粒子のモデルで表そうとしたものである（数はめやす）。',
+      figs: fig('g1a', 1, '実験2 の装置', '電源装置の −極に電極 X、＋極に電極 Y をつないだ塩化銅水溶液の電気分解の装置。X に赤色の物質、Y 付近に気体の泡', 'figm') +
+        fig('g1b', 2, '塩化銅が水に溶けたようすのモデル（ア〜エ）', '4 つのビーカーの粒子のモデル。ア 銅イオン 3 個と塩化物イオン 3 個、イ 塩化銅の粒子 2 個、ウ 銅イオン 2 個と塩化物イオン 4 個、エ 銅イオン 4 個と塩化物イオン 2 個', 'figw'),
+      tables: table1,
+      qs: [
+        { q: '表1 の砂糖のように、水に溶かしても、その水溶液に電流が流れない物質を何というか。',
+          choices: put('非電解質', ['電解質', '陽イオン', '塩'], 1), answer: 1,
+          explain: `水に溶かしたとき、水溶液に電流が流れる物質を電解質、流れない物質を非電解質という。表1 では、${SOLS1.filter(s => !flows1(s)).map(s => s.name).join('・')}が流れなかった（溶けている砂糖・エタノールが非電解質）。${SOLS1.filter(flows1).map(s => s.name).join('・')}に溶けている塩化銅・塩化水素・塩化ナトリウムは電解質（1章）。`,
+          focus: ['el', 't1v-1'] },
+        { q: '実験2 で、電極 X を何というか。また、電極 Y の付近から発生した気体は何か。',
+          choices: put('X は陰極、気体は塩素', ['X は陰極、気体は水素', 'X は陽極、気体は塩素', 'X は陽極、気体は水素'], 0), answer: 0,
+          explain: '電源の −極につないだ電極を陰極、＋極につないだ電極を陽極という。図1 では、X が −極につながっているので陰極。＋の電気を帯びた銅イオンは陰極に引かれて銅になり（赤色の物質）、−の電気を帯びた塩化物イオンは陽極に引かれて塩素になる。塩素は刺激臭のある気体。全体では CuCl₂ → Cu ＋ Cl₂ と表せる。水素が出るのは、うすい塩酸を電気分解したときの陰極（1章）。',
+          focus: ['g1a', 'x'] },
+        { q: '図2 のア〜エのうち、塩化銅が水に溶けたようすを正しく表しているものはどれか。',
+          choices: modelChoices(), noKey: true, answer: M1_OK,
+          explain: `塩化銅は水に溶けると、銅イオンと塩化物イオンに電離する（CuCl₂ → Cu²⁺ ＋ 2Cl⁻）。銅イオン 1 個に対して塩化物イオンは 2 個できるので、数の比は 1：2。正しいのは${KEYS[M1_OK]}（銅イオン ${M1[M1_OK].parts.filter(k => k === 'Cu^2+').length} 個・塩化物イオン ${M1[M1_OK].parts.filter(k => k === 'Cl^-').length} 個）。＋の電気の合計（2 × ${M1[M1_OK].parts.filter(k => k === 'Cu^2+').length} ＝ ${P1}）と −の電気の合計（1 × ${N1} ＝ ${N1}）が等しく、水溶液全体は電気を帯びていない。${KEYS[idxOf(M1, 'eq')]}・${KEYS[idxOf(M1, 'rev')]} は電気の合計が合わず、${KEYS[idxOf(M1, 'mol')]} は電離していない。`,
+          focus: ['g1b', 'p' + M1_OK] },
+        { q: '銅原子が銅イオン Cu²⁺ になるときのことを考える。銅原子と銅イオンを比べたときの説明として正しいものはどれか。',
+          choices: put(`陽子の数は同じで、電子の数は銅イオンの方が ${ION['Cu^2+'].q} 個少ない`, [`陽子の数は同じで、電子の数は銅イオンの方が ${ION['Cu^2+'].q} 個多い`, `電子の数は同じで、陽子の数は銅イオンの方が ${ION['Cu^2+'].q} 個多い`, `電子の数は同じで、陽子の数は銅イオンの方が ${ION['Cu^2+'].q} 個少ない`], 3), answer: 3,
+          explain: `原子は、＋の電気をもつ陽子と同じ数の、−の電気をもつ電子をもっていて、全体として電気を帯びていない。原子が電子を失うと＋の電気を帯びた陽イオンに、電子を受けとると −の電気を帯びた陰イオンになる。Cu²⁺ の「2+」は、銅原子が電子を ${ION['Cu^2+'].q} 個失ったことを表す。原子核の中の陽子の数は変わらない（1章「原子の成り立ち」）。` },
+        { q: '実験1 で、塩化銅水溶液に電流が流れた理由として最も適当なものはどれか。',
+          choices: put('塩化銅は電解質で、水に溶けると電離して陽イオンと陰イオンに分かれるから', ['塩化銅水溶液が電解質だから', '塩化銅は水に溶けても、塩化銅の粒子のまま水の中を動くから', '水は電解質で、塩化銅がなくても電流が流れるから'], 0), answer: 0,
+          explain: '電解質は「水溶液」ではなく、水に溶けている物質（溶質）のこと。溶質の塩化銅が電解質で、水に溶けると銅イオンと塩化物イオンに電離し、電気を帯びたイオンがあるので電流が流れる。蒸留水には電流がほとんど流れない（1章）。',
+          model: '塩化銅水溶液の溶質である塩化銅は電解質であり、水に溶けるときに電離して陽イオンと陰イオンに分かれるから。',
+          focus: ['g1b', 'p' + M1_OK] }
+      ] },
+    { title: '電池とイオン', ch: ['2'],
+      lead: '【実験1】マイクロプレートの穴に、硫酸マグネシウム水溶液・硫酸亜鉛水溶液・硫酸銅水溶液を入れ、それぞれにマグネシウム・亜鉛・銅の金属片を入れて、金属片の表面のようすを調べた。表1 はその結果である。【実験2】図1 のように、セロハンで仕切った容器の一方に硫酸亜鉛水溶液と亜鉛板を、もう一方に硫酸銅水溶液と銅板を入れ、導線でモーターにつなぐと、モーターが回った。図1 の P・Q は導線の中の向きを表している。',
+      figs: fig('g2a', 1, '実験2 の装置（ダニエル電池）', 'セロハンで仕切った容器。左に亜鉛板と硫酸亜鉛水溶液、右に銅板と硫酸銅水溶液。導線にモーター。導線の上に矢印 P（亜鉛板から銅板の向き）、下に矢印 Q（銅板から亜鉛板の向き）', 'figm'),
+      tables: table2,
+      qs: [
+        { q: '電池は、物質がもっている（ X ）エネルギーを、化学変化によって（ Y ）エネルギーに変えてとり出す装置である。X・Y にあてはまる語の組み合わせとして正しいものはどれか。',
+          choices: put('X 化学・Y 電気', ['X 電気・Y 化学', 'X 熱・Y 電気', 'X 化学・Y 熱'], 0), answer: 0,
+          explain: '電池（化学電池）は、物質がもつ化学エネルギーを電気エネルギーに変える。電解質の水溶液と 2 種類の金属があれば電池をつくることができる（2章「電池のしくみ」）。' },
+        { q: '表1 から、マグネシウム・亜鉛・銅を、イオンになりやすい順に並べたものとして正しいものはどれか。',
+          choices: put(ORDER2.join(' ＞ '), ['銅 ＞ 亜鉛 ＞ マグネシウム', '亜鉛 ＞ マグネシウム ＞ 銅', 'マグネシウム ＞ 銅 ＞ 亜鉛'], 2), answer: 2,
+          explain: `金属片の表面に金属が付着したのは、金属片の金属の方が、水溶液の中のイオンのもとの金属よりもイオンになりやすいとき（たとえば亜鉛は銅よりイオンになりやすいので、硫酸銅水溶液に入れた亜鉛片には銅が付着する）。金属が付着した数は、マグネシウム片 ${wins('Mg')} 回・亜鉛片 ${wins('Zn')} 回・銅片 ${wins('Cu')} 回なので、イオンになりやすい順は ${ORDER2.join(' ＞ ')}。`,
+          focus: ['el', 't2'] },
+        { q: '表1 で、硫酸銅水溶液に亜鉛片を入れたとき、亜鉛片の表面に銅が付着した。このとき起こったことの説明として正しいものはどれか。',
+          choices: put('亜鉛原子が電子を失って亜鉛イオンになり、銅イオンがその電子を受けとって銅原子になった', ['銅原子が電子を失って銅イオンになり、亜鉛イオンがその電子を受けとって亜鉛原子になった', '亜鉛イオンが電子を失って亜鉛原子になり、銅原子がその電子を受けとって銅イオンになった', '銅イオンが電子を失って銅原子になり、亜鉛原子がその電子を受けとって亜鉛イオンになった'], 1), answer: 1,
+          explain: '亜鉛は銅よりイオンになりやすい。亜鉛片の亜鉛原子が電子を 2 個失って亜鉛イオンになって水溶液に溶け出し、水溶液の中の銅イオンがその電子を 2 個受けとって銅原子になり、亜鉛片の表面に付着する。銅イオンが銅原子になる変化は Cu²⁺ ＋ 2e⁻ → Cu と表せる（e⁻ は電子）。',
+          model: '亜鉛原子が電子を 2 個失って亜鉛イオンとなって溶け出し、硫酸銅水溶液の中の銅イオンがその電子を 2 個受けとって銅原子となり、亜鉛片に付着したから。',
+          focus: ['el', 't2-Cu-Zn'] },
+        { q: '実験2 で、電子が導線の中を移動する向き（図1 の P・Q）と、＋極の組み合わせとして正しいものはどれか。',
+          choices: put('P の向き、＋極は銅板', ['P の向き、＋極は亜鉛板', 'Q の向き、＋極は銅板', 'Q の向き、＋極は亜鉛板'], 3), answer: 3,
+          explain: '亜鉛は銅よりイオンになりやすいので、亜鉛板の亜鉛原子が電子を 2 個失って亜鉛イオンになり、硫酸亜鉛水溶液に溶け出す。残った電子は導線を通って銅板へ移動する（P の向き）。銅板の表面では、硫酸銅水溶液の銅イオンが電子を受けとって銅原子になる。電子が出ていく亜鉛板が −極、電子が流れこむ銅板が＋極で、電流の向きは電子の移動の向きと逆の Q の向き。亜鉛板は溶けて質量が減り、銅板は銅が付着して質量がふえる。',
+          focus: ['g2a', 'wire'] },
+        { q: '実験2 で、しばらく電流を流し続けた。2 つの水溶液を合わせた亜鉛イオンの数の変化と、セロハンを通って硫酸亜鉛水溶液側へ移動するイオンの組み合わせとして正しいものはどれか。',
+          choices: put(`${ZN_UP ? 'ふえる' : '減る'}・${TO_ZN_SIDE}`, [`${ZN_UP ? 'ふえる' : '減る'}・${TO_ZN_SIDE === '硫酸イオン' ? '亜鉛イオン' : '硫酸イオン'}`, `${ZN_UP ? '減る' : 'ふえる'}・${TO_ZN_SIDE}`, `${ZN_UP ? '減る' : 'ふえる'}・${TO_ZN_SIDE === '硫酸イオン' ? '亜鉛イオン' : '硫酸イオン'}`], 0), answer: 0,
+          explain: `亜鉛板から亜鉛イオンが溶け出すので、亜鉛イオンはふえる。銅イオンは銅板で銅原子になるので減る。2章のモデルでは、はじめ 亜鉛イオン ${countAt(0).zn} 個・銅イオン ${countAt(0).cu} 個・硫酸イオン ${countAt(0).so4} 個が、${N2} 目盛りのあと 亜鉛イオン ${countAt(N2).zn} 個・銅イオン ${countAt(N2).cu} 個・硫酸イオン ${countAt(N2).so4} 個になる（硫酸イオンの合計は変わらない）。セロハンには水の粒子やイオンが通れる小さな穴があり、${TO_ZN_SIDE}が硫酸亜鉛水溶液側へ、亜鉛イオンが硫酸銅水溶液側へ少しずつ移動するので、電気的なかたよりが生じにくくなる。`,
+          focus: ['g2a', 'membrane'] }
+      ] },
+    { title: '酸・アルカリ', ch: ['3'],
+      lead: '【実験1】うすい塩酸・塩化ナトリウム水溶液・水酸化ナトリウム水溶液に、BTB 溶液とフェノールフタレイン溶液をそれぞれ加えて、色を調べた。表1 はその結果で、一部を X・Y としてある。【実験2】図1 のように、硝酸カリウム水溶液でしめらせたろ紙の上に、青色リトマス紙と赤色リトマス紙を置き、両端を金属製のクリップでとめて電源装置につないだ。中央にうすい塩酸をつけると、青色リトマス紙の中央が赤色に変わった。そのあと電圧をかけて、色の変わった部分のようすを調べた。',
+      figs: fig('g3a', 1, '実験2（電圧をかける前）', 'ろ紙の上に青色リトマス紙（上）と赤色リトマス紙（下）。左のクリップが陰極、右が陽極。中央にうすい塩酸をつけ、青色リトマス紙の中央が赤色', 'figm'),
+      tables: table3,
+      qs: [
+        { q: '表1 の X・Y にあてはまる色の組み合わせとして正しいものはどれか。',
+          choices: put(`X ${TESTS.btb.alkali}・Y ${TESTS.pp.neutral}`, [`X ${TESTS.btb.alkali}・Y ${TESTS.pp.alkali}`, `X ${TESTS.btb.acid}・Y ${TESTS.pp.neutral}`, `X ${TESTS.btb.acid}・Y ${TESTS.pp.alkali}`], 3), answer: 3,
+          explain: `BTB 溶液は、酸性で${TESTS.btb.acid}、中性で${TESTS.btb.neutral}、アルカリ性で${TESTS.btb.alkali}。フェノールフタレイン溶液は、酸性・中性では${TESTS.pp.neutral}で、アルカリ性で${TESTS.pp.alkali}になる。水酸化ナトリウム水溶液はアルカリ性なので X は${TESTS.btb.alkali}、塩化ナトリウム水溶液は中性なので Y は${TESTS.pp.neutral}（3章「指示薬と酸性・中性・アルカリ性」）。`,
+          focus: ['el', 't3'] },
+        { q: 'うすい塩酸にマグネシウムリボンを入れると、気体が発生した。この気体は何か。',
+          choices: put('水素', ['酸素', '塩素', '二酸化炭素'], 1), answer: 1,
+          explain: '酸性の水溶液にマグネシウムリボンを入れると、水素が発生する。アルカリ性の水溶液にマグネシウムリボンを入れても、変化しない（3章）。' },
+        { q: 'うすい塩酸と水酸化ナトリウム水溶液の pH について、正しいものはどれか。',
+          choices: put(`うすい塩酸は ${TESTS.ph.acid}、水酸化ナトリウム水溶液は ${TESTS.ph.alkali}`, [`うすい塩酸は ${TESTS.ph.alkali}、水酸化ナトリウム水溶液は ${TESTS.ph.acid}`, `どちらも ${TESTS.ph.acid}`, `どちらも ${TESTS.ph.alkali}`], 0), answer: 0,
+          explain: `pH は酸性・アルカリ性の強さを表す数値で、中性は ${TESTS.ph.neutral}。酸性の水溶液は ${TESTS.ph.acid}、アルカリ性の水溶液は ${TESTS.ph.alkali}（3章）。` },
+        { q: '実験2 で電圧をかけると、青色リトマス紙の赤色に変わった部分は、どちらの極の側へ広がるか。また、そのことから考えられる、酸性の性質のもとになるイオンはどれか。',
+          choices: put(`${toward(KEY3.acid)}側・水素イオン`, [`${toward(KEY3.acid)}側・塩化物イオン`, `${toward('Cl^-')}側・水素イオン`, `${toward('Cl^-')}側・塩化物イオン`], 2), answer: 2,
+          explain: `塩酸の中では、塩化水素が HCl → H⁺ ＋ Cl⁻ と電離している。電圧をかけると、＋の電気を帯びた水素イオンは${toward('H^+')}へ、−の電気を帯びた塩化物イオンは${toward('Cl^-')}へ引かれて移動する。赤色の部分が${toward(KEY3.acid)}側へ広がるので、酸性の性質のもとは${toward(KEY3.acid)}へ移動する水素イオンだとわかる。水に溶けて電離し、水素イオンを生じる物質を酸という（3章）。`,
+          focus: ['g3a', 'center'] },
+        { q: '実験2 で、うすい塩酸のかわりに水酸化ナトリウム水溶液を中央につけて電圧をかけた。このときのようすと、その理由として正しいものはどれか。',
+          choices: put(`赤色リトマス紙の青色に変わった部分が${toward(KEY3.alkali)}側へ広がる。アルカリ性のもとは水酸化物イオンで、−の電気を帯びているから`, [`青色リトマス紙の赤色に変わった部分が${toward('H^+')}側へ広がる。水酸化ナトリウムも水素イオンを生じるから`, `赤色リトマス紙の青色に変わった部分が${toward('Na^+')}側へ広がる。アルカリ性のもとはナトリウムイオンで、＋の電気を帯びているから`, 'どちらのリトマス紙も色が変わらない。水酸化ナトリウムは水に溶けても電離しないから'], 3), answer: 3,
+          explain: `水酸化ナトリウムは水に溶けると NaOH → Na⁺ ＋ OH⁻ と電離する。−の電気を帯びた水酸化物イオンは${toward('OH^-')}へ引かれて移動し、赤色リトマス紙の青色に変わった部分も${toward('OH^-')}側へ広がる。ナトリウムイオンは${toward('Na^+')}へ移動するが、${toward('Na^+')}側の色は変わらない。水に溶けて電離し、水酸化物イオンを生じる物質をアルカリという（3章）。`,
+          model: `アルカリ性の性質のもとは水酸化物イオンで、−の電気を帯びているので、電圧をかけると${toward('OH^-')}の方へ移動するから。`,
+          focus: ['g3a', 'stripR'] }
+      ] },
+    { title: '中和とイオンの数', ch: ['4'],
+      lead: `うすい塩酸 10 cm³ をビーカーに入れ、緑色の BTB 溶液を数滴加えた。これに、うすい水酸化ナトリウム水溶液を 2 cm³ ずつ加えてよくかき混ぜ、液の色を調べた。表1 はその結果である。図1 は、はじめのうすい塩酸の中のイオンを、数を少なくして粒子のモデルで表したものである。図2 のア〜エは、水酸化ナトリウム水溶液を ${Q4V} cm³ 加えたときのようすを、図1 と同じきまりでモデルにしようとしたものである。図3 のア〜エは、加えた水酸化ナトリウム水溶液の体積（横軸、cm³）と、ビーカーの中のあるイオンの数（縦軸）の関係を表そうとしたグラフである。`,
+      figs: fig('g4a', 1, 'はじめのうすい塩酸のモデル', `ビーカーの中に水素イオン ${H4} 個と塩化物イオン ${c4(0)['Cl^-']} 個`, 'figm') +
+        fig('g4b', 2, `水酸化ナトリウム水溶液を ${Q4V} cm³ 加えたときのモデル（ア〜エ）`, M4.map((m, i) => `${KEYS[i]} ${nameOfCount(Object.fromEntries(['H^+', 'Cl^-', 'Na^+', 'OH^-', 'H2O'].map(k => [k, m.parts.filter(x => x === k).length])), ['H^+', 'Cl^-', 'Na^+', 'OH^-', 'H2O'])}`).join('、'), 'figw') +
+        fig('g4c', 3, '横軸は加えた体積〔cm³〕、縦軸はイオンの数（ア〜エ）', 'ア 一定、イ 6 cm³ まで一定でそのあとふえる、ウ 減って 6 cm³ で 0 になりそのあと 0、エ 0 から直線でふえる', 'figw'),
+      tables: () => colorTable('t4', 'うすい塩酸', '水酸化ナトリウム水溶液', VS4, c4),
+      qs: [
+        { q: '酸の水溶液とアルカリの水溶液を混ぜたとき、たがいの性質を打ち消し合う反応を何というか。',
+          choices: put('中和', ['電離', '電気分解', '酸化'], 2), answer: 2,
+          explain: '酸の水素イオンとアルカリの水酸化物イオンが結びついて水ができ（H⁺ ＋ OH⁻ → H₂O）、たがいの性質を打ち消し合う。この反応を中和という。中和は、液が中性になる前から起こっている（4章）。' },
+        { q: `図2 のア〜エのうち、水酸化ナトリウム水溶液を ${Q4V} cm³ 加えたときのようすを正しく表しているものはどれか。`,
+          choices: modelChoices(), noKey: true, answer: idxOf(M4, 'ok'),
+          explain: `表1 から、${NV4} cm³ 加えたとき液が中性（緑色）になったので、はじめの水素イオン ${H4} 個と、${NV4} cm³ の水酸化ナトリウム水溶液の水酸化物イオンが同じ数。2 cm³ には水酸化物イオンとナトリウムイオンが ${H4 / (NV4 / 2)} 個ずつふくまれる。${Q4V} cm³ 加えると、加えた水酸化物イオン ${C4Q.H2O} 個はすべて水素イオンと結びついて水になり、水素イオンは ${C4Q['H^+']} 個残る。ナトリウムイオン ${C4Q['Na^+']} 個と塩化物イオン ${C4Q['Cl^-']} 個は、イオンのまま水溶液の中にある。正しいのは${KEYS[idxOf(M4, 'ok')]}（${nameOfCount(C4Q, ['H^+', 'Cl^-', 'Na^+', 'H2O'])}）。液はまだ酸性だが、中和は起こっている。`,
+          focus: ['g4b', 'p' + idxOf(M4, 'ok')] },
+        { q: '図3 のア〜エのうち、水素イオンの数の変化を表しているグラフはどれか。',
+          choices: graphChoices(), noKey: true, answer: G4_H,
+          explain: `水素イオンは、加えた水酸化物イオンと結びついて水になるので、2 cm³ ごとに ${H4 / (NV4 / 2)} 個ずつ減り、中性になる ${NV4} cm³ で 0 になる。そのあとは加えても 0 のまま。塩化物イオンは中和に関係しないので一定（${KEYS[idxOf(G4, 'Cl')]}）、ナトリウムイオンは加えた分だけ 0 から直線でふえる（${KEYS[idxOf(G4, 'Na')]}）。`,
+          focus: ['g4c', 'p' + G4_H] },
+        { q: '図3 のア〜エのうち、水素イオンとナトリウムイオンの数の和（陽イオンの数の和）の変化を表しているグラフはどれか。',
+          choices: graphChoices(), noKey: true, answer: G4_CAT,
+          explain: `中性になる ${NV4} cm³ までは、水素イオンが 1 個減るたびにナトリウムイオンが 1 個ふえるので、陽イオンの数の和は ${H4} 個のまま変わらない。${NV4} cm³ より多く加えると、水素イオンは 0 のままでナトリウムイオンだけがふえるので、和もふえる。陰イオン（塩化物イオンと水酸化物イオン）の数の和も同じ形になる。`,
+          focus: ['g4c', 'p' + G4_CAT] },
+        { q: '実験で使ったうすい塩酸とうすい水酸化ナトリウム水溶液について、同じ体積にふくまれる水素イオンの数と水酸化物イオンの数の比（水素イオン：水酸化物イオン）はどれか。',
+          choices: put(ratio(H4, OH4_10), [ratio(OH4_10, H4), '1：1', ratio(H4, 10)], 3), answer: 3,
+          explain: `うすい塩酸 10 cm³ の水素イオンと、水酸化ナトリウム水溶液 ${NV4} cm³ の水酸化物イオンが過不足なく結びついて中性になった（表1）。水素イオンが ${H4} 個なら、水酸化ナトリウム水溶液 ${NV4} cm³ に水酸化物イオンが ${H4} 個、10 cm³ には ${H4} × 10 ÷ ${NV4} ＝ ${OH4_10} 個ある。同じ 10 cm³ で比べると ${H4}：${OH4_10}${ratio(H4, OH4_10) === `${H4}：${OH4_10}` ? '' : ` ＝ ${ratio(H4, OH4_10)}`}。` }
+      ] },
+    { title: '中和と塩', ch: ['4'],
+      lead: `図1 のように、うすい硫酸 10 cm³ に BTB 溶液を数滴加えて電極を入れ、電源装置と豆電球をつないで電圧をかけると、豆電球がついた。これに、うすい水酸化バリウム水溶液を 2 cm³ ずつ加えてよくかき混ぜると、白い沈殿ができた。液が緑色になったとき、豆電球はつかなかった。表1 は液の色の結果である。図1 の中は、はじめのうすい硫酸の中のイオンを粒子のモデルで表したもので、このきまりでは、加える水酸化バリウム水溶液 2 cm³ にバリウムイオン（Ba²⁺）${B5[0][1]} 個と水酸化物イオン ${B5[1][1]} 個がふくまれる。硫酸バリウムは水溶液の中で電離しないものとする。図2 は、水酸化バリウム水溶液を ${Q5V} cm³ 加えたときのモデル、図3 は硫酸イオン（実線）とバリウムイオン（破線）の数のグラフで、それぞれア〜エから選ぶ。`,
+      figs: fig('g5a', 1, '装置とはじめのうすい硫酸のモデル', `電源装置と豆電球につないだ電極。ビーカーの中に水素イオン ${c5(0)['H^+']} 個と硫酸イオン ${c5(0)['SO4^2-']} 個。豆電球がついている`, 'figm') +
+        fig('g5b', 2, `水酸化バリウム水溶液を ${Q5V} cm³ 加えたときのモデル（ア〜エ）`, '4 つのビーカーの粒子のモデル。底に硫酸バリウムの白い粒があるものとないもの', 'figw') +
+        fig('g5c', 3, '横軸は加えた体積〔cm³〕、実線は硫酸イオン、破線はバリウムイオンの数（ア〜エ）', 'ア 実線は減って 4 cm³ で 0、破線は 4 cm³ まで 0 でそのあとふえる。イ 実線は一定、破線は 0 から直線でふえる。ウ 実線は減って 4 cm³ で 0、破線は 0 から直線でふえる。エ 実線は一定、破線は 4 cm³ まで 0 でそのあとふえる', 'figw'),
+      tables: () => colorTable('t5', 'うすい硫酸', '水酸化バリウム水溶液', VS5, c5),
+      qs: [
+        { q: '中和で、酸の陰イオンとアルカリの陽イオンが結びついてできた物質を何というか。',
+          choices: put('塩', ['酸', 'アルカリ', '指示薬'], 1), answer: 1,
+          explain: '中和では、水素イオンと水酸化物イオンから水ができ、同時に、酸の陰イオンとアルカリの陽イオンが結びついて塩ができる。この実験では、硫酸イオンとバリウムイオンが結びついて硫酸バリウムができる（H₂SO₄ ＋ Ba(OH)₂ → BaSO₄ ＋ 2H₂O）。硫酸バリウムは水に溶けにくいので白い沈殿になる。大問4 の塩は塩化ナトリウムで、水に溶けてイオンのまま残る（4章「中和と塩」）。' },
+        { q: `図2 のア〜エのうち、水酸化バリウム水溶液を ${Q5V} cm³ 加えたときのようすを正しく表しているものはどれか。`,
+          choices: modelChoices(), noKey: true, answer: idxOf(M5, 'ok'),
+          explain: `${Q5V} cm³ には、バリウムイオン ${B5[0][1]} 個と水酸化物イオン ${B5[1][1]} 個がふくまれる。水酸化物イオン ${B5[1][1]} 個は水素イオン ${B5[1][1]} 個と結びついて水になり、水素イオンは ${C5Q['H^+']} 個残る。バリウムイオン ${B5[0][1]} 個は硫酸イオン ${B5[0][1]} 個と結びついて硫酸バリウムになり、沈殿する。正しいのは${KEYS[idxOf(M5, 'ok')]}（${nameOfCount(C5Q, ['H^+', 'SO4^2-', 'H2O'])}、底に硫酸バリウム ${C5Q.BaSO4} 個）。`,
+          focus: ['g5b', 'p' + idxOf(M5, 'ok')] },
+        { q: '図3 のア〜エのうち、硫酸イオンとバリウムイオンの数の変化を正しく表しているグラフはどれか。',
+          choices: graphChoices(), noKey: true, answer: idxOf(G5, 'ok'),
+          explain: `加えたバリウムイオンは、硫酸イオンが残っている間は硫酸イオンと結びついて沈殿するので、水溶液の中のバリウムイオンは 0 のまま、硫酸イオンは 2 cm³ ごとに ${B5[0][1]} 個ずつ減る。表1 で中性になる ${NV5} cm³ で硫酸イオンは 0 になり、そのあと加えたバリウムイオンは結びつく相手がないので、水溶液の中にふえていく。大問4 の塩化物イオンと違い、硫酸イオンは中和で減る。`,
+          focus: ['g5c', 'p' + idxOf(G5, 'ok')] },
+        { q: `水酸化バリウム水溶液を ${Q5V} cm³ 加えたときにできた沈殿の量を 1 とすると、8 cm³ 加えたときの沈殿の量はいくつになるか。`,
+          choices: put(String(PRE5(8) / PRE5(Q5V)), ['4', '3', '1'], 2), answer: 2,
+          explain: `沈殿（硫酸バリウム）は、硫酸イオンが残っている間だけふえる。${Q5V} cm³ で ${PRE5(Q5V)} 個、中性になる ${NV5} cm³ で ${PRE5(NV5)} 個になり、硫酸イオンがなくなるので、それより多く加えても ${PRE5(8)} 個のまま。8 cm³ のときは ${PRE5(8)} ÷ ${PRE5(Q5V)} ＝ ${PRE5(8) / PRE5(Q5V)}。加えた体積に比例して 4 になるのではない。` },
+        { q: '液が緑色になったとき、豆電球がつかなかった理由として最も適当なものはどれか。',
+          choices: put('硫酸バリウムは沈殿し、水溶液の中にイオンがほとんどないから', ['中和でできた水には電流が流れやすいが、水が多すぎるから', '中性の水溶液には、どんな場合も電流が流れないから', '硫酸バリウムは水に溶けて、陽イオンと陰イオンに分かれるから'], 0), answer: 0,
+          explain: `中性になると、水素イオンはすべて水に、硫酸イオンはすべて硫酸バリウムになる。硫酸バリウムは水に溶けにくく沈殿するので、水溶液の中にはイオンがほとんどなく、電流が流れない（イオンの数の合計が 0）。大問4 の塩酸と水酸化ナトリウム水溶液では、中性になってもナトリウムイオン ${c4(NV4)['Na^+']} 個と塩化物イオン ${c4(NV4)['Cl^-']} 個が水溶液の中に残るので、電流が流れる（塩化ナトリウムは水に溶けて電離する）。`,
+          model: '硫酸イオンとバリウムイオンが結びついてできた硫酸バリウムは水に溶けにくく沈殿し、水溶液中にイオンがほとんどなくなったから。',
+          focus: ['g5a', 'bulb'] }
+      ] }
+  ];
+  if (ionsOnly(c5(NV5)) !== 0) console.error('大問5 の中性でイオンが残っている');
+
+  // ---------- 描画とふるまい（電流の総まとめと同じ） ----------
+  const picked = DAIMON.map(d => d.qs.map(() => null));
+  const root = document.getElementById('daimon'), board = document.getElementById('board');
+  const chLink = (n) => { const [name, href] = CH[n]; return `<a href="${href}">${n}章「${name}」</a>`; };
+  root.innerHTML = DAIMON.map((d, i) => `<section class="daimon" id="d${i + 1}" aria-labelledby="d${i + 1}-h">
+    <h2 id="d${i + 1}-h"><span class="num">大問${i + 1}</span>${d.title}<small>${d.ch.map(n => n + '章').join('・')}</small></h2>
+    <p class="lead">${d.lead}</p>${d.figs}${d.tables() ? `<div class="tables">${d.tables()}</div>` : ''}
+    <ol class="qs" data-d="${i}"></ol>
+    <div class="dfoot"><span>得点 <span class="score" id="s${i}"></span></span><span>動かして確かめる → ${d.ch.map(chLink).join('・')}</span><button type="button" class="qbtn retry" data-retry="${i}">やり直す</button></div>
+  </section>`).join('');
+  // 表の id（大問2 の表全体）
+  { const t = root.querySelector('#d2 .tblwrap'); if (t) t.id = 't2'; }
+
+  function renderQs(i) {
+    const d = DAIMON[i], el = root.querySelector(`ol.qs[data-d="${i}"]`);
+    el.innerHTML = d.qs.map((q, j) => {
+      const p = picked[i][j], long = q.choices.some(c => c.length > 22);
+      const choices = q.choices.map((c, k) => { const mark = p === null ? '' : k === q.answer ? 'ok' : k === p ? 'ng' : ''; return `<button type="button" data-pick="${i}:${j}:${k}" data-mark="${mark}"${p === null ? '' : ' disabled'}>${q.noKey ? '' : `<span class="k">${KEYS[k]}</span>`}<span>${c}</span></button>`; }).join('');
+      const ex = p === null ? '' : `<div class="explain"><div class="verdict ${p === q.answer ? 'ok' : 'ng'}">${p === q.answer ? '正解' : `ちがう。正解は ${q.noKey ? q.choices[q.answer] : KEYS[q.answer]}`}</div><div><strong>考え方：</strong>${q.explain}</div>${q.model ? `<div class="model"><strong>記述で答えるなら：</strong>${q.model}</div>` : ''}${q.focus ? `<button type="button" class="qbtn focus" data-focus="${i}:${j}">${q.focus[0] === 'el' ? '表で確かめる' : '図で確かめる'}</button>` : ''}</div>`;
+      return `<li class="sq"><div class="q"><span class="qn">(${j + 1})</span>${q.q}</div><div class="choices${long ? ' long' : ''}" role="group" aria-label="(${j + 1}) の選択肢">${choices}</div>${ex}</li>`;
+    }).join('');
+  }
+  const scoreOf = (i) => picked[i].filter((p, j) => p === DAIMON[i].qs[j].answer).length;
+  function renderBoard() {
+    const total = DAIMON.reduce((s, d, i) => s + scoreOf(i), 0), n = DAIMON.reduce((s, d) => s + d.qs.length, 0);
+    board.innerHTML = `<tr><th>大問</th><th>内容</th><th style="text-align:right">得点</th></tr>` +
+      DAIMON.map((d, i) => `<tr><td class="n">${i + 1}</td><td><a href="#d${i + 1}">${d.title}</a></td><td class="s">${scoreOf(i)} / ${d.qs.length}</td></tr>`).join('') +
+      `<tr class="total"><td></td><td>合計</td><td class="s">${total} / ${n}</td></tr>`;
+    DAIMON.forEach((d, i) => { document.getElementById('s' + i).textContent = `${scoreOf(i)} / ${d.qs.length}（${picked[i].filter(p => p !== null).length} 問解答）`; });
+  }
+  function clearFocus(i) {
+    if (!focus || (i !== undefined && focus.d !== i)) return;
+    const f = focus; focus = null;
+    if (f.fig === 'el') { const e = document.getElementById(f.key); if (e) e.classList.remove('hl'); } else renderFig(f.fig);
+  }
+  root.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.pick) { const [i, j, k] = b.dataset.pick.split(':').map(Number); picked[i][j] = k; renderQs(i); renderBoard(); }
+    else if (b.dataset.retry !== undefined) { const i = +b.dataset.retry; picked[i] = picked[i].map(() => null); clearFocus(i); renderQs(i); renderBoard(); }
+    else if (b.dataset.focus) {
+      const [i, j] = b.dataset.focus.split(':').map(Number), [fig, key] = DAIMON[i].qs[j].focus;
+      clearFocus();
+      focus = { fig, key, d: i };
+      let target;
+      if (fig === 'el') { target = document.getElementById(key); target.classList.add('hl'); }
+      else { renderFig(fig); target = FIGS[fig].cv; }
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    }
+  });
+  document.getElementById('retry-all').addEventListener('click', () => { picked.forEach((p, i) => { picked[i] = p.map(() => null); renderQs(i); }); clearFocus(); renderBoard(); });
+
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href]) => href ? `<a href="${href}">${label}</a>` : `<span>${label}</span>`).join('');
+  DAIMON.forEach((d, i) => renderQs(i));
+  renderBoard();
+  setupFigs();
+  renderAllFigs();
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAllFigs(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAllFigs);
+  if (document.fonts) document.fonts.ready.then(renderAllFigs);
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

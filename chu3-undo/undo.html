@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>物体の運動｜中3 理科 運動とエネルギー</title>
+<meta name="description" content="斜面と水平面を走る台車の記録テープから速さを読み、慣性と作用・反作用を調べる。中3理科「運動とエネルギー」3章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-undo/undo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 運動とエネルギー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="物体の運動｜中3 理科 運動とエネルギー">
+<meta property="og:description" content="斜面と水平面を走る台車の記録テープから速さを読み、慣性と作用・反作用を調べる。中3理科「運動とエネルギー」3章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-undo/undo.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-undo/ogp/undo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --glow: #f2c230;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .controls .modes { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .group[hidden], .stepper[hidden] { display: none; }
+  .seg { display: inline-flex; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 300px; min-width: 0; flex-wrap: wrap; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1 1 120px; min-width: 120px; accent-color: var(--focus); }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 3.6em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn.go { border: 2px solid var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  select { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  select:focus-visible { outline: 2px solid var(--focus); }
+
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure { margin: 0; }
+  figure.panel, .info, .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  figcaption { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+  figcaption span, .note, .hint { font-size: 13px; font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; background: var(--map); }
+  .wide { width: 100%; }
+  .srow { display: flex; gap: 8px; align-items: center; width: 100%; min-width: 0; }
+  .srow input[type="range"] { min-width: 60px; flex: 1 1 80px; accent-color: var(--focus); }
+  .control { flex: 1 1 300px; min-width: 0; }
+  .control label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 4px; font-size: 14px; }
+  output { white-space: nowrap; min-width: 6em; }
+  .n { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  .u { font-family: var(--font-body); font-weight: 400; }
+  .seg button, .btn { border-radius: 0 !important; }
+  .seg { max-width: 100%; row-gap: 6px; }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); }
+  .tabs button { font: 700 13px var(--font-body); padding: 8px 12px; background: none; color: var(--muted); border: 0; border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel[hidden] { display: none; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .q table.qt { margin-top: 8px; width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-weight: 400; font-size: 13px; table-layout: fixed; }
+  .q table.qt th, .q table.qt td { padding: 4px 2px; text-align: center; font-family: var(--font-num); }
+  .q table.qt th:first-child { font-family: var(--font-body); width: 6.5em; text-align: left; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button img { display: block; width: 150px; max-width: 100%; height: auto; border: 1px solid var(--line); }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .choices.pics { grid-template-columns: 1fr 1fr; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+  [hidden] { display: none !important; }
+  .info h3 { margin: 0; font-size: 13px; color: var(--muted); }
+  p { margin: 0; }
+  .rules { padding: 10px 12px; background: var(--cell); font-size: 14px; display: grid; gap: 6px; }
+  .why { padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); font-size: 14px; }
+  .rt, .sym { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 14px; table-layout: fixed; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  thead th { font-size: 12px; color: var(--muted); font-weight: 500; }
+  tbody th { font-weight: 500; }
+  .rt td.n { text-align: right; }
+  .rt th:first-child { width: 15%; }
+  tr.on { background: var(--cell); }
+  .mark { display: block; font: 11px var(--font-body); color: var(--muted); }
+  .refs { display: grid; gap: 14px; }
+  .refs h2 { margin: 0; font-size: 18px; }
+  .refs p, .refs li { font-size: 14px; }
+  .refs ul { margin: 0; padding-left: 1.5em; }
+  .force-key { display: flex; flex-wrap: wrap; gap: 5px 18px; font-size: 13px; }
+  .warm { color: var(--warm); }
+  #sub-panel { min-width: 0; }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (min-width: 761px) { #sub-panel { position: sticky; top: 12px; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 430px) { .app { padding-inline: 12px; } .controls { padding: 12px; } .panel { padding: 10px; } .rt { font-size: 12px; } th, td { padding-inline: 4px; } .cartouche { padding-inline: 12px; } }
+  @media (pointer: coarse) {
+    button, .btn, .seg button { min-height: 44px; height: auto; min-width: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    input[type="range"] { height: 44px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+</style>
+<div class="app">
+  <nav class="crumbs" aria-label="章の一覧"><a href="./">← 目次</a>
+    <a href="furyoku.html">1 水圧と浮力</a><a href="chikara.html">2 力の合成と分解</a><span aria-current="page">3 物体の運動</span><a href="shigoto.html">4 仕事</a><a href="energy.html">5 力学的エネルギー</a>
+  </nav>
+  <header>
+    <div class="cartouche"><p>中3 運動とエネルギー</p><h1><span class="num">3</span><span>章 物体の運動</span></h1></div>
+    <div class="intro"><h2>テープの長さから、速さの変わり方を読む</h2><p>運動のようすは、速さと向きで表す。記録タイマーで台車（力学台車）の運動を記録し、0.1 秒ごとのテープの長さから速さの変わり方を調べる。斜面と水平面で、はたらく力と運動を比べよう。</p></div>
+  </header>
+  <section class="controls" aria-label="実験の条件">
+    <div class="group modes"><span class="name">運動</span><div class="seg" role="group" aria-label="運動"><button type="button" data-mode="down" aria-pressed="true">下る</button><button type="button" data-mode="up" aria-pressed="false">上る</button></div><span class="hint" id="release-note">斜面の上で静かにはなす。</span></div>
+    <div class="control"><label for="height">傾き（斜面の長さ 100 cm あたりの高さ）<output id="height-out" for="height"></output></label><div class="srow"><button class="btn num" type="button" data-step="height:-10" aria-label="傾きを 10 cm 小さくする">−</button><input id="height" type="range" min="10" max="50" step="10" value="30"><button class="btn num" type="button" data-step="height:10" aria-label="傾きを 10 cm 大きくする">＋</button></div></div>
+    <div class="control"><label for="length">斜面を走る距離<output id="length-out" for="length"></output></label><div class="srow"><button class="btn num" type="button" data-step="length:-2" aria-label="距離を 2 cm 短くする">−</button><input id="length" type="range" min="20" max="100" step="2" value="54"><button class="btn num" type="button" data-step="length:2" aria-label="距離を 2 cm 長くする">＋</button></div></div>
+    <div class="group"><span class="name">記録タイマー</span><div class="seg" role="group" aria-label="1 秒間の打点の回数"><button type="button" data-timer="50" aria-pressed="true">1 秒間に 50 回</button><button type="button" data-timer="60" aria-pressed="false">60 回</button></div></div>
+    <div class="control"><label for="time">時間<output id="time-out" for="time"></output></label><div class="srow"><button class="btn num" type="button" data-step="time:-0.1" aria-label="0.1 秒もどす">−</button><input id="time" type="range" min="0" max="0.9" step="0.02" value="0.9"><button class="btn num" type="button" data-step="time:0.1" aria-label="0.1 秒進める">＋</button></div></div>
+    <div class="group"><button type="button" class="btn go" id="play">動かす</button><button type="button" class="btn" id="reset">はじめに戻す</button><span class="hint" id="play-note">実際の 1/4 の速さで再生</span></div>
+  </section>
+  <figure class="panel wide"><figcaption>斜面と水平面を走る台車<span id="scene-state"></span></figcaption><canvas id="main" width="760" height="360" role="img" aria-label="斜面と水平面の台車・打点・はたらく力。時間と速さは記録欄にも表示。"></canvas>
+    <div class="force-key" id="force-key"><span>① 重力</span><span>② 垂直抗力</span><span class="warm">③ 重力の斜面に平行な分力</span><span>④ 重力の斜面に垂直な分力（点線）</span></div>
+    <p class="note" id="force-note">斜面上で台車にはたらく力は重力と垂直抗力の 2 つ。③・④ は①の重力を分けて表したもの。細い矢印は瞬間の速さを表す。</p><p class="note" id="motion-note"></p>
+  </figure>
+  <figure class="panel wide"><figcaption>記録テープ<span id="tape-title"></span></figcaption><canvas id="tape" width="760" height="190" role="img" aria-label="0.1 秒ごとの記録テープ。区間番号とテープの長さは記録表にも表示。"></canvas><p class="note">最初の点を基準に、点と点の間を数える。区切りの点は隣の区間と共通。長さは同じ縮尺で描く。</p><p class="note" id="note-photo">一定の時間ごとに撮影した連続写真（ストロボ写真）や動画のコマ送りでも、物体の位置の間隔から、テープと同じように速さの変わり方を調べられる。</p></figure>
+  <main class="grid">
+    <figure class="panel" id="sub-panel"><figcaption>記録をグラフにする</figcaption><div class="seg" role="group" aria-label="グラフ"><button type="button" data-gv="tape" aria-pressed="true">テープを切ってはる</button><button type="button" data-gv="v" aria-pressed="false">時間と速さ</button><button type="button" data-gv="x" aria-pressed="false">時間と移動距離</button></div><canvas id="sub" width="480" height="360" role="img" aria-label="時間とテープの長さ・速さ・移動距離のグラフ"></canvas><p class="note" id="graph-note"></p></figure>
+    <aside class="panel info"><div class="tabs" role="tablist" aria-label="調べる"><button type="button" id="tab-rec" role="tab" aria-selected="true" aria-controls="panel-rec">記録</button><button type="button" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">問題</button></div>
+      <div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
+        <h3>いまのようす</h3><p id="status"></p><p id="forces" class="note"></p>
+        <h3>区間ごとの記録</h3><table class="rt"><thead><tr><th scope="col">区間</th><th scope="col">テープの長さ<br>（cm）</th><th scope="col">平均の速さ<br>（cm/s）</th><th scope="col">はじめからの移動距離<br>（cm）</th></tr></thead><tbody id="records"></tbody></table><p class="note" id="record-note"></p>
+        <h3>決まり</h3><div class="rules" id="rules"></div><h3>なぜ</h3><p class="why" id="why"></p>
+      </div>
+      <div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div>
+    </aside>
+  </main>
+  <section class="panel refs"><h2>斜面の傾きと速さの増え方</h2><table class="sym" id="slope-table"><thead><tr><th>斜面の長さ 100 cm あたりの高さ</th><th>0.1 秒ごとのテープの長さの増え方</th><th>斜面に平行な分力は重力の何倍か</th></tr></thead><tbody id="slopes"></tbody><tbody><tr><th colspan="3">90°（真下に落ちる）：自由落下。速さの変わり方がいちばん大きい。</th></tr></tbody></table><p id="note-mass">同じ傾きなら、このテープの長さの増え方は台車の質量によらない。</p><p>水平面で台車を一定の力で引き続けても、斜面を下るときと同じように速さが一定の割合で増える。<span id="note-pull">同じ台車なら、引く力が大きいほど速さの増え方は大きい。</span></p></section>
+  <section class="panel refs" id="law-inertia"><h2 id="inertia-name">慣性の法則</h2><p>物体に力がはたらかないとき、または力がはたらいてもつり合っているとき、静止している物体は静止し続け、運動している物体は等速直線運動を続ける。</p><ul><li>だるま落とし：下の段をすばやくたたくと、上の段はその場に静止し続けようとする。</li><li>電車が急に止まると、乗客はそれまでの向きに運動を続けようとして前へ傾く。</li><li>シートベルト：車が急に止まったとき、前へ進もうとする体を支える。</li></ul></section>
+  <section class="panel refs" id="law-reaction"><h2 id="reaction-name">作用・反作用の法則</h2><p>ある物体がほかの物体に力を加えると、同時に相手から、一直線上で反対向きの同じ大きさの力を受ける。</p>
+    <canvas id="reaction" width="760" height="210" role="img" aria-label="壁を押す人。人が壁を押す力は壁に右向きにはたらき、壁が人を押す力は人に左向きにはたらく。同じ大きさで一直線上の力。"></canvas>
+    <table class="sym" id="reaction-table"><thead><tr><th>比べること</th><th>つり合う 2 力</th><th>作用・反作用の 2 力</th></tr></thead><tbody><tr id="row-body"><th>はたらく物体</th><td>1 つの物体</td><td id="body-cell">2 つの物体のそれぞれ</td></tr><tr><th>向き</th><td>反対向き</td><td>反対向き</td></tr><tr><th>大きさ</th><td>同じ</td><td>同じ</td></tr><tr><th>作用する線</th><td>一直線上</td><td>一直線上</td></tr></tbody></table><p id="reaction-note">作用・反作用の 2 力は、別々の物体にはたらくので、互いにつり合う 2 力にはならない。</p>
+  </section>
+  <footer>摩擦・空気の抵抗・テープの質量は考えない。斜面と水平面はなめらかにつながる。0.1 秒ごとのテープの長さの増え方は、「100 g の物体にはたらく重力を 1 N」とするのと同じ丸めの計算上の値（実際の実験ではこれより少し小さい）。上る運動は止まった所までを表示し、そのあとは斜面を下りはじめる。</footer>
+</div>
+<script id="motion-model">
+'use strict';
+// 位置の差から全ての記録を作る。描画と表と検査で同じモデルを使う。
+function motionModel(h = 30, L = 54, mode = 'down') {
+  const d = h / 10, a = 100 * d, t1 = Math.sqrt(2 * L / a), v1 = a * t1;
+  const n1 = Math.ceil(t1 * 10 - 1e-9);
+  const T = (mode === 'down' ? Math.min(15, n1 + 3) : n1) / 10;
+  const position = t => {
+    t = Math.max(0, Math.min(T, t));
+    if (mode === 'up') { const z = Math.min(t, t1); return Math.min(L, v1 * z - a * z * z / 2); }
+    return t <= t1 ? a * t * t / 2 : L + v1 * (t - t1);
+  };
+  const speed = t => mode === 'up' ? Math.max(0, v1 - a * Math.max(0, t)) : Math.min(v1, a * Math.max(0, t));
+  const rows = Array.from({length: Math.round(T * 10)}, (_, i) => {
+    const end = (i + 1) / 10, x = position(end), length = Math.max(0, x - position(i / 10));
+    return {n: i + 1, end, length, average: length * 10, x, transition: mode === 'down' && i + 1 === n1 && t1 <= T};
+  });
+  return {h, L, mode, d, t1, v1, T, n1, position, speed, rows};
+}
+window.MotionModel = motionModel;
+</script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const state = {h: 30, L: 54, mode: 'down', timer: 50, gv: 'tape', t: 0.9, hide: [], focus: null};
+  const hid = k => state.hide.includes(k);
+  // focus の枠：描いた所の位置を FB（目玉の図）・TB（テープ）にためる（同じ名前は合わせた枠）
+  let FB = {}, TB = {};
+  const keepIn = (B, k, x, y, X, Y) => {const b = B[k], r = [Math.min(x, X) - 8, Math.min(y, Y) - 8, Math.abs(X - x) + 16, Math.abs(Y - y) + 16];
+    if (!b) {B[k] = r; return;} const x0 = Math.min(b[0], r[0]), y0 = Math.min(b[1], r[1]); B[k] = [x0, y0, Math.max(b[0] + b[2], r[0] + r[2]) - x0, Math.max(b[1] + b[3], r[1] + r[3]) - y0];};
+  function focusBoxes(c, boxes, keys) {
+    if (!keys) return; const col = css('--focus');
+    for (const k of keys) {const b = boxes[k]; if (!b) continue; const [x, y, w, h] = b;
+      c.globalAlpha = .12; c.fillStyle = col; c.fillRect(x, y, w, h); c.globalAlpha = 1;
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(x, y, w, h); c.setLineDash([]);}
+  }
+  let model = motionModel(), playing = false, lastFrame = 0, frameId = 0;
+  const fmt = (v, digits = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(digits);
+  const short = v => fmt(v).replace(/\.0$/, '');
+  const num = (v, digits = 1) => '<span class="n">' + fmt(v, digits) + '</span>';
+  const canvases = ['main', 'tape', 'sub', 'reaction'].map(id => {const cv = $('#' + id); return {cv, c: cv.getContext('2d'), w: 0, h: 0};});
+  // 手本の fitCanvas と同じ：文字を k 倍、線を (1+k)/2 倍にし、端の字を内側へ戻す。
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', {configurable: true, get() {return fd.get.call(this);}, set(v) {fd.set.call(this, v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px'));}});
+    Object.defineProperty(ctx, 'lineWidth', {configurable: true, get() {return ld.get.call(this);}, set(v) {ld.set.call(this, v * (1+k)/2);}});
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x-w : a === 'center' ? x-w/2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width-m.e)/m.a-4;
+      if (x < Lm-8 || x > R+8) return null;
+      return w > R-Lm ? x+Lm-left : x+Math.max(0,Lm-left)-Math.max(0,left+w-R);
+    };
+    ctx.fillText = function(t,x,y,mw) {const x2=inside(this,t,x); if(x2!==null) P.fillText.call(this,t,x2,y,mw);};
+    return () => {k=Math.min(2,Math.max(1,logicalW()/(cv.clientWidth||logicalW())));};
+  }
+  for (const o of canvases) o.fit = fitCanvas(o.cv,o.c,()=>o.w);
+  function prepare(o,w,h) {
+    o.w=w; o.h=h;
+    const ratio=Math.max(1,window.devicePixelRatio||1), cw=Math.round(w*ratio), ch=Math.round(h*ratio);
+    if(o.cv.width!==cw) o.cv.width=cw;
+    if(o.cv.height!==ch) o.cv.height=ch;
+    o.cv.style.aspectRatio=w+'/'+h;
+    o.fit();
+    o.c.setTransform(ratio,0,0,ratio,0,0); o.c.clearRect(0,0,w,h);
+    o.c.textBaseline='alphabetic'; o.c.lineCap='round'; o.c.lineJoin='round'; o.c.setLineDash([]);
+    return o.c;
+  }
+  function text(c,s,x,y,size=12,color='--ink',align='left') {
+    c.fillStyle=css(color); c.font=size+'px '+css('--font-body'); c.textAlign=align; c.fillText(s,x,y);
+  }
+  function line(c,x,y,X,Y,color='--ink',width=1,dash=[]) {
+    c.strokeStyle=css(color); c.lineWidth=width; c.setLineDash(dash); c.beginPath(); c.moveTo(x,y); c.lineTo(X,Y); c.stroke(); c.setLineDash([]);
+  }
+  function dot(c,x,y,r=2,color='--ink') {c.fillStyle=css(color); c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();}
+  function arrow(c,x,y,dx,dy,color='--ink',width=1.6,dash=[]) {
+    if(Math.hypot(dx,dy)<0.01) return;
+    line(c,x,y,x+dx,y+dy,color,width,dash);
+    const theta=Math.atan2(dy,dx), z=Math.min(7,Math.hypot(dx,dy)*0.35);
+    c.fillStyle=css(color); c.beginPath(); c.moveTo(x+dx,y+dy);
+    c.lineTo(x+dx-z*Math.cos(theta-0.45),y+dy-z*Math.sin(theta-0.45));
+    c.lineTo(x+dx-z*Math.cos(theta+0.45),y+dy-z*Math.sin(theta+0.45)); c.closePath(); c.fill();
+  }
+  function cart(c,x,y,theta) {
+    c.save(); c.translate(x,y); c.rotate(theta); c.fillStyle=css('--panel'); c.strokeStyle=css('--ink'); c.lineWidth=1.5;
+    // 台車の絵。力の矢印は台車のあとに描くので、短い分力も車体の上に見える。
+    c.fillRect(-18,-26,36,18); c.strokeRect(-18,-26,36,18);
+    for(const dx of [-11,11]) {c.beginPath(); c.arc(dx,-5,5,0,Math.PI*2); c.fill(); c.stroke();}
+    c.restore();
+  }
+  // 文字の実測箱を線・車体・ほかの文字から離す。座標はすべて論理 px。
+  function sceneLabels(c,items,segments,boxes,W,H,top) {
+    const overlaps=(a,b)=>a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&a.y<b.y+b.h+3&&a.y+a.h+3>b.y;
+    const hits=(b,l)=>{
+      const pad=3+l.width/2, x=b.x-pad, y=b.y-pad, r=b.x+b.w+pad, d=b.y+b.h+pad;
+      let lo=0, hi=1;
+      for(const [p,q,low,high] of [[l.x,l.X,x,r],[l.y,l.Y,y,d]]) {
+        if(Math.abs(q-p)<1e-9) {if(p<low||p>high)return false;}
+        else {const t1=(low-p)/(q-p), t2=(high-p)/(q-p); lo=Math.max(lo,Math.min(t1,t2)); hi=Math.min(hi,Math.max(t1,t2)); if(lo>hi)return false;}
+      }
+      return true;
+    };
+    for(const item of items) {
+      c.font=(item.size||13)+'px '+css('--font-body');
+      const m=c.measureText(item.s), size=parseFloat(c.font), asc=m.actualBoundingBoxAscent||size*.9, desc=m.actualBoundingBoxDescent||size*.25;
+      const w=m.width+2, h=asc+desc+2;
+      let best=null;
+      for(let radius=12;radius<=124;radius+=4) {
+        if(best&&radius>best.score+6)break;
+        for(let j=0;j<32;j++) {
+        const theta=j*Math.PI/16, dx=Math.cos(theta), dy=Math.sin(theta);
+        const box={x:item.x+radius*dx-w/2,y:item.y+radius*dy-h/2,w,h};
+        if(box.x<7||box.x+w>W-7||box.y<top||box.y+h>H-7)continue;
+        if(item.aboveBelow!==undefined&&!(box.y+h<item.aboveBelow-24||box.y>item.aboveBelow+8))continue;
+        if(boxes.some(b=>overlaps(box,b))||segments.some(l=>hits(box,l)))continue;
+        const score=radius+12*(1-dx*(item.dx||0)-dy*(item.dy||0));
+        if(!best||score<best.score)best={...box,score};
+        }
+      }
+      // 指定した全条件では必ず空きが見つかることを render-check で検査する。
+      if(!best)best={x:7,y:H-h-7,w,h};
+      boxes.push(best);
+      text(c,item.s,best.x+1,best.y+1+asc,item.size||13,item.color||'--ink');
+    }
+  }
+  function drawMain() {
+    const o=canvases[0], narrow=o.cv.clientWidth<560, W=narrow?420:760, H=narrow?480:440;
+    const c=prepare(o,W,H), s=state.h/100, co=Math.sqrt(1-s*s), G=114;
+    const total=model.position(model.T), horizontal=state.mode==='down'?Math.max(28,total-state.L):28;
+    const left=60, top=narrow?174:154, right=W-(state.mode==='down'?126:70), floor=H-16;
+    // 縦横同じ縮尺。両端の力と速さの矢印、上の数値の行を先に確保する。
+    const scale=Math.min((right-left)/(state.L*co+horizontal),(H-141-top)/(state.L*s));
+    const bx=left+state.L*co*scale, by=top+state.L*s*scale;
+    const point=q=>q<=state.L ? [left+q*co*scale,top+q*s*scale] : [bx+(q-state.L)*scale,by];
+    const finish=point(state.L+horizontal), trackStart=[left-18*co,top-18*s];
+    const segments=[], boxes=[], labels=[]; FB={}; const keep=(k,x,y,X,Y)=>keepIn(FB,k,x,y,X,Y);
+    const L=(x,y,X,Y,color='--ink',width=1,dash=[])=>{
+      line(c,x,y,X,Y,color,width,dash); segments.push({x,y,X,Y,width});
+    };
+    const A=(x,y,dx,dy,color='--ink',width=1.6,dash=[])=>{
+      if(Math.hypot(dx,dy)<.01)return;
+      arrow(c,x,y,dx,dy,color,width,dash); segments.push({x,y,X:x+dx,Y:y+dy,width});
+      const theta=Math.atan2(dy,dx), z=Math.min(7,Math.hypot(dx,dy)*.35);
+      for(const t of [theta-.45,theta+.45])segments.push({x:x+dx,y:y+dy,X:x+dx-z*Math.cos(t),Y:y+dy-z*Math.sin(t),width:2});
+    };
+    const fixed=(str,x,y,size,color='--ink',align='left')=>{
+      text(c,str,x,y,size,color,align);
+      const m=c.measureText(str), f=parseFloat(c.font), w=m.width;
+      boxes.push({x:x-(align==='right'?w:align==='center'?w/2:0),y:y-(m.actualBoundingBoxAscent||f*.9),w,h:(m.actualBoundingBoxAscent||f*.9)+(m.actualBoundingBoxDescent||f*.25)});
+    };
+    // 塗りの上辺とコースの上辺を完全に共有する。下端だけに小さな余白。
+    c.fillStyle=css('--cell'); c.beginPath(); c.moveTo(...trackStart); c.lineTo(bx,by); c.lineTo(finish[0],by); c.lineTo(finish[0],floor); c.lineTo(trackStart[0],floor); c.closePath(); c.fill();
+    L(...trackStart,bx,by,'--ink',2); L(bx,by,finish[0],by,'--ink',2);
+    keep('slope',...trackStart,bx,by); keep('flat',bx,by,finish[0],by);
+    const travelled=model.position(state.t), q=state.mode==='down'?travelled:state.L-travelled;
+    const pos=point(q), onSlope=state.mode==='up'||state.t<model.t1-1e-9, angle=onSlope?Math.atan2(s,co):0;
+    const sn=Math.sin(angle), cs=Math.cos(angle);
+    const anchor=state.mode==='down'?point(0):point(state.L);
+    const start=state.mode==='down'?[anchor[0]-28*co,anchor[1]-28*s]:[anchor[0]+28,anchor[1]];
+    // 台車の後ろのテープと、同じ時刻の打点。
+    for(const [width,color] of [[11,'--muted'],[9,'--map']]) {
+      c.strokeStyle=css(color); c.lineWidth=width; c.beginPath(); c.moveTo(start[0],start[1]-7);
+      if(state.mode==='down'&&q>state.L||state.mode==='up')c.lineTo(bx,by-7);
+      c.lineTo(pos[0],pos[1]-7); c.stroke();
+    }
+    if(state.mode==='down'&&q>state.L||state.mode==='up') {
+      segments.push({x:start[0],y:start[1]-7,X:bx,Y:by-7,width:11});
+      segments.push({x:bx,y:by-7,X:pos[0],Y:pos[1]-7,width:11});
+    } else segments.push({x:start[0],y:start[1]-7,X:pos[0],Y:pos[1]-7,width:11});
+    for(let i=0;i<=Math.floor(state.t*state.timer+1e-8);i++) {
+      const x=model.position(i/state.timer), pt=point(state.mode==='down'?x:state.L-x); dot(c,pt[0],pt[1]-7,1.7);
+    }
+    c.fillStyle=css('--panel'); c.strokeStyle=css('--ink'); c.lineWidth=1.3;
+    c.fillRect(start[0]-11,start[1]-20,22,24); c.strokeRect(start[0]-11,start[1]-20,22,24);
+    boxes.push({x:start[0]-12,y:start[1]-21,w:24,h:26}); keep('timer',start[0]-11,start[1]-20,start[0]+11,start[1]+4);
+    labels.push({s:'記録タイマー',x:start[0],y:start[1]+12,size:11,color:'--muted',dy:1,aboveBelow:start[1]});
+    cart(c,...pos,angle);
+    const corners=[[-19,-27],[19,-27],[19,0],[-19,0]].map(([x,y])=>[pos[0]+x*cs-y*sn,pos[1]+x*sn+y*cs]);
+    boxes.push({x:Math.min(...corners.map(p=>p[0])),y:Math.min(...corners.map(p=>p[1])),w:Math.max(...corners.map(p=>p[0]))-Math.min(...corners.map(p=>p[0])),h:Math.max(...corners.map(p=>p[1]))-Math.min(...corners.map(p=>p[1]))});
+    keep('cart',...corners[0],...corners[2]); keep('cart',...corners[1],...corners[3]);
+    const ox=pos[0]+sn*17, oy=pos[1]-cs*17;
+    if(!hid('force')) {
+    A(ox,oy,0,G); keep('grav',ox,oy,ox,oy+G);
+    if(onSlope) {
+      const px=G*s*co, py=G*s*s, nx=-G*co*s, ny=G*co*co;
+      L(ox+px,oy+py,ox,oy+G,'--muted',1,[3,4]);
+      L(ox+nx,oy+ny,ox,oy+G,'--muted',1,[3,4]);
+      A(ox,oy,nx,ny,'--ink',1.5,[3,4]);
+      A(ox,oy,px,py,'--warm',3.5);
+      // 垂直抗力の作用点は車輪と斜面の接点。
+      A(pos[0],pos[1],-nx,-ny);
+      keep('par',ox,oy,ox+px,oy+py); keep('perp',ox,oy,ox+nx,oy+ny); keep('norm',pos[0],pos[1],pos[0]-nx,pos[1]-ny);
+      labels.unshift({s:'③',x:ox+px,y:oy+py,color:'--warm',dx:co,dy:s},
+        {s:'④',x:ox+nx,y:oy+ny,dx:-1}, {s:'②',x:pos[0]-nx,y:pos[1]-ny,dx:1,dy:-1});
+    } else {
+      A(pos[0],pos[1],0,-G); keep('norm',pos[0],pos[1],pos[0],pos[1]-G);
+      labels.unshift({s:'②',x:pos[0],y:pos[1]-G,dx:1,dy:-1});
+    }
+    labels.unshift({s:'①',x:ox,y:oy+G,dx:1,dy:1});
+    }
+    const v=model.speed(state.t), vl=120*v/model.v1, sign=state.mode==='down'?1:-1;
+    if(v>1e-8) {
+      const vx=pos[0]+sn*60, vy=pos[1]-cs*60, dx=sign*vl*cs, dy=sign*vl*sn;
+      A(vx,vy,dx,dy,'--ink',1); keep('speed',vx,vy,vx+dx,vy+dy);
+      labels.push({s:'速さ',x:vx+dx,y:vy+dy,size:12,dx:sign*cs,dy:-1});
+    }
+    fixed('時間 '+fmt(state.t,2)+' s',18,25,14);
+    fixed('瞬間の速さ '+short(v)+' cm/s',W-18,narrow?51:25,14,'--ink','right');
+    // 斜辺は 120 px。コースと同じ角度を保ち、地面内の左下にまとめる。
+    const tx=76, ty=H-50, tw=120*co, th=120*s;
+    L(tx,ty-th,tx+tw,ty,'--muted',1.3); L(tx,ty-th,tx,ty,'--muted',1,[3,3]); L(tx,ty,tx+tw,ty,'--muted',1,[3,3]);
+    L(tx,ty-7,tx+7,ty-7,'--muted'); L(tx+7,ty-7,tx+7,ty,'--muted'); keep('tri',tx,ty-th,tx+tw,ty);
+    fixed('100 cm',tx+tw/2,ty-th/2-12-18*s/co,11,'--muted','center');
+    fixed(state.h+' cm',tx-10,ty-th/2+4,11,'--muted','right');
+    fixed('100 cm で '+state.h+' cm 上がる',26,ty+32,12,'--muted');
+    sceneLabels(c,labels,segments,boxes,W,H,narrow?60:36);
+    focusBoxes(c,FB,state.focus&&state.focus.main);
+  }
+  function completed() {return model.rows.filter(r=>r.end<=state.t+1e-8);}
+  function drawTape() {
+    const o=canvases[1], narrow=o.cv.clientWidth<560, W=narrow?420:760;
+    const rows=model.rows, cols=narrow?3:Math.min(9,rows.length), bands=Math.ceil(rows.length/cols), H=bands*155+15;
+    const c=prepare(o,W,H); TB={all:[4,4,W-8,H-8]}; const chunks=Array.from({length:bands},(_,i)=>rows.slice(i*cols,(i+1)*cols));
+    // 全行に共通の縮尺。帯は連続し、区間の番号と長さは引き出し線で対応させる。
+    const maxSum=Math.max(1,...chunks.map(rs=>rs.reduce((sum,r)=>sum+r.length,0))), scale=(W-40)/maxSum;
+    chunks.forEach((rs,band)=>{
+      const left=20, y=30+band*155, start=(rs[0].n-1)/10, startX=model.position(start), sum=rs.reduce((v,r)=>v+r.length,0);
+      text(c,fmt(start)+' s → '+fmt(rs[rs.length-1].end)+' s',left,y-12,11,'--muted');
+      c.fillStyle=css('--map'); c.fillRect(left,y,sum*scale,22); c.strokeStyle=css('--muted'); c.lineWidth=1; c.strokeRect(left,y,sum*scale,22);
+      const labelCell=(W-40)/rs.length;
+      line(c,left,y-3,left,y+25,'--muted');
+      rs.forEach((r,i)=>{
+        const begin=model.position((r.n-1)/10)-startX, end=r.x-startX, center=left+(begin+end)*scale/2, lx=left+(i+.5)*labelCell;
+        line(c,left+end*scale,y-3,left+end*scale,y+25,'--muted');
+        keepIn(TB,r.n,left+begin*scale,y-2,left+end*scale,y+24); keepIn(TB,r.n,lx-14,y+48,lx+14,y+86);
+        line(c,center,y+23,lx,y+44,'--line');
+        text(c,String(r.n),lx,y+61,12,'--ink','center');
+        text(c,r.end<=state.t+1e-8?(hid('tape')?'？':fmt(r.length))+' cm':'—',lx,y+82,11,'--ink','center');
+        if(r.transition&&!hid('tape')) {text(c,'ここで',lx,y+101,11,'--muted','center'); text(c,'水平面へ',lx,y+118,11,'--muted','center');}
+      });
+      const first=Math.round(start*state.timer), last=Math.min(Math.round(rs[rs.length-1].end*state.timer),Math.floor(state.t*state.timer+1e-8));
+      for(let j=first;j<=last;j++) {const x=left+(model.position(j/state.timer)-startX)*scale; dot(c,x,y+11,1.7);}
+    });
+    const ft=state.focus&&state.focus.tape; focusBoxes(c,TB,ft);
+  }
+  // 電流3章の NICE と同じ、きりのよい最大値と目盛りの組。必要な桁に拡大する。
+  const NICE=[[1,.2],[2,.5],[3,.5],[4,1],[5,1],[6,1],[8,2],[10,2]];
+  function nice(v) {const power=10**Math.floor(Math.log10(Math.max(v,0.1))); const pair=NICE.find(([m])=>m>=v/power-1e-9)||[10,2]; return pair.map(n=>n*power);}
+  function drawSub() {
+    const o=canvases[2], narrow=o.cv.clientWidth<440, W=narrow?340:480, H=narrow?320:360, c=prepare(o,W,H);
+    const left=55, right=W-22, top=55, bottom=H-53;
+    const values=model.rows.map(r=>state.gv==='tape'?r.length:state.gv==='v'?r.average:r.x);
+    const peak=state.gv==='v'?model.v1:Math.max(...values), [ymax,ystep]=nice(peak*1.04), [xmax,xstep]=nice(model.T);
+    const X=t=>left+t/xmax*(right-left), Y=v=>bottom-v/ymax*(bottom-top);
+    text(c,state.gv==='tape'?'テープの長さ（cm）':state.gv==='v'?'速さ（cm/s）':'移動距離（cm）',12,22,12);
+    for(let v=0;v<=ymax+1e-8;v+=ystep) {line(c,left,Y(v),right,Y(v),'--line'); text(c,short(v),left-8,Y(v)+4,11,'--muted','right');}
+    for(let t=0;t<=xmax+1e-8;t+=xstep) {line(c,X(t),bottom,X(t),bottom+4,'--muted'); text(c,short(t),X(t),bottom+22,11,'--muted','center');}
+    line(c,left,top,left,bottom); line(c,left,bottom,right,bottom); text(c,'時間（s）',right,H-9,12,'--ink','right');
+    if(hid('sub')) {
+      text(c,'？',(left+right)/2,(top+bottom)/2+10,28,'--muted','center');
+      focusBoxes(c,{all:[4,4,W-8,H-8]},state.focus&&state.focus.sub); return;
+    }
+    if(state.mode==='down'&&model.t1<=model.T) {
+      line(c,X(model.t1),top,X(model.t1),bottom,'--muted',1,[2,4]); text(c,'水平面へ',X(model.t1),top-9,11,'--muted','center');
+    }
+    if(state.gv==='tape') {
+      completed().forEach(r=>{
+        const center=X(r.end-.05), width=Math.min(16,(right-left)*.065), yy=Y(r.length);
+        c.fillStyle=css('--map'); c.fillRect(center-width/2,yy,width,bottom-yy); c.strokeStyle=css('--ink'); c.lineWidth=1; c.strokeRect(center-width/2,yy,width,bottom-yy);
+        for(let j=0;j<=state.timer/10;j++) {const d=model.position((r.n-1)/10+j/state.timer)-model.position((r.n-1)/10); dot(c,center,Y(d),1.6);}
+      });
+    } else {
+      c.save(); c.beginPath(); c.rect(left,top,right-left,bottom-top); c.clip();
+      c.strokeStyle=css('--muted'); c.lineWidth=1.3; c.beginPath();
+      const until=state.t;
+      for(let i=0;i<=240;i++) {const t=until*i/240, v=state.gv==='v'?model.speed(t):model.position(t); if(i===0)c.moveTo(X(t),Y(v));else c.lineTo(X(t),Y(v));} c.stroke();
+      if(state.gv==='x') dot(c,X(0),Y(0),2.6);
+      completed().forEach(r=>dot(c,X(state.gv==='v'?r.end-.05:r.end),Y(state.gv==='v'?r.average:r.x),3)); c.restore();
+    }
+    line(c,X(state.t),top,X(state.t),bottom,'--ink',1,[5,4]);
+    text(c,'いま '+fmt(state.t,2)+' s',right,40,11,'--muted','right');
+    focusBoxes(c,{all:[4,4,W-8,H-8]},state.focus&&state.focus.sub);
+  }
+  function drawReaction() {
+    const o=canvases[3], narrow=o.cv.clientWidth<560, W=narrow?420:760, H=240, c=prepare(o,W,H);
+    const wall=W*.59, person=wall-150, touch=110, force=62;
+    c.fillStyle=css('--cell'); c.fillRect(wall,35,94,155); line(c,wall,35,wall,190,'--ink',3);
+    dot(c,person-27,58,13); line(c,person-27,71,person-27,132,'--ink',3);
+    line(c,person-27,132,person-48,184,'--ink',3); line(c,person-27,132,person-5,184,'--ink',3);
+    line(c,person-27,86,person+5,touch,'--ink',3); line(c,person+5,touch,wall,touch,'--ink',3);
+    // 壁にふれた手の上下から描き分け、両矢印をそれぞれの物体の側へ置く。
+    line(c,wall,touch-8,wall,touch+8,'--ink',3);
+    arrow(c,wall,touch-8,force,0,'--ink',3);
+    arrow(c,wall,touch+8,-force,0,'--ink',3);
+    text(c,'人',person-28,210,13,'--ink','center'); text(c,'壁',wall+47,210,13,'--ink','center');
+    text(c,'人が壁を押す力 →',wall+10,touch-25,12,'--ink');
+    text(c,hid('law')?'← ？':'← 壁が人を押す力',wall-10,touch+45,12,'--ink','right');
+  }
+  function render() {
+    const v=model.speed(state.t), stopped=state.mode==='up'&&state.t>=model.t1-1e-8;
+    const location=stopped?'止まった':state.mode==='down'&&state.t>=model.t1-1e-8?'水平面':'斜面';
+    $('#height-out').innerHTML=num(state.h,0)+' cm'; $('#length-out').innerHTML=num(state.L,0)+' cm';
+    $('#time-out').innerHTML=num(state.t,2)+' / '+num(model.T,1)+' s';
+    $('#time').max=model.T; $('#time').value=state.t;
+    $('#height').value=state.h; $('#length').value=state.L;
+    $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));
+    $$('[data-timer]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.timer===state.timer)));
+    $$('[data-gv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gv===state.gv)));
+    $('#release-note').textContent=state.mode==='down'?'斜面の上で静かにはなす。':'斜面の下で押し出し、手をはなしたときを 0 秒にする。';
+    $('#play').textContent=reducedQuery.matches?'0.1 秒進める':playing?'止める':'動かす';
+    $('#play').setAttribute('aria-pressed',String(playing));
+    $('#play-note').textContent=reducedQuery.matches?'1 回押すと 0.1 秒進む':'実際の 1/4 の速さで再生';
+    $('#status').innerHTML='時間 '+num(state.t,2)+' s ／ '+location+' ／ 瞬間の速さ '+num(v)+' cm/s';
+    $('#scene-state').textContent=location;
+    $('#forces').textContent=location==='水平面'?'重力と垂直抗力がはたらき、つり合っている。運動の向きに力ははたらかない。':'重力と垂直抗力がはたらく。重力の斜面に平行な分力は斜面を下る向き。';
+    $('#force-key').hidden=hid('force'); $('#force-note').hidden=hid('force'); $('#motion-note').hidden=hid('note');
+    $('#inertia-name').textContent=hid('law')?'？の法則':'慣性の法則'; $('#reaction-name').textContent=hid('law')?'？の法則':'作用・反作用の法則';
+    $('#body-cell').textContent=hid('law')?'？':'2 つの物体のそれぞれ'; $('#reaction-note').hidden=hid('law'); $('#note-mass').hidden=hid('slopes'); $('#note-pull').hidden=hid('slopes');
+    $('#motion-note').textContent=state.mode==='up'?'上る運動は止まった所までを表示する。止まったあとは斜面を下りはじめる。':state.t<model.t1?'まだ斜面の上。静かにはなしてからの運動を記録している。':'斜面の下に着いたあとは、水平面で等速直線運動を続ける。';
+    $('#tape-title').textContent=hid('tape')?'':(state.timer/10)+' 打点ごと（0.1 秒）／ 打点の間隔 1/'+state.timer+' s';
+    $('#graph-note').hidden=hid('sub');
+    $('#records').innerHTML=completed().map(r=>'<tr'+(r.transition?' class="on"':'')+'><th scope="row"><span class="n">'+r.n+'</span>'+(r.transition?'<span class="mark">水平面へ</span>':'')+'</th><td class="n">'+fmt(r.length)+'</td><td class="n">'+short(r.average)+'</td><td class="n">'+fmt(r.x)+'</td></tr>').join('');
+    $('#record-note').textContent='0.1 秒の記録が終わった区間を表示。平均の速さはテープの長さを 0.1 秒で割る。'+(state.mode==='up'&&Math.abs(model.t1-model.T)>1e-8?'最後の区間は、止まったあとの時間も含む。':'');
+    $('#rules').innerHTML=state.mode==='down'?'<p>斜面を下るとき、0.1 秒ごとのテープの長さが同じ長さ（'+fmt(model.d)+' cm）ずつ長くなる。速さが一定の割合で増える。</p><p>水平面ではテープの長さが同じ＝等速直線運動。水平面に着いてからの移動距離は、着いてからの時間に比例する。</p>':'<p>斜面を上るとき、0.1 秒ごとのテープの長さが同じ長さ（'+fmt(model.d)+' cm）ずつ短くなる。速さが一定の割合で減る。</p>';
+    $('#rules').innerHTML+='<p>斜面の傾きが大きいほど、下るときの増え方が大きい。いまの傾きでは '+fmt(model.d)+' cm。</p><p>この決まりは、区間全体を斜面上で動いているとき。境目や止まる時刻を含む区間では、長さの変わり方が異なる。</p>';
+    $('#why').textContent=(state.mode==='down'?'斜面では、斜面に平行な分力が運動の向きにはたらき続けるから。':'斜面では、斜面に平行な分力が運動と逆向きにはたらき続けるから。')+'水平面では運動の向きに力がはたらかない（重力と垂直抗力がつり合う）ので、慣性で等速直線運動を続ける。';
+    $('#slopes').innerHTML=[10,20,30,40,50].map(h=>'<tr'+(state.h===h?' class="on"':'')+'><th><span class="n">'+h+'</span> cm</th><td>'+(hid('slopes')?'？':'<span class="n">'+fmt(h/10)+'</span> cm ずつ')+'</td><td>'+(hid('slopes')?'？':'<span class="n">'+fmt(h/100)+'</span> 倍')+'</td></tr>').join('');
+    $('#graph-note').textContent=state.gv==='tape'?'0.1 秒ごとのテープを、時間の順に同じ縮尺で切ってはった。打点も同じ記録から描いている。':state.gv==='v'?'● は各区間の平均の速さ（区間の真ん中の時刻に表示）。細い線は瞬間の速さ。':'● は 0.1 秒ごとの移動距離。細い線は時刻ごとの移動距離。';
+    drawMain(); drawTape(); drawSub(); drawReaction();
+  }
+  function stop() {playing=false; lastFrame=0; cancelAnimationFrame(frameId); frameId=0;}
+  function condition(changes) {stop(); Object.assign(state,changes); model=motionModel(state.h,state.L,state.mode); state.t=model.T; render();}
+  $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>condition({mode:b.dataset.mode})));
+  $$('[data-timer]').forEach(b=>b.addEventListener('click',()=>condition({timer:+b.dataset.timer})));
+  $$('[data-gv]').forEach(b=>b.addEventListener('click',()=>{state.gv=b.dataset.gv; render();}));
+  $('#height').addEventListener('input',e=>condition({h:+e.target.value}));
+  $('#length').addEventListener('input',e=>condition({L:+e.target.value}));
+  $('#time').addEventListener('input',e=>{stop(); state.t=+e.target.value; render();});
+  $$('[data-step]').forEach(b=>b.addEventListener('click',()=>{
+    const [id,delta]=b.dataset.step.split(':'), range=$('#'+id), value=Math.max(+range.min,Math.min(+range.max,+range.value + +delta));
+    range.value=value; range.dispatchEvent(new Event('input',{bubbles:true}));
+  }));
+  $('#reset').addEventListener('click',()=>condition({h:30,L:54,mode:'down',timer:50,gv:'tape'}));
+  $('#play').addEventListener('click',()=>{
+    if(state.t>=model.T-1e-8) state.t=0;
+    if(reducedQuery.matches) {state.t=Math.min(model.T,state.t+.1); render(); return;}
+    if(playing) stop(); else playing=true; lastFrame=0; render(); if(playing) frameId=requestAnimationFrame(tick);
+  });
+  function tick(now) {
+    if(!playing)return;
+    if(lastFrame&&!document.hidden)state.t=Math.min(model.T,state.t+Math.min(now-lastFrame,100)/4000);
+    lastFrame=now; if(state.t>=model.T-1e-8) stop(); render(); if(playing)frameId=requestAnimationFrame(tick);
+  }
+  reducedQuery.addEventListener('change',()=>{stop();render();});
+  addEventListener('resize',render);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(document.fonts) document.fonts.ready.then(render);
+  render();
+  // ---------- 問題（難易度は 3 段階、各 7 問） ----------
+  // 問題を開くと図が setup の状態になる（QINIT に上書き。t を省くと記録の終わり）。hide は答えになるものを隠す：
+  // force 目玉の図の力の矢印と番号・凡例／tape テープの長さの数と「水平面へ」の字／sub 横のグラフ（「？」）／note 図の下の運動の説明／
+  // slopes 下の「斜面の傾きと速さの増え方」の値／law 法則の名前・壁が人を押す力の字・はたらく物体の欄。
+  // reveal は「図をこの状態にして見る」のときだけ上書きする値。focus は main（cart・grav・norm・par・perp・speed・timer・slope・flat・tri）、
+  // tape（区間の番号の配列か 'all'）、sub（['all']）、el（下の全幅の slope-table・note-mass・law-inertia・law-reaction・reaction・reaction-table・row-body）。
+  // 答えはどれも motionModel から計算する。小単元は c 記録と速さ・d 水平面・e 斜面・f 慣性と作用・反作用（「よく出る」の印はつかない）。
+  const KEYS=['ア','イ','ウ','エ'];
+  const LEVELS=[['easy','イージー','用語・はたらく力・運動のようすの一問一答（入試の小問1〜2の型）'],['std','スタンダード','テープ・グラフ・図から速さや力を読む（入試の標準的な小問の型）'],['hard','ハード','表から区間を決める・条件を変えて比べる・理由を選ぶ（正答率が下がる小問の型）']];
+  const QINIT={h:30,L:54,mode:'down',timer:50,gv:'tape',hide:[],focus:null};
+  const put=(ok,wrong,k)=>{const a=wrong.filter(w=>w!==ok).slice(0,3);a.splice(k,0,ok);if(new Set(a).size!==4)console.error('選択肢が重なる',a);return a;};
+  const MM=motionModel, D0=MM(30,54), DU=MM(30,54,'up'), D64=MM(30,64), A20=MM(20,54), B40=MM(40,54), L90=MM(30,90), HA=MM(30,60), HB=MM(20,90);
+  const avg=(m,t)=>m.position(t)/t;
+  // 確かめ（モデルを変えて問題と合わなくなったら console に出す）
+  if(Math.abs(D0.rows[2].length-7.5)>1e-9||Math.abs(D0.position(15/50)-13.5)>1e-9) console.error('はじめの条件のテープが問題と合わない');
+  if(!(A20.t1>.3&&B40.t1>.3)||Math.abs(avg(B40,.3)/avg(A20,.3)-2)>1e-9) console.error('傾き 20・40 cm の比が 1：2 でない');
+  if(Math.abs(L90.d-D0.d)>1e-9||!(L90.v1>D0.v1)) console.error('距離を長くしたときの答えが合わない');
+  if(Math.abs(HA.v1-HB.v1)>1e-9||Math.abs(HA.L*HA.h-HB.L*HB.h)>1e-9) console.error('同じ高さの 2 台の答えが合わない');
+  const r64=D64.rows, n64=D64.n1, inc64=r64[n64-1].length-r64[n64-2].length;
+  if(!(inc64<D64.d-.2)||Math.abs(r64[n64].length-r64[n64+1].length)>1e-9||!(r64[n64].length>r64[n64-1].length)) console.error('水平面に着いた区間の表が問題と合わない');
+  const cm=v=>fmt(v)+' cm', cms=v=>short(v)+' cm/s';
+  const qTable=(m,from,to)=>{const rs=m.rows.slice(from-1,to);return `<table class="qt"><tr><th>区間</th>${rs.map(r=>`<td>${r.n}</td>`).join('')}</tr><tr><th>長さ〔cm〕</th>${rs.map(r=>`<td>${fmt(r.length)}</td>`).join('')}</tr></table>`;};
+  // 図の選択肢：0.1 秒ごとのテープを左からはった棒（白い地に墨）
+  const tapePic=lens=>{const w=160,h=112,mx=Math.max(...lens),bw=(w-24)/lens.length;
+    const bars=lens.map((v,i)=>{const H=v/mx*86;return `<rect x="${14+i*bw+1}" y="${100-H}" width="${bw-3}" height="${H}" fill="#fff" stroke="#17202a" stroke-width="1"/>`;}).join('');
+    return `<img alt="" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w*2}" height="${h*2}"><rect width="${w}" height="${h}" fill="#f7f9fa"/><line x1="12" y1="100" x2="${w-6}" y2="100" stroke="#17202a"/><line x1="12" y1="8" x2="12" y2="100" stroke="#17202a"/>${bars}</svg>`)}">`;};
+  const L0=D0.rows.map(r=>r.length), nn=L0.length;
+  const TPICS=[
+    tapePic(L0),
+    tapePic(L0.map((_,i)=>D0.d*(i+.5))),
+    tapePic(L0.map(()=>D0.v1/10)),
+    tapePic(L0.map((_,i)=>D0.d*(i<D0.n1?i+.5:2*D0.n1-i-.5))),
+  ];
+  const order=(arr,k)=>{const a=arr.slice(1);a.splice(k,0,arr[0]);return a;};
+  const QUIZ=[
+    // ---- イージー ----
+    { level:'easy', setup:{hide:['tape']}, reveal:{hide:[]},
+      q:'1 秒間に 50 回打点する記録タイマーで台車の運動を記録した。テープを 5 打点ごとに切ると、1 本のテープは何秒間の記録か。',
+      choices:()=>put(`${short(5/50)} 秒`,['0.02 秒','0.5 秒','5 秒'],1), answer:1,
+      explain:()=>`1 打点の間は 1/50 秒。5 打点ごとに切ると 5 × 1/50 ＝ ${short(5/50)} 秒。区切りの点は隣のテープと共通なので、点と点の間を 5 つ数える。`,
+      focus:{tape:['all']} },
+    { level:'easy', setup:{hide:['note','tape','sub']}, reveal:{hide:[]},
+      q:'斜面を下りた台車は、水平面では 0.1 秒ごとのテープの長さが同じになった。このように、一直線上を一定の速さで進む運動を何というか。',
+      choices:()=>put('等速直線運動',['自由落下','平均の速さ','慣性'],2), answer:2,
+      explain:()=>`水平面では 0.1 秒ごとのテープがどれも ${cm(D0.v1/10)}＝同じ時間に同じ距離だけ進む。速さが一定で一直線上を進む運動を等速直線運動という。`,
+      focus:{tape:D0.rows.filter(r=>r.n>D0.n1).map(r=>r.n),main:['flat']} },
+    { level:'easy', setup:{t:.8,hide:['force','note']}, reveal:{hide:[]},
+      q:'水平面を進んでいる台車にはたらく力を正しく表しているものはどれか。摩擦や空気の抵抗は考えない。',
+      choices:()=>put('重力と垂直抗力の 2 つで、つり合っている',['重力・垂直抗力と、運動の向きの力の 3 つ','運動の向きの力だけ','重力だけ'],0), answer:0,
+      explain:()=>'水平面では ① 重力と ② 垂直抗力が一直線上で反対向き・同じ大きさ＝つり合っている。運動の向きにはたらく力はない。力がはたらかないのに進み続けるのは慣性による。',
+      focus:{main:['grav','norm']} },
+    { level:'easy', setup:{t:D0.t1,hide:['tape','sub','note']}, reveal:{hide:[]},
+      q:'斜面を下る台車の速さは、時間とともにどのように変わるか。',
+      choices:()=>put('一定の割合で増える',['変わらない','一定の割合で減る','はじめは増え、そのあと減る'],3), answer:3,
+      explain:()=>`斜面の上では 0.1 秒ごとのテープが ${D0.rows.slice(0,3).map(r=>fmt(r.length)).join(' → ')} → … と ${cm(D0.d)} ずつ長くなる。同じ時間の移動距離が同じ長さずつ増える＝速さが一定の割合で増える。`,
+      focus:{tape:['all'],sub:['all']} },
+    { level:'easy', setup:{hide:['law']}, reveal:{hide:[]},
+      q:'物体に力がはたらかないとき、または力がはたらいてもつり合っているとき、静止している物体は静止し続け、運動している物体は等速直線運動を続ける。これを何というか。',
+      choices:()=>put('慣性の法則',['作用・反作用の法則','仕事の原理','力のつり合い'],1), answer:1,
+      explain:()=>'物体がそれまでの運動を続けようとする性質を慣性という。だるま落とし、急に止まった電車で乗客が前へ傾く、シートベルトが例。水平面の台車が進み続けるのも慣性による。',
+      focus:{el:'law-inertia'} },
+    { level:'easy', setup:{hide:['law']}, reveal:{hide:[]},
+      q:'下の「作用・反作用の法則」の図のように、人が壁を押した。「人が壁を押す力」を作用とすると、反作用にあたる力はどれか。',
+      choices:()=>put('壁が人を押す力',['人にはたらく重力','床が人を押す力','人が床を押す力'],0), answer:0,
+      explain:()=>'反作用は、力を加えた相手（壁）から、力を加えた物体（人）が受ける力。作用と同時にはたらき、一直線上で反対向き・同じ大きさ。重力や床との間の力は別の組。',
+      focus:{el:'reaction'} },
+    { level:'easy', setup:{h:30,hide:['slopes','tape','sub']}, reveal:{h:50,hide:[]},
+      q:'斜面の傾きを大きくすると、斜面を下る台車の、0.1 秒ごとのテープの長さの増え方はどうなるか。',
+      choices:()=>put('大きくなる',['小さくなる','変わらない','傾きによって大きくも小さくもなる'],2), answer:2,
+      explain:()=>`斜面の長さ 100 cm あたりの高さが 30 cm では ${cm(MM(30,54).d)} ずつ、50 cm では ${cm(MM(50,54).d)} ずつ長くなる。傾きが大きいほど斜面に平行な分力が大きく、速さの増え方が大きい。真下に落ちる（90°）と増え方がいちばん大きい（自由落下）。`,
+      focus:{tape:['all'],el:'slope-table'} },
+    // ---- スタンダード ----
+    { level:'std', setup:{hide:['sub']}, reveal:{gv:'v',hide:[]},
+      q:()=>`はじめの条件（1 秒間に 50 回打点、5 打点ごとに区間 1、2、…）で、区間 3 のテープの長さは ${cm(D0.rows[2].length)} だった。区間 3 の台車の平均の速さは何 cm/s か。`,
+      choices:()=>{const l=D0.rows[2].length;return put(cms(D0.rows[2].average),[cms(l),cms(l*100),cms(l/.2)],2);}, answer:2,
+      explain:()=>`区間 3 は 5 打点＝0.1 秒の記録。平均の速さ ＝ 移動距離 ÷ 時間 ＝ ${fmt(D0.rows[2].length)} cm ÷ 0.1 s ＝ ${cms(D0.rows[2].average)}。グラフの ● が区間ごとの平均の速さ。`,
+      focus:{tape:[3],sub:['all']} },
+    { level:'std', setup:{hide:['sub']}, reveal:{hide:[]},
+      q:()=>`はじめの条件で、最初の打点から 15 打点目までのテープの長さは ${cm(D0.position(15/50))} だった。この間の台車の平均の速さは何 cm/s か。`,
+      choices:()=>{const x=D0.position(15/50);return put(cms(x/.3),[cms(x/.1),cms(x/15),cms(x/.2)],0);}, answer:0,
+      explain:()=>`15 打点は 15 × 1/50 ＝ 0.3 秒（区間 1〜3）。${fmt(D0.position(.3))} cm ÷ 0.3 s ＝ ${cms(avg(D0,.3))}。区間 1〜3 のテープ ${D0.rows.slice(0,3).map(r=>fmt(r.length)).join(' ＋ ')} ＝ ${fmt(D0.position(.3))} cm と同じ。`,
+      focus:{tape:[1,2,3]} },
+    { level:'std', setup:{hide:['sub']}, reveal:{gv:'tape',hide:[]},
+      q:'はじめの条件で、0.1 秒ごとに切ったテープを時間の順に左からはった。テープの並び方に近いものはどれか。',
+      pics:true, choices:()=>order(TPICS,3), answer:3,
+      explain:()=>`斜面の上（区間 1〜${D0.n1}）では同じ長さ（${cm(D0.d)}）ずつ長くなり、水平面（区間 ${D0.n1+1}〜）では同じ長さ（${cm(D0.v1/10)}）のまま。テープの長さは 0.1 秒間の移動距離なので、速さの変わり方を表す。`,
+      focus:{sub:['all']} },
+    { level:'std', setup:{gv:'x',hide:['sub','note']}, reveal:{gv:'x',hide:[]},
+      q:'水平面を進む間の台車について、時間と移動距離の関係を表すグラフの形はどれか。',
+      choices:()=>put('右上がりの直線',['右上がりで、だんだん傾きが大きくなる曲線','横軸に平行な直線','右下がりの直線'],1), answer:1,
+      explain:()=>`水平面では 0.1 秒ごとに ${cm(D0.v1/10)} ずつ進む（等速直線運動）。同じ時間に同じ距離だけ進むので、傾きが一定の直線になる。斜面の上では進む距離が増えていくので、だんだん傾きが大きくなる曲線。`,
+      focus:{sub:['all']} },
+    { level:'std', setup:{t:.3,hide:['force']}, reveal:{hide:[]},
+      q:'斜面を下っている台車にはたらく力をすべて挙げたものはどれか。摩擦や空気の抵抗は考えない。',
+      choices:()=>put('重力と垂直抗力',['重力と、斜面に沿って下向きの力','重力・垂直抗力と、斜面に沿って下向きの力','垂直抗力と、斜面に沿って下向きの力'],0), answer:0,
+      explain:()=>'台車にふれている物体は斜面だけなので、はたらく力は ① 重力と ② 垂直抗力の 2 つ。③ 斜面に平行な分力は ① の重力を分けて考えたもので、別の力ではない。',
+      focus:{main:['grav','norm']} },
+    { level:'std', setup:{t:.3,hide:['force']}, reveal:{hide:[]},
+      q:'斜面を下っている台車で、垂直抗力とつり合っている力はどれか。',
+      choices:()=>put('重力の斜面に垂直な分力',['重力の斜面に平行な分力','重力','台車が斜面を押す力'],3), answer:3,
+      explain:()=>'② 垂直抗力は斜面に垂直な向き。④ 重力の斜面に垂直な分力と一直線上で反対向き・同じ大きさ＝つり合う。斜面に平行な向きには ③ だけがはたらくので、台車はその向きに速さを増す。台車が斜面を押す力は垂直抗力の反作用で、斜面にはたらく力。',
+      focus:{main:['norm','perp']} },
+    { level:'std', setup:{mode:'up',hide:['tape','sub','note','force']}, reveal:{hide:[]},
+      q:'斜面の下から台車を押し出し、手をはなしたあとに斜面を上る運動を記録した。止まるまでの 0.1 秒ごとのテープの長さはどう変わるか。',
+      choices:()=>put('同じ長さずつ短くなる',['同じ長さずつ長くなる','同じ長さのまま','はじめは同じで、途中から短くなる'],2), answer:2,
+      explain:()=>`上るときは、③ 斜面に平行な分力が運動と逆向き（斜面の下向き）にはたらき続ける。テープは ${DU.rows.slice(0,3).map(r=>fmt(r.length)).join(' → ')} → … と ${cm(DU.d)} ずつ短くなり、速さが一定の割合で減る。`,
+      focus:{tape:['all'],main:['par']} },
+    // ---- ハード ----
+    { level:'hard', setup:{L:64,hide:['tape','sub','note']}, reveal:{hide:[]},
+      q:()=>`傾き（斜面の長さ 100 cm あたりの高さ）30 cm の斜面で、斜面を走る距離を変えて台車を走らせ、0.1 秒ごとのテープの長さを表にした。台車が水平面に着いたのはどの区間か。理由とともに選べ。${qTable(D64,1,5)}${qTable(D64,6,D64.rows.length)}`,
+      choices:()=>put(`区間 ${n64}。長さの増え方が ${cm(D64.d)} より小さくなったから`,[`区間 ${n64+1}。この区間から長さが同じになったから`,`区間 ${n64-1}。長さが ${cm(D64.d)} ずつ増えた最後の区間だから`,`区間 ${n64}。長さがいちばん長くなったから`],1), answer:1,
+      explain:()=>`区間 ${n64-1} までは ${cm(D64.d)} ずつ長くなった（斜面の上）。区間 ${n64} は ${cm(r64[n64-1].length)} で増え方が ${cm(inc64)} に減った＝区間の途中で水平面に着き、残りの時間は速さが増えなかった。区間 ${n64+1} からは ${cm(r64[n64].length)} のまま（等速直線運動）。記述で答えるなら：「区間 ${n64}。区間 ${n64-1} までは ${cm(D64.d)} ずつ長くなっていたが、区間 ${n64} では増え方が小さくなり、区間 ${n64+1} からは長さが変わらなくなったから。」`,
+      focus:{tape:[n64-1,n64,n64+1]} },
+    { level:'hard', setup:{h:20,t:.3,hide:['tape','sub','slopes']}, reveal:{h:40,hide:[]},
+      q:'斜面の長さ 100 cm あたりの高さが 20 cm の斜面と 40 cm の斜面で、台車を静かにはなしてから 0.3 秒間の平均の速さを比べた。20 cm：40 cm の比はどれか。',
+      choices:()=>put('1：2',['1：4','2：1','1：1'],3), answer:3,
+      explain:()=>`0.3 秒間の移動距離は 20 cm の斜面で ${cm(A20.position(.3))}、40 cm で ${cm(B40.position(.3))}（増え方が ${cm(A20.d)} と ${cm(B40.d)}）。平均の速さは ${cms(avg(A20,.3))} と ${cms(avg(B40,.3))} で 1：2。100 cm あたりの高さが 2 倍なので、斜面に平行な分力も速さの増え方も 2 倍。`,
+      focus:{tape:[1,2,3],el:'slope-table'} },
+    { level:'hard', setup:{hide:['tape','sub','slopes','note']}, reveal:{L:90,hide:[]},
+      q:()=>`傾き（斜面の長さ 100 cm あたりの高さ）は 30 cm のまま、台車をはなす位置を上へずらして、斜面を走る距離を ${D0.L} cm から ${L90.L} cm にした。斜面の上でのテープの長さの増え方と、水平面での速さはどうなるか。`,
+      choices:()=>put('増え方は変わらず、水平面での速さは大きくなる',['増え方が大きくなり、水平面での速さも大きくなる','増え方は変わらず、水平面での速さも変わらない','増え方が大きくなり、水平面での速さは変わらない'],0), answer:0,
+      explain:()=>`増え方は傾きで決まり、どちらも ${cm(D0.d)} ずつ。斜面を長く走るぶん速さが増える時間が長いので、水平面での 0.1 秒ごとの長さは ${cm(D0.v1/10)} → ${cm(L90.v1/10)}（速さ ${cms(D0.v1)} → 約 ${Math.round(L90.v1)} cm/s）。`,
+      focus:{tape:['all']} },
+    { level:'hard', setup:{h:30,L:60,hide:['tape','sub','note']}, reveal:{h:20,L:90,hide:[]},
+      q:()=>`台車 A は傾き（斜面の長さ 100 cm あたりの高さ）30 cm の斜面を ${HA.L} cm、台車 B は傾き 20 cm の斜面を ${HB.L} cm 走らせた。どちらも水平面から ${short(HA.L*HA.h/100)} cm の高さではなしている。水平面での速さを比べるとどうなるか。`,
+      choices:()=>put('A と B は同じ',['A の方が大きい（傾きが大きいから）','B の方が大きい（斜面を走る距離が長いから）','A の方が大きい（早く水平面に着くから）'],2), answer:2,
+      explain:()=>`水平面での 0.1 秒ごとの長さは A・B とも ${cm(HA.v1/10)}。A は増え方が大きい（${cm(HA.d)}）が短い時間で水平面に着き、B は増え方が小さい（${cm(HB.d)}）が長い時間速さを増す。同じ高さからはなせば、斜面の傾きがちがっても水平面での速さは同じ。図は B。`,
+      focus:{tape:['all']} },
+    { level:'hard', setup:{t:.3,hide:['force','note']}, reveal:{hide:[]},
+      q:'斜面を下る台車の速さが一定の割合で増えるのはなぜか。',
+      choices:()=>put('斜面に平行な重力の分力が、運動の向きに一定の大きさではたらき続けるから',['斜面を下るほど、台車にはたらく重力が大きくなるから','台車が進むほど、斜面に平行な分力が大きくなるから','垂直抗力が運動の向きにはたらくから'],1), answer:1,
+      explain:()=>'③ 斜面に平行な分力の大きさは傾きで決まり、斜面のどこでも同じ。運動の向きに一定の力がはたらき続けると、速さは一定の割合で増える。記述で答えるなら：「台車には、重力の斜面に平行な分力が運動の向きに一定の大きさではたらき続けるから。」',
+      focus:{main:['par']} },
+    { level:'hard', setup:{t:.8,hide:['force','note','law']}, reveal:{hide:[]},
+      q:'水平面に着いたあと、台車が同じ速さで進み続けるのはなぜか。',
+      choices:()=>put('運動の向きに力がはたらかず、慣性で運動を続けるから',['斜面で受けた力が台車に残っているから','運動の向きに一定の力がはたらき続けるから','重力がはたらかなくなるから'],3), answer:3,
+      explain:()=>'水平面では ① 重力と ② 垂直抗力がつり合い、運動の向きの力はない。力がはたらかない（つり合っている）とき、運動している物体は等速直線運動を続ける（慣性の法則）。斜面で受けた力が残るのではない。記述で答えるなら：「運動の向きに力がはたらいていないので、慣性によって等速直線運動を続けるから。」',
+      focus:{main:['grav','norm'],el:'law-inertia'} },
+    { level:'hard', setup:{hide:['law']}, reveal:{hide:[]},
+      q:'下の図の「人が壁を押す力」と「壁が人を押す力」は、一直線上で反対向き・同じ大きさだが、つり合う 2 力ではない。その理由はどれか。',
+      choices:()=>put('2 つの力がはたらく物体が、壁と人で別々だから',['2 つの力の大きさが少しちがうから','2 つの力が同時にははたらかないから','2 つの力の向きが同じだから'],2), answer:2,
+      explain:()=>'つり合う 2 力は 1 つの物体にはたらく。作用・反作用の 2 力は、人が壁を押す力は壁に、壁が人を押す力は人にと、2 つの物体のそれぞれにはたらく。同時にはたらき、大きさは同じ。',
+      focus:{el:['reaction','row-body']} },
+  ];
+  const txt=v=>typeof v==='function'?v():v;
+  const quizEl=$('#panel-quiz');
+  const quiz={level:'easy',i:{easy:0,std:0,hard:0},picked:QUIZ.map(()=>null)};
+  const levelList=()=>QUIZ.map((q,k)=>[q,k]).filter(([q])=>q.level===quiz.level);
+  const currentQ=()=>levelList()[quiz.i[quiz.level]];
+  function clearHl(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));}
+  function applySetup(s){
+    stop(); const o=JSON.parse(JSON.stringify(s));
+    Object.assign(state,QINIT,o,{hide:o.hide||[],focus:null}); model=motionModel(state.h,state.L,state.mode);
+    state.t=o.t===undefined?model.T:Math.min(model.T,o.t); render();
+  }
+  function showFocus(q){
+    clearHl(); applySetup({...q.setup,...(q.reveal||{})});
+    state.focus=q.focus; render();
+    const els=[].concat(q.focus.el||[]); els.forEach(id=>$('#'+id).classList.add('hl'));
+    const to=q.focus.main?'#main':q.focus.tape?'#tape':q.focus.sub?'#sub':'#'+els[0];
+    $(to).scrollIntoView({behavior:reducedQuery.matches?'auto':'smooth',block:'center'});
+  }
+  function renderQuiz(){
+    const list=levelList(),n=list.length,i=quiz.i[quiz.level],[q,qi]=list[i],picked=quiz.picked[qi];
+    const answered=list.filter(([,k])=>quiz.picked[k]!==null).length,correct=list.filter(([qq,k])=>quiz.picked[k]===qq.answer).length;
+    const levels=LEVELS.map(([id,name])=>{const c=QUIZ.filter((qq,k)=>qq.level===id&&quiz.picked[k]===qq.answer).length,m=QUIZ.filter(qq=>qq.level===id).length;return `<button type="button" role="tab" data-level="${id}" aria-selected="${id===quiz.level}">${name}<small>${c}/${m}</small></button>`;}).join('');
+    const dots=list.map(([qq,k],j)=>{const p=quiz.picked[k],cls=p===null?'':p===qq.answer?'ok':'ng';return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j===i}" aria-label="問${j+1}">${j+1}</button>`;}).join('');
+    const choices=q.choices().map((c,k)=>{const mark=picked===null?'':k===q.answer?'ok':k===picked?'ng':'';return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked===null?'':' disabled'}${q.pics?` aria-label="${KEYS[k]}"`:''}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`;}).join('');
+    const explain=picked===null?'':`<div class="explain"><div class="verdict ${picked===q.answer?'ok':'ng'}">${picked===q.answer?'正解':`ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML=`<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l=>l[0]===quiz.level)[2]}</p><div class="qnav"><span>問 ${i+1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices${q.pics?' pics':''}">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i===0?' disabled':''}>← 前</button><button type="button" class="qbtn" data-step="1"${i===n-1?' disabled':''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered?'':' disabled'}>やり直す</button></div>`;
+  }
+  function goQuestion(j){const list=levelList();quiz.i[quiz.level]=Math.max(0,Math.min(list.length-1,j));clearHl();applySetup(currentQ()[0].setup);renderQuiz();}
+  quizEl.addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(d.pick!==undefined){quiz.picked[currentQ()[1]]=+d.pick;renderQuiz();}
+    else if(d.level){quiz.level=d.level;goQuestion(quiz.i[quiz.level]);}
+    else if(d.go!==undefined)goQuestion(+d.go);
+    else if(d.step!==undefined)goQuestion(quiz.i[quiz.level]+ +d.step);
+    else if(d.retry){levelList().forEach(([,k])=>{quiz.picked[k]=null;});goQuestion(0);}
+    else if(d.focus)showFocus(currentQ()[0]);
+  });
+  // タブ。問題を開く前の条件は取っておき、「記録」に戻したら元に戻す
+  let saved=null;
+  const tabs=[['tab-rec','panel-rec'],['tab-quiz','panel-quiz']];
+  tabs.forEach(([t,p])=>$('#'+t).addEventListener('click',()=>{
+    tabs.forEach(([t2,p2])=>{$('#'+t2).setAttribute('aria-selected',String(t2===t));$('#'+p2).hidden=p2!==p;});
+    if(p==='panel-quiz'){if(!saved){const {h,L,mode,timer,gv,t:tt}=state;saved={h,L,mode,timer,gv,t:tt};}goQuestion(quiz.i[quiz.level]);}
+    else{clearHl();if(saved){applySetup(saved);saved=null;}else{state.hide=[];state.focus=null;render();}}
+  }));
+  renderQuiz();
+})();
+</script>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

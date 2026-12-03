@@ -61,9 +61,13 @@
     .ch { grid-template-columns: 2.4em 1fr; row-gap: 6px; }
     .ch .state { grid-column: 2; justify-self: start; }
   }
+  .up { margin: 0 0 10px; font-size: 14px; }
+  .up a { color: var(--focus); text-underline-offset: .18em; }
+  @media (pointer: coarse) { .up a { display: inline-flex; align-items: center; min-height: 44px; } }
 </style>
 
 <div class="app">
+  <p class="up"><a href="../">← 全単元の目次</a></p>
   <div class="hero">
     <canvas id="map" aria-hidden="true"></canvas>
     <div class="cartouche">
@@ -71,8 +75,8 @@
       <p>中学2年 理科　第2分野</p>
     </div>
   </div>
-  <p class="lead">動かして確かめる理科。章ごとに「断面図・平面図・観測点の記録」の同じ型で作っている。できた章から開ける。</p>
-  <p class="lead"><strong>無料・ログイン不要・広告なし。</strong><a href="about.html">この教材について（出典・作者）</a></p>
+  <p class="lead">動かして確かめる理科。章ごとに「断面図・平面図・観測点の記録」の同じ型で作っている。</p>
+  <p class="lead"><strong>無料・ログイン不要・広告なし。</strong><a href="../about.html">この教材について（出典・作者）</a></p>
 
   <ol class="chapters">
     <li class="ch">

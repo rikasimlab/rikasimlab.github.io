@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>電池とイオン｜中3 理科 化学変化とイオン</title>
+<meta name="description" content="金属のイオンへのなりやすさ、ダニエル電池のしくみ（電子の動きとイオンの数の増減）、身のまわりの電池。中3理科「化学変化とイオン」2章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-ion/denchi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 化学変化とイオン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="電池とイオン｜中3 理科 化学変化とイオン">
+<meta property="og:description" content="金属のイオンへのなりやすさ、ダニエル電池のしくみ（電子の動きとイオンの数の増減）、身のまわりの電池。中3理科「化学変化とイオン」2章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-ion/denchi.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-ion/ogp/denchi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 1章と同じ見開き。上に操作（実験の切りかえ・導線・時間／金属片と水溶液）、目玉の図（ダニエル電池／マイクロプレート）を幅いっぱい、下に横の図（電極で起こる変化）と記録、最後に電池のしくみ・身のまわりの電池 */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --focus-soft: rgba(42, 93, 143, .12);
+    --cool-soft: #dbe9f4;
+    --warm-soft: #fbe9e2;
+    --cell: #f3f5f7;
+    --glow: #f2c230;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --focus-soft: rgba(127, 179, 255, .14); --cool-soft: #1f3344; --warm-soft: #3a2620; --cell: #1f2b38; --glow: #ffd75e; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 40px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  nav.crumbs .todo { color: var(--muted); }
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; display: flex; align-items: baseline; gap: .45em; }
+  .cartouche h1 .num { font-family: var(--font-num); font-weight: 600; font-size: .8em; color: var(--muted); }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); }
+  .controls .modes { flex: 1 1 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+  .group > .name { white-space: nowrap; }
+  .group[hidden], .stepper[hidden] { display: none; }
+  .seg { display: inline-flex; flex-wrap: wrap; }
+  .seg button { font: inherit; font-size: 14px; font-weight: 600; height: 32px; padding: 0 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; margin-left: -1px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 8px 8px 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); position: relative; }
+  .seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; position: relative; }
+  .stepper { display: flex; align-items: center; gap: 8px; flex: 1 1 300px; min-width: 0; flex-wrap: wrap; }
+  .stepper label { font-size: 14px; white-space: nowrap; }
+  .stepper input[type="range"] { flex: 1 1 120px; min-width: 120px; accent-color: var(--focus); }
+  .stepper output { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; min-width: 3.6em; text-align: right; white-space: nowrap; }
+  .btn { font: inherit; font-weight: 600; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .btn.num { font-family: var(--font-num); width: 32px; padding: 0; }
+  .btn.go { border: 2px solid var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--focus); }
+  .btn:disabled, .seg button:disabled, select:disabled { opacity: .35; cursor: default; }
+  select { font: inherit; font-family: var(--font-num); font-size: 14px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  select:focus-visible { outline: 2px solid var(--focus); }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 12px; min-width: 0; }
+  figure.panel { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: 13px; font-weight: 700; flex-wrap: wrap; }
+  figcaption span { font-weight: 400; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; }
+  .wide { grid-column: 1 / -1; }
+  .hint { margin: 0; font-size: 12px; color: var(--muted); }
+
+  .info { display: flex; flex-direction: column; gap: 12px; }
+  .info h3 { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .tw { overflow-x: auto; }
+  table.rt { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.rt th, table.rt td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+  table.rt thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.rt tbody th { font-weight: 500; font-size: 13px; white-space: nowrap; }
+  table.rt td { font-weight: 600; }
+  table.rt td.n { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.rt td.i { color: var(--warm); }
+  table.rt td.b { color: var(--cool); }
+  table.rt tr.on th, table.rt tr.on td { background: var(--cell); }
+  table.rt tr.on th:first-child { box-shadow: inset 3px 0 0 var(--ink); }
+  .u { font-family: var(--font-body); font-weight: 500; }
+  .rules { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 13px; display: grid; gap: 4px; }
+  .rules p { margin: 0; }
+  .why { margin: 0; padding: 10px 12px; border-left: 3px solid var(--cool); background: var(--cold-air); border-radius: 0 6px 6px 0; font-size: 13px; }
+  .why strong { display: block; margin-bottom: 2px; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  /* 記録／問題のタブと問題（電流 4章 shotai.html と同じ型） */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel { display: flex; flex-direction: column; gap: 12px; }
+  .tabpanel[hidden] { display: none; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+
+  /* 化学式の添え字（HTML の中。Canvas は chem() で描く） */
+  sub, sup { font-size: .72em; line-height: 0; }
+  .eq { font-weight: 700; white-space: nowrap; }
+  .controls .modes .seg { row-gap: 6px; }
+  .srow { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; }   /* −／＋ をスライダーと同じ行に */
+  .srow input[type="range"] { flex: 1 1 80px; min-width: 80px; accent-color: var(--focus); }
+
+  /* 原子の成り立ち・イオンの化学式 */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .atom-row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .atom-row canvas { flex: 0 0 auto; width: 260px; max-width: 100%; border: 1px solid var(--line); background: var(--map); }
+  .atom-row .tw { flex: 1 1 260px; min-width: 0; }
+  .refs > div { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .refs h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  table.sym { border-collapse: collapse; width: 100%; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.sym th, table.sym td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.sym th { font-weight: 700; }
+  table.sym thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.sym tr.on th, table.sym tr.on td { background: var(--cell); }
+  .note { margin: 0; font-size: 13px; color: var(--muted); }
+  .note b { color: var(--ink); }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (min-width: 761px) { #sub-panel { align-self: start; position: sticky; top: 12px; } }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; }
+    .wide { grid-column: auto; }
+    .refs { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .btn, .seg button, select { height: 44px; }
+    .btn.num { width: 44px; flex: none; }
+    .seg button { min-width: 44px; }
+    .stepper input[type="range"] { height: 44px; min-width: 80px; }
+    .tabs button { min-height: 44px; padding-inline: 16px; }
+    .dot { width: 44px; height: 44px; }
+    .choices button, .qbtn, .levels button { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  /* 9 通りの表のボタン（マイクロプレートの穴を選ぶ） */
+  table.rt.res td { text-align: center; padding: 0; }
+  table.rt.res td.on { background: var(--cell); box-shadow: inset 0 0 0 2px var(--ink); }
+  .cb { font: inherit; font-weight: 700; width: 100%; min-height: 32px; padding: 0 6px; border: 0; background: none; color: inherit; cursor: pointer; }
+  .cb:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  #main { cursor: default; }
+  #life-table tbody th { white-space: nowrap; }
+  @media (pointer: coarse) { .cb { min-height: 44px; min-width: 44px; } }
+</style>
+
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><h1><span class="num">2</span>電池とイオン</h1><p>中学3年 理科　第1分野　化学変化とイオン</p></div>
+    <div class="intro"><h2>電池から電流を取り出せるのは、なぜか</h2><p>金属の種類によって、イオンへのなりやすさが違う。ダニエル電池では、イオンになりやすい亜鉛が電子を放出して亜鉛イオンになり、その電子が導線を通って銅板へ移動し、銅イオンが受けとって銅になる。電池は、物質がもつ化学エネルギーを電気エネルギーに変えて取り出す。上のボタンで実験を切りかえて確かめる。</p></div>
+  </header>
+
+  <section class="controls" aria-label="操作">
+    <div class="group modes"><span class="name">実験</span>
+      <div class="seg" role="group" aria-label="実験"><button type="button" data-mode="daniell">ダニエル電池</button><button type="button" data-mode="metal">金属のイオンへのなりやすさ</button></div>
+    </div>
+    <div class="group" data-for="daniell"><span class="name" id="sw-name">導線</span>
+      <div class="seg" role="group" aria-labelledby="sw-name"><button type="button" data-sw="1">つなぐ</button><button type="button" data-sw="0">はずす</button></div>
+    </div>
+    <div class="stepper" data-for="daniell">
+      <label for="n">電流を流した時間</label>
+      <span class="srow">
+        <button type="button" class="btn num" id="n-dn" aria-label="時間を戻す">−</button>
+        <input type="range" id="n" min="0" max="4" step="1" value="0">
+        <button type="button" class="btn num" id="n-up" aria-label="時間を進める">＋</button>
+        <output id="n-out" for="n"></output>
+      </span>
+      <button type="button" class="btn go" id="play">動かす</button>
+      <button type="button" class="btn" id="reset">はじめに戻す</button>
+    </div>
+    <div class="group" data-for="metal"><span class="name" id="metal-name">金属片</span>
+      <div class="seg" role="group" aria-labelledby="metal-name"><button type="button" data-metal="Mg">マグネシウム</button><button type="button" data-metal="Zn">亜鉛</button><button type="button" data-metal="Cu">銅</button></div>
+    </div>
+    <div class="group" data-for="metal"><span class="name" id="sol-name">水溶液</span>
+      <div class="seg" role="group" aria-labelledby="sol-name"><button type="button" data-sol="MgSO4">硫酸マグネシウム水溶液</button><button type="button" data-sol="ZnSO4">硫酸亜鉛水溶液</button><button type="button" data-sol="CuSO4">硫酸銅水溶液</button></div>
+    </div>
+  </section>
+
+  <main class="grid">
+    <figure class="panel wide">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="main-title"></span><span id="main-cap"></span></figcaption>
+      <!-- [未確認] ダニエル電池の器具の形（容器・セロハンの袋・仕切り）は 3 社で違い、ページを確かめていない（ion-denchi.md D01）。図は入神R6・R8・入鹿R8 の「容器をセロハンで仕切る」形の教材の図。
+           [未確認] 水溶液の色の変化（D02・D06）は示さない（どの液も同じ薄い色）。電圧の値（D07）は示さない。 -->
+      <canvas id="main" width="1520" height="952" aria-label="ダニエル電池の図"></canvas>
+    </figure>
+    <figure class="panel" id="sub-panel">
+      <figcaption><span style="font-weight:700;color:var(--ink)" id="sub-title"></span></figcaption>
+      <canvas id="sub" width="960" height="720" aria-label="電極で起こる変化の図"></canvas>
+      <p class="hint" id="sub-note"></p>
+    </figure>
+    <aside class="panel info">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-rec" aria-selected="true" aria-controls="panel-rec">記録</button>
+        <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz">問題</button>
+      </div>
+      <div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
+      <h3>いまのようす</h3>
+      <div class="tw"><table class="rt" id="now"></table></div>
+      <h3 id="tbl-h"></h3>
+      <div class="tw"><table class="rt" id="tbl"></table></div>
+      <p class="hint" id="tbl-note"></p>
+      <div class="rules" id="rules"></div>
+      <p class="why" id="why"></p>
+      </div>
+      <div class="tabpanel quiz" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div>
+    </aside>
+  </main>
+
+  <section class="panel" aria-label="電池のしくみ・身のまわりの電池">
+    <div class="refs">
+      <div id="cell-box">
+        <h3>電池のしくみ</h3>
+        <p class="note" id="note-cell">電解質の水溶液に 2 種類の金属を入れ、導線でつなぐと、電流を取り出すことができる（<b>電池</b>）。電池は、物質がもつ<b>化学エネルギー</b>を<b>電気エネルギー</b>に変える。2 種類の金属のうち、<b>イオンになりやすい方の金属が−極</b>になる。</p>
+        <div class="tw"><table class="sym" id="pole-table">
+          <thead><tr><th>2 種類の金属</th><th>−極になる金属</th><th>＋極になる金属</th></tr></thead>
+          <tbody>
+            <tr data-row="ZnCu"><th>亜鉛と銅</th><td>亜鉛</td><td>銅</td></tr>
+            <tr data-row="MgCu"><th>マグネシウムと銅</th><td>マグネシウム</td><td>銅</td></tr>
+            <tr data-row="MgZn"><th>マグネシウムと亜鉛</th><td>マグネシウム</td><td>亜鉛</td></tr>
+          </tbody>
+        </table></div>
+        <!-- 東京書籍の評価の例（ion-denchi.md 東計 PDF p.9）は「教科書 p.51 図4 の電池と比べて」と書く。図4 は塩酸と亜鉛板・銅板の電池（同じ資料の第1節）とみて、塩酸の電池で水素が出ること（教計旧 PDF p.7）と合わせて 1 文にした -->
+        <p class="note" id="note-daniell">うすい塩酸に亜鉛板と銅板を入れた電池では、銅板で水素イオンが電子を受けとって水素が発生する。ダニエル電池では水素が発生せず、電圧が安定する。</p>
+      </div>
+      <div id="life-box">
+        <h3>身のまわりの電池</h3>
+        <!-- [未確認] 「外から逆向きの電流を流して電圧を回復させる操作＝充電」の定義文（ion-denchi.md D10）。ここでは「充電してくり返し使える」（教計旧）だけを書く -->
+        <div class="tw"><table class="sym" id="life-table">
+          <thead><tr><th>種類</th><th>どんな電池か</th><th>例</th></tr></thead>
+          <tbody>
+            <tr id="row-primary"><th>一次電池</th><td>使いきりの電池</td><td>マンガン乾電池、アルカリ乾電池、リチウム電池、酸化銀電池、空気電池</td></tr>
+            <tr id="row-secondary"><th>二次電池</th><td>充電してくり返し使える電池</td><td>鉛蓄電池、リチウムイオン電池、ニッケル水素電池</td></tr>
+            <tr id="row-fuel"><th>燃料電池</th><td>水素と酸素が化合して水ができるときに、電気エネルギーを取り出す（水の電気分解と逆の変化）</td><td class="eq">2H<sub>2</sub> ＋ O<sub>2</sub> → 2H<sub>2</sub>O</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note" id="note-life">燃料電池からは水だけができる。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>粒子の数はめやす（実際の数ではない）。電解質は水に溶けるとすべて電離するとみなす。水の粒子は描かない。電流を流した時間はめやすで、1 目盛りで亜鉛原子 1 個が亜鉛イオンになり、銅イオン 1 個が銅原子になる（導線を電子 2 個が移動する）。セロハンを通るイオンは 1 目盛りに 1 個とし、硫酸イオンと亜鉛イオンを交互に動かす（実際は少しずつ移動する）。電子の点の速さは実際の電子の速さを表さない。電圧の値と水溶液の色の変化は示さない。マイクロプレートの付着物は印だけで、色は示さない。器具の形と並べ方は教材の図で、教科書によって違う。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（化学変化とイオン）", "./"], ["1 水溶液とイオン", "suiyoeki.html"], ["2 電池とイオン", null], ["3 酸・アルカリ", "san-alkali.html"], ["4 中和と塩", "chuwa.html"]];
+</script>
+<script>
+(() => {
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- スマホ幅：Canvas の文字と線を拡大し、文字を図の内側に収める（気象・電流と同じ） ----------
+  const TEXT_MIN = 11;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+  const NARROW = 560;
+  const mc = $('main'), mx = mc.getContext('2d'), sc = $('sub'), sx = sc.getContext('2d');
+  const isNarrow = () => mc.clientWidth > 0 && mc.clientWidth < NARROW;
+  const SCALE = 2;
+  function sizeCanvas(c, w, h) { if (c.width !== w * SCALE) c.width = w * SCALE; if (c.height !== Math.round(h * SCALE)) c.height = Math.round(h * SCALE); }
+
+  // ---------- 描く道具 ----------
+  const K = (c) => c.kScale || 1;                                 // 字の拡大の倍率（粒子の輪も同じ倍率で大きくして、化学式が輪に収まるようにする）
+  function seg(c, a, b) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+  function head(c, tip, from, size, col) {
+    const dx = tip[0] - from[0], dy = tip[1] - from[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, w = size * 0.55;
+    c.fillStyle = col; c.beginPath(); c.moveTo(tip[0], tip[1]);
+    c.lineTo(tip[0] - ux * size - uy * w, tip[1] - uy * size + ux * w); c.lineTo(tip[0] - ux * size + uy * w, tip[1] - uy * size - ux * w); c.closePath(); c.fill();
+  }
+  function arrow(c, a, b, col, w = 2, size = 10) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+    seg(c, a, [b[0] - dx / L * size * 0.7, b[1] - dy / L * size * 0.7]); head(c, b, a, size, col); c.lineCap = 'butt';
+  }
+  function text(c, s, x, y, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${o.num ? css('--font-num') : css('--font-body')}`;
+    c.textAlign = o.align || 'center'; c.textBaseline = o.base || 'middle';
+    if (o.halo !== false) { c.strokeStyle = o.halo || css('--map'); c.lineWidth = 4; c.lineJoin = 'round'; c.strokeText(s, x, y); }
+    c.fillStyle = o.col || css('--ink'); c.fillText(s, x, y);
+  }
+  // 文を幅 maxW で折り返して描く（日本語は 1 字ずつ）。描いた行数を返す
+  function wrap(c, s, x, y, maxW, lh, o = {}) {
+    c.font = `${o.w || 500} ${o.size || 12}px ${css('--font-body')}`;
+    const lines = []; let cur = '';
+    for (const ch of s) { if (c.measureText(cur + ch).width > maxW && cur && !'、。）'.includes(ch)) { lines.push(cur); cur = ch; } else cur += ch; }
+    if (cur) lines.push(cur);
+    lines.forEach((l, i) => text(c, l, x, y + i * lh, { ...o, halo: false }));
+    return lines.length;
+  }
+  // 電子：−の印を塗りつぶした点（電流 4章と同じ）
+  function electron(c, X, Y, r) {
+    c.fillStyle = css('--cool'); c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(1, r * 0.28); seg(c, [X - r * 0.5, Y], [X + r * 0.5, Y]);
+  }
+
+  // ---------- 化学式 ----------
+  // 書き方："Cu^2+"・"SO4^2-"・"CuCl2"。'^' の後ろは右上の小さな字（＋−の前の数字も）、文字のあとの数字は右下の小さな字
+  function chemTokens(s) {
+    const [base, sup] = s.split('^'), t = [];
+    for (const ch of base) { const sub = /\d/.test(ch); const last = t[t.length - 1]; if (last && last.k === (sub ? 'sub' : 'n')) last.s += ch; else t.push({ k: sub ? 'sub' : 'n', s: ch }); }
+    if (sup) t.push({ k: 'sup', s: sup.replace('-', '−') });
+    return t;
+  }
+  const chemHTML = (s) => chemTokens(s).map(t => t.k === 'n' ? t.s : `<${t.k}>${t.s}</${t.k}>`).join('');
+  // Canvas に化学式を描く（中心が x）。size は本文の字の大きさ
+  function chem(c, s, x, y, o = {}) {
+    const size = o.size || 13, small = size * 0.68, font = css('--font-body'), w = o.w || 700;
+    // font は拡大する前の文字列で持つ（c.font を読むと拡大後の値になり、入れ直すと二重に拡大される）
+    const toks = chemTokens(s).map(t => { const f0 = `${w} ${t.k === 'n' ? size : small}px ${font}`; c.font = f0; return { ...t, wd: c.measureText(t.s).width, font: f0 }; });
+    const total = toks.reduce((a, t) => a + t.wd, 0);
+    let px = o.align === 'left' ? x : x - total / 2;
+    c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = o.col || css('--ink');
+    for (const t of toks) {
+      c.font = t.font;
+      const dy = t.k === 'sup' ? -size * 0.38 : t.k === 'sub' ? size * 0.3 : 0;
+      c.fillText(t.s, px, y + dy); px += t.wd;
+    }
+    return total;
+  }
+
+  // =====================================================================
+  // 粒子（1章の「ビーカーの中のイオン」の節から写した部分。この章で使うイオンだけ）
+  // ・陽イオンは --warm の輪、陰イオンは --cool の輪、中に化学式。金属の原子（電気を帯びていない）は塗りつぶした玉に化学式。
+  // =====================================================================
+  const ION = {
+    'Zn^2+': { name: '亜鉛イオン', q: 2, atom: 'Zn', aname: '亜鉛原子' },
+    'Cu^2+': { name: '銅イオン', q: 2, atom: 'Cu', aname: '銅原子' },
+    'Mg^2+': { name: 'マグネシウムイオン', q: 2, atom: 'Mg', aname: 'マグネシウム原子' },
+    'SO4^2-': { name: '硫酸イオン', q: -2 },
+  };
+  const qOf = (k) => ION[k] ? ION[k].q : 0;
+  function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const seedOf = (s) => [...s].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619), 2166136261);
+  const radiusOf = (k, c) => (k.length > 5 ? 17 : 15) * (c ? K(c) : 1);
+  function drawParticle(c, k, x, y, alpha = 1) {
+    const q = qOf(k), r = radiusOf(k, c);
+    c.globalAlpha = alpha;
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
+    c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css(q > 0 ? '--warm' : '--cool'); c.lineWidth = 2.2; c.stroke();
+    chem(c, k, x, y + 0.5, { size: k.length > 5 ? 10.5 : 11.5 });
+    c.globalAlpha = 1;
+  }
+  // 金属の色（物の色なのでダークでも同じ）。銅は 1章の drawCopper と同じ銅色、亜鉛・マグネシウムは灰色
+  const METAL_COL = { Cu: ['#b8733d', '#7a4520', '#ffffff'], Zn: ['#8f98a2', '#58616b', '#ffffff'], Mg: ['#c9ced4', '#7d858e', '#17202a'] };
+  function drawAtomBall(c, sym, x, y, r0 = 11, alpha = 1) {
+    const [f, s, t] = METAL_COL[sym], r = r0 * K(c);
+    c.globalAlpha = alpha; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = f; c.fill(); c.strokeStyle = s; c.lineWidth = 1.4; c.stroke();
+    chem(c, sym, x, y + 0.5, { size: r0 * 0.8, col: t }); c.globalAlpha = 1;
+  }
+  function drawIonBall(c, k, x, y, r) {                          // 横の図の大きいイオン
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css(qOf(k) > 0 ? '--warm' : '--cool'); c.lineWidth = 2.4; c.stroke();
+    chem(c, k, x, y, { size: k.length > 5 ? 13 : 15 });
+  }
+  const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const ease = (u) => u * u * (3 - 2 * u);
+  const clamp01 = (u) => Math.max(0, Math.min(1, u));
+
+  // ---------- 金属と水溶液 ----------
+  // 9 通りの結果は ion-denchi.md「8」の表（入鹿R8・入神R8・入長R5）と同じ：イオンになりやすい順（マグネシウム ＞ 亜鉛 ＞ 銅）で、
+  // 金属片の方がなりやすいときだけ、水溶液の中の金属のイオンが原子になって付着する。
+  // 式は確かめた 2 つだけ：Mg → Mg²⁺ ＋ 2e⁻（入鹿R8 の解答例）・Cu²⁺ ＋ 2e⁻ → Cu（入長R5 の正答）。
+  // [未確認] Zn → Zn²⁺ ＋ 2e⁻ と Zn²⁺ ＋ 2e⁻ → Zn は、中学向けの資料・入試の印刷箇所がない（D03）ので式にしない（言葉だけ）。
+  const METAL = { Mg: { name: 'マグネシウム', rank: 0 }, Zn: { name: '亜鉛', rank: 1 }, Cu: { name: '銅', rank: 2 } };
+  const MKEYS = ['Mg', 'Zn', 'Cu'];
+  const SOLN = { MgSO4: { name: '硫酸マグネシウム水溶液', m: 'Mg', ion: 'Mg^2+' }, ZnSO4: { name: '硫酸亜鉛水溶液', m: 'Zn', ion: 'Zn^2+' }, CuSO4: { name: '硫酸銅水溶液', m: 'Cu', ion: 'Cu^2+' } };
+  const SKEYS = ['MgSO4', 'ZnSO4', 'CuSO4'];
+  const reacts = (m, s) => METAL[m].rank < METAL[SOLN[s].m].rank;
+  const EQ_OUT = { Mg: 'Mg → Mg<sup>2+</sup> ＋ 2e<sup>−</sup>' };     // 金属が電子を失う式（確かめたもの）
+  const EQ_IN = { Cu: 'Cu<sup>2+</sup> ＋ 2e<sup>−</sup> → Cu' };      // 金属のイオンが電子を受けとる式（確かめたもの）
+  const EQ_OUT_C = { Mg: [['Mg'], ' → ', ['Mg^2+'], ' ＋ 2', ['e^-']] }, EQ_IN_C = { Cu: [['Cu^2+'], ' ＋ 2', ['e^-'], ' → ', ['Cu']] };
+
+  const INIT = { mode: 'daniell', sw: 1, n: 0, metal: 'Zn', sol: 'CuSO4', hide: [], focus: null };
+  const state = { ...INIT };
+  // 問題タブ（別のセッションで足す）用：hide に 'flow'（電子の点の動き・電子と電流の矢印と向きの文）、'pole'（−極・＋極の字）、
+  // 'count'（イオンの数）、'result'（マイクロプレートの結果・横の図）、'react'（横の図の電極で起こる変化と、その説明の文）を入れると答えを隠す
+  const hid = (k) => state.hide.includes(k);
+  let tt = 0, playing = false;                                    // tt：図に描いている時間（state.n へ近づく）
+  const MAXT = 4;
+  const shown = () => Math.min(state.n, Math.floor(tt + 1e-6));   // いま図に出ている目盛り
+
+  // =====================================================================
+  // ダニエル電池（ion-denchi.md「9」の「入試の問題文と公式の正答で確かめたこと」）
+  // ・−極の亜鉛板：亜鉛原子 1 個 → 亜鉛イオン 1 個 ＋ 電子 2 個（入東R8 問3①）。電子は導線を亜鉛板 → 銅板（入東R8 問3②）、電流は銅板 → モーター → 亜鉛板（入鹿R8）。
+  // ・＋極の銅板：銅イオンが電子を受けとって銅原子になる（入神R6）。銅板の表面に赤色（赤茶色）の物質（入東R8）。
+  // ・セロハン：亜鉛イオンが硫酸銅水溶液側へ、硫酸イオンが硫酸亜鉛水溶液側へ（入東R8 問4）。
+  // ・合計：亜鉛イオンはふえる、銅イオンは減る、硫酸イオンは変わらない（入神R8 問6ウ・入東R8 問4）。
+  // [未確認] ダニエル電池の両極の式（Zn → Zn²⁺ ＋ 2e⁻ と Cu²⁺ ＋ 2e⁻ → Cu の 1 組）を載せた中学向けの資料（D03）。この章のダニエル電池では式を書かず、言葉とモデルだけ。
+  // [未確認] セロハンの「2 つの水溶液がすぐに混ざらないようにする」という言い方（D05）。書かない。
+  // =====================================================================
+  function dGeo(narrow) {
+    const g = narrow
+      ? { W: 420, H: 690, x0: 30, x1: 390, cx: 210, top: 150, lt: 180, bot: 470, zx: 58, ux: 362, wireY: 66, rodTop: 112, L: [96, 204], R: [216, 324], cols: 2, rows: 5, narrow: true }
+      : { W: 760, H: 476, x0: 110, x1: 650, cx: 380, top: 120, lt: 150, bot: 380, zx: 150, ux: 610, wireY: 50, rodTop: 96, L: [178, 368], R: [392, 582], cols: 3, rows: 4, narrow: false };
+    g.rodBot = g.bot - 26; g.pw = 8;
+    g.surf = (j) => g.lt + 30 + j * (g.bot - g.lt - 60) / MAXT;     // 亜鉛板の表面の亜鉛原子・銅板に付着する銅原子の高さ（j＝0〜4）
+    g.slot = (side, i) => { const [a, b] = side ? g.R : g.L, cw = (b - a) / g.cols, ch = (g.bot - g.lt) / g.rows; return [a + cw * (i % g.cols + 0.5), g.lt + ch * (Math.floor(i / g.cols) + 0.5)]; };
+    g.nSlot = g.cols * g.rows;
+    return g;
+  }
+  const START = [[0, 'Zn^2+', 3], [0, 'SO4^2-', 3], [1, 'Cu^2+', 5], [1, 'SO4^2-', 5]];   // side 0＝硫酸亜鉛水溶液、1＝硫酸銅水溶液
+  // 0 目盛りから順に、粒子のマス（side, slot）を決める。前からある粒子は、セロハンを通るもののほかは動かない
+  const simCache = new Map();
+  function simulate(g) {
+    if (simCache.has(g.narrow)) return simCache.get(g.narrow);
+    const r = rng(seedOf('daniell' + g.nSlot));
+    const perm = (n) => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const free = [perm(g.nSlot), perm(g.nSlot)], cur = new Map(); let id = 0;
+    for (const [side, k, n] of START) for (let i = 0; i < n; i++) cur.set(id++, { k, side, slot: free[side].shift() });
+    const snap = () => new Map([...cur].map(([i, p]) => [i, { ...p }]));
+    const pos = (p) => g.slot(p.side, p.slot);
+    const pick = (f, score) => { let best = null, bs = Infinity; for (const [i, p] of cur) if (f(p)) { const s = score(pos(p)); if (s < bs - 1e-6) { bs = s; best = i; } } return best; };
+    const take = (side, score) => { const f = free[side]; let bi = 0; f.forEach((s, i) => { if (score(g.slot(side, s)) < score(g.slot(side, f[bi])) - 1e-6) bi = i; }); return f.splice(bi, 1)[0]; };
+    const snaps = [snap()], events = [null];
+    for (let t = 1; t <= MAXT; t++) {
+      const yS = g.surf(t - 1), ev = { t };
+      // ＋極：銅板に近い銅イオン 1 個が銅原子になって銅板に付着する
+      ev.cu = pick(p => p.k === 'Cu^2+', ([x, y]) => -x * 1000 + Math.abs(y - yS));
+      free[1].push(cur.get(ev.cu).slot); cur.delete(ev.cu);
+      // セロハン：奇数の目盛りは硫酸イオン 1 個（硫酸銅側 → 硫酸亜鉛側）、偶数は亜鉛イオン 1 個（硫酸亜鉛側 → 硫酸銅側）
+      ev.cross = t % 2 ? pick(p => p.side === 1 && p.k === 'SO4^2-', ([x, y]) => x * 1000 + y) : pick(p => p.side === 0 && p.k === 'Zn^2+', ([x, y]) => -x * 1000 + y);
+      const px = cur.get(ev.cross), to = 1 - px.side, y0 = pos(px)[1];
+      free[px.side].push(px.slot); px.side = to; px.slot = take(to, ([x, y]) => (to ? x : -x) * 1000 + Math.abs(y - y0));
+      // −極：亜鉛板の表面の亜鉛原子 1 個が亜鉛イオンになって水溶液に溶け出す
+      ev.zn = id; cur.set(id++, { k: 'Zn^2+', side: 0, slot: take(0, ([x, y]) => x * 1000 + Math.abs(y - yS)) });
+      events.push(ev); snaps.push(snap());
+    }
+    const out = { snaps, events }; simCache.set(g.narrow, out); return out;
+  }
+  // n 目盛りのときのイオンの数：{ 'Zn^2+': [硫酸亜鉛側, 硫酸銅側], … }
+  function countAt(n) {
+    const s = simulate(dGeo(false)).snaps[n], m = { 'Zn^2+': [0, 0], 'Cu^2+': [0, 0], 'SO4^2-': [0, 0] };
+    for (const p of s.values()) m[p.k][p.side]++;
+    return m;
+  }
+  const crossed = (n) => ({ so4: Math.ceil(n / 2), zn: Math.floor(n / 2) });   // セロハンを通った数
+
+  function drawDaniell(c, g) {
+    const ink = css('--ink'), muted = css('--muted'), warm = css('--warm'), cool = css('--cool'), k = K(c), on = !!state.sw;
+    const S = simulate(g), j = Math.min(MAXT, Math.floor(tt + 1e-6)), u = j < MAXT ? ease(clamp01(tt - j)) : 0, moving = u > 1e-4;
+    // 水溶液と容器
+    c.fillStyle = 'rgba(110, 160, 210, 0.14)'; c.fillRect(g.x0, g.lt, g.x1 - g.x0, g.bot - g.lt);
+    c.strokeStyle = muted; c.lineWidth = 1; seg(c, [g.x0, g.lt], [g.x1, g.lt]);
+    c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(g.x0, g.top); c.lineTo(g.x0, g.bot); c.lineTo(g.x1, g.bot); c.lineTo(g.x1, g.top); c.stroke();
+    // セロハン（水の粒子やイオンが通れる小さな穴がある膜）
+    c.strokeStyle = muted; c.lineWidth = 2.5; c.setLineDash([6, 4]); seg(c, [g.cx, g.top], [g.cx, g.bot]); c.setLineDash([]);
+    text(c, 'セロハン', g.cx, g.top - 12, { size: 12, w: 700 });
+    // 導線（電子が通る管のように太く描く）と電子の点。電子は 1 目盛りで 2 個分、亜鉛板 → 銅板へ進む
+    const W0 = [[g.zx, g.rodTop], [g.zx, g.wireY], [g.ux, g.wireY], [g.ux, g.rodTop]], tw = 18;
+    const lens = W0.slice(1).map((p, i) => Math.hypot(p[0] - W0[i][0], p[1] - W0[i][1])), Ltot = lens.reduce((a, b) => a + b, 0);
+    const onWire = (d) => { for (let i = 0; i < lens.length; i++) { if (d <= lens[i]) return lerp2(W0[i], W0[i + 1], d / lens[i]); d -= lens[i]; } return W0[3]; };
+    c.lineJoin = 'round'; c.beginPath(); W0.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p));
+    c.strokeStyle = css('--line'); c.lineWidth = tw + 3; c.stroke();
+    c.beginPath(); W0.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.strokeStyle = css('--cell'); c.lineWidth = tw - 1; c.stroke();
+    const sp = 30, off = hid('flow') ? 0 : (tt * 2 * sp) % sp;
+    for (let d = off + 10; d < Ltot - 6; d += sp) electron(c, ...onWire(d), 6);
+    // モーター（時間とともに回る）
+    const ang = hid('flow') ? 0 : tt * Math.PI * 1.5;
+    c.beginPath(); c.arc(g.cx, g.wireY, 17, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = ink; c.lineWidth = 2; c.stroke();
+    c.fillStyle = muted; c.beginPath(); c.arc(g.cx + Math.cos(ang) * 13, g.wireY + Math.sin(ang) * 13, 2.5, 0, Math.PI * 2); c.fill();   // 回っているしるし
+    text(c, 'M', g.cx, g.wireY, { size: 12, w: 700, halo: css('--panel') });
+    text(c, on ? 'モーター（回る）' : 'モーター（回らない）', g.cx, g.wireY - 30, { size: 11, col: muted });
+    if (!on) {                                                     // 導線をはずした所
+      c.fillStyle = css('--map'); c.fillRect(g.cx + 40, g.wireY - tw / 2 - 3, 26, tw + 6);
+      c.strokeStyle = ink; c.lineWidth = 2; seg(c, [g.cx + 40, g.wireY], [g.cx + 60, g.wireY - 14]);
+    }
+    // 電流の向き（導線の外側、--warm）と電子の動く向き（内側、--cool）
+    if (on && !hid('flow')) {
+      const yo = g.wireY - 24, yi = g.wireY + 24, a = g.zx + 34, b = g.cx - (g.narrow ? 64 : 64), a2 = g.cx + (g.narrow ? 64 : 64), b2 = g.ux - 34;
+      arrow(c, [b, yo], [a, yo], warm, 3, 11); arrow(c, [b2, yo], [a2, yo], warm, 3, 11);
+      arrow(c, [a, yi], [b, yi], cool, 2.5, 10); arrow(c, [a2, yi], [b2, yi], cool, 2.5, 10);
+    }
+    // 金属板
+    for (const [x, sym] of [[g.zx, 'Zn'], [g.ux, 'Cu']]) { c.fillStyle = METAL_COL[sym][0]; c.fillRect(x - g.pw, g.rodTop, g.pw * 2, g.rodBot - g.rodTop); c.strokeStyle = METAL_COL[sym][1]; c.lineWidth = 1.2; c.strokeRect(x - g.pw, g.rodTop, g.pw * 2, g.rodBot - g.rodTop); }
+    const zl = hid('pole') ? '' : '（−極）', cl = hid('pole') ? '' : '（＋極）';
+    if (g.narrow) {
+      text(c, '亜鉛板', g.zx + 14, g.top - 30, { size: 12, w: 700, align: 'left' }); if (zl) text(c, zl, g.zx + 8, g.top - 13, { size: 12, w: 700, align: 'left' });
+      text(c, '銅板', g.ux - 14, g.top - 30, { size: 12, w: 700, align: 'right' }); if (cl) text(c, cl, g.ux - 8, g.top - 13, { size: 12, w: 700, align: 'right' });
+    } else {
+      text(c, '亜鉛板' + zl, g.zx - 14, g.rodTop + 14, { size: 12, w: 700, align: 'right' });
+      text(c, '銅板' + cl, g.ux + 14, g.rodTop + 14, { size: 12, w: 700, align: 'left' });
+    }
+    // 亜鉛板の表面の亜鉛原子（溶け出したものは消える）と、銅板に付着した銅原子
+    const zA = (a) => [g.zx + g.pw + 11 * k, g.surf(a)], cA = (a) => [g.ux - g.pw - 11 * k, g.surf(a)];
+    for (let a = 0; a <= MAXT; a++) if (a >= j + (moving ? 1 : 0)) drawAtomBall(c, 'Zn', ...zA(a));
+    for (let a = 0; a < j; a++) drawAtomBall(c, 'Cu', ...cA(a));
+    // 粒子（動いている目盛りは、前の配置から次の配置へ）
+    const A = S.snaps[j], B = moving ? S.snaps[j + 1] : null, ev = moving ? S.events[j + 1] : null, P = (p) => g.slot(p.side, p.slot);
+    for (const [i, p] of A) {
+      if (!moving) { drawParticle(c, p.k, ...P(p)); continue; }
+      if (i === ev.cu) { if (u > 0.92) drawAtomBall(c, 'Cu', ...cA(j)); else drawParticle(c, p.k, ...lerp2(P(p), cA(j), u)); continue; }
+      drawParticle(c, p.k, ...lerp2(P(p), P(B.get(i)), u));
+    }
+    if (moving) { const p = B.get(ev.zn); if (u < 0.08) drawAtomBall(c, 'Zn', ...zA(j)); else drawParticle(c, p.k, ...lerp2(zA(j), P(p), u)); }
+    // 水溶液の名前・凡例
+    text(c, '硫酸亜鉛水溶液', (g.x0 + g.cx) / 2, g.bot + 16, { size: 13, w: 700 });
+    text(c, '硫酸銅水溶液', (g.cx + g.x1) / 2, g.bot + 16, { size: 13, w: 700 });
+    const leg = [['ion+', '陽イオン', '＋の電気'], ['ion-', '陰イオン', '−の電気'], ['e', '電子', '−の電気をもつ'], ['Zn', '亜鉛原子', hid('react') ? '電気を帯びていない' : '亜鉛板の表面'], ['Cu', '銅原子', hid('react') ? '電気を帯びていない' : '銅板に付着']];
+    if (on && !hid('flow')) leg.push(['cur', '電流の向き', '銅板 → モーター → 亜鉛板'], ['ea', '電子の動く向き', '亜鉛板 → 導線 → 銅板']);
+    leg.forEach(([kind, a, b], i) => {
+      const [lx, ly] = g.narrow ? [24 + (i % 2) * 200, g.bot + 50 + Math.floor(i / 2) * 38] : i < 5 ? [24 + i * 148, g.bot + 48] : [24 + (i - 5) * 300, g.bot + 82];
+      if (kind === 'ion+' || kind === 'ion-') { c.beginPath(); c.arc(lx, ly, 9, 0, Math.PI * 2); c.fillStyle = css('--panel'); c.fill(); c.strokeStyle = css(kind === 'ion+' ? '--warm' : '--cool'); c.lineWidth = 2.2; c.stroke(); }
+      else if (kind === 'e') electron(c, lx, ly, 6);
+      else if (kind === 'Zn' || kind === 'Cu') drawAtomBall(c, kind, lx, ly, 9);
+      else arrow(c, kind === 'cur' ? [lx + 12, ly] : [lx - 12, ly], kind === 'cur' ? [lx - 12, ly] : [lx + 12, ly], kind === 'cur' ? warm : cool, kind === 'cur' ? 3 : 2.5, 9);
+      const dx = kind === 'cur' || kind === 'ea' ? 22 : 16;
+      text(c, a, lx + dx, ly - 7, { size: 11, w: 700, align: 'left' }); text(c, b, lx + dx, ly + 8, { size: 10, align: 'left', col: css('--muted') });
+    });
+    drawFocusMain(c, g);
+  }
+
+  // 横の図の配置：狭い幅では字が大きくなるので、縦を 400 にして行の間を広げる
+  function subLay() {
+    const n = isNarrow(), d = state.mode === 'daniell';
+    if (d) return n ? { H: 428, ex: 28, rows: [88, 228], line: 286, lh: 26 } : { H: 384, ex: 24, rows: [88, 206], line: 262, lh: 22 };   // ex：イオンの数の下の注記の行
+    return n ? { H: 400, rows: [108, 240], line: 292, lh: 26 } : { H: 360, rows: [108, 214], line: 266, lh: 22 };
+  }
+  // ---------- 横の図の 1 行：原子 ⇄ イオン（1章の横の図の形） ----------
+  // dir 'out'：原子 → 電子 2 個を失う（放出する）→ イオン、'in'：イオン → 電子 2 個を受けとる → 原子
+  function changeRow(c, y, sym, dir, o = {}) {
+    const k = K(c), R0 = 22 * k, muted = css('--muted'), ion = sym + '^2+', L = 70, Rx = 330, ex = (i) => 200 + (i - 0.5) * 22 * k;
+    if (o.label) text(c, o.label, 16, y - 34 - 24 * k, { size: 12, w: 700, align: 'left' });
+    const atom = (x) => { drawAtomBall(c, sym, x, y, 22); text(c, ION[ion].aname, x, y + R0 + 12, { size: 11, col: muted }); };
+    const ionb = (x) => { drawIonBall(c, ion, x, y, R0); text(c, ION[ion].name, x, y + R0 + 12, { size: 11, col: muted }); };
+    if (dir === 'out') { atom(L); ionb(Rx); } else { ionb(L); atom(Rx); }
+    arrow(c, [L + R0 + 8, y], [Rx - R0 - 8, y], css('--ink'), 1.6, 9);
+    for (let i = 0; i < 2; i++) {
+      electron(c, ex(i), y - 26, 7 * k);
+      if (dir === 'out') arrow(c, [ex(i), y - 6], [ex(i), y - 16], css('--cool'), 1.4, 5);
+      else arrow(c, [ex(i), y - 26 - 20 * k], [ex(i), y - 26 - 9 * k], css('--cool'), 1.4, 5);
+    }
+    text(c, dir === 'out' ? (o.verb || '電子を 2 個失う') : '電子を 2 個受けとる', 200, y + 16, { size: 12 });
+    if (o.note) text(c, o.note, Rx + R0 + 8, y, { size: 11, col: muted, align: 'left' });
+  }
+  function drawDaniellSub(c) {
+    const muted = css('--muted'), n = shown(), c0 = countAt(0), cn = countAt(n), L = subLay();
+    if (hid('react')) {                                            // 問題：電極で起こる変化を隠す
+      [['亜鉛板', '−極（亜鉛板）'], ['銅板', '＋極（銅板）']].forEach(([a, b], i) => {
+        text(c, (hid('pole') ? a : b) + '：何が起こるか', 16, L.rows[i] - 34 - 24 * K(c), { size: 12, w: 700, align: 'left' });
+        text(c, '？', 240, L.rows[i], { size: 22, w: 700, col: muted });
+      });
+    } else {
+      changeRow(c, L.rows[0], 'Zn', 'out', { label: hid('pole') ? '亜鉛板：亜鉛が溶け出す' : '−極（亜鉛板）：亜鉛が溶け出す', verb: '電子を 2 個放出する', note: '水溶液へ' });
+      changeRow(c, L.rows[1], 'Cu', 'in', { label: hid('pole') ? '銅板：銅が付着する' : '＋極（銅板）：銅が付着する', note: '銅板に付着' });
+    }
+    c.strokeStyle = css('--line'); c.lineWidth = 1; seg(c, [16, L.line], [464, L.line]);
+    text(c, `イオンの数（2 つの水溶液の合計、${n} 目盛り）`, 16, L.line + 16, { size: 12, w: 700, align: 'left' });
+    [['Zn^2+', 'ふえる'], ['Cu^2+', '減る'], ['SO4^2-', '変わらない']].forEach(([key, word], i) => {
+      const y = L.line + 40 + i * L.lh, a = c0[key][0] + c0[key][1], b = cn[key][0] + cn[key][1];
+      text(c, ION[key].name, 24, y, { size: 12, align: 'left' });
+      chem(c, key, 128, y, { size: 12, align: 'left', col: css(qOf(key) > 0 ? '--warm' : '--cool') });
+      text(c, hid('count') ? '？' : `${a} 個 → ${b} 個`, 300, y, { size: 12, num: true });
+      if (n > 0 && !hid('count')) text(c, word, 456, y, { size: 12, w: 700, align: 'right' });
+    });
+    if (n === 0) text(c, '（時間を進めると変わる）', 24, L.line + 40 + 3 * L.lh - 2, { size: 11, align: 'left', col: muted });   // 数の行と重ならないよう下の行に（スマホ幅で重なっていた）
+    drawFocusSub(c);
+  }
+
+  // =====================================================================
+  // 金属のイオンへのなりやすさ（マイクロプレート。行＝水溶液、列＝金属片）
+  // =====================================================================
+  function mGeo(narrow) {
+    return narrow ? { W: 420, H: 414, xs: [182, 272, 362], ys: [140, 240, 340], R: 36, top: 72, narrow: true }
+                  : { W: 760, H: 420, xs: [330, 470, 610], ys: [130, 240, 350], R: 44, top: 62, narrow: false };
+  }
+  function drawMetal(c, g) {
+    const ink = css('--ink'), muted = css('--muted');
+    // プレートの枠
+    c.fillStyle = css('--panel'); c.strokeStyle = css('--line'); c.lineWidth = 1.5;
+    const pad = g.narrow ? 10 : 18, px0 = g.xs[0] - g.R - pad, px1 = g.xs[2] + g.R + pad, py0 = g.ys[0] - g.R - 16, py1 = g.ys[2] + g.R + 26;
+    c.beginPath(); c.roundRect(px0, py0, Math.min(px1, g.W - 4) - px0, py1 - py0, 12); c.fill(); c.stroke();
+    text(c, '金属片', (g.xs[0] + g.xs[2]) / 2, g.top - 34, { size: 11, col: muted });
+    MKEYS.forEach((m, ci) => text(c, METAL[m].name, g.xs[ci], g.top - 14, { size: 12, w: 700 }));
+    SKEYS.forEach((s, ri) => {
+      const y = g.ys[ri], nm = SOLN[s].name;
+      if (g.narrow) { text(c, nm.replace('水溶液', ''), 10, y - 9, { size: 12, w: 700, align: 'left' }); text(c, '水溶液', 10, y + 9, { size: 12, w: 700, align: 'left' }); }
+      else text(c, nm, 30, y, { size: 12, w: 700, align: 'left' });
+      MKEYS.forEach((m, ci) => {
+        const x = g.xs[ci], re = reacts(m, s), sel = state.metal === m && state.sol === s, k = K(c);
+        c.beginPath(); c.arc(x, y, g.R, 0, Math.PI * 2); c.fillStyle = 'rgba(110, 160, 210, 0.18)'; c.fill(); c.strokeStyle = muted; c.lineWidth = 1.2; c.stroke();
+        // 金属片
+        const w = g.R * 1.15, h = g.R * 0.44;
+        c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, 3); c.fillStyle = METAL_COL[m][0]; c.fill(); c.strokeStyle = METAL_COL[m][1]; c.lineWidth = 1.2; c.stroke();
+        chem(c, m, x, y + 0.5, { size: 11, col: METAL_COL[m][2] });
+        // 付着した金属（色は示さない。印だけ）
+        if (re && !hid('result')) {
+          c.fillStyle = '#3e454d'; c.strokeStyle = '#ffffff'; c.lineWidth = 0.8;
+          for (let i = 0; i < 10; i++) { const top = i < 5, xx = x - w / 2 + ((i % 5) + 0.5) * w / 5, yy = y + (top ? -1 : 1) * (h / 2 + 2.5 * k); c.beginPath(); c.arc(xx, yy, 3 * k, 0, Math.PI * 2); c.fill(); c.stroke(); }
+        }
+        if (sel) { c.strokeStyle = ink; c.lineWidth = 3; c.beginPath(); c.arc(x, y, g.R + 5, 0, Math.PI * 2); c.stroke(); }
+        const word = hid('result') ? '？' : re ? '金属が付着' : '変化なし';
+        text(c, word, x, y + g.R + 13, { size: 11, w: re && !hid('result') ? 700 : 500, col: re && !hid('result') ? ink : muted, halo: css('--panel') });
+      });
+    });
+    drawFocusMain(c, g);
+  }
+  function wellAt(g, x, y) {
+    for (let ri = 0; ri < 3; ri++) for (let ci = 0; ci < 3; ci++) if (Math.hypot(x - g.xs[ci], y - g.ys[ri]) <= g.R + 8) return [SKEYS[ri], MKEYS[ci]];
+    return null;
+  }
+  // 横の図：選んだ組み合わせで起こること
+  function chemLine(c, parts, x, y, size) {                       // [['Mg'], ' → ', …] を左から描く（化学式と字を交互に）
+    let px = x;
+    for (const p of parts) {
+      if (Array.isArray(p)) px += chem(c, p[0], px, y, { size, align: 'left' });
+      else { text(c, p, px, y, { size, w: 700, align: 'left', halo: false }); c.font = `700 ${size}px ${css('--font-body')}`; px += c.measureText(p).width; }
+    }
+  }
+  function drawMetalSub(c) {
+    const m = state.metal, s = state.sol, S = SOLN[s], re = reacts(m, s), muted = css('--muted'), L = subLay();
+    text(c, `${METAL[m].name}片 ＋ ${S.name}`, 16, 20, { size: 13, w: 700, align: 'left' });
+    if (hid('result')) { wrap(c, 'どの組み合わせで金属が付着するか、イオンへのなりやすさから考える。', 240, 170, 400, 22, { size: 13 }); drawFocusSub(c); return; }
+    if (re) {
+      changeRow(c, L.rows[0], m, 'out', { label: `金属片：${METAL[m].name}原子が溶け出す`, note: '水溶液へ' });
+      changeRow(c, L.rows[1], S.m, 'in', { label: `水溶液：${ION[S.ion].name}が原子になる`, note: '金属片に付着' });
+      c.strokeStyle = css('--line'); c.lineWidth = 1; seg(c, [16, L.line], [464, L.line]);
+      const eqs = [EQ_OUT_C[m], EQ_IN_C[S.m]].filter(Boolean);
+      if (eqs.length) { chemLine(c, ['式（電子は ', ['e^-'], ' で表す）'], 16, L.line + 14, 11); eqs.forEach((e, i) => chemLine(c, e, 24, L.line + 36 + i * L.lh, 14)); }
+      else wrap(c, `${METAL[m].name}原子が電子を失い、${ION[S.ion].name}が電子を受けとる。`, 240, L.line + 30, 420, 20, { size: 12 });
+    } else {
+      const same = m === S.m;
+      drawAtomBall(c, m, 130, 110, 22); text(c, ION[m + '^2+'].aname, 130, 110 + 22 * K(c) + 12, { size: 11, col: muted });
+      drawIonBall(c, S.ion, 350, 110, 22 * K(c)); text(c, ION[S.ion].name, 350, 110 + 22 * K(c) + 12, { size: 11, col: muted });
+      text(c, '電子の受けわたしは起こらない', 240, 110, { size: 12, w: 700 });
+      wrap(c, same ? `金属片と水溶液のイオンが同じ金属（${METAL[m].name}）なので、反応は起こらない。`
+        : `${METAL[m].name}は${METAL[S.m].name}よりイオンになりにくい。${METAL[m].name}原子は電子を失わず、${ION[S.ion].name}は水溶液の中にそのまま残る。`, 240, 200, 420, 22, { size: 13 });
+    }
+    text(c, 'イオンになりやすい順：マグネシウム ＞ 亜鉛 ＞ 銅', 240, L.H - 14, { size: 12, w: 700 });
+    drawFocusSub(c);
+  }
+
+  // ---------- 問題の「図をこの状態にして見る」の強調枠（--focus の点線、塗り 12%。問題タブは別のセッションで足す） ----------
+  // state.focus：parts（ダニエル電池：zn・cu・wire・motor・membrane・left・right）、wells（なりやすさ：[[水溶液, 金属片], …]）、sub（横の図：row0・row1・sum）
+  function focusBoxes(c, boxes) {
+    const col = css('--focus');
+    for (const [x, y, w, h] of boxes) {
+      c.globalAlpha = 0.12; c.fillStyle = col; c.fillRect(x, y, w, h); c.globalAlpha = 1;
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 4]); c.strokeRect(x, y, w, h); c.setLineDash([]);
+    }
+  }
+  function drawFocusMain(c, g) {
+    const F = state.focus; if (!F) return;
+    const B = [], on = (k) => (F.parts || []).includes(k);
+    if (state.mode === 'daniell') {
+      if (on('zn')) B.push([g.zx - 30, g.rodTop - 4, 60 + 12, g.rodBot - g.rodTop + 8]);
+      if (on('cu')) B.push([g.ux - 42, g.rodTop - 4, 72, g.rodBot - g.rodTop + 8]);
+      if (on('wire')) B.push([g.zx - 16, g.wireY - 40, g.ux - g.zx + 32, 80]);
+      if (on('motor')) B.push([g.cx - 30, g.wireY - 30, 60, 60]);
+      if (on('membrane')) B.push([g.cx - 14, g.top - 26, 28, g.bot - g.top + 30]);
+      if (on('left')) B.push([g.x0 + 4, g.lt + 4, g.cx - g.x0 - 8, g.bot - g.lt - 8]);
+      if (on('right')) B.push([g.cx + 4, g.lt + 4, g.x1 - g.cx - 8, g.bot - g.lt - 8]);
+    } else for (const [s, m] of F.wells || []) { const x = g.xs[MKEYS.indexOf(m)], y = g.ys[SKEYS.indexOf(s)]; B.push([x - g.R - 10, y - g.R - 10, g.R * 2 + 20, g.R * 2 + 30]); }
+    focusBoxes(c, B);
+  }
+  function drawFocusSub(c) {
+    const F = state.focus; if (!F || !F.sub) return;
+    const B = [], on = (k) => F.sub.includes(k), L = subLay();
+    L.rows.forEach((y, i) => { if (on('row' + i)) B.push([8, y - 70, 464, 104 + (L.H - (L.ex || 0) - 360) / 2]); });
+    if (on('sum')) B.push([8, L.line + 4, 464, L.H - L.line - 8]);
+    focusBoxes(c, B);
+  }
+
+  // ---------- 図 ----------
+  const mainGeo = () => (state.mode === 'daniell' ? dGeo : mGeo)(isNarrow());
+  const fits = [fitCanvas(mc, mx, () => mainGeo().W), fitCanvas(sc, sx, () => 480)];
+  function drawMain() {
+    const g = mainGeo();
+    sizeCanvas(mc, g.W, g.H); fits[0]();
+    mx.setTransform(SCALE, 0, 0, SCALE, 0, 0); mx.fillStyle = css('--map'); mx.fillRect(0, 0, g.W, g.H);
+    (state.mode === 'daniell' ? drawDaniell : drawMetal)(mx, g);
+  }
+  function drawSub() {
+    const H = subLay().H;
+    sizeCanvas(sc, 480, H); fits[1]();
+    sx.setTransform(SCALE, 0, 0, SCALE, 0, 0); sx.fillStyle = css('--map'); sx.fillRect(0, 0, 480, H);
+    (state.mode === 'daniell' ? drawDaniellSub : drawMetalSub)(sx);
+  }
+
+  // ---------- 記録 ----------
+  const tr = (h, v, cls = '') => `<tr><th>${h}</th><td class="${cls}">${v}</td></tr>`;
+  const ionCell = (k) => `${ION[k].name} <span class="eq">${chemHTML(k)}</span>`;
+  function renderDaniellRecord() {
+    const n = shown(), on = !!state.sw, cnt = countAt(n), cr = crossed(n), hp = hid('pole'), hf = hid('flow'), hc = hid('count');
+    let N = tr('導線', on ? 'つないでいる（電流が流れ、モーターが回る）' : 'はずしている（電流は流れず、モーターは回らない）', on ? 'i' : '');
+    N += tr('−極', hp ? '？' : '亜鉛板') + tr('＋極', hp ? '？' : '銅板');
+    N += tr('電子の向き', hf ? '？' : '亜鉛板 → 導線 → 銅板', hf ? '' : 'b') + tr('電流の向き', hf ? '？' : '銅板 → モーター → 亜鉛板', hf ? '' : 'i');
+    N += tr('亜鉛板', n ? `表面が溶け出す（亜鉛原子 ${n} 個が亜鉛イオンになった）` : '—');
+    N += tr('銅板', n ? `表面に赤色の物質（銅）が付着する（銅イオン ${n} 個が銅原子になった）` : '—');
+    N += tr('セロハン', n ? `亜鉛イオン ${cr.zn} 個が硫酸銅水溶液側へ、硫酸イオン ${cr.so4} 個が硫酸亜鉛水溶液側へ移動した` : '—');
+    N += tr('イオンの数', hc ? '？' : ['Zn^2+', 'Cu^2+', 'SO4^2-'].map(k => `${ionCell(k)} ${cnt[k][0] + cnt[k][1]} 個（硫酸亜鉛側 ${cnt[k][0]}・硫酸銅側 ${cnt[k][1]}）`).join('<br>'));
+    $('now').innerHTML = `<tbody>${N}</tbody>`;
+    $('tbl-h').textContent = '時間ごとのイオンの数（2 つの水溶液の合計）';
+    $('tbl').innerHTML = `<thead><tr><th>時間</th><th>${ionCell('Zn^2+')}</th><th>${ionCell('Cu^2+')}</th><th>${ionCell('SO4^2-')}</th></tr></thead><tbody>` +
+      [...Array(n + 1).keys()].map(t => { const m = countAt(t), v = (k) => hc ? '？' : m[k][0] + m[k][1]; return `<tr class="${t === n ? 'on' : ''}"><th>${t} 目盛り</th><td class="n">${v('Zn^2+')}</td><td class="n">${v('Cu^2+')}</td><td class="n">${v('SO4^2-')}</td></tr>`; }).join('') + '</tbody>';
+    $('tbl-note').textContent = n ? '' : '時間を進めると、ここに数がたまる';
+    const R = ['ダニエル電池では、亜鉛板が−極、銅板が＋極になる。',
+      '−極の亜鉛板では、亜鉛原子が電子を 2 個放出して亜鉛イオンになり、水溶液に溶け出す（亜鉛板の質量は減る）。',
+      '電子は導線を通って亜鉛板から銅板へ移動する。電流の向きはその逆で、銅板 → モーター → 亜鉛板。',
+      '＋極の銅板では、水溶液の中の銅イオンが電子を 2 個受けとって銅原子になり、銅板に付着する（銅板の質量はふえる）。',
+      '電流を流し続けると、亜鉛イオンはふえ、銅イオンは減り、硫酸イオンは変わらない（2 つの水溶液の合計）。',
+      '物質がもつ化学エネルギーが、電気エネルギーに変わる。'];
+    $('rules').innerHTML = R.map(s => `<p>${s}</p>`).join('');
+    $('why').innerHTML = n === 0
+      ? '<strong>なぜ亜鉛板が−極になるのか</strong>亜鉛は銅よりイオンになりやすい。そのため亜鉛板では、亜鉛原子が電子を放出して亜鉛イオンになる。電子が出ていく亜鉛板が−極、電子が入ってくる銅板が＋極になる。'
+      : '<strong>セロハンを通るイオン</strong>セロハンには、水の粒子やイオンが通れる小さな穴がある。亜鉛イオンが硫酸銅水溶液側へ、硫酸イオンが硫酸亜鉛水溶液側へ少しずつ移動するので、電気的なかたよりが生じにくくなる。';
+  }
+  function renderMetalRecord() {
+    const m = state.metal, s = state.sol, S = SOLN[s], re = reacts(m, s), hr = hid('result');
+    let N = tr('金属片', METAL[m].name) + tr('水溶液', `${S.name}（${ionCell(S.ion)} をふくむ）`);
+    N += tr('結果', hr ? '？' : re ? `金属片の表面に${METAL[S.m].name}が付着する` : '変化しない', !hr && re ? 'i' : '');
+    if (!hr && re) {
+      N += tr('起こること', `${METAL[m].name}原子が電子を 2 個失って${ION[m + '^2+'].name}になり、水溶液に溶け出す。${ION[S.ion].name}が電子を 2 個受けとって${METAL[S.m].name}原子になり、付着する。`);
+      const eqs = [EQ_OUT[m], EQ_IN[S.m]].filter(Boolean);
+      if (eqs.length) N += tr('式（電子を e<sup>−</sup> で表す）', eqs.map(e => `<span class="eq">${e}</span>`).join('<br>'));
+    }
+    $('now').innerHTML = `<tbody>${N}</tbody>`;
+    $('tbl-h').textContent = '9 通りの結果（○ 金属が付着した　− 変化なし）';
+    $('tbl').className = 'rt res';
+    $('tbl').innerHTML = `<thead><tr><th>水溶液 ＼ 金属片</th>${MKEYS.map(k => `<th style="text-align:center">${METAL[k].name}</th>`).join('')}</tr></thead><tbody>` +
+      SKEYS.map(sk => `<tr><th>${SOLN[sk].name}</th>${MKEYS.map(mk => { const v = hr ? '？' : reacts(mk, sk) ? '○' : '−', sel = mk === m && sk === s; return `<td class="${sel ? 'on' : ''}"><button type="button" class="cb" data-cell="${sk},${mk}" aria-pressed="${sel}" aria-label="${METAL[mk].name}片と${SOLN[sk].name}：${hr ? '？' : reacts(mk, sk) ? '金属が付着した' : '変化なし'}">${v}</button></td>`; }).join('')}</tr>`).join('') + '</tbody>';
+    $('tbl-note').textContent = '表の記号を押しても、その組み合わせを選べる';
+    $('rules').innerHTML = ['金属の種類によって、イオンへのなりやすさが違う。マグネシウム ＞ 亜鉛 ＞ 銅 の順にイオンになりやすい。',
+      'イオンになりやすい金属を、それよりイオンになりにくい金属のイオンをふくむ水溶液に入れると、金属片の原子が電子を失って陽イオンになって溶け出し、水溶液の中の金属のイオンが電子を受けとって原子になり、金属片の表面に付着する。',
+      '同じ金属のイオンをふくむ水溶液に入れても、反応は起こらない。'].map(t => `<p>${t}</p>`).join('');
+    let Wy;
+    if (hr) Wy = '<strong>どの組み合わせで金属が付着するか</strong>金属片と、水溶液にふくまれる金属のイオンの、どちらがイオンになりやすいかで決まる。';
+    else if (re) Wy = `<strong>なぜ金属片の表面に${METAL[S.m].name}が付着するのか</strong>${METAL[m].name}は${METAL[S.m].name}よりイオンになりやすいので、${METAL[m].name}原子が電子を放出して${ION[m + '^2+'].name}になり、水溶液に溶け出す。その電子を${ION[S.ion].name}が受けとって${METAL[S.m].name}原子になり、金属片の表面に付着する。`;
+    else if (m === S.m) Wy = `<strong>なぜ変化しないのか</strong>金属片と、水溶液にふくまれるイオンが同じ金属（${METAL[m].name}）なので、反応は起こらない。`;
+    else Wy = `<strong>なぜ変化しないのか</strong>${METAL[m].name}は${METAL[S.m].name}よりイオンになりにくいので、${METAL[m].name}原子は電子を放出しない。${ION[S.ion].name}は水溶液の中にそのまま残る。`;
+    $('why').innerHTML = Wy;
+  }
+  function renderRecord() {
+    $('tbl').className = 'rt';
+    (state.mode === 'daniell' ? renderDaniellRecord : renderMetalRecord)();
+    document.querySelectorAll('#pole-table tr[data-row]').forEach(r => r.classList.toggle('on', state.mode === 'daniell' && r.dataset.row === 'ZnCu'));
+  }
+
+  // ---------- 文字（見出し・説明） ----------
+  function renderCaps() {
+    if (state.mode === 'daniell') {
+      $('main-title').textContent = 'ダニエル電池（セロハンで仕切った容器）';
+      $('main-cap').textContent = !state.sw ? '導線をはずしているので、電流は流れず、モーターは回らない' : hid('react') ? '赤い輪は陽イオン、青い輪は陰イオン、青い点は電子（数はめやす）' : '赤い輪は陽イオン、青い輪は陰イオン、青い点は電子。時間の 1 目盛りで、亜鉛原子 1 個が亜鉛イオンになり、銅イオン 1 個が銅原子になる（数はめやす）';
+      $('sub-title').textContent = '電極で起こる変化とイオンの数';
+      $('sub-note').textContent = hid('react') ? '' : '亜鉛原子 1 個が電子 2 個を放出して亜鉛イオン 1 個になり、銅イオン 1 個が電子 2 個を受けとって銅原子 1 個になる';
+      mc.setAttribute('aria-label', 'ダニエル電池の図');
+    } else {
+      $('main-title').textContent = 'マイクロプレートに金属片を入れた結果';
+      $('main-cap').textContent = '穴を押すと、その組み合わせを横の図と記録で見られる。黒い点は付着した金属（色は示さない）';
+      $('sub-title').textContent = '選んだ組み合わせで起こること（粒子のモデル）';
+      $('sub-note').textContent = '金属の原子が電子を失うと陽イオンになり、金属のイオンが電子を受けとると原子になる';
+      mc.setAttribute('aria-label', 'マイクロプレートの図。行は水溶液、列は金属片');
+    }
+  }
+
+  // ---------- 操作 ----------
+  const nIn = $('n');
+  function renderAll() {
+    const d = state.mode === 'daniell';
+    renderCaps();
+    document.querySelectorAll('[data-for]').forEach(g => { g.hidden = g.dataset.for !== state.mode; });
+    const press = (attr, v) => document.querySelectorAll(`[data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(v))));
+    press('mode', state.mode); press('sw', state.sw); press('metal', state.metal); press('sol', state.sol);
+    if (d) {
+      nIn.value = state.n; $('n-out').textContent = `${state.n} / ${MAXT}`;
+      $('n-dn').disabled = state.n <= 0; $('n-up').disabled = state.n >= MAXT;
+      $('play').textContent = reduced ? '1 目盛り進める' : playing ? '止める' : '動かす';
+      $('play').disabled = !playing && state.n >= MAXT; $('reset').disabled = state.n === 0 && !playing;
+    }
+    drawMain(); drawSub(); renderRecord();
+  }
+  function setN(v) {
+    v = Math.max(0, Math.min(MAXT, v));
+    if (v > 0) state.sw = 1;                                    // 時間が進むのは導線をつないでいる間だけ
+    if (v < state.n || reduced) tt = v;                         // 戻すときは動かさずに戻す
+    state.n = v; renderAll(); kick();
+  }
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.mode; playing = false; tt = state.n; renderAll(); }));
+  document.querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => { state.sw = Number(b.dataset.sw); if (!state.sw) { playing = false; tt = state.n; } renderAll(); }));
+  document.querySelectorAll('[data-metal]').forEach(b => b.addEventListener('click', () => { state.metal = b.dataset.metal; renderAll(); }));
+  document.querySelectorAll('[data-sol]').forEach(b => b.addEventListener('click', () => { state.sol = b.dataset.sol; renderAll(); }));
+  $('tbl').addEventListener('click', (e) => { const b = e.target.closest('[data-cell]'); if (!b) return; [state.sol, state.metal] = b.dataset.cell.split(','); renderAll(); });
+  mc.addEventListener('click', (e) => {
+    if (state.mode !== 'metal') return;
+    const g = mainGeo(), r = mc.getBoundingClientRect(), hit = wellAt(g, (e.clientX - r.left) / r.width * g.W, (e.clientY - r.top) / r.height * g.H);
+    if (hit) { [state.sol, state.metal] = hit; renderAll(); }
+  });
+  mc.addEventListener('pointermove', (e) => {
+    if (state.mode !== 'metal' || e.pointerType !== 'mouse') { mc.style.cursor = 'default'; return; }
+    const g = mainGeo(), r = mc.getBoundingClientRect();
+    mc.style.cursor = wellAt(g, (e.clientX - r.left) / r.width * g.W, (e.clientY - r.top) / r.height * g.H) ? 'pointer' : 'default';
+  });
+  nIn.addEventListener('input', () => { playing = false; setN(Number(nIn.value)); });
+  $('n-dn').addEventListener('click', () => { playing = false; setN(state.n - 1); });
+  $('n-up').addEventListener('click', () => { playing = false; setN(state.n + 1); });
+  $('play').addEventListener('click', () => {
+    if (reduced) { setN(state.n + 1); return; }
+    if (playing) { playing = false; renderAll(); return; }
+    playing = true; setN(state.n + 1);
+  });
+  $('reset').addEventListener('click', () => { playing = false; state.n = 0; tt = 0; renderAll(); });
+
+  // 動き：亜鉛イオンが溶け出し、銅イオンが銅板へ、イオンがセロハンを通り、電子の点が導線を進む（tt が state.n へ 1 目盛り 1 秒で近づく）。
+  // 「動かす」の間は着いたら次の目盛りへ。reduced motion では動かさない
+  let ticking = false, lastNow = null;
+  function kick() { if (reduced) { tt = state.n; drawMain(); drawSub(); return; } if (ticking) return; ticking = true; lastNow = null; requestAnimationFrame(loop); }
+  function loop(now) {
+    const dt = lastNow === null ? 0 : Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+    const before = Math.floor(tt + 1e-6);
+    if (tt < state.n) tt = Math.min(state.n, tt + dt * 1.0);
+    if (playing && tt >= state.n) { if (state.n < MAXT) { state.n++; renderAll(); } else { playing = false; renderAll(); } }
+    if (!document.hidden && state.mode === 'daniell') { drawMain(); drawSub(); if (Math.floor(tt + 1e-6) !== before) renderRecord(); }
+    if (tt < state.n || playing) requestAnimationFrame(loop); else { ticking = false; renderAll(); }
+  }
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAll(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
+  renderAll();
+
+  // ---------- 問題（難易度は3段階、各 7 問） ----------
+  // 問題を開くと図が setup の状態になる（INIT に上書き、時間は動かさずにその目盛り）。hide は答えになるものを隠す（hid）。
+  // reveal は「図をこの状態にして見る」のときだけ上書きする値。reveal の n が setup の n より大きいときは、setup の目盛りから動かして見せる。
+  // focus は drawFocusMain・drawFocusSub の枠（parts・wells・sub）、el（下の全幅の表の行・文の id）は .hl。scroll はスクロール先（'main'・'sub' か id、省くと el の先頭か目玉の図）。
+  // なりやすさ・ダニエル電池・身のまわりの電池（i・j・k）は「よく出る」の印がつかない小単元（docs/reference/nyushi-ion.md）なので freq は付けない。
+  // 答えはモデル（reacts・countAt・simulate のセロハンを通ったイオン）から計算する。
+  // [未確認] Zn → Zn²⁺ ＋ 2e⁻ とダニエル電池の両極の式（D03）は、問題文・選択肢・解説にも書かない。式は確かめた Mg → Mg²⁺ ＋ 2e⁻・Cu²⁺ ＋ 2e⁻ → Cu だけ（誤りの選択肢は電気の数が合わない形にする）。
+  const KEYS = ['ア', 'イ', 'ウ', 'エ'];
+  const LEVELS = [['easy', 'イージー', '用語・決まり・しくみの一問一答（入試の小問1〜2の型）'], ['std', 'スタンダード', 'マイクロプレートの結果とダニエル電池の図の読み取り（入試の標準的な小問の型）'], ['hard', 'ハード', 'イオンの動き・電子の受けわたしの組み合わせと理由（正答率が下がる小問の型）']];
+  function withState(o, fn) { const keep = { ...state }; Object.assign(state, INIT, o); try { return fn(); } finally { Object.assign(state, keep); } }
+  const put = (ok, wrong, k) => { const a = wrong.slice(); a.splice(k, 0, ok); return a; };
+  const mN = (m) => METAL[m].name;
+  const ionN = (k) => ION[k].name;
+  // なりやすさ：9 通りの結果（reacts）から
+  const solOf = (m) => SKEYS.find(s => SOLN[s].m === m);
+  const more = (a, b) => reacts(a, solOf(b));                      // a の方が b よりイオンになりやすい（a 片を b のイオンの水溶液に入れると b が付着する）
+  const nR = (m) => SKEYS.filter(s => reacts(m, s)).length;
+  const ORDER = [...MKEYS].sort((a, b) => nR(b) - nR(a)), ordW = (o) => o.map(mN).join(' ＞ ');
+  const sw = (o, i, j) => { const a = o.slice(); [a[i], a[j]] = [a[j], a[i]]; return a; };
+  const S1C = put(ordW(ORDER), [ordW([...ORDER].reverse()), ordW(sw(ORDER, 1, 2)), ordW(sw(ORDER, 0, 1))], 1);
+  const resTable = () => `<table class="qt"><thead><tr><th>水溶液 ＼ 金属片</th>${MKEYS.map(m => `<th>${mN(m)}</th>`).join('')}</tr></thead><tbody>` +
+    SKEYS.map(s => `<tr><th>${SOLN[s].name}</th>${MKEYS.map(m => `<td>${reacts(m, s) ? '○' : '−'}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+  const DEP6 = reacts('Mg', 'ZnSO4') ? mN(SOLN.ZnSO4.m) : '何も付着しない';
+  const S6C = put(DEP6, ['亜鉛', 'マグネシウム', '銅', '何も付着しない'].filter(w => w !== DEP6).slice(0, 3), 3);
+  // ダニエル電池：−極はイオンになりやすい方の金属
+  const NEG = more('Zn', 'Cu') ? 'Zn' : 'Cu', POS = NEG === 'Zn' ? 'Cu' : 'Zn';
+  const QZ = ION['Zn^2+'].q;                                         // 亜鉛原子 1 個が放出する電子の数
+  const tot = (c, k) => c[k][0] + c[k][1], C0 = countAt(0), CM = countAt(MAXT);
+  const dirW = (k) => tot(CM, k) > tot(C0, k) ? 'ふえる' : tot(CM, k) < tot(C0, k) ? '減る' : '変わらない';
+  const tri = (a, b, c) => `${ionN('Zn^2+')}：${a}　${ionN('Cu^2+')}：${b}　${ionN('SO4^2-')}：${c}`;
+  const T5 = [dirW('Zn^2+'), dirW('Cu^2+'), dirW('SO4^2-')];
+  const S5C = put(tri(...T5), [['減る', 'ふえる', '変わらない'], ['ふえる', '減る', '減る'], ['変わらない', '減る', 'ふえる']].filter(t => t.join() !== T5.join()).slice(0, 3).map(t => tri(...t)), 0);
+  // セロハンを通ったイオン（simulate の記録から。from 側 → 反対側へ動いた種類）
+  const SIM = simulate(dGeo(false));
+  const crossKinds = (from) => [...new Set(SIM.events.slice(1).map(ev => { const a = SIM.snaps[ev.t - 1].get(ev.cross), b = SIM.snaps[ev.t].get(ev.cross); return a.side === from && b.side !== from ? a.k : null; }).filter(Boolean))];
+  const L2R = crossKinds(0), R2L = crossKinds(1), CR = crossed(MAXT);
+  const pairW = (a, b) => `X：${a.map(ionN).join('と')}　Y：${b.map(ionN).join('と')}`;
+  const H1C = put(pairW(L2R, R2L), [[['Cu^2+'], ['SO4^2-']], [['SO4^2-'], ['Zn^2+']], [['Zn^2+'], ['Cu^2+']]].filter(([a, b]) => a.join() + b.join() !== L2R.join() + R2L.join()).slice(0, 3).map(([a, b]) => pairW(a, b)), 0);
+  // どの目盛りでも、それぞれの水溶液の＋と−の電気が等しいか
+  const sideQ = (n, sd) => { const c = countAt(n); return Object.keys(c).reduce((a, k) => a + qOf(k) * c[k][sd], 0); };
+  const BAL = [...Array(MAXT + 1).keys()].every(n => sideQ(n, 0) === 0 && sideQ(n, 1) === 0), C1 = countAt(1);
+  // 金属板の質量：亜鉛原子が亜鉛イオンになって溶け出せば亜鉛板は減り、銅イオンが付着すれば銅板はふえる
+  const mZn = tot(CM, 'Zn^2+') > tot(C0, 'Zn^2+') ? '減る' : 'ふえる', mCu = tot(CM, 'Cu^2+') < tot(C0, 'Cu^2+') ? 'ふえる' : '減る';
+  const massW = (a, b) => `亜鉛板：${a}　銅板：${b}`;
+  const H4C = put(massW(mZn, mCu), [['ふえる', '減る'], ['減る', '減る'], ['変わらない', 'ふえる']].filter(([a, b]) => a + b !== mZn + mCu).slice(0, 3).map(([a, b]) => massW(a, b)), 3);
+  // 電子オルゴール：＋端子に a、−端子に b の金属板をつなぐ。鳴るのは b（−極）の方がイオンになりやすいとき
+  const H7P = [['Zn', 'Cu'], ['Cu', 'Mg'], ['Mg', 'Zn'], ['Mg', 'Cu']], H7A = H7P.findIndex(([a, b]) => more(b, a));
+  const QUIZ = [
+    // ---- イージー ----
+    { level: 'easy', setup: { mode: 'daniell', n: 0 }, reveal: { n: 2 },
+      q: '電池は、物質がもつ何というエネルギーを、電気エネルギーに変えて取り出す装置か。',
+      choices: () => put('化学エネルギー', ['熱エネルギー', '光エネルギー', '運動エネルギー'], 2), answer: 2,
+      explain: () => '電池は、物質がもつ化学エネルギーを電気エネルギーに変える。ダニエル電池では、亜鉛と銅イオンの変化（化学変化）で電子が導線を流れ、モーターを回す。下の「電池のしくみ」の 1 段落目。',
+      focus: { parts: ['motor'], el: 'note-cell' } },
+    { level: 'easy', setup: { mode: 'daniell', n: 0, hide: ['pole', 'flow', 'react'] }, reveal: { n: 2, hide: [] },
+      q: '図のダニエル電池で、−極になるのはどれか。',
+      choices: () => put(`${mN(NEG)}板`, [`${mN(POS)}板`, '硫酸銅水溶液', '硫酸亜鉛水溶液'], 1), answer: 1,
+      explain: () => `2 種類の金属のうち、イオンになりやすい方の金属が−極になる。${mN(NEG)}は${mN(POS)}よりイオンになりやすいので、${mN(NEG)}板が−極、${mN(POS)}板が＋極。図の金属板の名前の横に「（−極）」「（＋極）」が出る。`,
+      focus: { parts: ['zn', 'cu'] } },
+    { level: 'easy', setup: { mode: 'metal', metal: 'Mg', sol: 'CuSO4', hide: ['result'] }, reveal: { hide: [] },
+      q: 'マグネシウム片を硫酸銅水溶液に入れると、マグネシウム原子は電子を失う。電子を失ったマグネシウム原子は何になるか。',
+      choices: () => put('陽イオン', ['陰イオン', '分子', '原子核'], 0), answer: 0,
+      explain: () => `原子が−の電気をもつ電子を失うと、＋の電気を帯びた陽イオンになる。マグネシウム原子は電子を 2 個失って${ionN('Mg^2+')}になり、水溶液に溶け出す。横の図の上の行（金属片：マグネシウム原子が溶け出す）。`,
+      focus: { wells: [['CuSO4', 'Mg']], sub: ['row0'], scroll: 'sub' } },
+    { level: 'easy', setup: { mode: 'daniell', n: 0, hide: ['flow', 'pole', 'react'] }, reveal: { n: 2, hide: [] },
+      q: 'ダニエル電池の亜鉛板と銅板を導線でつなぐと、モーターが回った。このとき電子はどのように移動するか。',
+      choices: () => put(`${mN(NEG)}板から導線を通って${mN(POS)}板へ`, [`${mN(POS)}板から導線を通って${mN(NEG)}板へ`, 'セロハンを通って、硫酸亜鉛水溶液から硫酸銅水溶液へ', '電子は移動しない'], 3), answer: 3,
+      explain: () => `${mN(NEG)}板では${mN(NEG)}原子が電子を放出し、その電子が導線を通って${mN(POS)}板へ移動する（電子の点が${mN(NEG)}板から${mN(POS)}板へ進む）。電流の向きは電子と逆で、${mN(POS)}板 → モーター → ${mN(NEG)}板。「銅板から亜鉛板へ」とまちがえやすい。`,
+      focus: { parts: ['wire'] } },
+    { level: 'easy', setup: { mode: 'daniell', n: 0 }, reveal: { n: 2 },
+      q: 'ダニエル電池の 2 つの水溶液はセロハンで仕切られている。セロハンには小さな穴があり、何が通れるか。',
+      choices: () => put('水の粒子やイオン', ['電子だけ', '金属の原子だけ', '何も通れない'], 1), answer: 1,
+      explain: () => 'セロハンには、水の粒子やイオンが通れる小さな穴がある。電流を流すと、亜鉛イオンや硫酸イオンがセロハンを通って少しずつ移動する。電子はセロハンではなく導線を通る。「図をこの状態にして見る」で時間を進めると、イオンがセロハンを通る。',
+      focus: { parts: ['membrane'] } },
+    { level: 'easy', setup: { mode: 'daniell', n: 0 },
+      q: 'マンガン乾電池やアルカリ乾電池のように、使いきりの電池を何というか。',
+      choices: () => put('一次電池', ['二次電池', '燃料電池', 'ダニエル電池'], 2), answer: 2,
+      explain: () => '使いきりの電池は一次電池、充電してくり返し使える電池は二次電池。下の「身のまわりの電池」の表の 1 行目。',
+      focus: { el: 'row-primary' } },
+    { level: 'easy', setup: { mode: 'daniell', n: 0 },
+      q: '燃料電池は、水素と酸素が化合するときに電気エネルギーを取り出す。このとき燃料電池からできる物質は何か。',
+      choices: () => put('水', ['二酸化炭素', '水素', '塩素'], 0), answer: 0,
+      explain: () => '燃料電池では、水素と酸素が化合して水ができる（2H<sub>2</sub> ＋ O<sub>2</sub> → 2H<sub>2</sub>O）。水の電気分解と逆の変化を利用していて、できる物質は水だけ。下の「身のまわりの電池」の表の燃料電池の行。',
+      focus: { el: 'row-fuel' } },
+    // ---- スタンダード ----
+    { level: 'std', setup: { mode: 'metal', metal: 'Mg', sol: 'CuSO4' },
+      q: () => `マイクロプレートに 3 種類の水溶液を入れ、マグネシウム・亜鉛・銅の金属片を入れた。表は結果である（○ 金属が付着した　− 変化なし）。${resTable()}金属をイオンになりやすい順に並べたものはどれか。`,
+      choices: () => S1C, answer: 1,
+      explain: () => `金属片の金属の方が、水溶液の中のイオンのもとの金属よりもイオンになりやすいとき、水溶液の中の金属のイオンが原子になって付着する。○ の数は${MKEYS.map(m => `${mN(m)}片が ${nR(m)}`).join('、')} で、多いほどイオンになりやすい。${mN(ORDER[0])}片はほかの 2 つの水溶液で付着し、${mN(ORDER[2])}片はどれとも反応しない。`,
+      focus: { wells: SKEYS.flatMap(s => MKEYS.filter(m => reacts(m, s)).map(m => [s, m])) } },
+    { level: 'std', setup: { mode: 'daniell', n: 0, hide: ['react'] }, reveal: { n: 2, hide: [] },
+      q: 'ダニエル電池に電流を流すと、銅板の表面に赤色（赤茶色）の物質が付着した。銅板の表面で起こる変化はどれか。',
+      choices: () => put('銅イオンが電子を 2 個受けとって銅原子になり、銅板に付着する', ['銅原子が電子を 2 個失って銅イオンになり、水溶液に溶け出す', '亜鉛イオンが電子を 2 個受けとって亜鉛原子になり、銅板に付着する', '水素イオンが電子を受けとって、水素が発生する'], 3), answer: 3,
+      explain: () => `${mN(NEG)}板から導線を通ってきた電子を、硫酸銅水溶液の中の銅イオンが 2 個受けとって銅原子になり、銅板に付着する。横の図の下の行。ダニエル電池では水素は発生しない（水素が発生するのは、うすい塩酸に亜鉛板と銅板を入れた電池）。`,
+      focus: { parts: ['cu'], sub: ['row1'] } },
+    { level: 'std', setup: { mode: 'metal', metal: 'Zn', sol: 'CuSO4' },
+      q: '「亜鉛は銅よりイオンになりやすい」と判断するには、マイクロプレートのどの 2 つの結果を比べればよいか。',
+      choices: () => ['硫酸亜鉛水溶液に銅片を入れた結果と、硫酸銅水溶液に亜鉛片を入れた結果', '硫酸亜鉛水溶液にマグネシウム片を入れた結果と、硫酸銅水溶液にマグネシウム片を入れた結果', '硫酸マグネシウム水溶液に亜鉛片を入れた結果と、硫酸マグネシウム水溶液に銅片を入れた結果', '硫酸亜鉛水溶液に亜鉛片を入れた結果と、硫酸銅水溶液に銅片を入れた結果'], answer: 0,
+      explain: () => `亜鉛と銅を比べるので、亜鉛と銅のイオンの組み合わせを見る。硫酸亜鉛水溶液＋銅片は${reacts('Cu', 'ZnSO4') ? '金属が付着' : '変化なし'}、硫酸銅水溶液＋亜鉛片は${reacts('Zn', 'CuSO4') ? '銅が付着' : '変化なし'}。亜鉛原子は電子を失って亜鉛イオンになるが、銅原子はならないので、亜鉛の方がイオンになりやすい。マグネシウムがかかわる組や、同じ金属の組では、亜鉛と銅は比べられない。`,
+      focus: { wells: [['ZnSO4', 'Cu'], ['CuSO4', 'Zn']] } },
+    { level: 'std', setup: { mode: 'daniell', n: 0, hide: ['react'] }, reveal: { n: 1, hide: [] },
+      q: 'ダニエル電池の亜鉛板の表面では、亜鉛が溶け出す。このとき亜鉛板で起こる変化を、粒子の数で表したものはどれか。',
+      choices: () => put(`亜鉛原子 1 個が電子 ${QZ} 個を放出して、亜鉛イオン 1 個になる`, [`亜鉛原子 1 個が電子 ${QZ} 個を受けとって、亜鉛イオン 1 個になる`, `亜鉛イオン 1 個が電子 ${QZ} 個を受けとって、亜鉛原子 1 個になる`, '亜鉛原子 1 個が電子 1 個を放出して、亜鉛イオン 1 個になる'], 2), answer: 2,
+      explain: () => `亜鉛イオンは＋の電気を ${QZ} つ分帯びている（Zn<sup>2+</sup>）。亜鉛原子 1 個が電子 ${QZ} 個を放出すると、亜鉛イオン 1 個になって水溶液に溶け出す。放出した電子は導線を通って銅板へ移動する。横の図の上の行。「図をこの状態にして見る」で 1 目盛り進めると、亜鉛板の表面の亜鉛原子 1 個が亜鉛イオンになる。`,
+      focus: { parts: ['zn'], sub: ['row0'] } },
+    { level: 'std', setup: { mode: 'daniell', n: 0, hide: ['count'] }, reveal: { n: MAXT, hide: [] },
+      q: 'ダニエル電池に電流を流し続けた。2 つの水溶液を合わせた亜鉛イオン・銅イオン・硫酸イオンの数は、それぞれどうなるか。',
+      choices: () => S5C, answer: 0,
+      explain: () => `亜鉛板から亜鉛イオンが溶け出すので亜鉛イオンは${T5[0]}、銅イオンは銅原子になって銅板に付着するので${T5[1]}。硫酸イオンは電極で変化しないので${T5[2]}（セロハンを通っても、2 つの水溶液の合計は同じ）。図の ${MAXT} 目盛りでは、亜鉛イオン ${tot(C0, 'Zn^2+')} → ${tot(CM, 'Zn^2+')} 個、銅イオン ${tot(C0, 'Cu^2+')} → ${tot(CM, 'Cu^2+')} 個、硫酸イオン ${tot(C0, 'SO4^2-')} → ${tot(CM, 'SO4^2-')} 個。`,
+      focus: { sub: ['sum'], parts: ['left', 'right'] } },
+    { level: 'std', setup: { mode: 'metal', metal: 'Mg', sol: 'ZnSO4', hide: ['result'] }, reveal: { hide: [] },
+      q: '硫酸亜鉛水溶液にマグネシウム片を入れた。金属片の表面に付着する金属はどれか。',
+      choices: () => S6C, answer: 3,
+      explain: () => `マグネシウムは亜鉛よりイオンになりやすい。マグネシウム原子が電子を失ってマグネシウムイオンになり、水溶液の中の亜鉛イオンがその電子を受けとって亜鉛原子になり、金属片の表面に付着する（付着した金属の化学式は Zn）。横の図の下の行。`,
+      focus: { wells: [['ZnSO4', 'Mg']], sub: ['row1'] } },
+    { level: 'std', setup: { mode: 'daniell', n: 0 },
+      q: '次のうち、充電してくり返し使える二次電池はどれか。',
+      choices: () => put('リチウムイオン電池', ['マンガン乾電池', 'アルカリ乾電池', '酸化銀電池'], 1), answer: 1,
+      explain: () => 'リチウムイオン電池は二次電池（ほかに鉛蓄電池、ニッケル水素電池）。マンガン乾電池・アルカリ乾電池・酸化銀電池は、使いきりの一次電池。下の「身のまわりの電池」の表。',
+      focus: { el: ['row-primary', 'row-secondary'] } },
+    // ---- ハード ----
+    { level: 'hard', setup: { mode: 'daniell', n: 0 }, reveal: { n: MAXT },
+      q: 'ダニエル電池に電流を流すと、セロハンを通ってイオンが少しずつ移動する。硫酸亜鉛水溶液側から硫酸銅水溶液側へ移動するイオンを X、硫酸銅水溶液側から硫酸亜鉛水溶液側へ移動するイオンを Y とする。X・Y の組み合わせはどれか。',
+      choices: () => H1C, answer: 0,
+      explain: () => `硫酸亜鉛水溶液側では亜鉛イオン（陽イオン）がふえ、硫酸銅水溶液側では銅イオン（陽イオン）が減る。そこで、${L2R.map(ionN).join('と')}が硫酸銅水溶液側へ、${R2L.map(ionN).join('と')}が硫酸亜鉛水溶液側へ移動する。図の ${MAXT} 目盛りでは、亜鉛イオン ${CR.zn} 個と硫酸イオン ${CR.so4} 個がセロハンを通った。`,
+      focus: { parts: ['membrane'] } },
+    { level: 'hard', setup: { mode: 'daniell', n: 1 },
+      q: 'ダニエル電池で、イオンがセロハンを通って移動すると、どのようなよいことがあるか。',
+      choices: () => put('それぞれの水溶液で、＋の電気と−の電気のかたよりが生じにくくなる', ['電子がセロハンを通って、亜鉛板から銅板へ移動できるようになる', '亜鉛板と銅板の質量が等しくなる', '硫酸イオンが電子を受けとって、銅板に付着できるようになる'], 2), answer: 2,
+      explain: () => `亜鉛イオンがふえる硫酸亜鉛水溶液側は＋に、銅イオンが減る硫酸銅水溶液側は−にかたよろうとする。イオンがセロハンを通るので、電気的なかたよりが生じにくくなる。図の 1 目盛りでは、硫酸亜鉛水溶液側が亜鉛イオン ${C1['Zn^2+'][0]} 個・硫酸イオン ${C1['SO4^2-'][0]} 個、硫酸銅水溶液側が銅イオン ${C1['Cu^2+'][1]} 個・亜鉛イオン ${C1['Zn^2+'][1]} 個・硫酸イオン ${C1['SO4^2-'][1]} 個で、${BAL ? 'どちらも＋と−の電気が等しい' : '＋と−の電気を比べる'}。電子はセロハンではなく導線を通る。`,
+      focus: { parts: ['left', 'right', 'membrane'] } },
+    { level: 'hard', setup: { mode: 'daniell', n: 0, hide: ['pole', 'flow', 'react'] }, reveal: { n: 2, hide: [] },
+      q: 'ダニエル電池で亜鉛板が−極になる理由として、正しいものはどれか。',
+      choices: () => put(`${mN(NEG)}は${mN(POS)}よりイオンになりやすく、${mN(NEG)}原子が電子を放出して${mN(NEG)}イオンになり、その電子が導線を通って${mN(POS)}板へ移動するから`, [`${mN(POS)}は${mN(NEG)}よりイオンになりやすく、${mN(POS)}原子が電子を放出して${mN(POS)}イオンになり、その電子が導線を通って${mN(NEG)}板へ移動するから`, `${mN(NEG)}は${mN(POS)}よりイオンになりやすく、${mN(NEG)}イオンが電子を受けとって${mN(NEG)}原子になり、${mN(NEG)}板に付着するから`, '硫酸イオンがセロハンを通って硫酸亜鉛水溶液側へ移動し、亜鉛板に−の電気を運ぶから'], 1), answer: 1,
+      explain: () => `電子が出ていく電極が−極、電子が入ってくる電極が＋極。${mN(NEG)}は${mN(POS)}よりイオンになりやすいので、${mN(NEG)}板で${mN(NEG)}原子が電子を放出して溶け出し、電子は導線を通って${mN(POS)}板へ移動する。横の図の上の行と、導線の電子の点。`,
+      focus: { parts: ['zn', 'wire'], sub: ['row0'] } },
+    { level: 'hard', setup: { mode: 'daniell', n: 0, hide: ['react'] }, reveal: { n: MAXT, hide: [] },
+      q: 'ダニエル電池に長い時間電流を流した。亜鉛板と銅板の質量は、はじめと比べてそれぞれどうなるか。',
+      choices: () => H4C, answer: 3,
+      explain: () => `亜鉛板では亜鉛原子が亜鉛イオンになって溶け出すので、亜鉛板の質量は${mZn}。銅板では銅イオンが銅原子になって付着するので、銅板の質量は${mCu}。図の ${MAXT} 目盛りでは、亜鉛板の表面の亜鉛原子 ${MAXT} 個が溶け出し、銅原子 ${tot(C0, 'Cu^2+') - tot(CM, 'Cu^2+')} 個が銅板に付着した。`,
+      focus: { parts: ['zn', 'cu'] } },
+    { level: 'hard', setup: { mode: 'metal', metal: 'Zn', sol: 'CuSO4' },
+      q: () => `マイクロプレートの実験の結果（表）から、「銅は 3 つの金属の中で最もイオンになりにくい」と考えられる。その理由として正しいものはどれか。${resTable()}`,
+      choices: () => put('亜鉛とマグネシウムが電子を放出してそれぞれ亜鉛イオンとマグネシウムイオンになり、その電子を銅イオンが受けとって銅が付着したから', ['銅イオンが電子を放出して、亜鉛とマグネシウムが付着したから', '銅片を入れた水溶液では、どれも銅が溶け出して銅イオンになったから', '銅片を硫酸銅水溶液に入れると、銅が付着したから'], 2), answer: 2,
+      explain: () => `硫酸銅水溶液に亜鉛片・マグネシウム片を入れると${reacts('Zn', 'CuSO4') && reacts('Mg', 'CuSO4') ? 'どちらも銅が付着した' : '結果を見る'}。亜鉛原子・マグネシウム原子が電子を放出してイオンになり、その電子を銅イオンが受けとって銅原子になった。銅片はどの水溶液でも変化しない（銅原子は電子を放出しない）。記述で答えるなら：「亜鉛とマグネシウムが電子を放出して、それぞれ亜鉛イオンとマグネシウムイオンになり、その電子を銅イオンが受けとって銅が付着したことから、銅が最もイオンになりにくい。」`,
+      focus: { wells: [['CuSO4', 'Mg'], ['CuSO4', 'Zn'], ['MgSO4', 'Cu'], ['ZnSO4', 'Cu']] } },
+    { level: 'hard', setup: { mode: 'metal', metal: 'Mg', sol: 'CuSO4', hide: ['result'] }, reveal: { hide: [] },
+      q: '硫酸銅水溶液にマグネシウム片を入れると、金属片の表面に銅が付着した。マグネシウム原子の変化と銅イオンの変化を、電子を e<sup>−</sup> として表した式の組み合わせはどれか。',
+      choices: () => ['マグネシウム：Mg → Mg<sup>2+</sup> ＋ 2e<sup>−</sup>　銅：Cu<sup>2+</sup> ＋ 2e<sup>−</sup> → Cu', 'マグネシウム：Mg ＋ 2e<sup>−</sup> → Mg<sup>2+</sup>　銅：Cu<sup>2+</sup> → Cu ＋ 2e<sup>−</sup>', 'マグネシウム：Mg → Mg<sup>2+</sup> ＋ e<sup>−</sup>　銅：Cu<sup>2+</sup> ＋ e<sup>−</sup> → Cu', 'マグネシウム：Mg → Mg<sup>2+</sup> ＋ 2e<sup>−</sup>　銅：Cu<sup>2+</sup> → Cu ＋ 2e<sup>−</sup>'], answer: 0,
+      explain: () => 'マグネシウム原子は電子を 2 個失って、＋の電気を 2 つ分帯びたマグネシウムイオンになる（Mg → Mg<sup>2+</sup> ＋ 2e<sup>−</sup>）。銅イオンは電子を 2 個受けとって銅原子になる（Cu<sup>2+</sup> ＋ 2e<sup>−</sup> → Cu）。矢印の左右で、＋と−の電気の合計が等しくなっているかで確かめる。横の図の式。',
+      focus: { wells: [['CuSO4', 'Mg']], sub: ['row0', 'row1'], scroll: 'sub' } },
+    { level: 'hard', setup: { mode: 'metal', metal: 'Mg', sol: 'CuSO4' },
+      q: '電解質の水溶液に 2 種類の金属板 a・b を入れて電池をつくり、電子オルゴールの＋端子に a、−端子に b をつないだ。電子オルゴールは、＋端子を電池の＋極に、−端子を電池の−極につないだときだけ鳴る。鳴る組み合わせはどれか。',
+      choices: () => H7P.map(([a, b]) => `a：${mN(a)}　b：${mN(b)}`), answer: H7A,
+      explain: () => `2 種類の金属のうち、イオンになりやすい方の金属が−極になる。−端子につなぐ b の方がイオンになりやすいときに鳴る。イオンになりやすい順は ${ordW(ORDER)} なので、a ${mN(H7P[H7A][0])}・b ${mN(H7P[H7A][1])} だけが鳴る。下の「電池のしくみ」の表。`,
+      focus: { el: 'pole-table', wells: [['CuSO4', 'Mg'], ['MgSO4', 'Cu']] } },
+  ];
+  const txt = (v) => typeof v === 'function' ? v() : v;
+  const quizEl = $('panel-quiz');
+  const quiz = { level: 'easy', i: { easy: 0, std: 0, hard: 0 }, picked: QUIZ.map(() => null) };
+  const levelList = () => QUIZ.map((q, k) => [q, k]).filter(([q]) => q.level === quiz.level);
+  const current = () => levelList()[quiz.i[quiz.level]];
+  function clearFocus() { state.focus = null; document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); drawMain(); drawSub(); }
+  // from：動かしはじめの目盛り（省くと動かさない）
+  function applySetup(s, from = null) {
+    playing = false;
+    Object.assign(state, INIT, s);
+    tt = from !== null && !reduced ? Math.min(from, state.n) : state.n;
+    renderAll(); kick();
+  }
+  function showFocus(q) {
+    clearFocus();
+    applySetup({ ...q.setup, ...(q.reveal || {}) }, q.setup.n || 0);
+    state.focus = q.focus; drawMain(); drawSub();
+    [].concat(q.focus.el || []).forEach(id => $(id).classList.add('hl'));
+    const to = q.focus.scroll || [].concat(q.focus.el || 'main')[0];
+    (to === 'main' ? mc : to === 'sub' ? sc : $(to)).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  }
+  function renderQuiz() {
+    const list = levelList(), n = list.length, i = quiz.i[quiz.level], [q, qi] = list[i], picked = quiz.picked[qi];
+    const answered = list.filter(([, k]) => quiz.picked[k] !== null).length, correct = list.filter(([qq, k]) => quiz.picked[k] === qq.answer).length;
+    const levels = LEVELS.map(([id, name]) => { const c = QUIZ.filter((qq, k) => qq.level === id && quiz.picked[k] === qq.answer).length, m = QUIZ.filter(qq => qq.level === id).length; return `<button type="button" role="tab" data-level="${id}" aria-selected="${id === quiz.level}">${name}<small>${c}/${m}</small></button>`; }).join('');
+    const dots = list.map(([qq, k], j) => { const p = quiz.picked[k], cls = p === null ? '' : p === qq.answer ? 'ok' : 'ng'; return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j === i}" aria-label="問${j + 1}">${j + 1}</button>`; }).join('');
+    const choices = q.choices().map((c, k) => { const mark = picked === null ? '' : k === q.answer ? 'ok' : k === picked ? 'ng' : ''; return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked === null ? '' : ' disabled'}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`; }).join('');
+    const explain = picked === null ? '' : `<div class="explain"><div class="verdict ${picked === q.answer ? 'ok' : 'ng'}">${picked === q.answer ? '正解' : `ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain()}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML = `<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l => l[0] === quiz.level)[2]}</p><div class="qnav"><span>問 ${i + 1} / ${n}</span><div class="dots">${dots}</div></div><div class="q">${txt(q.q)}</div><div class="choices">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i === 0 ? ' disabled' : ''}>← 前</button><button type="button" class="qbtn" data-step="1"${i === n - 1 ? ' disabled' : ''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered ? '' : ' disabled'}>やり直す</button></div>`;
+  }
+  function goQuestion(j) { const list = levelList(); quiz.i[quiz.level] = Math.max(0, Math.min(list.length - 1, j)); clearFocus(); applySetup(current()[0].setup); renderQuiz(); }
+  quizEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.pick !== undefined) { quiz.picked[current()[1]] = +d.pick; renderQuiz(); }
+    else if (d.level) { quiz.level = d.level; goQuestion(quiz.i[quiz.level]); }
+    else if (d.go !== undefined) goQuestion(+d.go);
+    else if (d.step !== undefined) goQuestion(quiz.i[quiz.level] + +d.step);
+    else if (d.retry) { levelList().forEach(([, k]) => { quiz.picked[k] = null; }); goQuestion(0); }
+    else if (d.focus) showFocus(current()[0]);
+  });
+
+  // タブ。問題を開く前の実験の状態（実験・導線・時間・金属片・水溶液）は取っておき、「記録」に戻したら元に戻す（動きの途中なら、動き終えた形で戻す）
+  let saved = null;
+  const tabs = [['tab-rec', 'panel-rec'], ['tab-quiz', 'panel-quiz']];
+  tabs.forEach(([t, p]) => $(t).addEventListener('click', () => {
+    tabs.forEach(([t2, p2]) => { $(t2).setAttribute('aria-selected', String(t2 === t)); $(p2).hidden = p2 !== p; });
+    if (p === 'panel-quiz') { if (!saved) saved = { ...state, focus: null }; goQuestion(quiz.i[quiz.level]); }
+    else {
+      clearFocus();
+      if (saved) { playing = false; Object.assign(state, saved); tt = state.n; saved = null; renderAll(); }
+    }
+  }));
+  renderQuiz();
+
+  const NAV = window.UNIT_NAV || [];
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href, todo]) => href ? `<a href="${href}">${label}</a>` : `<span${todo ? ' class="todo" title="準備中"' : ''}>${label}</span>`).join('');
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

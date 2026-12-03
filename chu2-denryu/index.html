@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>中2 理科 電流とその利用｜動かして確かめる教材</title>
+<meta name="description" content="中学2年理科「電流とその利用」を、回路図・計器・グラフを動かして確かめる無料の教材。回路と電流・電圧から電流と磁界までの5章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu2-denryu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中2 理科 電流とその利用">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="中2 理科 電流とその利用｜動かして確かめる教材">
+<meta property="og:description" content="中学2年理科「電流とその利用」を、回路図・計器・グラフを動かして確かめる無料の教材。回路と電流・電圧から電流と磁界までの5章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu2-denryu/">
+<meta property="og:image" content="https://rikasimlab.github.io/chu2-denryu/ogp/mokuji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 単元の目次（気象の目次と同じ型）。上に回路図（電流がゆっくり流れる）、左上の表題枠に単元名、下に章の一覧を表の形で */
+  :root {
+    --paper: #eef1f4; --map: #f7f9fa; --panel: #ffffff; --ink: #17202a; --muted: #5f6b78; --line: #cfd6dd;
+    --warm: #d6451e; --cool: #1f63b3; --focus: #2a5d8f;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --warm: #ff7d52; --cool: #63a6ff; --focus: #7fb3ff; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --warm: #ff7d52; --cool: #63a6ff; --focus: #7fb3ff; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; }
+
+  /* 回路図 */
+  .hero { position: relative; height: clamp(230px, 34vw, 340px); border: 1.5px solid var(--ink); background: var(--map); overflow: hidden; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cartouche { position: absolute; left: 14px; top: 14px; max-width: calc(100% - 28px); padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; text-wrap: balance; }
+  .cartouche p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .lead { margin: 16px 0 0; max-width: 46em; font-size: 15px; }
+
+  /* 章の一覧 */
+  .chapters { list-style: none; margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .ch { position: relative; display: grid; grid-template-columns: 3em 1fr auto; column-gap: 14px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .ch .num { font-family: var(--font-num); font-weight: 600; font-size: 22px; line-height: 1; color: var(--ink); }
+  .ch h2 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .ch h2 a { color: var(--focus); text-decoration: none; }
+  .ch h2 a::after { content: ""; position: absolute; inset: 0; }
+  .ch:hover h2 a { text-decoration: underline; text-underline-offset: .18em; }
+  .ch h2 a:focus-visible { outline: none; }
+  .ch h2 a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ch .sum { margin: 4px 0 0; font-size: 14.5px; }
+  .ch .kw { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .ch .state { font-size: 14px; white-space: nowrap; color: var(--muted); }
+  .ch .state.open { color: var(--focus); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .ch.todo .num, .ch.todo h2 { color: var(--muted); }
+  .note { margin: 20px 0 0; font-size: 13px; color: var(--muted); max-width: 46em; }
+  @media (max-width: 520px) {
+    .hero { height: 240px; }
+    .ch { grid-template-columns: 2.4em 1fr; row-gap: 6px; }
+    .ch .state { grid-column: 2; justify-self: start; }
+  }
+  .up { margin: 0 0 10px; font-size: 14px; }
+  .up a { color: var(--focus); text-underline-offset: .18em; }
+  @media (pointer: coarse) { .up a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style>
+
+<div class="app">
+  <p class="up"><a href="../">← 全単元の目次</a></p>
+  <div class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="cartouche">
+      <h1>電流とその利用</h1>
+      <p>中学2年 理科　第1分野</p>
+    </div>
+  </div>
+  <p class="lead">動かして確かめる理科。回路のつなぎ方・電圧・抵抗を変えると、各点の電流と電圧が計算どおりに決まる。章ごとに「回路図・計器や図・記録」の同じ型で作っている。</p>
+  <p class="lead"><strong>無料・ログイン不要・広告なし。</strong><a href="../about.html">この教材について（出典・作者）</a></p>
+
+  <ol class="chapters">
+    <li class="ch">
+      <span class="num">1</span>
+      <div><h2><a href="kairo.html">回路と電流・電圧</a></h2><p class="sum">回路図の記号、直列回路と並列回路の電流と電圧、電流計・電圧計のつなぎ方と目盛りの読み</p><p class="kw">回路図、直列・並列、電流計・電圧計</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">2</span>
+      <div><h2><a href="teiko.html">電圧と電流と抵抗</a></h2><p class="sum">電圧と電流は比例する（オームの法則）。電圧と電流のグラフ、2 つの抵抗の合成抵抗、導体と不導体</p><p class="kw">オームの法則、合成抵抗</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">3</span>
+      <div><h2><a href="denryoku.html">電力と熱</a></h2><p class="sum">電力・熱量・電力量（J・Wh・kWh）。電熱線で水を温めると、水の上昇温度は電力と時間に比例する。直列と並列で発熱がどう変わるか</p><p class="kw">電力、熱量、電力量、電熱線の発熱</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">4</span>
+      <div><h2><a href="shotai.html">電流の正体</a></h2><p class="sum">静電気と放電、真空放電と陰極線、電子の流れと電流の向き、放射線の性質と利用</p><p class="kw">静電気、陰極線、電子</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">5</span>
+      <div><h2><a href="jikai.html">電流と磁界</a></h2><p class="sum">電流がつくる磁界、磁界の中の電流が受ける力とモーター、電磁誘導と発電、直流と交流</p><p class="kw">磁界、モーター、電磁誘導、交流</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">総</span>
+      <div><h2><a href="matome.html">総まとめ（入試形式）</a></h2><p class="sum">高校入試と同じ「文章・図・表・小問」の大問。1〜5章をまたいで、用語 → 読み取り → 計算 → 理由の順に解く</p></div>
+      <span class="state open">開く</span>
+    </li>
+  </ol>
+
+  <p class="note">教科書の「電流の性質」の章（回路・抵抗・電力と熱）は入試に多く出るので 1〜3章の 3 つに分けた。章の順は啓林館と同じ（電流の性質 → 電流の正体 → 電流と磁界）。</p>
+</div>
+
+<script>
+(function () {
+  // 回路図：電源とスイッチ、2 つの抵抗器を並列に。電流（赤い点）が＋極から出て、枝で分かれてまた合わさる。
+  // 点の速さは電流に比例（1章 kairo.html と同じ描き方。抵抗 10 Ω と 20 Ω で、枝の電流は 2：1、本線はその和）。
+  const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0;
+
+  function line(a, b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  function disc(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+  function geom() {
+    // 狭い幅では表題枠の下、広い幅では右寄りに置く
+    const narrow = W < 520;
+    const x0 = narrow ? 28 : Math.max(W * 0.42, 300), x1 = W - (narrow ? 28 : 40);
+    const yT = narrow ? H * 0.52 : H * 0.24, y1 = narrow ? H * 0.70 : H * 0.55, y2 = narrow ? H * 0.88 : H * 0.82;
+    return { x0, x1, yT, y1, y2, jR: x1 - (x1 - x0) * 0.16, jL: x0 + (x1 - x0) * 0.16, bx: x0 + (x1 - x0) * 0.36, sx: x0 + (x1 - x0) * 0.66 };
+  }
+  function draw(now) {
+    const dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const g = geom(), ink = css('--ink'), warm = css('--warm'), map = css('--map'), t = reduced ? 0 : now / 1000;
+    const Ia = 2, Ib = 1, I = Ia + Ib;                       // 電流の比（a 10 Ω、b 20 Ω）
+    // 導線（電流の向きの順）と、そこを流れる電流
+    const segs = [
+      [[g.x0, g.yT], [g.bx - 4, g.yT], I], [[g.bx + 4, g.yT], [g.sx - 16, g.yT], I], [[g.sx + 16, g.yT], [g.x1, g.yT], I],
+      [[g.x1, g.yT], [g.x1, g.y1], I], [[g.x1, g.y1], [g.jR, g.y1], I],
+      [[g.jR, g.y1], [g.jL, g.y1], Ia], [[g.jR, g.y1], [g.jR, g.y2], Ib], [[g.jR, g.y2], [g.jL, g.y2], Ib], [[g.jL, g.y2], [g.jL, g.y1], Ib],
+      [[g.jL, g.y1], [g.x0, g.y1], I], [[g.x0, g.y1], [g.x0, g.yT], I]];
+    ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    for (const [a, b] of segs) line(a, b);
+    if (!reduced) {
+      ctx.fillStyle = warm;
+      for (const [a, b, i] of segs) {
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+        const ua = d[0] * a[0] + d[1] * a[1], SP = 22, ph = (t * 14 * i) % SP;
+        for (let u = ua + ((ph - ua) % SP + SP) % SP; u < ua + len; u += SP) disc(a[0] + d[0] * (u - ua), a[1] + d[1] * (u - ua), 2.4);
+      }
+    }
+    // 抵抗器（電流の点は本体の中では見せない）
+    const cx = (g.jR + g.jL) / 2;
+    for (const y of [g.y1, g.y2]) { ctx.fillStyle = map; ctx.fillRect(cx - 28, y - 9, 56, 18); ctx.strokeStyle = ink; ctx.strokeRect(cx - 28, y - 9, 56, 18); }
+    // 電源（＋極が右の長い線）とスイッチ
+    ctx.fillStyle = map; ctx.fillRect(g.bx - 4, g.yT - 18, 8, 36);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2; line([g.bx + 4, g.yT - 14], [g.bx + 4, g.yT + 14]);
+    ctx.lineWidth = 4; line([g.bx - 4, g.yT - 7], [g.bx - 4, g.yT + 7]);
+    ctx.lineWidth = 2; line([g.sx - 16, g.yT], [g.sx + 16, g.yT]);
+    ctx.fillStyle = ink; disc(g.sx - 16, g.yT, 2.6); disc(g.sx + 16, g.yT, 2.6);
+    disc(g.jR, g.y1, 3.5); disc(g.jL, g.y1, 3.5);
+  }
+  function resize() {
+    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    draw(performance.now());
+  }
+  function loop(now) { if (!document.hidden) draw(now); requestAnimationFrame(loop); }
+  addEventListener('resize', resize);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw(performance.now()));
+  resize();
+  if (!reduced) requestAnimationFrame(loop);
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

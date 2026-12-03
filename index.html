@@ -1,12 +1,113 @@
 <!doctype html>
 <html lang="ja">
 <meta charset="utf-8">
-<title>中2 理科 気象とその変化｜動かして確かめる教材</title>
-<meta name="description" content="中学2年理科「気象とその変化」を、断面図・平面図・観測点の記録を動かして確かめる無料の教材。気象観測から日本の気象までの5章と、入試形式の総まとめ。ログイン不要・広告なし。">
-<meta property="og:title" content="中2 理科 気象とその変化｜動かして確かめる教材">
-<meta property="og:description" content="中学2年理科「気象とその変化」を、断面図・平面図・観測点の記録を動かして確かめる無料の教材。気象観測から日本の気象までの5章と、入試形式の総まとめ。ログイン不要・広告なし。">
-<meta property="og:image" content="https://rikasimlab.github.io/chu2-kisho/ogp/mokuji.png">
+<title>中学理科 全単元の目次｜動かして確かめる理科</title>
+<meta name="description" content="中学理科を単元ごとに、決まった現象を図で動かして確かめる無料の教材。各章に入試形式の問題（難易度3段階）、単元の最後に入試形式の総まとめ。ログイン不要・広告なし。">
+<link rel="canonical" href="https://rikasimlab.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="動かして確かめる理科">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="中学理科 全単元の目次｜動かして確かめる理科">
+<meta property="og:description" content="中学理科を単元ごとに、決まった現象を図で動かして確かめる無料の教材。各章に入試形式の問題（難易度3段階）、単元の最後に入試形式の総まとめ。ログイン不要・広告なし。">
+<meta property="og:url" content="https://rikasimlab.github.io/">
+<meta property="og:image" content="https://rikasimlab.github.io/ogp/mokuji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://rikasimlab.github.io/chu2-kisho/">
-<meta http-equiv="refresh" content="0; url=chu2-kisho/">
-<p><a href="chu2-kisho/">中2 理科「気象とその変化」の目次へ</a></p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 全単元の目次。表題枠に教材の名前、下に学年 × 4 領域（エネルギー・粒子・生命・地球）の表（学習指導要領の図と同じ並び）。狭い幅では学年ごとの縦の一覧 */
+  :root {
+    --paper: #eef1f4; --map: #f7f9fa; --panel: #ffffff; --ink: #17202a; --muted: #5f6b78; --line: #cfd6dd; --isobar: #8a96a3;
+    --warm: #d6451e; --cool: #1f63b3; --focus: #2a5d8f;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --isobar: #5d6c7b; --warm: #ff7d52; --cool: #63a6ff; --focus: #7fb3ff; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --isobar: #5d6c7b; --warm: #ff7d52; --cool: #63a6ff; --focus: #7fb3ff; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app { max-width: 960px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; }
+
+  .cartouche { display: inline-block; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; text-wrap: balance; }
+  .cartouche p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .lead { margin: 16px 0 0; max-width: 46em; font-size: 15px; }
+  .lead a { color: var(--focus); }
+
+  /* 学年 × 領域の表 */
+  .units { width: 100%; margin: 28px 0 0; border-collapse: collapse; border-top: 2px solid var(--ink); table-layout: fixed; }
+  .units th, .units td { text-align: left; vertical-align: top; padding: 14px 10px; border-bottom: 1px solid var(--line); }
+  .units thead th { font-size: 13px; font-weight: 700; color: var(--muted); padding-block: 10px; }
+  .units thead th:first-child { width: 4.2em; }
+  .units tbody th { font-size: 17px; font-weight: 700; white-space: nowrap; }
+  .units td { font-size: 15.5px; line-height: 1.45; }
+  .units td a { color: var(--focus); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .units td.todo { color: var(--muted); }
+  .units .state { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+  .units td a .state { color: var(--focus); text-decoration: none; }
+  .extra { margin: 0; padding: 14px 10px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .note { margin: 20px 0 0; font-size: 13px; color: var(--muted); max-width: 46em; }
+
+  /* 狭い幅：学年ごとの縦の一覧（領域の名前を各行の頭に） */
+  @media (max-width: 600px) {
+    .units, .units tbody, .units tr, .units th, .units td { display: block; width: auto; }
+    .units thead { display: none; }
+    .units tbody tr { border-bottom: 1px solid var(--line); }
+    .units tbody th { padding: 16px 4px 4px; border-bottom: 0; }
+    .units td { display: grid; grid-template-columns: 6.2em 1fr; column-gap: 10px; padding: 8px 4px; border-bottom: 0; }
+    .units td::before { content: attr(data-d); font-size: 13px; color: var(--muted); font-weight: 400; padding-top: 2px; }
+    .units td:last-child { padding-bottom: 14px; }
+    .units td > .state { grid-column: 2; margin-top: 0; }
+    .extra { padding-inline: 4px; }
+  }
+  @media (pointer: coarse) {
+    .units td a { display: inline-flex; flex-wrap: wrap; align-items: center; min-height: 44px; }
+  }
+</style>
+
+<div class="app">
+  <div class="cartouche">
+    <h1>中学理科 全単元の目次</h1>
+    <p>動かして確かめる理科　中学1〜3年</p>
+  </div>
+  <p class="lead">確実にこうなると決まっている現象を、図を動かして確かめる無料の教材。単元ごとに、各章に入試形式の問題（難易度 3 段階）と、最後に入試形式の総まとめがある。できた単元から開ける。</p>
+  <p class="lead"><strong>無料・ログイン不要・広告なし。</strong><a href="about.html">この教材について（出典・作者）</a></p>
+
+  <table class="units">
+    <thead>
+      <tr><th scope="col">学年</th><th scope="col">エネルギー</th><th scope="col">粒子</th><th scope="col">生命</th><th scope="col">地球</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">中1</th>
+        <td class="todo" data-d="エネルギー">身近な物理現象<span class="state">準備中</span></td>
+        <td class="todo" data-d="粒子">身の回りの物質<span class="state">準備中</span></td>
+        <td class="todo" data-d="生命">いろいろな生物とその共通点<span class="state">準備中</span></td>
+        <td class="todo" data-d="地球">大地の成り立ちと変化<span class="state">準備中</span></td>
+      </tr>
+      <tr>
+        <th scope="row">中2</th>
+        <td data-d="エネルギー"><a href="chu2-denryu/">電流とその利用<span class="state">開く</span></a></td>
+        <td class="todo" data-d="粒子">化学変化と原子・分子<span class="state">準備中</span></td>
+        <td class="todo" data-d="生命">生物の体のつくりと働き<span class="state">準備中</span></td>
+        <td data-d="地球"><a href="chu2-kisho/">気象とその変化<span class="state">開く</span></a></td>
+      </tr>
+      <tr>
+        <th scope="row">中3</th>
+        <td data-d="エネルギー"><a href="chu3-undo/">運動とエネルギー<span class="state">開く</span></a></td>
+        <td data-d="粒子"><a href="chu3-ion/">化学変化とイオン<span class="state">開く</span></a></td>
+        <td class="todo" data-d="生命">生命の連続性<span class="state">準備中</span></td>
+        <td class="todo" data-d="地球">地球と宇宙<span class="state">準備中</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="extra">中3　科学技術と人間（第1分野）・自然と人間（第2分野）　準備中</p>
+
+  <p class="note">単元の名前と並びは、中学校学習指導要領（平成29年告示）理科の内容のまとまりと学年に合わせた。章名と用語は、現行の教科書（東京書籍・啓林館・大日本図書）と突き合わせて揃えている。</p>
+</div>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

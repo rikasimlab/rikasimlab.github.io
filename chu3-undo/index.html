@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>中3 理科 運動とエネルギー｜動かして確かめる教材</title>
+<meta name="description" content="中学3年理科「運動とエネルギー」を、台車・ばねばかり・滑車・小球を動かして確かめる無料の教材。水圧と浮力から力学的エネルギーまでの5章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-undo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 運動とエネルギー">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="中3 理科 運動とエネルギー｜動かして確かめる教材">
+<meta property="og:description" content="中学3年理科「運動とエネルギー」を、台車・ばねばかり・滑車・小球を動かして確かめる無料の教材。水圧と浮力から力学的エネルギーまでの5章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-undo/">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-undo/ogp/mokuji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 単元の目次（気象・電流の目次と同じ型）。上に斜面と水平面を進む台車とテープの打点、左上の表題枠に単元名、下に章の一覧を表の形で */
+  :root {
+    --paper: #eef1f4; --map: #f7f9fa; --panel: #ffffff; --ink: #17202a; --muted: #5f6b78; --line: #cfd6dd;
+    --warm: #d6451e; --cool: #1f63b3; --focus: #2a5d8f; --cell: #f3f5f7;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --warm: #ff7d52; --cool: #63a6ff; --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --warm: #ff7d52; --cool: #63a6ff; --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; }
+
+  /* 斜面と水平面を進む台車 */
+  .hero { position: relative; height: clamp(230px, 34vw, 340px); border: 1.5px solid var(--ink); background: var(--map); overflow: hidden; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cartouche { position: absolute; left: 14px; top: 14px; max-width: calc(100% - 28px); padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; text-wrap: balance; }
+  .cartouche p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .lead { margin: 16px 0 0; max-width: 46em; font-size: 15px; }
+
+  /* 章の一覧 */
+  .chapters { list-style: none; margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .ch { position: relative; display: grid; grid-template-columns: 3em 1fr auto; column-gap: 14px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .ch .num { font-family: var(--font-num); font-weight: 600; font-size: 22px; line-height: 1; color: var(--ink); }
+  .ch h2 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .ch h2 a { color: var(--focus); text-decoration: none; }
+  .ch h2 a::after { content: ""; position: absolute; inset: 0; }
+  .ch:hover h2 a { text-decoration: underline; text-underline-offset: .18em; }
+  .ch h2 a:focus-visible { outline: none; }
+  .ch h2 a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ch .sum { margin: 4px 0 0; font-size: 14.5px; }
+  .ch .kw { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .ch .state { font-size: 14px; white-space: nowrap; color: var(--muted); }
+  .ch .state.open { color: var(--focus); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .ch.todo .num, .ch.todo h2 { color: var(--muted); }
+  .note { margin: 20px 0 0; font-size: 13px; color: var(--muted); max-width: 46em; }
+  @media (max-width: 520px) {
+    .hero { height: 300px; }
+    .ch { grid-template-columns: 2.4em 1fr; row-gap: 6px; }
+    .ch .state { grid-column: 2; justify-self: start; }
+  }
+  @media (pointer: coarse) { .ch h2 a { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; } }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  .up { margin: 0 0 10px; font-size: 14px; }
+  .up a { color: var(--focus); text-underline-offset: .18em; }
+  @media (pointer: coarse) { .up a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style>
+<div class="app">
+  <p class="up"><a href="../">← 全単元の目次</a></p>
+  <div class="hero"><canvas id="map" aria-hidden="true"></canvas><div class="cartouche"><h1>中3 運動とエネルギー</h1><p>中学3年 理科　第1分野</p></div></div>
+  <p class="lead">台車の動きとテープの打点から、力と運動の関係を調べる。水圧と浮力、力の合成と分解から、仕事と力学的エネルギーまでの 5 章。</p>
+  <p class="lead"><strong>無料・ログイン不要・広告なし。</strong><a href="../about.html">この教材について（出典・作者）</a></p>
+  <ol class="chapters">
+<li class="ch"><span class="num">1</span><div><h2><a href="furyoku.html">水圧と浮力</a></h2><p class="sum">水に沈めるおもりとばねばかりから浮力を調べ、水圧の向きと大きさを比べる。</p><p class="kw">水圧、浮力、ばねばかり</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">2</span><div><h2><a href="chikara.html">力の合成と分解</a></h2><p class="sum">方眼の上で合力・分力を作図し、3 力のつり合いや斜面上の重力の分解を調べる。</p><p class="kw">合力、分力、平行四辺形、力のつり合い</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">3</span><div><h2><a href="undo.html">物体の運動</a></h2><p class="sum">斜面と水平面を走る台車の記録テープから速さを読み、慣性と作用・反作用を調べる。</p><p class="kw">記録タイマー、平均の速さ、等速直線運動、斜面を下る運動・上る運動、慣性の法則、作用・反作用の法則</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">4</span><div><h2><a href="shigoto.html">仕事</a></h2><p class="sum">仕事と仕事率、定滑車・動滑車・斜面を使うときの仕事の原理を調べる。</p><p class="kw">仕事、仕事率、仕事の原理</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">5</span><div><h2><a href="energy.html">力学的エネルギー</a></h2><p class="sum">小球を木片に当てる実験から、位置エネルギーと運動エネルギーの移り変わりと保存を調べる。</p><p class="kw">位置エネルギー、運動エネルギー、力学的エネルギーの保存</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">総</span><div><h2><a href="matome.html">総まとめ（入試形式）</a></h2><p class="sum">高校入試と同じ「文章・図・表・小問」の大問 5 つ。1〜5章をまたいで、用語 → 読み取り → 計算 → 理由の順に解く</p></div><span class="state open">開く</span></li>
+</ol><p class="note">力 → 運動 → 仕事とエネルギーの順に調べる。上の図では、斜面で打点の間隔が広がり、水平面では同じ間隔になる。</p>
+</div>
+<script>
+(function () {
+  'use strict';
+  const cv=document.getElementById('map'), c=cv.getContext('2d');
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let W=0,H=0,frame=0,origin=null;
+  const position=t=>t<=.6?150*t*t:54+180*(t-.6);
+  function line(x,y,X,Y,width=1,color='--ink') {c.strokeStyle=css(color);c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();}
+  function draw(now) {
+    if(origin===null) origin=now;
+    const ratio=devicePixelRatio||1; c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,W,H);
+    const co=Math.sqrt(1-.3*.3), scale=(W-80)/(54*co+72), left=34, top=H-45-54*.3*scale;
+    const bx=left+54*co*scale, by=top+54*.3*scale;
+    const point=x=>x<=54?[left+x*co*scale,top+x*.3*scale]:[bx+(x-54)*scale,by];
+    const t=reduced.matches?.87:Math.min(1,((now-origin)/4000)%1.35);
+    const x=position(t), pt=point(x), theta=x<54?Math.atan2(.3,co):0;
+    c.fillStyle=css('--cell');c.beginPath();c.moveTo(left,top);c.lineTo(bx,by);c.lineTo(W-25,by);c.lineTo(W-25,H);c.lineTo(left,H);c.closePath();c.fill();
+    c.lineJoin='round';c.lineCap='round';c.strokeStyle=css('--ink');c.lineWidth=2;c.beginPath();c.moveTo(left-10*co,top-3);c.arcTo(bx,by,W-25,by,4);c.lineTo(W-25,by);c.stroke();
+    for(const [width,col] of [[10,'--muted'],[8,'--map']]) {c.strokeStyle=css(col);c.lineWidth=width;c.beginPath();c.moveTo(left,top-7);if(x>54)c.lineTo(bx,by-7);c.lineTo(pt[0],pt[1]-7);c.stroke();}
+    for(let i=0;i<=Math.floor(t*50);i++) {const p=point(position(i/50));c.fillStyle=css('--ink');c.beginPath();c.arc(p[0],p[1]-7,1.7,0,Math.PI*2);c.fill();}
+    c.fillStyle=css('--panel');c.strokeStyle=css('--ink');c.lineWidth=1.5;c.fillRect(left-12,top-18,24,22);c.strokeRect(left-12,top-18,24,22);
+    c.save();c.translate(pt[0],pt[1]);c.rotate(theta);c.fillRect(-18,-26,36,17);c.strokeRect(-18,-26,36,17);
+    for(const dx of [-11,11]){c.beginPath();c.arc(dx,-5,5,0,Math.PI*2);c.fill();c.stroke();}c.restore();
+  }
+  function resize(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;const ratio=devicePixelRatio||1;cv.width=Math.round(W*ratio);cv.height=Math.round(H*ratio);draw(performance.now());}
+  function loop(now){if(!document.hidden)draw(now);if(!reduced.matches)frame=requestAnimationFrame(loop);}
+  reduced.addEventListener('change',()=>{cancelAnimationFrame(frame);draw(performance.now());if(!reduced.matches)frame=requestAnimationFrame(loop);});
+  addEventListener('resize',resize);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw(performance.now()));
+  new MutationObserver(()=>draw(performance.now())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  resize();if(!reduced.matches)frame=requestAnimationFrame(loop);
+})();
+</script>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

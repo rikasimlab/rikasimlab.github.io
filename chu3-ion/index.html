@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>中3 理科 化学変化とイオン｜動かして確かめる教材</title>
+<meta name="description" content="中学3年理科「化学変化とイオン」を、水溶液の中のイオンを粒子で描いて動かして確かめる無料の教材。水溶液とイオンから中和と塩までの4章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu3-ion/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中3 理科 化学変化とイオン">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="中3 理科 化学変化とイオン｜動かして確かめる教材">
+<meta property="og:description" content="中学3年理科「化学変化とイオン」を、水溶液の中のイオンを粒子で描いて動かして確かめる無料の教材。水溶液とイオンから中和と塩までの4章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu3-ion/">
+<meta property="og:image" content="https://rikasimlab.github.io/chu3-ion/ogp/mokuji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 単元の目次（気象・電流の目次と同じ型）。上にビーカーの中のイオン（水溶液の中で動き回る）、左上の表題枠に単元名、下に章の一覧を表の形で */
+  :root {
+    --paper: #eef1f4; --map: #f7f9fa; --panel: #ffffff; --ink: #17202a; --muted: #5f6b78; --line: #cfd6dd;
+    --warm: #d6451e; --cool: #1f63b3; --focus: #2a5d8f; --cell: #f3f5f7;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --warm: #ff7d52; --cool: #63a6ff; --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744; --warm: #ff7d52; --cool: #63a6ff; --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; }
+
+  /* ビーカーの中のイオン */
+  .hero { position: relative; height: clamp(230px, 34vw, 340px); border: 1.5px solid var(--ink); background: var(--map); overflow: hidden; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cartouche { position: absolute; left: 14px; top: 14px; max-width: calc(100% - 28px); padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; text-wrap: balance; }
+  .cartouche p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .lead { margin: 16px 0 0; max-width: 46em; font-size: 15px; }
+
+  /* 章の一覧 */
+  .chapters { list-style: none; margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .ch { position: relative; display: grid; grid-template-columns: 3em 1fr auto; column-gap: 14px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .ch .num { font-family: var(--font-num); font-weight: 600; font-size: 22px; line-height: 1; color: var(--ink); }
+  .ch h2 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .ch h2 a { color: var(--focus); text-decoration: none; }
+  .ch h2 a::after { content: ""; position: absolute; inset: 0; }
+  .ch:hover h2 a { text-decoration: underline; text-underline-offset: .18em; }
+  .ch h2 a:focus-visible { outline: none; }
+  .ch h2 a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ch .sum { margin: 4px 0 0; font-size: 14.5px; }
+  .ch .kw { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .ch .state { font-size: 14px; white-space: nowrap; color: var(--muted); }
+  .ch .state.open { color: var(--focus); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .ch.todo .num, .ch.todo h2 { color: var(--muted); }
+  .note { margin: 20px 0 0; font-size: 13px; color: var(--muted); max-width: 46em; }
+  @media (max-width: 520px) {
+    .hero { height: 240px; }
+    .ch { grid-template-columns: 2.4em 1fr; row-gap: 6px; }
+    .ch .state { grid-column: 2; justify-self: start; }
+  }
+  .up { margin: 0 0 10px; font-size: 14px; }
+  .up a { color: var(--focus); text-underline-offset: .18em; }
+  @media (pointer: coarse) { .up a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style>
+
+<div class="app">
+  <p class="up"><a href="../">← 全単元の目次</a></p>
+  <div class="hero">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <div class="cartouche">
+      <h1>化学変化とイオン</h1>
+      <p>中学3年 理科　第1分野</p>
+    </div>
+  </div>
+  <p class="lead">動かして確かめる理科。水溶液の中のイオンを粒子で描き、電圧をかけたとき・金属を入れたとき・酸とアルカリを混ぜたときに、どのイオンが何個になるかを数えて確かめる。章ごとに「ビーカーの図・横の図・記録」の同じ型で作っている。</p>
+  <p class="lead"><strong>無料・ログイン不要・広告なし。</strong><a href="../about.html">この教材について（出典・作者）</a></p>
+
+  <ol class="chapters">
+    <li class="ch">
+      <span class="num">1</span>
+      <div><h2><a href="suiyoeki.html">水溶液とイオン</a></h2><p class="sum">電解質と非電解質、塩化銅水溶液と塩酸の電気分解、原子の成り立ち、イオンのでき方と化学式、電離の式</p><p class="kw">電解質、電離、陽イオン・陰イオン、電気分解</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">2</span>
+      <div><h2><a href="denchi.html">電池とイオン</a></h2><p class="sum">金属のイオンへのなりやすさ、ダニエル電池のしくみ（電子の動きとイオンの数の増減）、身のまわりの電池</p><p class="kw">イオンへのなりやすさ、ダニエル電池</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">3</span>
+      <div><h2><a href="san-alkali.html">酸・アルカリ</a></h2><p class="sum">酸性・中性・アルカリ性と指示薬の色、pH、酸とアルカリの正体（水素イオンと水酸化物イオン）</p><p class="kw">指示薬、pH、水素イオン、水酸化物イオン</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">4</span>
+      <div><h2><a href="chuwa.html">中和と塩</a></h2><p class="sum">中和と塩。酸にアルカリを加えていくと、イオンの数がどう変わるか（数のグラフとモデル）</p><p class="kw">中和、塩、イオンの数</p></div>
+      <span class="state open">開く</span>
+    </li>
+    <li class="ch">
+      <span class="num">総</span>
+      <div><h2><a href="matome.html">総まとめ（入試形式）</a></h2><p class="sum">高校入試と同じ「文章・図・表・小問」の大問 5 つ。1〜4章をまたいで、用語 → 読み取り → 計算 → 理由の順に解く</p></div>
+      <span class="state open">開く</span>
+    </li>
+  </ol>
+
+  <p class="note">入試にいちばん多く出る「中和とイオンの数」を 1 つの章（4章）にした。章の順は啓林館・大日本図書と同じ（水溶液 → 電池 → 酸・アルカリ → 中和）。</p>
+</div>
+
+<script>
+(function () {
+  // ビーカーの中の塩化銅水溶液：銅イオン（＋、--warm）と塩化物イオン（−、--cool）が 1：2 で、水の中をばらばらに動き回る。
+  // 電圧はかけていない（電極もない）ので、決まった向きには進まない。動きはそれぞれのイオンの位置のまわりのゆっくりした揺れ。
+  const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0;
+  // 銅イオン 4 個・塩化物イオン 8 個（0〜1 の位置、揺れの位相）
+  const IONS = [];
+  (function () {
+    let a = 7; const r = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
+    const cells = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) cells.push([i, j]);
+    for (let i = cells.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [cells[i], cells[k]] = [cells[k], cells[i]]; }
+    cells.forEach(([i, j], n) => IONS.push({ q: n < 4 ? 2 : -1, u: (i + 0.5 + (r() - 0.5) * 0.4) / 6, v: (j + 0.5 + (r() - 0.5) * 0.3) / 2, p: r() * 6.28, s: 0.25 + r() * 0.2 }));
+  })();
+  function geom() {
+    const narrow = W < 520;
+    const x0 = narrow ? 24 : Math.max(W * 0.42, 300), x1 = W - (narrow ? 24 : 40);
+    const top = narrow ? H * 0.42 : H * 0.14, bot = H - 14;
+    return { x0, x1, top, lt: top + (bot - top) * 0.14, bot };
+  }
+  function ion(x, y, q, r) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = css('--panel'); ctx.fill();
+    ctx.strokeStyle = q > 0 ? css('--warm') : css('--cool'); ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = css('--ink'); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const base = q > 0 ? 'Cu' : 'Cl', sup = q > 0 ? '2+' : '−', f = css('--font-body'), size = Math.round(r * 0.78);
+    ctx.font = `700 ${size}px ${f}`; const w1 = ctx.measureText(base).width;
+    ctx.font = `700 ${Math.round(size * 0.68)}px ${f}`; const w2 = ctx.measureText(sup).width;
+    const x0 = x - (w1 + w2) / 2;
+    ctx.font = `700 ${size}px ${f}`; ctx.fillText(base, x0, y + 0.5);
+    ctx.font = `700 ${Math.round(size * 0.68)}px ${f}`; ctx.fillText(sup, x0 + w1, y - size * 0.38);
+  }
+  function draw(now) {
+    const dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const g = geom(), t = reduced ? 0 : now / 1000;
+    ctx.fillStyle = 'rgba(110, 160, 210, 0.14)'; ctx.fillRect(g.x0, g.lt, g.x1 - g.x0, g.bot - g.lt);
+    ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(g.x0, g.lt); ctx.lineTo(g.x1, g.lt); ctx.stroke();
+    ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2; ctx.beginPath();
+    ctx.moveTo(g.x0 - 6, g.top); ctx.lineTo(g.x0, g.top + 6); ctx.lineTo(g.x0, g.bot); ctx.lineTo(g.x1, g.bot); ctx.lineTo(g.x1, g.top + 6); ctx.lineTo(g.x1 + 6, g.top); ctx.stroke();
+    const r = Math.max(11, Math.min(19, (g.bot - g.lt) / 7)), aw = g.x1 - g.x0 - 2 * r - 12, ah = g.bot - g.lt - 2 * r - 12;
+    const jig = Math.min(r * 0.6, Math.max(0, (ah / 2 - 2 * r) / 2));   // 揺れの幅（狭い画面ではとなりと重ならないよう小さく）
+    for (const o of IONS) {
+      const x = g.x0 + r + 6 + aw * o.u + Math.sin(t * o.s + o.p) * jig, y = g.lt + r + 6 + ah * o.v + Math.cos(t * o.s * 1.3 + o.p) * jig;
+      ion(x, y, o.q, r);
+    }
+  }
+  function resize() {
+    const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    draw(performance.now());
+  }
+  function loop(now) { if (!document.hidden) draw(now); requestAnimationFrame(loop); }
+  addEventListener('resize', resize);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw(performance.now()));
+  resize();
+  if (!reduced) requestAnimationFrame(loop);
+})();
+</script>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
