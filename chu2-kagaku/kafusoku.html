@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>過不足・未反応の計算｜中2 理科 化学変化と原子・分子</title>
+<meta name="description" content="酸化銅と炭素の過不足、銅とマグネシウムの混合物、発生する気体の量の限度、加熱が不十分なとき。質量の内わけを棒で確かめる。中2理科「化学変化と原子・分子」5章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu2-kagaku/kafusoku.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中2 理科 化学変化と原子・分子">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="過不足・未反応の計算｜中2 理科 化学変化と原子・分子">
+<meta property="og:description" content="酸化銅と炭素の過不足、銅とマグネシウムの混合物、発生する気体の量の限度、加熱が不十分なとき。質量の内わけを棒で確かめる。中2理科「化学変化と原子・分子」5章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu2-kagaku/kafusoku.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu2-kagaku/ogp/kafusoku.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+:root { --paper:#eef1f4;--map:#f7f9fa;--panel:#ffffff;--ink:#17202a;--muted:#5f6b78;--line:#cfd6dd;--focus:#2a5d8f;--cell:#e1e9f0;
+/* 共通トークン。問題の正誤表示にも使う。 */
+--warm:#d6451e;--cool:#1f63b3;
+--font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; }
+* { box-sizing:border-box; } body { margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6; }
+.app { max-width:1120px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px; }
+nav.crumbs {display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;} a {color:var(--focus);} nav.crumbs a {text-decoration:none;} .todo,.hint {color:var(--muted);}
+header {display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;} .cartouche {max-width:100%;padding:12px 16px;background:var(--panel);border:1.5px solid var(--ink);}
+.cartouche h1 {margin:0;font-size:clamp(21px,2.8vw,28px);line-height:1.4;} .cartouche p {margin:4px 0 0;font-size:13px;color:var(--muted);} .intro {flex:1 1 330px;min-width:0;} h2 {margin:0 0 8px;font-size:20px;} .intro p {margin:0;color:var(--muted);font-size:14px;} h3 {font-size:14px;margin:0 0 6px;}
+p {margin:0 0 8px;} .num {font-family:var(--font-num);font-variant-numeric:tabular-nums;} sub {line-height:0;}
+.controls {padding:12px 16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px;} .seg,.actions {display:flex;flex-wrap:wrap;gap:6px;}
+button {font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:34px;padding:5px 12px;cursor:pointer;max-width:100%;}
+button[aria-pressed="true"] {border-color:var(--focus);background:var(--cell);font-weight:700;} button:focus-visible,a:focus-visible {outline:2px solid var(--focus);outline-offset:2px;} button:disabled {opacity:.4;cursor:default;} .go {border:2px solid var(--ink);font-weight:700;}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;}.panel {background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0;} figure {margin:0;} figcaption {font-weight:700;font-size:14px;margin-bottom:8px;} figcaption span {font-weight:400;color:var(--muted);} canvas {display:block;width:100%;height:auto;} .wide {grid-column:1/-1;}
+.hint {font-size:13px;} .tw {overflow-x:auto;max-width:100%;} table.rt {width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:14px;} table.rt th,table.rt td {padding:8px;border-bottom:1px solid var(--line);text-align:left;} table.rt thead th {font-size:12px;color:var(--muted);} .on {background:var(--cell);font-weight:700;} .tabs {display:flex;border-bottom:1px solid var(--line);margin-bottom:12px;} .tabs button {border:0;border-bottom:2px solid var(--ink);font-weight:700;} .tabpanel {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;} .rules,.why {font-size:14px;} .why {border-left:3px solid var(--focus);padding-left:12px;} .why strong {display:block;}
+#amounts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:12px 0;} .amount {display:flex;align-items:center;gap:6px;min-width:0;border-bottom:1px solid var(--line);padding:7px 0;} .select-sub {flex:1;text-align:left;padding:5px;min-width:0;} .step {min-width:34px;padding:4px;} output {min-width:22px;text-align:center;} .side-tag {font-size:12px;color:var(--muted);display:block;} #equation {font-size:clamp(18px,3vw,28px);font-weight:700;color:var(--focus);overflow-wrap:anywhere;margin:10px 0;} #status {font-weight:700;color:var(--focus);} #steps {padding-left:0;list-style:none;font-size:14px;margin:14px 0;} #steps li {padding:6px 10px;border-left:3px solid transparent;} #steps li[aria-current="step"] {border-left-color:var(--focus);background:var(--cell);font-weight:700;} .reference {min-width:0;} .reference h2 {margin-top:12px;} #symbol-table td {min-width:76px;} footer {font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+@media(max-width:700px) {.grid {grid-template-columns:1fr;}#amounts {grid-template-columns:1fr;}.app {padding-inline:12px;}.panel {padding:8px;} }
+@media(pointer: coarse) {button,nav.crumbs a,[role="tab"] {min-height:44px;min-width:44px;}nav.crumbs a {display:inline-flex;align-items:center;}.step {width:44px;}.ch h2 a {display:inline-flex;align-items:center;min-height:44px;} }
+@media(prefers-reduced-motion: reduce) { * {scroll-behavior:auto;} }
+
+.stepper {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}.srow {display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 250px;}.srow input {width:100%;min-width:40px;accent-color:var(--focus);} .srow .step {flex:none;} .srow output {min-width:4em;white-space:nowrap;} .stepper label {font-size:14px;}
+#tests {margin-top:16px;border-top:1px solid var(--line);padding-top:12px;}#test-buttons {margin-bottom:8px;}#test-hint {margin:6px 0;}#equation {font-size:clamp(18px,2.2vw,23px);}#word-equation {font-size:14px;}#rec-results {padding-left:20px;margin:0;font-size:14px;}#rec-results li {margin:0 0 10px;}#rec-state-table th {width:5em;}#result-table {min-width:700px;}#result-table th:first-child {width:15%;}#result-table td:last-child {width:46%;}#count-table td {white-space:nowrap;}#count-table td:first-child {white-space:normal;}#term-table th {min-width:6em;}#note-life {font-size:14px;}#record-empty {font-size:14px;color:var(--muted);}
+@media(max-width:560px) {.stepper label {flex-basis:100%;}.srow {flex-basis:100%;}#test-buttons button {text-align:left;} }
+@media(pointer:coarse) {input[type=range] {min-height:44px;} }
+  .tabs button { font: 700 13px var(--font-body); padding: 8px 12px; background: none; color: var(--muted); border: 0; border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel[hidden] { display: none; }
+
+[hidden] {display:none!important;}
+#modes {display:flex;flex-wrap:wrap;gap:12px 24px;} #metal-controls {display:grid;gap:10px;}
+#gv {margin-bottom:10px;} #gv button {text-align:left;}
+#main-description {margin:12px 0 0;font-size:14px;} #scale-reading {color:var(--focus);font-weight:700;}
+#law-table {min-width:780px;} #ratio-table {min-width:780px;}
+#rec-results {min-width:530px;} #heating-table {min-width:460px;} #atom-table {min-width:390px;}
+@media (max-width:560px){#atom-table{min-width:0;} #heating-table{min-width:0;font-size:13px;} #heating-table th,#heating-table td{padding:6px 4px;}}
+#rec-state-table th {min-width:5em;} #rec-state-table td {overflow-wrap:anywhere;}
+.reference>p {font-size:14px;margin-top:10px;} #equation {overflow-wrap:anywhere;}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+#steps{list-style:decimal;padding-left:24px;} #steps li{padding:6px 0;overflow-wrap:anywhere;}
+#steps h3{margin-top:12px;} .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+#controls-values{display:grid;gap:10px;} .control-group h3{font-weight:500;}
+#how-table,#ratio-table{min-width:720px;} .record-table{table-layout:auto;}
+.record-table th:first-child{width:32%;overflow-wrap:anywhere;}
+.record-table td,.record-table th{padding:6px 4px!important;}
+#scale-reading{font-size:13px;} #sub-notes{font-size:14px;}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:560px){.record-table{font-size:13px!important;}.record-table thead th{font-size:12px;} .record-table td{white-space:nowrap;} #mix-table th:first-child{width:40%;} .stepper label{flex-basis:100%;}}
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .freq { margin: 0 0 -8px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .fnote { margin: 0; font-size: 11px; color: var(--muted); }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button img { display: block; width: 150px; max-width: 100%; height: auto; border: 1px solid var(--line); }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .choices.pics { grid-template-columns: 1fr 1fr; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+
+:root {--focus-soft:rgba(42,93,143,.12);--cool-soft:#e6eef9;--warm-soft:#fae9e4;}
+@media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) {--focus-soft:rgba(127,179,255,.12);--cool-soft:#1f3344;--warm-soft:#3a2620;}}
+:root[data-theme="dark"] {--focus-soft:rgba(127,179,255,.12);--cool-soft:#1f3344;--warm-soft:#3a2620;}
+.dot {min-width:28px;min-height:28px;}
+.choices.pics {grid-template-columns:repeat(2,minmax(0,1fr));}
+.choices button > span:last-child {min-width:0;overflow-wrap:anywhere;}
+.choices button:disabled {opacity:1;}
+.levels {gap:12px;flex-wrap:wrap;}
+@media(pointer: coarse) {.dot {width:44px;height:44px;}.choices button,.qbtn,.levels button {min-height:44px;}.tabs button {min-height:44px;padding-inline:16px;}}
+
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .qt td { font-family: var(--font-body); }
+.qt {table-layout:fixed;overflow-wrap:anywhere;} .qt th:first-child {width:3em;}
+
+/* 小さい画面でも表と4枚のグラフを2列に収める。 */
+.qt th:first-child {width:8em;}
+.choices.pics button {padding:6px 4px;gap:3px;min-width:0;}
+.choices.pics button > span:last-child {flex:1;}
+.choices.pics button img {width:100%;}
+
+</style>
+</head>
+<body>
+<div class="app"><nav class="crumbs" aria-label="章の一覧"><a href="./">← 目次</a><a href="bunkai.html">1 物質の分解</a><a href="hannoshiki.html">2 原子・分子と化学反応式</a><a href="henka.html">3 いろいろな化学変化</a><a href="shitsuryo.html">4 質量保存と質量の比</a><span aria-current="page">5 過不足・未反応の計算</span></nav>
+<header><div class="cartouche"><p>中2 化学変化と原子・分子</p><h1>5章 過不足・未反応の計算</h1></div><div class="intro"><h2>残る物質とできる物質の質量を、質量の比から求める</h2><p>反応する物質の質量の比は、つねに一定になる。</p><p>一方がすべて反応すると、もう一方は反応しないで残る。できる物質の質量は、すべて反応した方の質量で決まる。</p></div></header>
+<section class="controls" aria-label="実験の操作"><div id="modes"></div><div id="controls-values"></div>
+<div class="stepper" id="n-row"><label for="n" id="n-label"></label><div class="srow"><button class="step" id="n-dn" aria-label="1 目盛り減らす">−</button><input id="n" type="range" min="0" max="5" step="1"><button class="step" id="n-up" aria-label="1 目盛り増やす">＋</button><output id="n-value" for="n"></output></div></div>
+<div class="actions"><button class="go" id="play"></button><button id="reset">はじめに戻す</button></div></section>
+<main class="grid">
+<figure class="panel wide"><figcaption>質量の内わけ</figcaption><canvas id="main" role="img" aria-describedby="main-description"></canvas><p id="scale-reading"></p><p id="main-description"></p></figure>
+<section class="panel"><div class="seg" id="gv" aria-label="横の図の切りかえ"></div><canvas id="sub" role="img" aria-label="質量の関係"></canvas><div id="equation"></div><div id="word-equation"></div><div id="sub-notes"></div></section>
+<aside class="panel"><div class="tabs" role="tablist" aria-label="記録"><button id="tab-rec" role="tab" aria-selected="true" aria-controls="panel-rec">記録</button><button id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">問題</button></div><div class="tabpanel" id="panel-rec" role="tabpanel" aria-labelledby="tab-rec">
+<section><h3>いまのようす</h3><table class="rt" id="rec-state-table"><tbody><tr><th>実験</th><td id="rec-mode"></td></tr><tr><th>選んだ値</th><td id="rec-values"></td></tr></tbody></table><p id="rec-state"></p></section>
+<section id="method"><h3>求め方</h3><ol id="steps"></ol></section><section id="record"><div class="tw" id="record-table-wrap"></div></section>
+<section class="rules"><h3>決まり</h3><div id="rules"></div></section><section class="why"><h3>なぜ</h3><p id="why"></p></section></div><div id="panel-quiz" class="tabpanel quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div></aside></main>
+<section class="reference"><h2>求め方のまとめ</h2><div class="tw"><table class="rt" id="how-table"><thead><tr><th>場面</th><th>わかっていること</th><th>求める順</th></tr></thead><tbody></tbody></table></div><p id="note-limit"></p><p id="note-conserve"></p></section>
+<section class="reference"><h2>この章で使う質量の関係</h2><div class="tw"><table class="rt" id="ratio-table"><thead><tr><th>変化</th><th>質量の関係</th><th>化学反応式</th></tr></thead><tbody></tbody></table></div><p id="note-ratio"></p></section>
+<footer id="footer-notes"></footer></div>
+<script id="chem-model">
+// ===== 原子・物質・反応のモデル（1・3章で写す節） =====
+(function () {
+'use strict';
+const ATOM = Object.fromEntries(Object.entries({H:['#ffffff','#17202a',.72],O:['#cfd5dc','#17202a',1],C:['#4b5058','#ffffff',1],N:['#e9ecef','#17202a',1],Na:['#dfe3d6','#17202a',1],Cl:['#e6eddc','#17202a',1],Fe:['#8e949c','#17202a',1],S:['#f0cf45','#17202a',1],Mg:['#bfc4ca','#17202a',1],Cu:['#b8733d','#ffffff',1],Ag:['#e8eaed','#17202a',1]}).map(([el,[fill,ink,r]])=>[el,{fill,ink,r}]));
+// 座標は通常の原子の半径を 1 とした値。接する中心の間隔は半径の和 × 0.82。
+const A=(el,x,y)=>({el,x,y}),d=1.64,h=1.72*.82;
+const pair=(a,b)=>{const t=(ATOM[a].r+ATOM[b].r)*.82;return [A(a,-t/2,0),A(b,t/2,0)];};
+const carbonate=[A('C',0,0),A('O',0,-d),A('O',-d*Math.sqrt(3)/2,d/2),A('O',d*Math.sqrt(3)/2,d/2)];
+const SUBST={};
+function subst(id,name,atoms,kind,particle){SUBST[id]={name,formula:id,atoms,kind,particle};}
+subst('H2','水素',pair('H','H'),'単体',true);
+subst('O2','酸素',pair('O','O'),'単体',true);
+subst('N2','窒素',pair('N','N'),'単体',true);
+subst('H2O','水',[A('O',0,-.35),A('H',-h*.8,-.35+h*.6),A('H',h*.8,-.35+h*.6)],'化合物',true);
+subst('CO2','二酸化炭素',[A('O',-d,0),A('C',0,0),A('O',d,0)],'化合物',true);
+subst('NH3','アンモニア',[A('N',0,-.5),A('H',-h*.866,-.5+h*.5),A('H',0,-.5+h),A('H',h*.866,-.5+h*.5)],'化合物',true);
+for(const [id,name] of [['Cu','銅'],['Fe','鉄'],['Mg','マグネシウム'],['Ag','銀'],['C','炭素'],['S','硫黄']])subst(id,name,[A(id,0,0)],'単体',false);
+subst('NaCl','塩化ナトリウム',pair('Na','Cl'),'化合物',false);
+subst('CuO','酸化銅',pair('Cu','O'),'化合物',false);
+subst('MgO','酸化マグネシウム',pair('Mg','O'),'化合物',null);
+subst('Ag2O','酸化銀',[A('Ag',-d,0),A('O',0,0),A('Ag',d,0)],'化合物',null);
+subst('FeS','硫化鉄',pair('Fe','S'),'化合物',null);
+subst('NaHCO3','炭酸水素ナトリウム',[A('Na',-d*Math.sqrt(3)/2-d,d/2),A('H',0,-d-h),...carbonate],'化合物',null);
+subst('Na2CO3','炭酸ナトリウム',[A('Na',-d*Math.sqrt(3)/2-d,d/2),...carbonate,A('Na',d*Math.sqrt(3)/2+d,d/2)],'化合物',null);
+const REACTIONS={
+water:{name:'水の電気分解',group:'分解',left:['H2O'],right:['H2','O2'],coeff:[2,2,1]},
+nahco3:{name:'炭酸水素ナトリウムの熱分解',group:'分解',left:['NaHCO3'],right:['Na2CO3','CO2','H2O'],coeff:[2,1,1,1]},
+ag2o:{name:'酸化銀の熱分解',group:'分解',left:['Ag2O'],right:['Ag','O2'],coeff:[2,4,1]},
+h2o2:{name:'水素と酸素が結びつく',group:'物質どうしが結びつく',left:['H2','O2'],right:['H2O'],coeff:[2,1,2]},
+fes:{name:'鉄と硫黄が結びつく',group:'物質どうしが結びつく',left:['Fe','S'],right:['FeS'],coeff:[1,1,1]},
+mgo:{name:'マグネシウムと酸素が結びつく',group:'物質どうしが結びつく',left:['Mg','O2'],right:['MgO'],coeff:[2,1,2]},
+cuo:{name:'銅と酸素が結びつく',group:'物質どうしが結びつく',left:['Cu','O2'],right:['CuO'],coeff:[2,1,2]},
+co2:{name:'炭素と酸素が結びつく',group:'物質どうしが結びつく',left:['C','O2'],right:['CO2'],coeff:[1,1,1]},
+cuoc:{name:'酸化銅と炭素',group:'酸化物から酸素をうばう',left:['CuO','C'],right:['Cu','CO2'],coeff:[2,1,2,1]}
+};
+function countAtoms(formula){const out={},parts=[...formula.matchAll(/([A-Z][a-z]?)(\d*)/g)];if(parts.map(m=>m[0]).join('')!==formula||!parts.length)throw Error('化学式を読めません');for(const m of parts)out[m[1]]=(out[m[1]]||0)+(Number(m[2])||1);return out;}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function balance(reactionId,counts){const r=REACTIONS[reactionId];if(!r)throw Error('変化を選んでください');const ids=[...r.left,...r.right];if(counts.length!==ids.length||counts.some(n=>!Number.isInteger(n)||n<1))throw Error('個数を確かめてください');const left={},right={};ids.forEach((id,i)=>{const side=i<r.left.length?left:right;for(const [el,n] of Object.entries(countAtoms(id)))side[el]=(side[el]||0)+n*counts[i];});const elements=[...new Set([...Object.keys(left),...Object.keys(right)])];const rows=elements.map(el=>({el,left:left[el]||0,right:right[el]||0,diff:(left[el]||0)-(right[el]||0)}));const balanced=rows.every(v=>v.diff===0),ratio=counts[0]/r.coeff[0],sameRatio=counts.every((n,i)=>n===r.coeff[i]*ratio),divisor=counts.reduce(gcd);return {left,right,rows,balanced,sameRatio,divisor,reducible:balanced&&sameRatio&&divisor>1,correct:balanced&&counts.every((n,i)=>n===r.coeff[i])};}
+const unicode=s=>s.replace(/\d/g,n=>'₀₁₂₃₄₅₆₇₈₉'[Number(n)]);
+function equation(reactionId,counts){const r=REACTIONS[reactionId];let i=0;const side=ids=>ids.map(id=>{const n=counts[i++];return (n===1?'':n)+unicode(id);}).join(' ＋ ');return side(r.left)+' → '+side(r.right);}
+// 化学式だけを渡す。係数は別にして、右下の数字にしない。
+function chemTokens(s){return [...s.matchAll(/[A-Z][a-z]?|\d+/g)].map(m=>({s:m[0],sub:/^\d/.test(m[0])}));}
+function chemHTML(s){return chemTokens(s).map(t=>t.sub?'<sub class="num">'+t.s+'</sub>':t.s).join('');}
+function termHTML(id,n){return (n===1?'':'<span class="num">'+n+'</span>')+chemHTML(id);}
+function equationHTML(id,counts){const r=REACTIONS[id];let i=0;const side=ids=>ids.map(s=>termHTML(s,counts[i++])).join(' ＋ ');return side(r.left)+' → '+side(r.right);}
+function atomBounds(id){const a=SUBST[id].atoms;return {x0:Math.min(...a.map(p=>p.x-ATOM[p.el].r)),x1:Math.max(...a.map(p=>p.x+ATOM[p.el].r)),y0:Math.min(...a.map(p=>p.y-ATOM[p.el].r)),y1:Math.max(...a.map(p=>p.y+ATOM[p.el].r))};}
+window.ChemModel={ATOM,SUBST,REACTIONS,countAtoms,balance,equation,chemTokens,chemHTML,termHTML,equationHTML,atomBounds};
+})();
+
+</script>
+<script id="excess-model">
+(function(){
+'use strict';
+const METALS={
+ cu:{name:'銅',sample:'銅の粉末',oxide:'酸化銅',colorName:'黒色',atom:'Cu',product:'CuO',ratio:[4,1],masses:[40,80,120,160,200],reaction:'cuo'},
+ mg:{name:'マグネシウム',sample:'マグネシウム',oxide:'酸化マグネシウム',colorName:'白色',atom:'Mg',product:'MgO',ratio:[3,2],masses:[30,60,90,120,150],reaction:'mgo'}
+};
+const PROGRESS_TENTHS=[0,6,8,10,10,10];
+const oxygenFull=(metal,m)=>m*METALS[metal].ratio[1]/METALS[metal].ratio[0];
+const oxideFull=(metal,m)=>m+oxygenFull(metal,m);
+const massAt=(metal,m,n)=>m+oxygenFull(metal,m)*PROGRESS_TENTHS[n]/10;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const ratioOf=(a,b)=>{const d=gcd(a,b);return [a/d,b/d];};
+const fmt2=v=>(v/100).toFixed(2);
+const fmt1=v=>(v/10).toFixed(1);
+function part(metal,m,n){const before=m,after=massAt(metal,m,n),full=oxideFull(metal,m),oxygen=after-before,reacted=oxygen*METALS[metal].ratio[0]/METALS[metal].ratio[1],unreacted=before-reacted;return {before,after,full,oxygen,reacted,unreacted,oxide:reacted+oxygen,percent:PROGRESS_TENTHS[n]*10};}
+const MIX={cu:[40,80,120,160,200],mg:[30,60,90,120,150]};
+function mix(cu,mg){const total=cu+mg,oxideCu=cu*5/4,oxideMg=mg*5/3,oxygenCu=cu/4,oxygenMg=mg*2/3;return {total,oxideCu,oxideMg,after:oxideCu+oxideMg,oxygenCu,oxygenMg,oxygen:oxygenCu+oxygenMg};}
+function mixSolve(total,after){const cu=(8*total-12*(after-total))/5;return {cu,mg:total-cu};}
+const CUOC={cuo:[40,80,120],carbon:[0,3,6,9,12,15],unit:{cuo:80,c:6,cu:64,co2:22}};
+function cuoc(cuo,c){const before=cuo+c,limitC=cuo*3/40,reactC=Math.min(c,limitC),reactCuO=reactC*40/3,cu=reactC*32/3,co2=reactC*11/3,leftCuO=cuo-reactCuO,leftC=c-reactC,solid=cu+leftCuO+leftC,state=c===0?'none':c<limitC?'cuoLeft':c===limitC?'exact':'cLeft';return {before,limitC,reactC,reactCuO,cu,co2,leftCuO,leftC,solid,state};}
+function cuocParticles(cuo,c){const CuO=cuo/20,C=c/3,k=Math.min(CuO/2,C);return {CuO,C,k,Cu:2*k,CO2:k,leftCuO:CuO-2*k,leftC:C-k};}
+const GAS={per:{m:10,co2:5},cap:{1:14,2:28},base:{1:600,2:700},step:2,max:60};
+function gas(acid,m){const cap=GAS.cap[acid],limitM=cap*2,reactM=Math.min(m,limitM),co2=reactM/2,leftM=m-reactM,before=GAS.base[acid]+m,after=before-co2,state=m===0?'none':m<limitM?'acidLeft':m===limitM?'exact':'bicarbLeft';return {limitM,cap,co2,reactM,leftM,before,after,state};}
+const modes={part:'加熱が不十分なとき',mix:'銅とマグネシウムの混合物',cuoc:'酸化銅と炭素',gas:'炭酸水素ナトリウムとクエン酸'};
+const initial={mode:'part',metal:'cu',m:80,n:1,cu:80,mg:120,cuo:80,ci:1,acid:1,gi:5,gv:{part:'graph',cuoc:'solid',gas:'co2'}};
+function result(s){return s.mode==='part'?part(s.metal,s.m,s.n):s.mode==='mix'?mix(s.cu,s.mg):s.mode==='cuoc'?cuoc(s.cuo,CUOC.carbon[s.ci]):gas(s.acid,s.gi*GAS.step);}
+function situation(s){const r=result(s),f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1;
+ if(s.mode==='part'){const z=METALS[s.metal];if(!s.n)return `${z.sample} ${f(s.m)} g をステンレス皿にのせた。加熱する前。`;return `${s.n} 回目の加熱のあと。皿の中の物質の質量は ${f(r.after)} g。`+(s.n<3?`完全に酸素と結びついたときの質量（${f(r.full)} g）より小さいので、酸素と結びついていない${z.name}が残っている。`:`${z.name} ${f(s.m)} g が完全に酸素と結びついたときの質量になった。酸素と結びついていない${z.name}は残っていない。`);}
+ if(s.mode==='mix')return `銅の粉末 ${f(s.cu)} g とマグネシウム ${f(s.mg)} g を混ぜた ${f(r.total)} g を、完全に酸素と結びつくまで加熱した。加熱後の質量は ${f(r.after)} g。`;
+ if(s.mode==='cuoc'){if(r.state==='none')return `炭素を混ぜていない。酸化銅 ${f(s.cuo)} g はそのまま残る。`;const a=`酸化銅 ${f(s.cuo)} g と炭素の粉末 ${f(CUOC.carbon[s.ci])} g を混ぜて、一方が完全に反応するまで加熱した。`;return a+(r.state==='cuoLeft'?`炭素はすべて反応し、酸化銅が ${f(r.leftCuO)} g 残った。反応後の固体は ${f(r.solid)} g。`:r.state==='exact'?`酸化銅と炭素がちょうど反応し、どちらも残らなかった。反応後の固体は銅だけで ${f(r.solid)} g。`:`酸化銅はすべて反応し、炭素が ${f(r.leftC)} g 残った。反応後の固体は ${f(r.solid)} g。`);}
+ if(r.state==='none')return 'クエン酸水溶液だけ。炭酸水素ナトリウムを加えていない。';const a=`クエン酸水溶液に炭酸水素ナトリウム ${f(s.gi*GAS.step)} g を加えた。`;return a+(r.state==='acidLeft'?`炭酸水素ナトリウムはすべて反応し、二酸化炭素が ${f(r.co2)} g 発生した。クエン酸はまだ残っている。`:r.state==='exact'?`炭酸水素ナトリウムとクエン酸がちょうど反応し、二酸化炭素が ${f(r.co2)} g 発生した。どちらも残っていない。`:`クエン酸はすべて反応し、二酸化炭素が ${f(r.co2)} g 発生した。炭酸水素ナトリウムが ${f(r.leftM)} g、反応しないで残った。`);
+}
+function steps(s){const r=result(s),f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1;
+ if(s.mode==='part'){if(!s.n)return ['加熱すると、ここに求め方が出る。'];const z=METALS[s.metal];return [
+ `結びついた酸素の質量 ＝ 加熱後の質量 − 加熱する前の質量 ＝ ${f(r.after)} − ${f(s.m)} ＝ ${f(r.oxygen)} g`,
+ `酸素と結びついた${z.name}の質量：${z.name}：酸素 ＝ ${s.metal==='cu'?'4：1':'3：2'} だから ${f(r.oxygen)} × ${s.metal==='cu'?'4':'3 ÷ 2'} ＝ ${f(r.reacted)} g`,
+ `酸素と結びついていない${z.name}の質量 ＝ ${f(s.m)} − ${f(r.reacted)} ＝ ${f(r.unreacted)} g`,
+ `酸素と結びついた${z.name}の割合 ＝ ${f(r.reacted)} ÷ ${f(s.m)} × 100 ＝ ${r.percent} %`];}
+ if(s.mode==='mix'){const solved=mixSolve(r.total,r.after);const a=[
+ `酸化銅の質量 ＝ ${f(s.cu)} × 5 ÷ 4 ＝ ${f(r.oxideCu)} g（銅：酸化銅 ＝ 4：5）`,
+ `酸化マグネシウムの質量 ＝ ${f(s.mg)} × 5 ÷ 3 ＝ ${f(r.oxideMg)} g（マグネシウム：酸化マグネシウム ＝ 3：5）`,
+ `加熱後の質量 ＝ ${f(r.oxideCu)} ＋ ${f(r.oxideMg)} ＝ ${f(r.after)} g`,
+ `結びついた酸素の質量 ＝ ${f(r.after)} − ${f(r.total)} ＝ ${f(r.oxygen)} g`,
+ `銅を x g とすると、マグネシウムは（${f(r.total)} − x）g。結びついた酸素の質量について x ÷ 4 ＋（${f(r.total)} − x）× 2 ÷ 3 ＝ ${f(r.oxygen)}`,
+ `これを解くと x ＝ ${f(solved.cu)}。銅は ${f(solved.cu)} g、マグネシウムは ${f(solved.mg)} g。`];a.headingAt=3;a.heading='混合物の質量と加熱後の質量だけがわかっているとき';return a;}
+ if(s.mode==='cuoc'){if(r.state==='none')return ['炭素を混ぜると、ここに求め方が出る。'];const c=f(CUOC.carbon[s.ci]),cuo=f(s.cuo),lim=f(r.limitC),left=f(r.state==='cuoLeft'?r.leftCuO:r.leftC);return [
+ `発生した二酸化炭素の質量 ＝ 酸化銅 ＋ 炭素 − 反応後の固体 ＝ ${cuo} ＋ ${c} − ${f(r.solid)} ＝ ${f(r.co2)} g`,
+ s.cuo===80?'酸化銅 8.0 g とちょうど反応する炭素は 0.6 g。':`酸化銅 ${cuo} g とちょうど反応する炭素 ＝ 0.6 × ${cuo} ÷ 8.0 ＝ ${lim} g。`,
+ r.state==='cuoLeft'?`炭素 ${c} g は ${lim} g より少ないので、酸化銅が残る。反応した酸化銅 ＝ 8.0 × ${c} ÷ 0.6 ＝ ${f(r.reactCuO)} g、残った酸化銅 ＝ ${cuo} − ${f(r.reactCuO)} ＝ ${left} g。`:r.state==='exact'?`炭素 ${c} g は ${lim} g と同じなので、どちらも残らない。`:`炭素 ${c} g は ${lim} g より多いので、炭素が残る。残った炭素 ＝ ${c} − ${lim} ＝ ${left} g。`,
+ r.state==='cuoLeft'?`できた銅の質量 ＝ 6.4 × ${c} ÷ 0.6 ＝ ${f(r.cu)} g。`:s.cuo===80?'できた銅の質量は 6.4 g。':`できた銅の質量 ＝ 6.4 × ${cuo} ÷ 8.0 ＝ ${f(r.cu)} g。`,
+ r.state==='cuoLeft'?`確かめ：反応後の固体 ＝ 銅 ＋ 残った酸化銅 ＝ ${f(r.cu)} ＋ ${left} ＝ ${f(r.solid)} g。`:r.state==='exact'?`確かめ：反応後の固体は銅だけで ${f(r.solid)} g。`:`確かめ：反応後の固体 ＝ 銅 ＋ 残った炭素 ＝ ${f(r.cu)} ＋ ${left} ＝ ${f(r.solid)} g。`];}
+ if(r.state==='none')return ['炭酸水素ナトリウムを加えると、ここに求め方が出る。'];const m=f(s.gi*GAS.step),lim=f(r.limitM);return [
+ `発生した二酸化炭素の質量 ＝ 反応の前の全体の質量 − 反応のあとの全体の質量 ＝ ${f(r.before)} − ${f(r.after)} ＝ ${f(r.co2)} g`,
+ `下の表から、炭酸水素ナトリウム 1.0 g あたり二酸化炭素 0.5 g。二酸化炭素は ${f(r.cap)} g より多くならない。`,
+ `二酸化炭素が ${f(r.cap)} g になる炭酸水素ナトリウムの質量 ＝ 1.0 × ${f(r.cap)} ÷ 0.5 ＝ ${lim} g。`,
+ r.state==='acidLeft'?`加えた ${m} g は ${lim} g より少ないので、すべて反応する。`:r.state==='exact'?`加えた ${m} g は ${lim} g と同じなので、どちらも残らない。`:`加えた ${m} g は ${lim} g より多いので、残った炭酸水素ナトリウム ＝ ${m} − ${lim} ＝ ${f(r.leftM)} g。`];
+}
+const rules={
+ part:['増えた質量は、結びついた酸素の質量。','銅：酸素 ＝ 4：1、マグネシウム：酸素 ＝ 3：2 の比は、加熱の途中でも、酸素と結びついた分について成り立つ。'],
+ mix:['混ぜても、銅は 銅：酸素 ＝ 4：1、マグネシウムは マグネシウム：酸素 ＝ 3：2 で、それぞれ酸素と結びつく。','加熱後の質量 ＝ 酸化銅の質量 ＋ 酸化マグネシウムの質量。'],
+ cuoc:['酸化銅 8.0 g と炭素 0.6 g がちょうど反応して、銅 6.4 g と二酸化炭素 2.2 g ができる（この教材の設定）。','炭素がこれより少ないと酸化銅が残り、多いと炭素が残る。','酸化銅の質量 ＋ 炭素の質量 ＝ 反応後の固体の質量 ＋ 発生した二酸化炭素の質量。'],
+ gas:['発生する二酸化炭素の質量は、はじめは加えた炭酸水素ナトリウムの質量に比例する。','クエン酸がすべて反応すると、炭酸水素ナトリウムをそれ以上加えても、二酸化炭素はふえない。','同じ濃さのクエン酸水溶液を 2 倍にすると、発生する二酸化炭素の限度も 2 倍になる。']};
+const why={
+ part:'加熱が不十分だと、金属の一部は酸素と結びつかないで残る。酸素と結びついた分だけを見れば、金属と酸素の質量の比は変わらないので、結びついた酸素の質量から、酸素と結びついた金属の質量がわかる。',
+ mix:'同じ質量でも、結びつく酸素の質量は、銅（4：1）よりマグネシウム（3：2）の方が大きい。だから、混合物の質量と加熱後の質量がわかれば、銅とマグネシウムがそれぞれ何 g だったかが決まる。',
+ cuoc:'酸化銅 8.0 g は、銅 6.4 g と酸素 1.6 g が結びついたもの（銅：酸素 ＝ 4：1）。炭素 0.6 g がこの酸素 1.6 g をうばって、二酸化炭素 2.2 g になる。炭素が足りないと、酸素をうばわれない酸化銅が残る。炭素が多いと、うばう酸素がなくなって炭素が残る。',
+ gas:'グラフが折れ曲がる所で、炭酸水素ナトリウムとクエン酸がちょうど反応している。そこから先で二酸化炭素がふえないのは、クエン酸がすべて反応してしまったから。'};
+const notes={
+ 'note-limit':'一方がすべて反応すると、もう一方がどれだけ残っていても、それ以上は反応しない。グラフが折れ曲がる所が、ちょうど反応する量。',
+ 'note-conserve':'どの変化でも、反応の前の質量の合計と、反応のあとの質量の合計は等しい（質量保存の法則）。外へ出た気体の質量は、前後の質量の差で求める。',
+ 'note-ratio':'入試では、質量の関係は表やグラフで与えられる。まず表やグラフから、ちょうど反応する量と質量の比を読みとる。'};
+const howRows=[
+ ['row-part','加熱が不十分なとき','金属の質量と、加熱後の質量','増えた質量 ＝ 結びついた酸素 → 質量の比で、酸素と結びついた金属 → 残りが、酸素と結びついていない金属'],
+ ['row-mix','銅とマグネシウムの混合物','混合物の質量と、完全に酸素と結びついたあとの質量','増えた質量 ＝ 結びついた酸素の合計 → 銅を x g として、銅に結びつく酸素 ＋ マグネシウムに結びつく酸素 ＝ 増えた質量'],
+ ['row-cuoc','酸化銅と炭素','混ぜた質量と、反応後の固体の質量','前後の差 ＝ 発生した二酸化炭素 → 反応後の固体がいちばん小さい所が、ちょうど反応する量 → 多い方の残りを求める'],
+ ['row-gas','炭酸水素ナトリウムとクエン酸','加えた質量と、発生した二酸化炭素の質量','はじめの比例から 1.0 g あたりの二酸化炭素 → ふえなくなった質量が限度 → 限度になる炭酸水素ナトリウムの質量 → それより多い分が残る']];
+const ratioRows=[
+ ['row-cu','銅と酸素','銅：酸素 ＝ 4：1（銅：酸化銅 ＝ 4：5）','cuo'],
+ ['row-mg','マグネシウムと酸素','マグネシウム：酸素 ＝ 3：2（マグネシウム：酸化マグネシウム ＝ 3：5）','mgo'],
+ ['row-cuoc','酸化銅と炭素','酸化銅 8.0 g ＋ 炭素 0.6 g → 銅 6.4 g ＋ 二酸化炭素 2.2 g（この教材の設定）','cuoc'],
+ ['row-gas','炭酸水素ナトリウムとクエン酸','炭酸水素ナトリウム 1.0 g → 二酸化炭素 0.5 g。クエン酸水溶液 10 cm³ では 1.4 g まで（この教材の設定）','—（言葉で表す）']];
+const footer=[
+ '酸化銅と炭素の質量は、酸化銅 8.0 g と炭素 0.6 g がちょうど反応して銅 6.4 g と二酸化炭素 2.2 g ができる設定で計算している。',
+ '炭酸水素ナトリウムとクエン酸の質量は、炭酸水素ナトリウム 1.0 g から二酸化炭素 0.5 g が発生し、クエン酸水溶液 10 cm³ では 1.4 g までとする設定で計算している。全体の質量（60.0 g・70.0 g）はめやす。',
+ '加熱の回数ごとの途中の質量と、粒子の数は、この教材のめやす。','装置の形はこの教材の図。','原子のモデルの色・大きさはこの教材の約束で、輪の中の元素記号で原子の種類を表す。分子をつくらない物質は原子 1 個か 1 組を代表として描く。'];
+const controls={
+ part:{label:'加熱の回数',max:5,key:'n',play:'加熱をくり返す',reduced:'1 回加熱する',delay:1500},
+ cuoc:{label:'混ぜる炭素の質量',max:5,key:'ci',play:'炭素を 0.3 g ずつふやす',reduced:'0.3 g ふやす',delay:1200},
+ gas:{label:'加える炭酸水素ナトリウムの質量',max:30,key:'gi',play:'0.2 g ずつ加える',reduced:'0.2 g 加える',delay:300}};
+const views={part:[['graph','金属の質量と加熱後の質量'],['model','粒子のモデル']],cuoc:[['solid','炭素と反応後の固体'],['cuo','炭素と残った酸化銅'],['co2','炭素と二酸化炭素'],['model','粒子のモデル']],gas:[['co2','炭酸水素ナトリウムと二酸化炭素'],['left','炭酸水素ナトリウムと残った質量']]};
+const labels={dishMass:'皿の中の物質の質量',tare:'皿の質量は引いてある',solid:'反応後の試験管の中の固体',gasAfter:'反応のあとの全体の質量',acid:'クエン酸水溶液',leftBicarb:'残った炭酸水素ナトリウム',before:'反応の前',after:'反応のあと',air:'空気中の酸素',onDish:'皿の中',exact:'ちょうど反応',graphLine:'線は、完全に酸素と結びついたときの質量',modelNote:'粒子の数はこの図のめやす。',partModelNote:'粒子の数はこの図のめやす（金属の質量によらず 10 個で描く）。'};
+function selected(s){if(s.mode==='part')return `${METALS[s.metal].name} ${fmt2(s.m)} g・${s.n} 回`;if(s.mode==='mix')return `銅 ${fmt2(s.cu)} g・マグネシウム ${fmt2(s.mg)} g`;if(s.mode==='cuoc')return `酸化銅 ${fmt1(s.cuo)} g・炭素 ${fmt1(CUOC.carbon[s.ci])} g`;return `クエン酸水溶液 ${s.acid*10} cm³・炭酸水素ナトリウム ${fmt1(s.gi*GAS.step)} g`;}
+function stepValue(s){return s.mode==='part'?`${s.n} 回`:fmt1(s.mode==='cuoc'?CUOC.carbon[s.ci]:s.gi*GAS.step)+' g';}
+function table(s){const z=METALS[s.metal],r=result(s),f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1;let head,rows,current=-1;
+ if(s.mode==='part'){head=['加熱の回数',...PROGRESS_TENTHS.map((_,i)=>i+' 回')];rows=[['皿の中の物質の質量','after'],['結びついた酸素','oxygen'],['酸素と結びついていない'+z.name,'unreacted']].map(([name,key])=>[name,...PROGRESS_TENTHS.map((_,n)=>n>s.n?'—':f(part(s.metal,s.m,n)[key])+' g')]);current=s.n;}
+ if(s.mode==='mix'){head=['','銅','マグネシウム','合わせて'];rows=[['加熱する前',s.cu,s.mg,r.total],['加熱したあと（酸化物）',r.oxideCu,r.oxideMg,r.after],['結びついた酸素',r.oxygenCu,r.oxygenMg,r.oxygen]].map(([name,...v])=>[name,...v.map(x=>f(x)+' g')]);}
+ if(s.mode==='cuoc'){head=['混ぜた炭素',...CUOC.carbon.map(x=>f(x)+' g')];rows=[['反応後の固体','solid'],['できた銅','cu'],['残った酸化銅','leftCuO'],['残った炭素','leftC'],['発生した二酸化炭素','co2']].map(([name,key])=>[name,...CUOC.carbon.map(c=>f(cuoc(s.cuo,c)[key])+' g')]);current=s.ci;}
+ if(s.mode==='gas'){head=['加えた炭酸水素ナトリウム',...[10,20,30,40,50,60].map(x=>f(x)+' g')];rows=[['発生した二酸化炭素','co2'],['反応しないで残った炭酸水素ナトリウム','leftM']].map(([name,key])=>[name,...[10,20,30,40,50,60].map(m=>f(gas(s.acid,m)[key])+' g')]);current=[10,20,30,40,50,60].indexOf(s.gi*GAS.step);}
+ return {id:s.mode+'-table',head,rows,current};
+}
+function subContent(s){const z=METALS[s.metal];if(s.mode==='part')return {equations:[z.reaction],words:`${z.name} ＋ 酸素 → ${z.oxide}`,notes:['金属の質量 ＋ 結びついた酸素の質量 ＝ 皿の中の物質の質量（加熱の途中でも）',...(s.gv.part==='model'?[labels.partModelNote]:[])]};if(s.mode==='mix')return {equations:['cuo','mgo'],words:'',notes:['混ぜても、それぞれの金属が自分の比で酸素と結びつく。']};if(s.mode==='cuoc')return {equations:['cuoc'],words:'酸化銅 ＋ 炭素 → 銅 ＋ 二酸化炭素',notes:s.gv.cuoc==='model'?[labels.modelNote]:[]};return {equations:[],words:'',notes:['炭酸水素ナトリウムとクエン酸が反応すると、二酸化炭素が発生する。','この変化は化学反応式で表さない（この教材の約束）。']};}
+function bars(s){const r=result(s),f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1,seg=(id,name,value,kind,left=false,gas=false,gap=0)=>({id,name,value,kind,left,gas,gap,label:name+' '+f(value)+' g'});let before,after,brackets=[],max;
+ if(s.mode==='part'){const z=METALS[s.metal];max=250;before={title:'加熱する前',total:s.m,segs:[seg('metal',z.name,s.m,s.metal)]};after=s.n?{title:`${s.n} 回目の加熱のあと`,total:r.after,segs:[seg('unreacted','酸素と結びついていない'+z.name,r.unreacted,s.metal,true),seg('reacted','酸素と結びついた'+z.name,r.reacted,s.metal),seg('oxygen','結びついた酸素',r.oxygen,'oxygen')]}:null;if(r.oxide)brackets=[{start:r.unreacted,value:r.oxide,label:z.oxide+' '+f(r.oxide)+' g'}];}
+ if(s.mode==='mix'){max=500;before={title:'加熱する前',total:r.total,segs:[seg('cu','銅',s.cu,'cu'),seg('mg','マグネシウム',s.mg,'mg',false,false,r.oxygenCu)]};after={title:'加熱したあと',total:r.after,segs:[seg('cu','銅',s.cu,'cu'),seg('oxygenCu','銅に結びついた酸素',r.oxygenCu,'oxygen'),seg('mg','マグネシウム',s.mg,'mg'),seg('oxygenMg','マグネシウムに結びついた酸素',r.oxygenMg,'oxygen')]};brackets=[{start:0,value:r.oxideCu,label:'酸化銅 '+f(r.oxideCu)+' g'},{start:r.oxideCu,value:r.oxideMg,label:'酸化マグネシウム '+f(r.oxideMg)+' g'}];}
+ if(s.mode==='cuoc'){max=135;before={title:'反応の前',total:r.before,segs:[seg('cuo','酸化銅',s.cuo,'cuo'),seg('c','炭素',CUOC.carbon[s.ci],'c')]};after={title:'反応のあと',total:r.before,segs:[seg('cu','できた銅',r.cu,'cu'),seg('leftCuO','残った酸化銅',r.leftCuO,'cuo',true),seg('leftC','残った炭素',r.leftC,'c',true),seg('co2','発生した二酸化炭素',r.co2,'gas',false,true)]};brackets=[{start:0,value:r.solid,label:'反応後の固体 '+f(r.solid)+' g'}];}
+ if(s.mode==='gas'){max=60;before={title:'加えた炭酸水素ナトリウム',total:s.gi*GAS.step,segs:[seg('reactedBicarb','反応した分',r.reactM,'oxygen'),seg('leftBicarb','反応しないで残った炭酸水素ナトリウム',r.leftM,'white',true)]};after={title:'発生した二酸化炭素',total:r.co2,segs:[seg('co2','二酸化炭素',r.co2,'gas',false,true)]};}
+ return {max,before,after,brackets,format:f,cap:s.mode==='gas'?{value:r.cap,label:`クエン酸水溶液 ${s.acid*10} cm³ では ${f(r.cap)} g まで`}:null};
+}
+function reading(s){const r=result(s);return (s.mode==='part'||s.mode==='mix'?fmt2(r.after):fmt1(s.mode==='cuoc'?r.solid:r.after))+' g';}
+function graphData(s){const r=result(s),v=s.gv[s.mode],f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1;
+ if(s.mode==='part'||s.mode==='mix')return {maxX:200,maxY:250,stepX:40,stepY:50,xLabel:'金属の質量（g）',yLabel:s.mode==='part'?'加熱後の質量（g）':'酸化物の質量（g）',formatTick:x=>(x/100).toFixed(1),series:['cu','mg'].map(metal=>({name:METALS[metal].name,dash:metal==='mg',points:[[0,0],[METALS[metal].masses[4],oxideFull(metal,METALS[metal].masses[4])]]})),current:s.mode==='part'?[[s.m,r.after,'current']]:[[s.cu,r.oxideCu,'cu'],[s.mg,r.oxideMg,'mg']],annotation:s.mode==='part'?labels.graphLine:`加熱後の質量 ＝ ${f(r.oxideCu)} ＋ ${f(r.oxideMg)} ＝ ${f(r.after)} g`,remaining:s.mode==='part'&&s.n>0&&s.n<3?{x:s.m,y:r.after,full:r.full,label:'まだ結びつく酸素 '+f(r.full-r.after)+' g'}:null};
+ if(s.mode==='cuoc'){const key={solid:'solid',cuo:'leftCuO',co2:'co2'}[v],yLabel={solid:'反応後の固体の質量（g）',cuo:'反応せずに残った酸化銅の質量（g）',co2:'発生した二酸化炭素の質量（g）'}[v],maxY=v==='co2'?40:s.cuo*5/4;return {maxX:15,maxY,stepX:3,stepY:maxY/5,xLabel:'混ぜた炭素の質量（g）',yLabel,formatTick:fmt1,series:[{points:CUOC.carbon.map(c=>[c,cuoc(s.cuo,c)[key]]),dots:v==='solid'}],current:[[CUOC.carbon[s.ci],r[key],'current']],exact:{x:r.limitC,y:cuoc(s.cuo,r.limitC)[key],label:labels.exact}};}
+ const key=v==='co2'?'co2':'leftM';return {maxX:60,maxY:v==='co2'?30:40,stepX:10,stepY:v==='co2'?5:10,xLabel:'加えた炭酸水素ナトリウムの質量（g）',yLabel:v==='co2'?'発生した二酸化炭素の質量（g）':'反応しないで残った炭酸水素ナトリウムの質量（g）',formatTick:fmt1,series:[{points:[[0,0],[r.limitM,gas(s.acid,r.limitM)[key]],[60,gas(s.acid,60)[key]]],dots:false}],dots:v==='co2'?[10,20,30,40,50,60].map(m=>[m,gas(s.acid,m).co2]):[],current:[[s.gi*GAS.step,r[key],'current']],exact:{x:r.limitM,y:gas(s.acid,r.limitM)[key],label:f(r.limitM)+' g'}};
+}
+function particleSummary(s){if(s.mode==='part')return [`${METALS[s.metal].name}の原子 10 個のうち ${PROGRESS_TENTHS[s.n]} 個が酸素と結びついた（${PROGRESS_TENTHS[s.n]*10} %）`];const p=cuocParticles(s.cuo,CUOC.carbon[s.ci]);return [`酸化銅 ${p.CuO} 組・炭素 ${p.C} 個 → 銅 ${p.Cu} 個・二酸化炭素 ${p.CO2} 個`,...(p.leftCuO?[`酸化銅が ${p.leftCuO} 組残る`]:[]),...(p.leftC?[`炭素が ${p.leftC} 個残る`]:[])];}
+const ui={modeGroups:[['金属と酸素',['part','mix']],['一方が残る変化',['cuoc','gas']]],metal:'金属',mass:'金属の質量',cu:'銅の粉末',mg:'マグネシウム',cuo:'酸化銅',acid:'クエン酸水溶液',acidValues:{1:'10 cm³',2:'同じ濃さで 20 cm³'},stop:'止める',mixGraph:'金属の質量と酸化物の質量'};
+window.ExcessModel={METALS,PROGRESS_TENTHS,oxygenFull,oxideFull,massAt,ratioOf,fmt2,fmt1,part,MIX,mix,mixSolve,CUOC,cuoc,cuocParticles,GAS,gas,situation,steps,rules,why,notes,howRows,ratioRows,footer,modes,initial,result,controls,views,labels,selected,stepValue,table,subContent,bars,reading,graphData,particleSummary,ui};
+})();
+
+</script>
+<script id="excess-view">
+(function(){
+'use strict';
+const {ATOM,SUBST,REACTIONS,countAtoms,balance,equation,chemTokens,chemHTML,termHTML,equationHTML,atomBounds}=window.ChemModel;
+const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TEXT_MIN=11;
+function text(c,s,x,y,size=13,align='center',col=css('--ink'),num=false){c.font=`500 ${size}px ${css(num?'--font-num':'--font-body')}`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y);}
+function line(c,x,y,xx,yy){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
+function wrap(c,s,x,y,width,size=12){c.font=`500 ${size}px ${css('--font-body')}`;let row='',n=0;const lh=size*(c.kScale||1)*1.6;for(const ch of s){if(c.measureText(row+ch).width>width&&row&&!'。、）」'.includes(ch)){text(c,row,x,y+n*lh,size);n++;row='';}row+=ch;}if(row)text(c,row,x,y+n++*lh,size);return n*lh;}
+function chem(c,s,x,y,size=22,coefficient=1){const k=c.kScale||1,tokens=chemTokens(s);if(coefficient!==1)tokens.unshift({s:String(coefficient),sub:false,coefficient:true});const tt=tokens.map(t=>{const font=`700 ${t.sub?size*.68:size}px ${css(t.sub||t.coefficient?'--font-num':'--font-body')}`;c.font=font;return {...t,font,width:c.measureText(t.s).width};});let at=x-tt.reduce((a,t)=>a+t.width,0)/2;c.textAlign='left';c.textBaseline='middle';c.fillStyle=css('--ink');const marks=[];for(const t of tt){c.font=t.font;const ty=y+(t.sub?size*.3*k:0);c.fillText(t.s,at,ty);marks.push({...t,x:at+t.width/2,y:ty});at+=t.width;}return marks;}
+function drawAtom(c,el,x,y,r){const a=ATOM[el],radius=r*a.r*(c.kScale||1);c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fillStyle=a.fill;c.fill();c.strokeStyle='#17202a';c.lineWidth=1.2;c.stroke();c.font=`700 ${Math.min(14,r*.85)}px ${css('--font-body')}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=a.ink;c.fillText(el,x,y);}
+function substAtoms(c,id,x,y,scale=1){const k=c.kScale||1;return SUBST[id].atoms.map(a=>({el:a.el,x:x+a.x*15*scale*k,y:y+a.y*15*scale*k,r:15*scale}));}
+function drawSubst(c,id,x,y,scale=1){const atoms=substAtoms(c,id,x,y,scale);atoms.forEach(a=>drawAtom(c,a.el,a.x,a.y,a.r));return atoms;}
+function prepare(cv,c,w,h){const dpr=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=css('--map');c.fillRect(0,0,w,h);}
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+const M=window.ExcessModel;
+let state=JSON.parse(JSON.stringify(M.initial)),playing=false,timer=0,mainParts={},subParts={};
+let hide=[],focus=null;
+const hid=key=>hide.includes(key);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const mc=$('main'),mx=mc.getContext('2d'),sc=$('sub'),sx=sc.getContext('2d');
+const fitMain=fitCanvas(mc,mx,()=>mc.clientWidth<560?420:760),fitSub=fitCanvas(sc,sx,()=>sc.clientWidth<440?340:480);
+const material={ink:'#17202a',white:'#ffffff',black:'#202124',silver:'#d8dadd',copper:'#b8733d',magnesium:'#d8dadd',carbon:ATOM.C.fill};
+Object.defineProperty(material,'water',{get(){return css('--paper').trim().toLowerCase()==='#0f1620'?'#283a4d':'#e5e9ed';}});
+const ink=c=>{c.strokeStyle=css('--ink');c.lineWidth=1.3;c.setLineDash([]);};
+function path(c,points,close=false,fill=null){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function box(c,x,y,w,h,fill=null){if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h);}c.strokeRect(x,y,w,h);}
+function circle(c,x,y,r,fill=null){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function arrow(c,x,y,xx,yy){ink(c);line(c,x,y,xx,yy);const a=Math.atan2(yy-y,xx-x);line(c,xx,yy,xx-6*Math.cos(a-.4),yy-6*Math.sin(a-.4));line(c,xx,yy,xx-6*Math.cos(a+.4),yy-6*Math.sin(a+.4));}
+function fillMaterial(c,kind,x,y,w,h){
+ const col={cu:material.copper,mg:material.magnesium,cuo:material.black,mgo:material.white,c:material.carbon,white:material.white,oxygen:css('--map')}[kind]||css('--map');
+ c.save();c.fillStyle=col;c.fillRect(x,y,w,h);c.beginPath();c.rect(x,y,w,h);c.clip();
+ if(kind==='oxygen'){c.strokeStyle=css('--ink');c.lineWidth=.6;for(let i=-h;i<w+h;i+=8)line(c,x+i,y+h,x+i+h,y);}
+ if(kind==='c'){c.fillStyle=material.white;for(let yy=4;yy<h;yy+=8)for(let xx=4;xx<w;xx+=8){c.beginPath();c.arc(x+xx,y+yy,.75,0,Math.PI*2);c.fill();}}
+ c.restore();
+}
+function scale(c,x,y,reading,label){ink(c);box(c,x-115,y,230,9,css('--panel'));path(c,[[x-100,y+18],[x+100,y+18],[x+112,y+100],[x-112,y+100]],true,css('--panel'));text(c,label,x,y+34,11);box(c,x-83,y+46,166,42,css('--map'));text(c,hid('scale')?'？ g':reading,x,y+67,25,'center',css('--focus'),true);mainParts.scale={x:x-83,y:y+46,w:166,h:42,reading};}
+function powder(c,x,y,w,h,items){const total=items.reduce((a,p)=>a+p[1],0);if(!total)return;let dx=x;for(const [kind,m] of items){if(!m)continue;const sw=w*m/total;fillMaterial(c,kind,dx,y,sw,h);ink(c);c.lineWidth=.7;c.strokeRect(dx,y,sw,h);dx+=sw;}}
+function dish(c,x,y,items){ink(c);path(c,[[x-63,y-9],[x-48,y+7],[x+48,y+7],[x+63,y-9]],true,material.silver);const total=items.reduce((a,p)=>a+p[1],0);for(let i=0;i<40;i++){const q=(i+.5)*total/40;let sum=0,kind=items[0][0];for(const p of items){sum+=p[1];if(q<=sum){kind=p[0];break;}}const xx=x-45+i%10*10,yy=y-11-Math.floor(i/10)*6;c.save();c.beginPath();c.arc(xx,yy,3.3,0,Math.PI*2);c.clip();fillMaterial(c,kind,xx-4,yy-4,8,8);c.restore();ink(c);c.lineWidth=.6;circle(c,xx,yy,3.3);}mainParts.dish={x:x-63,y:y-35,w:126,h:42};}
+function apparatus(c,w){const narrow=w===420,x=narrow?210:130,r=M.result(state),mode=state.mode;
+ if(mode==='part'||mode==='mix'){const y=narrow?110:160;scale(c,x,y,M.reading(state),M.labels.dishMass);const items=hid('after')?(mode==='part'?[[state.metal,state.m]]:[['cu',state.cu],['mg',state.mg]]):mode==='part'?[[state.metal,r.unreacted],[state.metal==='cu'?'cuo':'mgo',r.oxide]]:[['cuo',r.oxideCu],['mgo',r.oxideMg]];dish(c,x,y-8,items);text(c,M.labels.tare,x,y+121,11);mainParts.apparatus={x:x-120,y:y-50,w:240,h:185};}
+ else if(mode==='cuoc'){const y=narrow?70:150,len=200,ax=x-100;ink(c);c.lineWidth=2;c.beginPath();c.moveTo(ax+len,y-22);c.lineTo(ax+22,y-22);c.arc(ax+22,y,22,-Math.PI/2,Math.PI/2,true);c.lineTo(ax+len,y+22);c.stroke();powder(c,ax+26,y+4,160,14,hid('after')?[['cuo',state.cuo],['c',M.CUOC.carbon[state.ci]]]:[['cu',r.cu],['cuo',r.leftCuO],['c',r.leftC]]);wrap(c,M.labels.solid,x,y+61,230,12);text(c,hid('scale')?'？ g':M.reading(state),x,y+105,27,'center',css('--focus'),true);mainParts.apparatus={x:ax,y:y-26,w:204,h:152};mainParts.tube={x:ax,y:y-26,w:204,h:52};if(focus)mainParts.scale={x:x-83,y:y+84,w:166,h:42,reading:hid('scale')?'？ g':M.reading(state)};}
+ else {const y=narrow?160:190;scale(c,x,y,M.reading(state),M.labels.gasAfter);ink(c);box(c,x-76,y-63,100,57,material.water);path(c,[[x-80,y-111],[x-80,y-4],[x+28,y-4],[x+28,y-111],[x+34,y-111]]);text(c,M.labels.acid,x-26,y-84,11);path(c,[[x+42,y-30],[x+85,y-38],[x+97,y-8],[x+49,y-8]],true,material.white);if(!hid('after')&&r.state==='bicarbLeft'){powder(c,x-71,y-17,90,9,[['white',r.leftM]]);wrap(c,M.labels.leftBicarb,x,y-130,230,11);}text(c,M.labels.before+' '+(hid('pick')||hid('before')?'？ g':M.fmt1(r.before)+' g'),x,y+118,11);mainParts.apparatus={x:x-120,y:y-158,w:240,h:290};mainParts.beaker={x:x-80,y:y-111,w:114,h:107};mainParts.paper={x:x+42,y:y-38,w:55,h:30};}
+}
+function legend(c,seg,x,y,width){const sz=12,k=c.kScale||1;ink(c);if(seg.gas){c.setLineDash([3,3]);c.strokeRect(x,y-6,14,12);c.setLineDash([]);}else{fillMaterial(c,seg.kind,x,y-6,14,12);c.lineWidth=seg.left?2.4:1;c.strokeRect(x,y-6,14,12);}
+ const raw=seg.label;let rows=[],row='';c.font=`${seg.left?700:500} ${sz}px ${css('--font-body')}`;for(const ch of raw){if(row&&c.measureText(row+ch).width>width-24){rows.push(row);row='';}row+=ch;}if(row)rows.push(row);c.textAlign='left';c.textBaseline='middle';c.fillStyle=css('--ink');rows.forEach((s,i)=>c.fillText(s,x+24,y+i*sz*k*1.5));return Math.max(30,rows.length*sz*k*1.5+7);
+}
+function barRow(c,row,x,y,width,max,tag,brackets=[]){if(!row)return y;const h=28,unit=width/max,f=M.bars(state).format,k=c.kScale||1;
+ const masked=hid(tag==='barBefore'?'before':'after');
+ text(c,row.title+(masked||hid('pick')?'':'  '+f(row.total)+' g'),x,y,13,'left');const by=y+22;let at=0;
+ if(masked){text(c,'？',x+width/2,by+h/2,24);mainParts[tag]={x,y:by,w:width,h};return by+h+23;}
+ for(const s of row.segs){at+=s.gap;if(!s.value)continue;const xx=x+at*unit,sw=s.value*unit;ink(c);if(s.gas){c.setLineDash([4,3]);c.strokeRect(xx,by,sw,h);c.setLineDash([]);}else{fillMaterial(c,s.kind,xx,by,sw,h);c.lineWidth=s.left?3:1;c.strokeRect(xx,by,sw,h);}const id=tag==='barBefore'?'before-'+s.id:'seg-'+s.id;mainParts[id]={x:xx,y:by,w:sw,h,value:s.value,name:s.name};if(s.id==='leftBicarb')mainParts['seg-leftBicarb']={...mainParts[id]};at+=s.value;}
+ mainParts[tag]={x,y:by,w:at*unit,h,total:row.total,unit};let end=by+h+23;
+ // 括弧は狭い区切りでも読めるよう、説明を左ぞろえで別の高さに置く。
+ for(const [i,b] of brackets.entries()){const x1=x+b.start*unit,x2=x1+b.value*unit,yy=by+h+8+i*29*k;ink(c);path(c,[[x1,yy-4],[x1,yy],[x2,yy],[x2,yy-4]]);text(c,b.label,x,yy+14*k,12,'left');mainParts['bracket-'+i]={x:x1,y:yy-4,w:x2-x1,h:23*k};end=Math.max(end,yy+39*k);}
+ for(const seg of row.segs.filter(s=>s.value>0)){end+=legend(c,seg,x,end,width);}
+ return end;
+}
+function drawMain(){const w=mc.clientWidth<560?420:760,narrow=w===420,mode=state.mode,h=narrow?(mode==='mix'?800:mode==='gas'?740:720):(mode==='mix'?480:430);
+ prepare(mc,mx,w,h);fitMain();mainParts={};apparatus(mx,w);const b=M.bars(state),x=narrow?24:280,bw=narrow?372:455,top=narrow?(mode==='gas'?330:280):32;
+ const end=barRow(mx,b.before,x,top,bw,b.max,'barBefore');const afterY=Math.max(end+25,narrow?440:175);if(b.after){barRow(mx,b.after,x,afterY,bw,b.max,'barAfter',b.brackets);if(b.cap&&!hid('after')){const xx=x+b.cap.value/b.max*bw;ink(mx);mx.lineWidth=.7;mx.setLineDash([3,4]);line(mx,xx,afterY+12,xx,afterY+57);mx.setLineDash([]);wrap(mx,b.cap.label,x+bw/2,afterY+125,bw,12);mainParts.cap={x:xx-2,y:afterY+12,w:4,h:45,value:b.cap.value};}}
+ const r=M.result(state);for(const key of Object.keys(mc.dataset))delete mc.dataset[key];for(const [key,v] of Object.entries(r))mc.dataset[key]=String(v);if(mode==='cuoc')mc.dataset.after=String(r.solid);if(mode==='mix')mc.dataset.before=String(r.total);mc.dataset.left=String(mode==='part'?r.unreacted:mode==='cuoc'?r.leftCuO+r.leftC:mode==='gas'?r.leftM:0);mc.dataset.unit=mode==='part'||mode==='mix'?'0.01':'0.1';mc.dataset.reading=M.reading(state);mc.dataset.logicalWidth=w;mc.dataset.logicalHeight=h;mc.setAttribute('aria-label',M.modes[mode]+'。'+(['before','after','scale','pick'].some(hid)?'？':M.situation(state)));drawFocus(mx,'parts',w,h);
+}
+function graph(c,w){const g=M.graphData(state),L=48,R=32,T=g.remaining?117:97,B=275,pw=w-L-R,ph=B-T,X=v=>L+pw*v/g.maxX,Y=v=>B-ph*v/g.maxY;
+ wrap(c,g.yLabel,w/2,14,w-18,12);if(g.annotation)wrap(c,g.annotation,w/2,53,w-16,11);
+ c.strokeStyle=css('--line');c.lineWidth=.6;
+ for(let v=0;v<=g.maxX;v+=g.stepX){line(c,X(v),T,X(v),B);text(c,g.formatTick(v),X(v),B+15,11,'center',css('--muted'),true);}
+ for(let v=0;v<=g.maxY;v+=g.stepY){line(c,L,Y(v),L+pw,Y(v));text(c,g.formatTick(v),L-7,Y(v),11,'right',css('--muted'),true);}
+ ink(c);line(c,L,T,L,B);line(c,L,B,L+pw,B);wrap(c,g.xLabel,w/2,324,w-16,12);
+ const series=[];for(const s of g.series){ink(c);c.setLineDash(s.dash?[7,5]:[]);path(c,s.points.map(([x,y])=>[X(x),Y(y)]));c.setLineDash([]);if(s.dots)for(const [x,y] of s.points)circle(c,X(x),Y(y),3.5,css('--ink'));if(s.name){const [x,y]=s.points.at(-1);text(c,s.name,X(x),Y(y)-16,11,x===g.maxX?'right':'center');}series.push(s);}
+ for(const [x,y] of g.dots||[]){ink(c);circle(c,X(x),Y(y),3.5,css('--ink'));}
+ if(g.exact){const e=g.exact;ink(c);c.lineWidth=.7;c.setLineDash([3,4]);line(c,X(e.x),Y(e.y),X(e.x),B);c.setLineDash([]);text(c,e.label,X(e.x),B+36,11,'center');}
+ const current=[];for(const [vx,vy,shape] of g.current){const x=X(vx),y=Y(vy);ink(c);c.lineWidth=.7;c.setLineDash([3,4]);line(c,x,y,x,B);line(c,L,y,x,y);c.setLineDash([]);
+ if(shape==='mg'){box(c,x-4,y-4,8,8,css('--ink'));}else if(shape==='cu'){circle(c,x,y,4,css('--ink'));}else{c.strokeStyle=css('--focus');c.lineWidth=2;circle(c,x,y,6,css('--map'));}
+ const f=state.mode==='part'||state.mode==='mix'?M.fmt2:M.fmt1;const label=`(${f(vx)}, ${f(vy)})`;text(c,label,x+(x>L+pw*.6?-9:9),y+(y<T+30?19:-15),11,x>L+pw*.6?'right':'left',shape==='current'?css('--focus'):css('--ink'),true);current.push({x:x-8,y:y-8,w:16,h:16,valueX:vx,valueY:vy});}
+ if(g.remaining){const a=g.remaining;arrow(c,X(a.x),Y(a.y)-8,X(a.x),Y(a.full)+4);wrap(c,a.label,w/2,77,w-16,11);}
+ subParts={graph:{x:L,y:T,w:pw,h:ph},current:current[0],currents:current,series};
+}
+function partParticles(c,w){const n=M.PROGRESS_TENTHS[state.n],z=M.METALS[state.metal];ink(c);box(c,1,1,w-2,188);box(c,1,189,w-2,170);text(c,M.labels.onDish,w/2,22,13);const slots=[];
+ for(let i=0;i<10;i++){const x=30+(w-60)*(i%5)/4,y=75+Math.floor(i/5)*69,id=i<n?z.product:z.atom;drawSubst(c,id,x,y,w===340?.65:.85);slots.push({id,x,y});}
+ text(c,M.labels.air,w/2,210,13);for(let i=0;i<6;i++){const x=w*(.2+i%3*.3),y=247+Math.floor(i/3)*45;c.save();c.globalAlpha=i<n/2?.18:1;drawSubst(c,'O2',x,y,.70);c.restore();slots.push({id:'O2',x,y,used:i<n/2});}wrap(c,M.particleSummary(state)[0],w/2,325,w-16,11);subParts={dish:{x:1,y:1,w:w-2,h:188},air:{x:1,y:189,w:w-2,h:170},slots};
+}
+function cuocParticles(c,w){const p=M.cuocParticles(state.cuo,M.CUOC.carbon[state.ci]),half=w/2,slots=[];ink(c);box(c,1,1,w-2,305);line(c,half,1,half,306);text(c,M.labels.before,half/2,20,13);text(c,M.labels.after,half*1.5,20,13);
+ function group(id,count,side,y,cols,dy,left=false){for(let i=0;i<count;i++){const x=side*half+(i%cols+.5)*half/cols,yy=y+Math.floor(i/cols)*dy,scale=id==='CO2'?.51:id==='CuO'?.57:.65;drawSubst(c,id,x,yy,scale);if(left){ink(c);c.lineWidth=.8;c.setLineDash([3,3]);const b=atomBounds(id),k=c.kScale||1,ww=(b.x1-b.x0)*15*scale*k+12,hh=(b.y1-b.y0)*15*scale*k+12;c.strokeRect(x-ww/2,yy-hh/2,ww,hh);c.setLineDash([]);}slots.push({id,x,y:yy,left});}}
+ group('CuO',p.CuO,0,63,2,42);group('C',p.C,0,198,3,43);group('Cu',p.Cu,1,57,3,34);group('CO2',p.CO2,1,129,2,36);group('CuO',p.leftCuO,1,211,2,33,true);group('C',p.leftC,1,267,3,25,true);
+ let yy=320;for(const t of M.particleSummary(state))yy+=wrap(c,t,w/2,yy,w-12,11);subParts={before:{x:1,y:1,w:half-1,h:305},after:{x:half,y:1,w:half-1,h:305},slots};
+}
+function drawSub(){const w=sc.clientWidth<440?340:480;prepare(sc,sx,w,360);fitSub();subParts={};if(hid('sub'))text(sx,'？',w/2,180,28);else if(state.mode==='part'&&state.gv.part==='model')partParticles(sx,w);else if(state.mode==='cuoc'&&state.gv.cuoc==='model')cuocParticles(sx,w);else graph(sx,w);sc.dataset.logicalWidth=w;sc.dataset.logicalHeight=360;sc.setAttribute('aria-label',hid('sub')?'？':(M.views[state.mode]?.find(v=>v[0]===state.gv[state.mode])?.[1]||M.ui.mixGraph)+'。'+M.situation(state));drawFocus(sx,'sub',w,360);}
+const pHTML=items=>items.map(s=>'<p>'+s+'</p>').join('');
+function button(attr,value,label){return `<button data-${attr}="${value}" aria-pressed="false">${label}</button>`;}
+function group(mode,label,attr,values,format){return `<div class="control-group" data-for="${mode}"><h3>${label}</h3><div class="seg">${values.map(v=>button(attr,v,format(v))).join('')}</div></div>`;}
+$('modes').innerHTML=M.ui.modeGroups.map(([name,modes])=>`<div><h3>${name}</h3><div class="seg">${modes.map(m=>button('mode',m,M.modes[m])).join('')}</div></div>`).join('');
+$('controls-values').innerHTML=group('part',M.ui.metal,'metal',['cu','mg'],v=>M.METALS[v].name)+'<div class="control-group" data-for="part"><h3>'+M.ui.mass+'</h3><div class="seg" id="m-buttons"></div></div>'+group('mix',M.ui.cu,'cu',M.MIX.cu,v=>M.fmt2(v)+' g')+group('mix',M.ui.mg,'mg',M.MIX.mg,v=>M.fmt2(v)+' g')+group('cuoc',M.ui.cuo,'cuo',M.CUOC.cuo,v=>M.fmt1(v)+' g')+group('gas',M.ui.acid,'acid',[1,2],v=>M.ui.acidValues[v]);
+$('how-table').tBodies[0].innerHTML=M.howRows.map(([id,...cells])=>`<tr id="${id}"><th>${cells[0]}</th>${cells.slice(1).map(s=>'<td>'+s+'</td>').join('')}</tr>`).join('');
+$('ratio-table').tBodies[0].innerHTML=M.ratioRows.map(([id,name,ratio,eq])=>`<tr id="${['row-cuoc','row-gas'].includes(id)?'ratio-'+id:id}" data-row="${id}"><th>${name}</th><td>${ratio}</td><td>${REACTIONS[eq]?equationHTML(eq,REACTIONS[eq].coeff):eq}</td></tr>`).join('');
+for(const [id,note] of Object.entries(M.notes))$(id).textContent=note;$('footer-notes').innerHTML=pHTML(M.footer);
+// 書き換える直前のHTMLとhiddenを保存し、次のrenderの冒頭で必ず戻す。
+const maskedHTML=new Map();
+function restoreHidden(){for(const [el,original] of maskedHTML){el.innerHTML=original.html;el.hidden=original.hidden;}maskedHTML.clear();}
+function mask(el,content='？',hidden=false){if(!el)return;if(!maskedHTML.has(el))maskedHTML.set(el,{html:el.innerHTML,hidden:el.hidden});if(hidden)el.hidden=true;else{el.innerHTML=content;el.hidden=false;}}
+function applyHidden(){
+ if(hid('ref')){
+  document.querySelectorAll('.intro p,#how-table tbody td,#ratio-table tbody td,#note-limit,#note-conserve,#note-ratio').forEach(el=>mask(el));
+  Array.from($('footer-notes').querySelectorAll('p')).slice(0,2).forEach(el=>mask(el,'',true));
+ }
+ if(hid('sub'))for(const id of ['equation','word-equation','sub-notes'])mask($(id));else if(hid('eq'))mask($('equation'));
+ if(hid('scale'))mask($('scale-reading'),'？ g');
+ if(['before','after','scale','pick'].some(hid))mask($('main-description'));
+ if(hid('pick'))$('controls-values').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+function focusBox(c,b){const w=Math.max(12,b.w),h=Math.max(12,b.h),x=b.x-(w-b.w)/2,y=b.y-(h-b.h)/2;c.save();c.globalAlpha=.12;c.fillStyle=css('--focus');c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=css('--focus');c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(x,y,w,h);c.restore();}
+function drawFocus(c,kind,w,h){if(kind==='parts'){for(const name of focus?.parts||[]){const b=mainParts[name];if(b)focusBox(c,b);}}else if(focus?.[kind]?.includes('all'))focusBox(c,{x:4,y:4,w:w-8,h:h-8});}
+function render(){
+ restoreHidden();
+ const focus=document.activeElement,focusAttr=focus?.dataset?Object.entries(focus.dataset).find(([k])=>['mode','metal','m','cu','mg','cuo','acid','gv'].includes(k)):null;
+ const masses=M.METALS[state.metal].masses.map(v=>button('m',v,M.fmt2(v)+' g')).join('');if($('m-buttons').dataset.built!==state.metal){$('m-buttons').innerHTML=masses;$('m-buttons').dataset.built=state.metal;}
+ document.querySelectorAll('[data-for]').forEach(el=>el.hidden=el.dataset.for!==state.mode);
+ for(const key of ['mode','metal','m','cu','mg','cuo','acid'])document.querySelectorAll(`[data-${key}]`).forEach(el=>{if(el.tagName==='BUTTON')el.setAttribute('aria-pressed',String(el.dataset[key]===String(state[key])));});
+ const ctl=M.controls[state.mode];$('n-row').hidden=!ctl;$('play').hidden=!ctl;if(ctl){$('n-label').textContent=ctl.label;$('n').max=ctl.max;$('n').value=state[ctl.key];$('n-value').value=M.stepValue(state);$('n-dn').disabled=state[ctl.key]===0;$('n-up').disabled=state[ctl.key]===ctl.max;$('play').textContent=playing?M.ui.stop:motion.matches?ctl.reduced:ctl.play;$('play').setAttribute('aria-pressed',String(playing));}
+ const gv=(M.views[state.mode]||[]).map(([v,label])=>button('gv',v,label)).join('');if($('gv').dataset.built!==state.mode){$('gv').innerHTML=gv;$('gv').dataset.built=state.mode;}$('gv').hidden=state.mode==='mix';$('gv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gv===state.gv[state.mode])));
+ const description=M.situation(state);$('main-description').textContent=description;$('rec-state').textContent=description;$('rec-mode').textContent=M.modes[state.mode];$('rec-values').textContent=M.selected(state);$('scale-reading').textContent=(state.mode==='cuoc'?M.labels.solid:state.mode==='gas'?M.labels.gasAfter:M.labels.dishMass)+' '+M.reading(state);
+ const steps=M.steps(state);$('steps').innerHTML=steps.map((s,i)=>'<li>'+(i===steps.headingAt?'<h3>'+steps.heading+'</h3>':'')+'<span>'+s+'</span></li>').join('');
+ const t=M.table(state),cell=(s,i,tag)=>`<${tag}${i>0&&i-1===t.current?' class="on"':''}>${s}</${tag}>`;$('record-table-wrap').innerHTML=`<table class="rt record-table" id="${t.id}"><thead><tr>${t.head.map((s,i)=>cell(s,i,'th')).join('')}</tr></thead><tbody>${t.rows.map(r=>'<tr>'+r.map((s,i)=>cell(s,i,i?'td':'th')).join('')+'</tr>').join('')}</tbody></table>`;
+ $('rules').innerHTML=pHTML(M.rules[state.mode]);$('why').textContent=M.why[state.mode];const sub=M.subContent(state);$('equation').innerHTML=sub.equations.map(id=>'<div>'+equationHTML(id,REACTIONS[id].coeff)+'</div>').join('');$('equation').hidden=!sub.equations.length;$('word-equation').textContent=sub.words;$('word-equation').hidden=!sub.words;$('sub-notes').innerHTML=pHTML(sub.notes);
+ $('how-table').querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('on',!hid('ref')&&tr.id==='row-'+state.mode));$('ratio-table').querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('on',!hid('ref')&&(state.mode==='part'?tr.dataset.row==='row-'+state.metal:state.mode==='mix'?['row-cu','row-mg'].includes(tr.dataset.row):tr.dataset.row==='row-'+state.mode)));
+ drawMain();drawSub();applyHidden();if(focusAttr&&!document.contains(focus))document.querySelector(`[data-${focusAttr[0]}="${focusAttr[1]}"]`)?.focus({preventScroll:true});
+}
+function stop(){clearTimeout(timer);timer=0;playing=false;}
+function step(delta){const ctl=M.controls[state.mode];if(!ctl)return;state[ctl.key]=Math.min(ctl.max,Math.max(0,state[ctl.key]+delta));}
+function tick(){if(!playing)return;step(1);const ctl=M.controls[state.mode];if(state[ctl.key]===ctl.max)stop();render();if(playing)timer=setTimeout(tick,ctl.delay);}
+function reset(){stop();const fields={part:['metal','m','n'],mix:['cu','mg'],cuoc:['cuo','ci'],gas:['acid','gi']}[state.mode];for(const key of fields)state[key]=M.initial[key];if(state.mode!=='mix')state.gv[state.mode]=M.initial.gv[state.mode];render();}
+document.querySelector('.controls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.mode){stop();state.mode=d.mode;render();return;}
+ if(d.metal){stop();const i=M.METALS[state.metal].masses.indexOf(state.m);state.metal=d.metal;state.m=M.METALS[state.metal].masses[i];render();return;}
+ for(const key of ['m','cu','mg','cuo','acid'])if(d[key]!==undefined){stop();state[key]=Number(d[key]);render();return;}
+ if(b.id==='reset'){reset();return;}
+ if(b.id==='n-dn'||b.id==='n-up'){stop();step(b.id==='n-dn'?-1:1);render();return;}
+ if(b.id==='play'){const ctl=M.controls[state.mode];if(playing){stop();render();return;}if(state[ctl.key]===ctl.max)state[ctl.key]=0;if(motion.matches){step(1);render();return;}playing=true;render();timer=setTimeout(tick,ctl.delay);}
+});
+$('n').addEventListener('input',()=>{stop();const c=M.controls[state.mode];state[c.key]=Number($('n').value);render();});
+$('gv').addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(b){state.gv[state.mode]=b.dataset.gv;render();}});
+motion.addEventListener('change',()=>{stop();render();});window.addEventListener('resize',()=>{drawMain();drawSub();});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawMain();drawSub();});new MutationObserver(()=>{drawMain();drawSub();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function graphChoice(points){
+ const w=250,h=260,L=43,R=232,T=57,B=194,X=v=>L+(R-L)*v/15,Y=v=>B-(B-T)*v/100;
+ let body=`<rect width="${w}" height="${h}" fill="#f7f9fa"/>`;
+ const label=(s,x,y,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="sans-serif" font-size="18" fill="#17202a">${s}</text>`;
+ for(let i=0;i<=5;i++){const x=X(i*3),y=Y(i*20);body+=`<path d="M ${x} ${T} V ${B} M ${L} ${y} H ${R}" fill="none" stroke="#cfd6dd"/>`+label(M.fmt1(i*3),x,B+22)+label(M.fmt1(i*20),L-5,y+6,'end');}
+ body+=`<path d="M ${L} ${T} V ${B} H ${R}" fill="none" stroke="#17202a" stroke-width="2"/>`+label('残った酸化銅の',w/2,20)+label('質量〔g〕',w/2,42)+label('混ぜた炭素の',w/2,236)+label('質量〔g〕',w/2,257);
+ body+=`<polyline points="${points.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="none" stroke="#17202a" stroke-width="2"/>`;
+ for(const [x,y] of points)body+=`<circle cx="${X(x)}" cy="${Y(y)}" r="3.5" fill="#17202a"/>`;
+ return `<img alt="" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`)}">`;
+}
+function createQuiz(C,M){
+ const {part,mix,mixSolve,cuoc,gas,fmt1:f,fmt2:g,oxideFull,oxygenFull,CUOC,GAS}=M;
+ const list=[],positions={easy:[1,3,0,2,1,0,3],std:[2,0,3,1,2,3,0],hard:[3,1,0,2,1,2,0]};
+ const check=(ok,label)=>{if(!ok)console.error('問題の前提がずれています：'+label);};
+ function add(level,setup,q,values,valid,explain,focus,reveal,freq=true){
+  check(values.length===4&&valid.filter(Boolean).length===1,q);
+  const source=valid.indexOf(true),answer=positions[level][list.filter(q=>q.level===level).length],choices=values.filter((_,i)=>i!==source);choices.splice(answer,0,values[source]);
+  check(new Set(choices).size===4,q+'（選択肢の重なり）');
+  list.push({level,setup,q,choices,answer,explain,focus,...(reveal?{reveal}:{}),...(freq?{freq:true}:{})});
+ }
+ const mk=(level,setup,q,values,explain,focus,reveal,freq)=>add(level,setup,q,values,values.map((_,i)=>i===0),explain,focus,reveal,freq);
+ const grams=(values,format)=>values.map(v=>format(v)+' g');
+ const table=(heads,rows)=>'<table class="qt"><tbody>'+rows.map((row,i)=>'<tr><th>'+heads[i]+'</th>'+row.map(v=>'<td>'+f(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ function tableC(){return table(['混ぜた炭素の<br>質量〔g〕','反応後の固体の<br>質量〔g〕'],[CUOC.carbon.slice(1),CUOC.carbon.slice(1).map(c=>cuoc(80,c).solid)]);}
+ function tableG(){const masses=[10,20,30,40,50];return table(['加えた炭酸水素<br>ナトリウムの<br>質量〔g〕','発生した<br>二酸化炭素の<br>質量〔g〕'],[masses,masses.map(m=>gas(1,m).co2)]);}
+ const p=part('cu',80,1),mixA=mix(80,120),small=cuoc(40,3),unit=CUOC.unit,exact=cuoc(unit.cuo,unit.c),low=cuoc(80,3),excess=cuoc(80,15),gasA=gas(1,40),gasB=gas(2,60);
+ check(p.oxygen===12&&p.after===92&&p.unreacted>0&&p.after<p.full,'銅の加熱');
+ check(low.state==='cuoLeft'&&exact.state==='exact'&&gasA.state==='bicarbLeft','残る物質');
+ const a={mode:'part',metal:'cu',m:80,n:1,hide:['after','sub','ref']};
+ const cText=`酸化銅 ${f(unit.cuo)} g に、質量を変えて炭素の粉末を混ぜ、一方が完全に反応するまで加熱して、反応後の試験管の中の固体の質量をはかると、表のようになった。`;
+ const gText='クエン酸水溶液 10 cm³ に、質量を変えて炭酸水素ナトリウムを加え、発生した二酸化炭素の質量を調べると、表のようになった。';
+ const unitText=`酸化銅 ${f(unit.cuo)} g と炭素の粉末 ${f(unit.c)} g は、ちょうど反応して、銅 ${f(exact.cu)} g と二酸化炭素 ${f(exact.co2)} g ができる。`;
+ mk('easy',a,`銅の粉末 ${g(p.before)} g をステンレス皿にのせて 1 回加熱すると、皿の中の物質の質量は ${g(p.after)} g になった。このとき、銅と結びついた酸素の質量は何 g か。`,
+ grams([p.oxygen,oxygenFull('cu',80),p.after,p.before+p.after],g),`てんびんと「結びついた酸素」の区分を見る。<br>${g(p.after)} − ${g(p.before)} ＝ ${g(p.oxygen)} g。増えた質量が、結びついた酸素の質量。`,{parts:['scale','seg-oxygen'],el:['row-part']});
+ mk('easy',a,`銅の粉末 ${g(p.before)} g を、完全に酸素と結びつくまで加熱すると、酸化銅が ${g(p.full)} g できる。ところが、1 回加熱しただけでは、皿の中の物質の質量は ${g(p.after)} g だった。このとき、皿の中にある物質はどれか。`,
+ ['酸化銅と、酸素と結びついていない銅','酸化銅だけ','銅だけ','酸化銅と炭素'],`「酸素と結びついていない銅」の区分と横の図を見る。${g(p.after)} g は、完全に酸素と結びついたときの ${g(p.full)} g より小さいので、酸化銅と、酸素と結びついていない銅がある。`,{parts:['seg-unreacted','seg-reacted'],sub:['all']});
+ mk('easy',{mode:'mix',cu:80,mg:120,hide:['after','scale','sub','ref']},`銅の粉末 ${g(80)} g を、完全に酸素と結びつくまで加熱すると、酸化銅が ${g(mixA.oxideCu)} g できる。マグネシウム ${g(120)} g では、酸化マグネシウムが ${g(mixA.oxideMg)} g できる。銅の粉末 ${g(80)} g とマグネシウム ${g(120)} g を混ぜて、完全に酸素と結びつくまで加熱すると、加熱後の質量は何 g になるか。`,
+ grams([mixA.after,mixA.total,oxideFull('cu',mixA.total),mixA.oxygen],g),`下の棒の酸化銅と酸化マグネシウムのかっこを見る。混ぜても、それぞれの金属が自分の比で酸素と結びつく。<br>${g(mixA.oxideCu)} ＋ ${g(mixA.oxideMg)} ＝ ${g(mixA.after)} g。`,{parts:['barAfter','bracket-0','bracket-1'],el:['row-mix']});
+ mk('easy',{mode:'cuoc',cuo:80,ci:1,hide:['after','sub','ref']},`酸化銅 ${f(unit.cuo)} g と炭素の粉末 ${f(unit.c)} g は、ちょうど反応して、どちらも残らない。酸化銅 ${f(80)} g に炭素の粉末 ${f(3)} g を混ぜて、一方が完全に反応するまで加熱した。反応後の試験管の中に残る固体はどれか。`,
+ ['銅と酸化銅','銅と炭素','銅だけ','酸化銅と炭素'],`下の棒の「できた銅」と「残った酸化銅」を見る。炭素 ${f(3)} g は、ちょうど反応する ${f(low.limitC)} g より少ないので、酸化銅が残る。`,{parts:['seg-cu','seg-leftCuO'],el:['ratio-row-cuoc']});
+ mk('easy',{mode:'cuoc',cuo:40,ci:1,hide:['after','sub','ref']},`酸化銅 ${f(40)} g と炭素の粉末 ${f(3)} g を混ぜて加熱すると、二酸化炭素が発生して、反応後の試験管の中の固体は ${f(small.solid)} g になった。発生した二酸化炭素の質量は何 g か。`,
+ grams([small.co2,40-small.solid,small.solid-3,3],f),`下の棒の二酸化炭素と、反応後の固体の質量を見る。<br>${f(40)} ＋ ${f(3)} − ${f(small.solid)} ＝ ${f(small.co2)} g。前後の質量の差が、発生した二酸化炭素の質量。`,{parts:['seg-co2','scale'],el:['note-conserve']},null,false);
+ mk('easy',{mode:'gas',acid:1,gi:5,hide:['after','scale','sub','ref']},gText+tableG()+'このクエン酸水溶液 10 cm³ から発生する二酸化炭素の質量は、最も多くて何 g か。',
+ grams([GAS.cap[1],gas(1,10).co2,50,[10,20,30,40,50].reduce((s,m)=>s+gas(1,m).co2,0)],f),`横のグラフと、下の棒の限度の線を見る。炭酸水素ナトリウムをふやしても、二酸化炭素は ${f(GAS.cap[1])} g より多くならない。`,{parts:['cap'],sub:['all'],el:['ratio-row-gas']},{gi:25});
+ mk('easy',{mode:'gas',acid:1,gi:20,hide:['before','after','scale','sub','ref']},`クエン酸水溶液 10 cm³ とちょうど反応する炭酸水素ナトリウムの質量は ${f(gasA.limitM)} g である。このクエン酸水溶液 10 cm³ に炭酸水素ナトリウムを ${f(40)} g 加えると、反応しないで残る炭酸水素ナトリウムの質量は何 g か。`,
+ grams([gasA.leftM,gasA.limitM,gasA.co2,40+gasA.limitM],f),`上の棒の「反応しないで残った炭酸水素ナトリウム」を見る。<br>${f(40)} − ${f(gasA.limitM)} ＝ ${f(gasA.leftM)} g。`,{parts:['before-leftBicarb'],sub:['all'],el:['row-gas']});
+ const p2=part('cu',200,1);
+ mk('std',{...a,m:200},`銅の粉末 ${g(p2.before)} g をステンレス皿にのせて 1 回加熱すると、皿の中の物質の質量は ${g(p2.after)} g になった。銅と酸素は、銅：酸素 ＝ 4：1 の質量の比で結びつく。このとき、酸素と結びついた銅の質量は何 g か。`,
+ grams([p2.reacted,p2.oxygen,p2.unreacted,p2.oxide],g),`下の棒の「酸素と結びついた銅」と「結びついた酸素」を見る。増えた質量 ${g(p2.after)} − ${g(p2.before)} ＝ ${g(p2.oxygen)} g が結びついた酸素。<br>4：1 ＝ x：${g(p2.oxygen)} より x ＝ ${g(p2.reacted)} g。`,{parts:['seg-reacted','seg-oxygen'],el:['row-part','row-cu']});
+ const exactCs=CUOC.carbon.filter(c=>cuoc(80,c).state==='exact');check(exactCs.length===1,'ちょうど反応する炭素');
+ mk('std',{mode:'cuoc',cuo:80,ci:0,hide:['sub','ref']},cText+tableC()+`酸化銅 ${f(80)} g とちょうど反応する炭素の粉末の質量は何 g か。`,
+ grams([exactCs[0],3,9,15],f),`横のグラフと下の棒を見る。発生した二酸化炭素（酸化銅 ＋ 炭素 − 反応後の固体）は、炭素 ${f(3)} g で ${f(low.co2)} g、${f(6)} g で ${f(exact.co2)} g、${f(9)} g・${f(12)} g・${f(15)} g でも ${f(exact.co2)} g のまま。炭素 ${f(3)} g あたり ${f(low.co2)} g ずつ発生し、${f(exact.co2)} g より多くならないので、ちょうど反応する炭素は ${f(exactCs[0])} g。反応後の固体も ${f(exactCs[0])} g のときにいちばん小さい。`,{parts:['seg-cu'],sub:['all'],el:['row-cuoc']},{ci:2,gv:'solid'});
+ mk('std',{mode:'cuoc',cuo:80,ci:0,hide:['sub','ref']},cText+tableC()+`炭素の粉末を ${f(15)} g 混ぜたとき、発生した二酸化炭素の質量は何 g か。`,
+ grams([excess.co2,excess.solid-15,80-excess.solid,excess.co2*15/exactCs[0]],f),`下の棒の二酸化炭素と横のグラフを見る。<br>${f(80)} ＋ ${f(15)} − ${f(excess.solid)} ＝ ${f(excess.co2)} g。炭素を ${f(exactCs[0])} g より多くしても、酸化銅がすべて反応しているので二酸化炭素はふえない。`,{parts:['seg-co2','scale'],sub:['all'],el:['note-conserve']},{ci:5,gv:'co2'},false);
+ const coeffs=[[2,1,2,1],[1,1,1,1],[2,1,1,1],[2,2,2,1]];
+ coeffs.forEach((v,i)=>check(i===0?C.balance('cuoc',v).correct:C.balance('cuoc',v).balanced===false,'式の選択肢'));
+ add('std',{mode:'cuoc',cuo:80,ci:2,gv:'model',hide:['eq','ref']},`酸化銅 ${C.chemHTML('CuO')} と炭素 C を混ぜて加熱すると、銅 Cu と二酸化炭素 ${C.chemHTML('CO2')} ができる。この化学変化の化学反応式はどれか。`,
+ coeffs.map(v=>C.equationHTML('cuoc',v)),coeffs.map(v=>C.balance('cuoc',v).correct),'横の粒子のモデルと化学反応式を見る。式の左右で、原子の種類と数を合わせる。正しい式は、矢印の左も右も、銅原子 2 個・酸素原子 2 個・炭素原子 1 個になる。',{sub:['all'],el:['equation','ratio-row-cuoc']});
+ mk('std',{mode:'gas',acid:1,gi:0,hide:['sub','ref']},gText+tableG()+'このクエン酸水溶液 10 cm³ とちょうど反応する炭酸水素ナトリウムの質量は何 g か。',
+ grams([gasA.limitM,30,20,gasA.cap],f),`横のグラフの折れ曲がる所を見る。炭酸水素ナトリウム ${f(GAS.per.m)} g あたり二酸化炭素 ${f(GAS.per.co2)} g。二酸化炭素は ${f(gasA.cap)} g より多くならないので、${f(gasA.cap)} ÷ ${f(GAS.per.co2)} ＝ ${f(gasA.limitM)} g。`,{sub:['all'],el:['row-gas']},{gi:14,gv:'co2'});
+ const reason='クエン酸水溶液の中のクエン酸が、すべて反応してしまったから';check(M.why.gas.includes('クエン酸がすべて反応してしまったから')&&gasA.leftM>0,'限度の理由');
+ mk('std',{mode:'gas',acid:1,gi:20,hide:['before','after','sub','ref']},`クエン酸水溶液 10 cm³ に炭酸水素ナトリウムを加えていくと、発生する二酸化炭素の質量は、はじめは加えた質量に比例して大きくなったが、${f(30)} g より多く加えても ${f(gas(1,30).co2)} g のまま大きくならなかった。大きくならなくなった理由はどれか。`,
+ [reason,'加えた炭酸水素ナトリウムが、すべて反応してしまったから','発生した二酸化炭素が、ビーカーの外へ出ていかなくなったから','質量保存の法則が、成り立たなくなったから'],`上の棒の残った炭酸水素ナトリウムと横のグラフを見る。クエン酸がすべて反応すると、炭酸水素ナトリウムをそれ以上加えても、二酸化炭素はふえない。<br>記述で答えるなら：${reason}。`,{parts:['before-leftBicarb'],sub:['all'],el:['note-limit']});
+ const mixB=mix(120,60);
+ mk('std',{mode:'mix',cu:120,mg:60,hide:['after','scale','sub']},`銅と酸化銅の質量の比は 銅：酸化銅 ＝ 4：5、マグネシウムと酸化マグネシウムの質量の比は マグネシウム：酸化マグネシウム ＝ 3：5 である。銅の粉末 ${g(120)} g とマグネシウム ${g(60)} g を混ぜて、完全に酸素と結びつくまで加熱すると、加熱後の質量は何 g になるか。`,
+ grams([mixB.after,oxideFull('cu',mixB.total),oxideFull('mg',mixB.total),mixB.total],g),`下の棒の酸化銅と酸化マグネシウムのかっこを見る。<br>${g(120)} × 5 ÷ 4 ＝ ${g(mixB.oxideCu)} g、${g(60)} × 5 ÷ 3 ＝ ${g(mixB.oxideMg)} g。<br>${g(mixB.oxideCu)} ＋ ${g(mixB.oxideMg)} ＝ ${g(mixB.after)} g。`,{parts:['bracket-0','bracket-1'],sub:['all'],el:['row-mix']});
+ const mg=part('mg',90,2);
+ mk('hard',{mode:'part',metal:'mg',m:90,n:2,hide:['after','sub','ref']},`マグネシウム ${g(mg.before)} g をステンレス皿にのせて 2 回加熱すると、皿の中の物質の質量は ${g(mg.after)} g になった。マグネシウムと酸素は、マグネシウム：酸素 ＝ 3：2 の質量の比で結びつく。このとき、酸素と結びついていないマグネシウムの質量は何 g か。`,
+ grams([mg.unreacted,mg.oxygen,mg.reacted,mg.before-mg.oxygen],g),`下の棒の「酸素と結びついていないマグネシウム」を見る。結びついた酸素は ${g(mg.after)} − ${g(mg.before)} ＝ ${g(mg.oxygen)} g。<br>3：2 ＝ x：${g(mg.oxygen)} より、酸素と結びついたマグネシウムは ${g(mg.reacted)} g、${g(mg.before)} − ${g(mg.reacted)} ＝ ${g(mg.unreacted)} g。`,{parts:['seg-unreacted'],el:['row-part']});
+ // 鉄は問題文の比だけを使う。共有モデルには追加しない。
+ const ironBefore=42,ironAfter=50,ironO=ironAfter-ironBefore,ironReacted=ironO*21/8,percent=v=>Math.round(v*100)+' %';
+ mk('hard',a,`スチールウール（鉄）${f(ironBefore)} g を加熱すると、鉄の一部が酸素と結びついて、加熱後の質量は ${f(ironAfter)} g になった。鉄と酸素が、鉄：酸素 ＝ 21：8 の質量の比で結びつくとすると、酸素と結びついた鉄は、はじめの鉄 ${f(ironBefore)} g の何 % か。`,
+ [ironReacted/ironBefore,ironO/ironBefore,ironO/ironAfter,ironBefore/ironAfter].map(percent),`下の表の求める順と「酸素と結びついた銅」の区分を見る。<br>${f(ironAfter)} − ${f(ironBefore)} ＝ ${f(ironO)} g、${f(ironO)} × 21 ÷ 8 ＝ ${f(ironReacted)} g、${f(ironReacted)} ÷ ${f(ironBefore)} × 100 ＝ ${percent(ironReacted/ironBefore)}。<br>図は銅の粉末の例。求め方の順は同じ。`,{parts:['seg-reacted'],el:['row-part']});
+ const solved=mixSolve(mixA.total,mixA.after);
+ mk('hard',{mode:'mix',cu:80,mg:120,hide:['pick','before','after','sub','ref']},`銅の粉末 ${g(80)} g を、完全に酸素と結びつくまで加熱すると、酸化銅が ${g(oxideFull('cu',80))} g できる。マグネシウム ${g(60)} g では、酸化マグネシウムが ${g(oxideFull('mg',60))} g できる。銅の粉末とマグネシウムを混ぜた混合物 ${g(mixA.total)} g を、完全に酸素と結びつくまで加熱すると、加熱後の質量は ${g(mixA.after)} g になった。この混合物にふくまれていた銅の質量は何 g か。`,
+ grams([solved.cu,solved.mg,mixA.oxygen,solved.cu*2],g),`上の棒の銅とマグネシウムを見る。銅 ${g(80)} g と結びつく酸素は ${g(oxideFull('cu',80))} − ${g(80)} ＝ ${g(oxideFull('cu',80)-80)} g（銅の質量の 4 分の 1）、マグネシウム ${g(60)} g と結びつく酸素は ${g(oxideFull('mg',60))} − ${g(60)} ＝ ${g(oxideFull('mg',60)-60)} g（マグネシウムの質量の 3 分の 2）。混合物と結びついた酸素は ${g(mixA.after)} − ${g(mixA.total)} ＝ ${g(mixA.oxygen)} g。<br>銅を x g とすると、マグネシウムは（${g(mixA.total)} − x）g なので、x ÷ 4 ＋（${g(mixA.total)} − x）× 2 ÷ 3 ＝ ${g(mixA.oxygen)}、これを解くと x ＝ ${g(solved.cu)}。<br>確かめ：銅 ${g(solved.cu)} g → 酸化銅 ${g(mixA.oxideCu)} g、マグネシウム ${g(solved.mg)} g → 酸化マグネシウム ${g(mixA.oxideMg)} g。`,{parts:['before-cu','before-mg'],el:['row-mix']});
+ const graphs=[CUOC.carbon.map(c=>[c,cuoc(80,c).leftCuO]),CUOC.carbon.map(c=>[c,cuoc(80,c).solid]),CUOC.carbon.map(c=>[c,80*(15-c)/15]),CUOC.carbon.map(c=>[c,cuoc(80,c).reactCuO])];
+ mk('hard',{mode:'cuoc',cuo:80,ci:0,gv:'cuo',hide:['after','sub','ref']},cText+tableC()+'混ぜた炭素の粉末の質量と、反応せずに残った酸化銅の質量の関係を表したグラフはどれか。',
+ graphs.map(graphChoice),`横のグラフを見る。炭素を混ぜないときは酸化銅は ${f(cuoc(80,0).leftCuO)} g のまま、${f(3)} g では ${f(low.leftCuO)} g 残り、${f(exactCs[0])} g でちょうど反応するので、そこから先は残らない。`,{sub:['all'],el:['row-cuoc']},{ci:2});list.at(-1).pics=true;
+ const left=cuoc(120,6),more=cuoc(120,12);
+ check(left.state==='cuoLeft'&&more.state==='cLeft','酸化銅と炭素の残り');
+ mk('hard',{mode:'cuoc',cuo:120,ci:2,hide:['after','scale','sub']},unitText+`酸化銅 ${f(120)} g に炭素の粉末 ${f(6)} g を混ぜて、一方が完全に反応するまで加熱した。反応後の試験管の中に残る固体と、その質量の組み合わせはどれか。`,
+ [`銅 ${f(left.cu)} g と酸化銅 ${f(left.leftCuO)} g`,`銅 ${f(cuoc(120,cuoc(120,0).limitC).cu)} g だけ`,`銅 ${f(left.cu)} g だけ`,`銅 ${f(left.cu)} g と酸化銅 ${f(120-left.cu)} g`],`下の棒の「できた銅」と「残った酸化銅」を見る。酸化銅 ${f(unit.cuo)} g と炭素 ${f(unit.c)} g がちょうど反応する。<br>酸化銅 ${f(120)} g のうち ${f(left.reactCuO)} g が反応して銅 ${f(left.cu)} g ができ、${f(120)} − ${f(left.reactCuO)} ＝ ${f(left.leftCuO)} g の酸化銅が残る。`,{parts:['seg-cu','seg-leftCuO'],el:['ratio-row-cuoc']});
+ const original=unit.cuo*more.cu/exact.cu;check(original===120,'加熱前の酸化銅');
+ mk('hard',{mode:'cuoc',cuo:120,ci:4,hide:['pick','before','after','sub']},unitText+`ある質量の酸化銅に炭素の粉末 ${f(12)} g を混ぜて、一方が完全に反応するまで加熱すると、反応後の試験管の中の固体は ${f(more.solid)} g で、そのうち ${f(more.leftC)} g は反応しないで残った炭素だった。加熱する前の酸化銅の質量は何 g か。`,
+ grams([original,more.cu,unit.cuo,more.solid+12],f),`上の棒の酸化銅と下の棒の銅を見る。銅 ＝ ${f(more.solid)} − ${f(more.leftC)} ＝ ${f(more.cu)} g。<br>酸化銅 ${f(unit.cuo)} g から銅 ${f(exact.cu)} g なので、${f(unit.cuo)} × ${f(more.cu)} ÷ ${f(exact.cu)} ＝ ${f(original)} g。`,{parts:['before-cuo','seg-cu'],el:['ratio-row-cuoc']});
+ mk('hard',{mode:'gas',acid:2,gi:30,hide:['before','after','scale','sub','ref']},`クエン酸水溶液 10 cm³ に炭酸水素ナトリウムを加えると、炭酸水素ナトリウム ${f(GAS.per.m)} g あたり二酸化炭素が ${f(GAS.per.co2)} g 発生し、二酸化炭素は ${f(GAS.cap[1])} g より多くはならなかった。同じ濃さのクエン酸水溶液 20 cm³ に、炭酸水素ナトリウムを ${f(60)} g 加えた。発生する二酸化炭素の質量と、反応しないで残る炭酸水素ナトリウムの質量の組み合わせはどれか。`,
+ [`二酸化炭素 ${f(gasB.co2)} g・残る炭酸水素ナトリウム ${f(gasB.leftM)} g`,`二酸化炭素 ${f(60/2)} g・残る炭酸水素ナトリウム 0 g`,`二酸化炭素 ${f(GAS.cap[1])} g・残る炭酸水素ナトリウム ${f(gas(1,60).leftM)} g`,`二酸化炭素 ${f(gasB.co2)} g・残る炭酸水素ナトリウム ${f(gas(1,60).leftM)} g`],`二酸化炭素の棒と、上の棒の残った炭酸水素ナトリウムを見る。20 cm³ では二酸化炭素は ${f(GAS.cap[1])} × 2 ＝ ${f(gasB.cap)} g まで。<br>${f(gasB.cap)} ÷ ${f(GAS.per.co2)} ＝ ${f(gasB.limitM)} g の炭酸水素ナトリウムとちょうど反応するので、${f(60)} − ${f(gasB.limitM)} ＝ ${f(gasB.leftM)} g が残る。`,{parts:['seg-co2','before-leftBicarb'],sub:['all'],el:['ratio-row-gas']});
+ // 案の前提値も固定して検査する。答え自体は上でモデルから生成済み。
+ const premises=[
+  [p.oxygen,12],[p.unreacted>0&&p.after<p.full,true],[mixA.after,300],[low.state,'cuoLeft'],[small.co2,11],[GAS.cap[1],14],[gasA.leftM,12],
+  [p2.reacted,120],[exactCs[0],6],[excess.co2,22],[C.balance('cuoc',coeffs[0]).correct,true],[gasA.limitM,28],[gasA.state,'bicarbLeft'],[mixB.after,250],
+  [mg.unreacted,18],[Math.round(ironReacted/ironBefore*100),50],[solved.cu,80],[graphs[0].map(p=>p[1]),[80,40,0,0,0,0]],[[left.cu,left.leftCuO],[64,40]],[original,120],[[gasB.co2,gasB.leftM],[28,4]]
+ ];
+ premises.forEach(([actual,expected],i)=>check(JSON.stringify(actual)===JSON.stringify(expected),list[i].level+' 問'+(i%7+1)));
+ return list;
+}
+
+const QUIZ=createQuiz(window.ChemModel,M);
+const KEYS=['ア','イ','ウ','エ'];
+const LEVELS=[['easy','イージー','前後の質量の差・残る物質・表から限度を読む（入試の小問1〜2の型）'],['std','スタンダード','質量の比で求める・表からちょうど反応する量・理由・化学反応式（入試の標準的な小問の型）'],['hard','ハード','酸素と結びついていない金属・混合物・残る物質と質量・グラフを選ぶ（正答率が下がる小問の型）']];
+const FREQ_NOTE='<p class="fnote">よく出る：10 都府県の公立高校入試 29 回（2024〜2026 年）のうち 13 回に出た内容（過不足・未反応・混合物の計算）と 14 回に出た内容（化学反応式）</p>';
+
+  const txt=v=>typeof v==='function'?v():v;
+  const quizEl=$('panel-quiz');
+  const quiz={level:'easy',i:{easy:0,std:0,hard:0},picked:QUIZ.map(()=>null)};
+  const levelList=()=>QUIZ.map((q,k)=>[q,k]).filter(([q])=>q.level===quiz.level);
+  const currentQ=()=>levelList()[quiz.i[quiz.level]];
+  const motionQ=matchMedia('(prefers-reduced-motion: reduce)');
+  function clearFocus(){focus=null;document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));}
+  function applySetup(s={}){
+    stop();const {hide:nextHide=[],gv,...values}=s;
+    Object.assign(state,JSON.parse(JSON.stringify(M.initial)),values);
+    if(gv!==undefined)state.gv[state.mode]=gv;
+    hide=Array.from(nextHide);render();
+  }
+  function showFocus(q){
+    clearFocus();const reveal=q.reveal||{};
+    if(q.reveal)applySetup({...q.setup,...reveal,hide:reveal.hide||[]});
+    else{stop();hide=[];render();}
+    focus=q.focus;render();(focus.el||[]).forEach(id=>$(id)?.classList.add('hl'));
+    const to=focus.parts?.length?'main':focus.sub?.length?'sub':focus.el?.[0];
+    if(to)$(to).scrollIntoView({behavior:motionQ.matches?'auto':'smooth',block:'center'});
+  }
+  function renderQuiz(){
+    const list=levelList(),n=list.length,i=quiz.i[quiz.level],[q,qi]=list[i],picked=quiz.picked[qi];
+    const answered=list.filter(([,k])=>quiz.picked[k]!==null).length,correct=list.filter(([qq,k])=>quiz.picked[k]===qq.answer).length;
+    const levels=LEVELS.map(([id,name])=>{const c=QUIZ.filter((qq,k)=>qq.level===id&&quiz.picked[k]===qq.answer).length,m=QUIZ.filter(qq=>qq.level===id).length;return `<button type="button" role="tab" data-level="${id}" aria-selected="${id===quiz.level}">${name}<small>${c}/${m}</small></button>`;}).join('');
+    const dots=list.map(([qq,k],j)=>{const p=quiz.picked[k],cls=p===null?'':p===qq.answer?'ok':'ng';return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j===i}" aria-label="問${j+1}">${j+1}</button>`;}).join('');
+    const choices=q.choices.map((c,k)=>{const mark=picked===null?'':k===q.answer?'ok':k===picked?'ng':'';return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked===null?'':' disabled'}${q.pics?` aria-label="${KEYS[k]} のグラフ"`:''}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`;}).join('');
+    const explain=picked===null?'':`<div class="explain"><div class="verdict ${picked===q.answer?'ok':'ng'}">${picked===q.answer?'正解':`ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML=`<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l=>l[0]===quiz.level)[2]}</p><div class="qnav"><span>問 ${i+1} / ${n}</span><div class="dots">${dots}</div></div>${q.freq?'<p class="freq">よく出る</p>':''}<div class="q">${txt(q.q)}</div><div class="choices${q.pics?' pics':''}">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i===0?' disabled':''}>← 前</button><button type="button" class="qbtn" data-step="1"${i===n-1?' disabled':''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered?'':' disabled'}>やり直す</button></div>${list.some(([qq])=>qq.freq)?FREQ_NOTE:''}`;
+  }
+  function goQuestion(j){const list=levelList();quiz.i[quiz.level]=Math.max(0,Math.min(list.length-1,j));clearFocus();applySetup(currentQ()[0].setup);renderQuiz();}
+  quizEl.addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(d.pick!==undefined){quiz.picked[currentQ()[1]]=+d.pick;renderQuiz();}
+    else if(d.level){quiz.level=d.level;goQuestion(quiz.i[quiz.level]);}
+    else if(d.go!==undefined)goQuestion(+d.go);
+    else if(d.step!==undefined)goQuestion(quiz.i[quiz.level]+ +d.step);
+    else if(d.retry){levelList().forEach(([,k])=>{quiz.picked[k]=null;});goQuestion(0);}
+    else if(d.focus)showFocus(currentQ()[0]);
+  });
+  // タブ。問題を開く前の作図の状態は取っておき、「記録」に戻したら元に戻す
+  let saved=null;
+  const tabs=[['tab-rec','panel-rec'],['tab-quiz','panel-quiz']];
+  tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>{
+    tabs.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',String(t2===t));$(p2).hidden=p2!==p;});
+    if(p==='panel-quiz'){if(!saved)saved=JSON.parse(JSON.stringify(state));goQuestion(quiz.i[quiz.level]);}
+    else{clearFocus();if(saved){stop();Object.assign(state,saved);saved=null;hide=[];render();}else render();}
+  }));
+  renderQuiz();
+
+
+window.ExcessView={quizState:()=>JSON.parse(JSON.stringify({hide,focus,level:quiz.level,index:quiz.i[quiz.level]})),snapshot:()=>JSON.parse(JSON.stringify({...state,playing,reduced:motion.matches,mainParts,subParts,result:M.result(state)}))};
+render();if(document.fonts?.ready)document.fonts.ready.then(()=>{drawMain();drawSub();});
+
+})();
+</script>
+</body>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

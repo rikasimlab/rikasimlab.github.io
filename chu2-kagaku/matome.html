@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>総まとめ（入試形式）｜中2 理科 化学変化と原子・分子</title>
+<meta name="description" content="入試形式の大問5つで「化学変化と原子・分子」の単元全体を確かめる。モデル・表・グラフの読み取り、計算、理由を選ぶ問題。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu2-kagaku/matome.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中2 理科 化学変化と原子・分子">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="総まとめ（入試形式）｜中2 理科 化学変化と原子・分子">
+<meta property="og:description" content="入試形式の大問5つで「化学変化と原子・分子」の単元全体を確かめる。モデル・表・グラフの読み取り、計算、理由を選ぶ問題。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu2-kagaku/matome.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu2-kagaku/ogp/matome.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: 単元の総まとめ。上に表題枠と得点表、下に入試形式の大問 5 つ（文章 → 図 → 表 → 小問）を全幅で縦に並べる（気象の総まとめと同じ型） */
+  :root {
+    --paper: #eef1f4;
+    --map: #f7f9fa;
+    --panel: #ffffff;
+    --ink: #17202a;
+    --muted: #5f6b78;
+    --line: #cfd6dd;
+    --warm: #d6451e;
+    --cool: #1f63b3;
+    --glow: #f2c230;
+    --warm-air: #f8e1d6;
+    --cold-air: #d9e7f5;
+    --focus: #2a5d8f;
+    --cell: #f3f5f7;
+    --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+      --warm: #ff7d52; --cool: #63a6ff; --glow: #ffd75e; --warm-air: #3d2a24; --cold-air: #1f3348;
+      --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0f1620; --map: #121b26; --panel: #17222e; --ink: #e7eaee; --muted: #98a5b3; --line: #2a3744;
+    --warm: #ff7d52; --cool: #63a6ff; --glow: #ffd75e; --warm-air: #3d2a24; --cold-air: #1f3348;
+    --focus: #7fb3ff; --cell: #1f2b38; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+  .app {
+    max-width: 960px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 56px;
+    display: flex; flex-direction: column; gap: 22px;
+  }
+  nav.crumbs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  nav.crumbs a { color: var(--focus); text-decoration: none; }
+  nav.crumbs a:hover { text-decoration: underline; }
+  /* 表題枠：天気図の凡例枠に見立てた墨線の枠（目次・章ページと同じ形） */
+  header { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .cartouche { flex: 0 0 auto; max-width: 100%; padding: 12px 18px 12px 16px; background: var(--panel); border: 1.5px solid var(--ink); }
+  .cartouche h1 { margin: 0; font-size: clamp(22px, 3.2vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: .02em; }
+  .cartouche p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  header .intro { flex: 1 1 360px; min-width: 0; }
+  header h2 { margin: 2px 0 6px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  header .intro p { margin: 0; max-width: 60ch; color: var(--muted); font-size: 14px; }
+
+  /* 得点表：上に太罫、行は細罫 */
+  table.board { border-collapse: collapse; width: 100%; font-size: 14px; border-top: 2px solid var(--ink); }
+  table.board th, table.board td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
+  table.board th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  table.board td.n, table.board td.s { font-family: var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.board td.n { width: 2.4em; font-weight: 600; }
+  table.board td.s { text-align: right; width: 5em; }
+  table.board a { color: var(--focus); text-decoration: none; }
+  table.board a:hover { text-decoration: underline; }
+  table.board tr.total td { font-weight: 700; border-bottom: 0; }
+  .boardfoot { display: flex; justify-content: flex-end; margin-top: 6px; }
+
+  /* 大問 */
+  section.daimon { border-top: 2px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 12px; }
+  section.daimon > h2 { margin: 0; font-size: clamp(19px, 2.6vw, 23px); font-weight: 700; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .55em; }
+  section.daimon > h2 .num { font-family: var(--font-num); font-weight: 600; color: var(--muted); }
+  section.daimon > h2 small { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .lead { margin: 0; max-width: 62em; font-size: 15px; }
+  figure.fig { margin: 0; background: var(--panel); border: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  figcaption { font-size: 13px; font-weight: 700; }
+  figcaption span { font-weight: 400; color: var(--muted); margin-left: .6em; }
+  canvas { display: block; width: 100%; height: auto; }
+  .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .maps > div { min-width: 0; }
+  .fig2 { max-width: 560px; }
+  .tables { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-start; }
+  .tblwrap { max-width: 100%; overflow-x: auto; }
+  .tblwrap p { margin: 0 0 4px; font-size: 13px; font-weight: 700; }
+  table.qt { border-collapse: collapse; font-size: 13px; border-top: 2px solid var(--ink); }
+  table.qt th, table.qt td { border-bottom: 1px solid var(--line); padding: 4px 7px; text-align: center; white-space: nowrap; }
+  table.qt th { color: var(--muted); font-weight: 600; }
+  table.qt td { font-variant-numeric: tabular-nums; }
+  table.qt th.corner { text-align: left; font-weight: 500; font-size: 12px; }
+  table.qt tr > th:first-child { text-align: left; }
+
+  /* 小問 */
+  ol.qs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .sq { display: flex; flex-direction: column; gap: 8px; }
+  .q { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.55; max-width: 62em; }
+  .q .qn { font-family: var(--font-num); font-weight: 600; margin-right: .4em; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.45; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button:hover:not(:disabled) { border-color: var(--ink); }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--ink); background: var(--cell); box-shadow: inset 0 0 0 1px var(--ink); }
+  .choices button[data-mark="ng"] { border-color: var(--ink); border-style: dashed; background: var(--panel); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .choices.long { grid-template-columns: 1fr; }
+  .explain { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--cell); font-size: 14px; display: grid; gap: 6px; max-width: 62em; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--ink); }
+  .verdict.ng { color: var(--ink); }
+  .model { border-left: 3px solid var(--ink); padding-left: 10px; }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .dfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
+  .dfoot a { color: var(--focus); }
+  .dfoot .score { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+  .dfoot .retry { margin-left: auto; }
+  footer { font-size: 12px; color: var(--muted); }
+  @media (max-width: 640px) {
+    table.qt { font-size: 12px; }
+    table.qt th, table.qt td { padding: 4px 4px; }
+    table.qt th.corner { white-space: normal; }
+    .maps { grid-template-columns: 1fr; }
+    .choices { grid-template-columns: 1fr; }
+  }
+  /* タッチ端末：押せるものは 44px 四方以上。マウスの見た目は変えない */
+  @media (pointer: coarse) {
+    .choices button, .qbtn { min-height: 44px; }
+    nav.crumbs { row-gap: 0; }
+    nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+    table.board a, .dfoot a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+  }
+  .figm { max-width: 440px; }
+  .figg { max-width: 560px; }
+  .figw { max-width: 100%; }
+  .tblwrap .hl, table.qt .hl { outline: 3px dashed var(--focus); outline-offset: -2px; background: color-mix(in srgb, var(--focus) 12%, transparent); }
+  table.qt td.hl, table.qt th.hl { outline-offset: -3px; }
+  table.qt tr.hl > * { background: color-mix(in srgb, var(--focus) 12%, transparent); border-top: 2px dashed var(--focus); border-bottom: 2px dashed var(--focus); }
+  table.qt tr.hl { outline: 0; }
+  table.qt sub, table.qt sup, .q sub, .q sup, .choices sub, .choices sup, .explain sub, .explain sup, .lead sub, .lead sup { font-size: .72em; line-height: 0; }
+  .n, table.qt td { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+  .cartouche p { margin: 0 0 6px; }
+
+  .tblwrap { min-width:0; width:100%; }
+  table.qt { width:100%; table-layout:fixed; }
+  table.qt th, table.qt td { white-space:normal; overflow-wrap:anywhere; }
+  table.qt td { font-family:var(--font-body); }
+  .numtable td { font-family:var(--font-num); white-space:nowrap; }
+  .numtable th.corner { width:10em; }
+  .texttable td, .texttable th { text-align:left; }
+  .texttable td { font-family:var(--font-body); }
+  @media (max-width:640px) {
+    figure.fig { padding:8px; }
+    .numtable th.corner { width:7.2em; }
+    .numtable th, .numtable td { padding:5px 2px; }
+    .texttable { font-size:12px; }
+    .texttable th, .texttable td { padding:5px 4px; }
+  }
+</style>
+
+<div class="app">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header>
+    <div class="cartouche"><p>中2 化学変化と原子・分子</p><h1>総まとめ（入試形式）</h1></div>
+    <div class="intro"><h2>入試の大問 5 つで、単元全体を確かめる</h2><p>高校入試と同じ「文章・図・表・小問」の形。小問は、用語 → 図や表の読み取り → 計算 → 理由の順に難しくなる。選ぶとすぐに正誤と考え方が出る。理由を書く問題は選択式にして、記述で答えるときの模範解答をつけた。図と表の数値は、どれも各章と同じモデルで計算している。</p></div>
+  </header>
+
+  <section aria-label="得点">
+    <table class="board" id="board"></table>
+    <div class="boardfoot"><button type="button" class="qbtn" id="retry-all">すべてやり直す</button></div>
+  </section>
+
+  <main id="daimon"></main>
+
+  <footer>粒子の数・質量の値は、この教材の設定・めやす。原子のモデルの色・大きさはこの教材の約束で、輪の中の元素記号で種類を表す。図は教材の図で、教科書や入試の図とは形が違うことがある。</footer>
+</div>
+
+<script>
+window.UNIT_NAV = [["← 目次（化学変化と原子・分子）", "./"], ["1 物質の分解", "bunkai.html"], ["2 原子・分子と化学反応式", "hannoshiki.html"], ["3 いろいろな化学変化", "henka.html"], ["4 質量保存と質量の比", "shitsuryo.html"], ["5 過不足・未反応の計算", "kafusoku.html"]];
+</script>
+<script id="chem-model">
+// ===== 原子・物質・反応のモデル（1・3章で写す節） =====
+(function () {
+'use strict';
+const ATOM = Object.fromEntries(Object.entries({H:['#ffffff','#17202a',.72],O:['#cfd5dc','#17202a',1],C:['#4b5058','#ffffff',1],N:['#e9ecef','#17202a',1],Na:['#dfe3d6','#17202a',1],Cl:['#e6eddc','#17202a',1],Fe:['#8e949c','#17202a',1],S:['#f0cf45','#17202a',1],Mg:['#bfc4ca','#17202a',1],Cu:['#b8733d','#ffffff',1],Ag:['#e8eaed','#17202a',1]}).map(([el,[fill,ink,r]])=>[el,{fill,ink,r}]));
+// 座標は通常の原子の半径を 1 とした値。接する中心の間隔は半径の和 × 0.82。
+const A=(el,x,y)=>({el,x,y}),d=1.64,h=1.72*.82;
+const pair=(a,b)=>{const t=(ATOM[a].r+ATOM[b].r)*.82;return [A(a,-t/2,0),A(b,t/2,0)];};
+const carbonate=[A('C',0,0),A('O',0,-d),A('O',-d*Math.sqrt(3)/2,d/2),A('O',d*Math.sqrt(3)/2,d/2)];
+const SUBST={};
+function subst(id,name,atoms,kind,particle){SUBST[id]={name,formula:id,atoms,kind,particle};}
+subst('H2','水素',pair('H','H'),'単体',true);
+subst('O2','酸素',pair('O','O'),'単体',true);
+subst('N2','窒素',pair('N','N'),'単体',true);
+subst('H2O','水',[A('O',0,-.35),A('H',-h*.8,-.35+h*.6),A('H',h*.8,-.35+h*.6)],'化合物',true);
+subst('CO2','二酸化炭素',[A('O',-d,0),A('C',0,0),A('O',d,0)],'化合物',true);
+subst('NH3','アンモニア',[A('N',0,-.5),A('H',-h*.866,-.5+h*.5),A('H',0,-.5+h),A('H',h*.866,-.5+h*.5)],'化合物',true);
+for(const [id,name] of [['Cu','銅'],['Fe','鉄'],['Mg','マグネシウム'],['Ag','銀'],['C','炭素'],['S','硫黄']])subst(id,name,[A(id,0,0)],'単体',false);
+subst('NaCl','塩化ナトリウム',pair('Na','Cl'),'化合物',false);
+subst('CuO','酸化銅',pair('Cu','O'),'化合物',false);
+subst('MgO','酸化マグネシウム',pair('Mg','O'),'化合物',null);
+subst('Ag2O','酸化銀',[A('Ag',-d,0),A('O',0,0),A('Ag',d,0)],'化合物',null);
+subst('FeS','硫化鉄',pair('Fe','S'),'化合物',null);
+subst('NaHCO3','炭酸水素ナトリウム',[A('Na',-d*Math.sqrt(3)/2-d,d/2),A('H',0,-d-h),...carbonate],'化合物',null);
+subst('Na2CO3','炭酸ナトリウム',[A('Na',-d*Math.sqrt(3)/2-d,d/2),...carbonate,A('Na',d*Math.sqrt(3)/2+d,d/2)],'化合物',null);
+const REACTIONS={
+water:{name:'水の電気分解',group:'分解',left:['H2O'],right:['H2','O2'],coeff:[2,2,1]},
+nahco3:{name:'炭酸水素ナトリウムの熱分解',group:'分解',left:['NaHCO3'],right:['Na2CO3','CO2','H2O'],coeff:[2,1,1,1]},
+ag2o:{name:'酸化銀の熱分解',group:'分解',left:['Ag2O'],right:['Ag','O2'],coeff:[2,4,1]},
+h2o2:{name:'水素と酸素が結びつく',group:'物質どうしが結びつく',left:['H2','O2'],right:['H2O'],coeff:[2,1,2]},
+fes:{name:'鉄と硫黄が結びつく',group:'物質どうしが結びつく',left:['Fe','S'],right:['FeS'],coeff:[1,1,1]},
+mgo:{name:'マグネシウムと酸素が結びつく',group:'物質どうしが結びつく',left:['Mg','O2'],right:['MgO'],coeff:[2,1,2]},
+cuo:{name:'銅と酸素が結びつく',group:'物質どうしが結びつく',left:['Cu','O2'],right:['CuO'],coeff:[2,1,2]},
+co2:{name:'炭素と酸素が結びつく',group:'物質どうしが結びつく',left:['C','O2'],right:['CO2'],coeff:[1,1,1]},
+cuoc:{name:'酸化銅と炭素',group:'酸化物から酸素をうばう',left:['CuO','C'],right:['Cu','CO2'],coeff:[2,1,2,1]}
+};
+function countAtoms(formula){const out={},parts=[...formula.matchAll(/([A-Z][a-z]?)(\d*)/g)];if(parts.map(m=>m[0]).join('')!==formula||!parts.length)throw Error('化学式を読めません');for(const m of parts)out[m[1]]=(out[m[1]]||0)+(Number(m[2])||1);return out;}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function balance(reactionId,counts){const r=REACTIONS[reactionId];if(!r)throw Error('変化を選んでください');const ids=[...r.left,...r.right];if(counts.length!==ids.length||counts.some(n=>!Number.isInteger(n)||n<1))throw Error('個数を確かめてください');const left={},right={};ids.forEach((id,i)=>{const side=i<r.left.length?left:right;for(const [el,n] of Object.entries(countAtoms(id)))side[el]=(side[el]||0)+n*counts[i];});const elements=[...new Set([...Object.keys(left),...Object.keys(right)])];const rows=elements.map(el=>({el,left:left[el]||0,right:right[el]||0,diff:(left[el]||0)-(right[el]||0)}));const balanced=rows.every(v=>v.diff===0),ratio=counts[0]/r.coeff[0],sameRatio=counts.every((n,i)=>n===r.coeff[i]*ratio),divisor=counts.reduce(gcd);return {left,right,rows,balanced,sameRatio,divisor,reducible:balanced&&sameRatio&&divisor>1,correct:balanced&&counts.every((n,i)=>n===r.coeff[i])};}
+const unicode=s=>s.replace(/\d/g,n=>'₀₁₂₃₄₅₆₇₈₉'[Number(n)]);
+function equation(reactionId,counts){const r=REACTIONS[reactionId];let i=0;const side=ids=>ids.map(id=>{const n=counts[i++];return (n===1?'':n)+unicode(id);}).join(' ＋ ');return side(r.left)+' → '+side(r.right);}
+// 化学式だけを渡す。係数は別にして、右下の数字にしない。
+function chemTokens(s){return [...s.matchAll(/[A-Z][a-z]?|\d+/g)].map(m=>({s:m[0],sub:/^\d/.test(m[0])}));}
+function chemHTML(s){return chemTokens(s).map(t=>t.sub?'<sub class="num">'+t.s+'</sub>':t.s).join('');}
+function termHTML(id,n){return (n===1?'':'<span class="num">'+n+'</span>')+chemHTML(id);}
+function equationHTML(id,counts){const r=REACTIONS[id];let i=0;const side=ids=>ids.map(s=>termHTML(s,counts[i++])).join(' ＋ ');return side(r.left)+' → '+side(r.right);}
+function atomBounds(id){const a=SUBST[id].atoms;return {x0:Math.min(...a.map(p=>p.x-ATOM[p.el].r)),x1:Math.max(...a.map(p=>p.x+ATOM[p.el].r)),y0:Math.min(...a.map(p=>p.y-ATOM[p.el].r)),y1:Math.max(...a.map(p=>p.y+ATOM[p.el].r))};}
+window.ChemModel={ATOM,SUBST,REACTIONS,countAtoms,balance,equation,chemTokens,chemHTML,termHTML,equationHTML,atomBounds};
+})();
+
+</script>
+<script id="decomp-model">
+(function(){
+'use strict';
+const {REACTIONS,atomBounds}=window.ChemModel;
+const experiments={
+ nahco3:{max:2,initial:4,words:'炭酸水素ナトリウム → 炭酸ナトリウム ＋ 二酸化炭素 ＋ 水',
+  places:[{id:'solid',name:'試験管の中の固体',ids:['NaHCO3','Na2CO3']},{id:'liquid',name:'試験管の口の液体',ids:['H2O']},{id:'gas',name:'集めた気体',ids:['CO2']}],
+  before:'試験管の底に白い粉がある。',during:'試験管の口に液体がつく。集めた気体がたまる',
+  why:['試験管の口を少し下げるのは、できた水が加熱している部分に流れて試験管が割れるのを防ぐため。','はじめに出てくる気体は試験管やガラス管の中の空気が多いので、調べるのに使わない。','火を消す前にガラス管を水から出すのは、水が逆流するのを防ぐため。']},
+ ag2o:{max:2,initial:4,words:'酸化銀 → 銀 ＋ 酸素',
+  places:[{id:'solid',name:'試験管の中の固体',ids:['Ag2O','Ag']},{id:'gas',name:'集めた気体',ids:['O2']}],
+  before:'試験管の底に黒色の固体がある。',during:'黒色の固体が白色（灰色）に変わっていく',
+  why:['こすると光るのは、できた白色（灰色）の物質が銀という金属だから。','金属には、みがくと光る（金属光沢）、たたいて広げたり引きのばしたりできる、電流や熱をよく通す、という性質がある。']},
+ water:{max:3,initial:6,words:'水 → 水素 ＋ 酸素',
+  places:[{id:'liquid',name:'液の中の水',ids:['H2O']},{id:'cathode',name:'陰極側の管',ids:['H2']},{id:'anode',name:'陽極側の管',ids:['O2']}],
+  before:'まだ気体はたまっていない。',during:'陰極側に水素、陽極側に酸素。体積は水素が酸素の約 2 倍',
+  why:['水に水酸化ナトリウムを少しとかすのは、純粋な水は電流を通しにくく、電流を流しやすくするため。']}
+};
+const tests={
+ nahco3:[
+ {id:'lime',button:'石灰水を入れてふる',target:'2 本目からの集めた気体',result:'白くにごる',meaning:'二酸化炭素ができた'},
+ {id:'cobalt',button:'塩化コバルト紙をつける',target:'試験管の口についた液体',result:'青色から赤色（桃色）に変わる',meaning:'水ができた'},
+ {id:'pp',button:'フェノールフタレイン溶液を加える',target:'加熱前の固体と加熱後の固体をそれぞれ水にとかす',result:'加熱前はうすい赤色、加熱後は濃い赤色',meaning:'加熱後の固体は別の物質（炭酸ナトリウム）。加熱後の方が強いアルカリ性'},
+ {id:'dissolve',button:'水へのとけ方をくらべる',target:'加熱前と加熱後の固体',result:'加熱前（炭酸水素ナトリウム）は水に少しとける。加熱後（炭酸ナトリウム）はよくとける',meaning:'加熱後の固体は別の物質'}],
+ ag2o:[
+ {id:'senko',button:'火のついた線香を入れる',target:'2 本目からの集めた気体',result:'線香が炎を上げて激しく燃える',meaning:'酸素ができた'},
+ {id:'rub',button:'かたいものでこする',target:'加熱後の白色（灰色）の固体',result:'金属光沢が出る',meaning:'銀（金属）ができた'}],
+ water:[
+ {id:'match',button:'陰極側の気体にマッチの火を近づける',target:'陰極（−極につなぐ方）側の気体',result:'気体が燃える',meaning:'水素ができた'},
+ {id:'senko',button:'陽極側の気体に火のついた線香を入れる',target:'陽極（＋極につなぐ方）側の気体',result:'線香が激しく燃える',meaning:'酸素ができた'},
+ {id:'vol',button:'気体の体積をくらべる',target:'2 本の管にたまった気体',result:'水素の体積は酸素の約 2 倍（体積の比 水素：酸素＝2：1）',meaning:'水素と酸素の分子の数の比も 2：1（下の粒子のモデルと同じ）'}]
+};
+function countsAt(mode,n){const e=experiments[mode],r=REACTIONS[mode];if(!e||!Number.isInteger(n)||n<0||n>e.max)throw Error('目盛りを確かめてください');return Object.fromEntries([...r.left,...r.right].map((id,i)=>[id,i===0?e.initial-r.coeff[0]*n:r.coeff[i]*n]));}
+// 欄内の物質ごとに固定の格子を予約する。数が変わっても同じ番号の粒子は移動しない。
+function particleLayout(mode,n,width,k=1){
+ const e=experiments[mode],counts=countsAt(mode,n),height=width===340?340:360,places=[];
+ e.places.forEach((p,pi)=>{
+  const cuts=mode==='nahco3'?[0,.5,.75,1]:mode==='ag2o'?[0,.64,1]:[0,.4,.7,1];
+  const top=cuts[pi]*height,bottom=cuts[pi+1]*height,slots=[];
+  p.ids.forEach((id,si)=>{
+   const max=id===REACTIONS[mode].left[0]?e.initial:REACTIONS[mode].coeff[[...REACTIONS[mode].left,...REACTIONS[mode].right].indexOf(id)]*e.max;
+   const shares=p.ids.length===1?[1]:mode==='nahco3'?[2/3,1/3]:[.55,.45];
+   const span=(width-24)*shares[si],x0=12+(si?shares[0]*(width-24):0),cols=mode==='nahco3'&&id==='Na2CO3'?1:max>4?3:2,rows=Math.ceil(max/cols),cellW=span/cols,cellH=(bottom-top-35)/rows,b=atomBounds(id);
+   const scale=Math.min(.76,(cellW-10)/(15*(b.x1-b.x0)*k),(cellH-8)/(15*(b.y1-b.y0)*k));
+   for(let i=0;i<counts[id];i++){const cx=x0+(i%cols+.5)*cellW,cy=top+31+(Math.floor(i/cols)+.5)*cellH;slots.push({id,index:i,x:cx-(b.x0+b.x1)*15*scale*k/2,y:cy-(b.y0+b.y1)*15*scale*k/2,scale});}
+  });places.push({...p,top,bottom,slots});
+ });return {width,height,places};
+}
+window.DecompModel={experiments,tests,countsAt,particleLayout};
+})();
+
+</script>
+<script id="change-model">
+(function(){
+'use strict';
+const spec={
+ "situations": {
+  "fes": [
+   "鉄粉と硫黄の粉末をよく混ぜ、2 本の試験管 A・B に分けた。A はそのままにし、B を加熱する。",
+   "試験管 B の混合物の上部を加熱する。",
+   "反応が始まったところで加熱をやめた。加熱をやめても、熱が出て反応が続く。",
+   "反応が全体に進んで終わった。試験管 B の中は、鉄とも硫黄ともちがう物質（硫化鉄）になった。"
+  ],
+  "oxid/steel": [
+   "スチールウール（鉄）。加熱する前。",
+   "加熱すると、赤くなって燃える。",
+   "黒色の酸化鉄になった。"
+  ],
+  "oxid/mg": [
+   "マグネシウム。加熱する前。",
+   "加熱すると、熱や光を出しながら激しく酸素と結びつく（燃焼）。",
+   "白色の酸化マグネシウムになった。"
+  ],
+  "oxid/cu": [
+   "銅の粉末。加熱する前。",
+   "加熱すると、空気中の酸素と結びついていく。",
+   "黒色の酸化銅になった。"
+  ],
+  "oxid/candle": [
+   "ろうそく。火をつける前。",
+   "燃えている。ロウにふくまれる炭素や水素が、それぞれ酸素と結びつく。",
+   "火を消したあと。残ったろうそくの質量は、火をつける前より小さい。"
+  ],
+  "reduce": [
+   "黒色の酸化銅と炭素の粉末をよく混ぜて試験管に入れた。ガラス管の先は石灰水の中。",
+   "加熱すると気体が出てきて、石灰水が白くにごる。",
+   "反応が終わり、試験管の中に赤色の固体が残った。",
+   "① ガラス管を石灰水から抜く → ② 火を消す → ③ ピンチコックでゴム管を閉じる。この順で終わりにする。"
+  ],
+  "heat/kairo": [
+   "ビーカーに鉄粉と活性炭を入れた。温度計で、はじめの温度をはかる。",
+   "食塩水を数滴加えて、ガラス棒でかき混ぜる。",
+   "温度が上がった。"
+  ],
+  "heat/nh3": [
+   "ビーカーに塩化アンモニウムと水酸化バリウムを入れる。温度計で、はじめの温度をはかる。",
+   "ガラス棒でかき混ぜる。アンモニアが発生する。",
+   "温度が下がった。"
+  ],
+  "heat/citric": [
+   "ビーカーにクエン酸の水溶液を入れた。温度計で、はじめの温度をはかる。",
+   "炭酸水素ナトリウムを加える。二酸化炭素が発生する。",
+   "温度が下がった。"
+  ]
+ },
+ "tests": {
+  "fes": [
+   [
+    "magnet",
+    "磁石を近づける",
+    "試験管 A（加熱していない混合物）と B（加熱後の物質）",
+    "磁石に強く引きつけられるのは、加熱していない A の方",
+    "A には鉄がそのまま混ざっている。B は鉄とは性質のちがう物質になった"
+   ],
+   [
+    "hcl",
+    "うすい塩酸を加える",
+    "A の中の物質と B の中の物質",
+    "A はにおいのない気体（水素）が発生する。B はゆで卵のくさったようなにおいの気体（硫化水素）が発生する",
+    "A は鉄が塩酸と反応した。B は鉄とは別の物質（硫化鉄）になっている"
+   ]
+  ],
+  "oxid/steel": [
+   [
+    "current",
+    "電流が流れるか調べる",
+    "加熱前（鉄）と加熱後（酸化鉄）",
+    "加熱前は電流を通す。加熱後は電流を通さない",
+    "加熱後は鉄とは別の物質（酸化鉄）"
+   ],
+   [
+    "hcl",
+    "うすい塩酸に入れる",
+    "加熱前（鉄）と加熱後（酸化鉄）",
+    "加熱前は水素が発生する。加熱後は気体が発生しない",
+    "加熱後は鉄とは別の物質（酸化鉄）"
+   ],
+   [
+    "mass",
+    "質量をくらべる",
+    "加熱する前と加熱したあと",
+    "加熱したあとの方が質量が大きい",
+    "結びついた酸素の質量の分だけ大きくなった"
+   ]
+  ],
+  "oxid/mg": [
+   [
+    "look",
+    "色を見る",
+    "加熱したあとの固体",
+    "白色の固体",
+    "酸化マグネシウムができた"
+   ],
+   [
+    "mass",
+    "質量をくらべる",
+    "加熱する前と加熱したあと",
+    "加熱したあとの方が質量が大きい",
+    "結びついた酸素の質量の分だけ大きくなった"
+   ]
+  ],
+  "oxid/cu": [
+   [
+    "look",
+    "色を見る",
+    "加熱したあとの固体",
+    "黒色の固体",
+    "酸化銅ができた"
+   ],
+   [
+    "mass",
+    "質量をくらべる",
+    "加熱する前と加熱したあと",
+    "加熱したあとの方が質量が大きい",
+    "結びついた酸素の質量の分だけ大きくなった"
+   ]
+  ],
+  "oxid/candle": [
+   [
+    "lime",
+    "石灰水を入れてふる",
+    "ろうそくを燃やしたあとの集気びん",
+    "白くにごる",
+    "二酸化炭素ができた"
+   ],
+   [
+    "mass",
+    "質量をくらべる",
+    "火をつける前と火を消したあとのろうそく",
+    "火を消したあとの方が質量が小さい",
+    "できた二酸化炭素と水が空気中へ出ていった"
+   ]
+  ],
+  "reduce": [
+   [
+    "lime",
+    "石灰水のようすを見る",
+    "ガラス管の先を入れていた石灰水",
+    "白くにごる",
+    "二酸化炭素ができた"
+   ],
+   [
+    "look",
+    "固体の色を見る",
+    "加熱する前と加熱したあとの試験管の中の固体",
+    "加熱する前は黒色、加熱したあとは赤色",
+    "黒色の酸化銅が赤色の銅になった"
+   ],
+   [
+    "rub",
+    "薬さじで強くこする",
+    "加熱したあとの赤色の固体",
+    "金属光沢が見られる",
+    "銅（金属）ができた"
+   ]
+  ]
+ },
+ "rules": {
+  "fes": "2 種類以上の物質が結びつくと、もとの物質とは性質のちがう別の 1 種類の物質ができる。鉄と硫黄が結びつくと、硫化鉄ができる。",
+  "oxid": "物質が酸素と結びつくことを酸化といい、できた物質を酸化物という。物質が熱や光を出しながら激しく酸化されることを燃焼という。",
+  "reduce": "酸化物が酸素をうばわれる化学変化を還元という。還元が起こるときは、酸化も同時に起こる。酸化銅は還元されて銅になり、炭素は酸化されて二酸化炭素になる。",
+  "heat": "化学変化には熱の出入りがともなう。熱を出してまわりの温度が上がる反応を発熱反応、まわりの熱を吸収して温度が下がる反応を吸熱反応という。"
+ },
+ "why": {
+  "fes": "加熱をやめても反応が続くのは、鉄と硫黄が結びつくときに熱が出て、その熱で反応が続くから。硫黄を使う実験では有害な気体が発生することもあるので、理科室の換気をよくする。",
+  "metal": "加熱したあとの質量が大きくなるのは、結びついた酸素の質量の分だけ大きくなるから。",
+  "candle": "ろうそくの質量が小さくなるのは、ロウにふくまれる炭素や水素が酸素と結びついてできた二酸化炭素と水が、空気中へ出ていくから。",
+  "reduce": "火を消したあとピンチコックでゴム管を閉じるのは、試験管に空気が入って、熱い銅が再び酸素と結びつくのを防ぐため。",
+  "kairo": "化学かいろは、鉄粉が酸化されるときに出る熱を利用している。",
+  "endo": "まわりから熱を吸収する反応なので、まわりの温度が下がる。"
+ }
+};
+const modes={fes:'鉄と硫黄',oxid:'酸化と燃焼',reduce:'酸化銅の還元',heat:'化学変化と熱'};
+const subs={oxid:{steel:'スチールウール（鉄）',mg:'マグネシウム',cu:'銅',candle:'ろうそく'},heat:{kairo:'鉄粉と活性炭（化学かいろ）',nh3:'塩化アンモニウムと水酸化バリウム',citric:'炭酸水素ナトリウムとクエン酸'}};
+const definitions={
+ fes:{max:3,reaction:'fes',initial:{Fe:6,S:6,FeS:0},step:2,words:'鉄 ＋ 硫黄 → 硫化鉄',why:'fes'},
+ 'oxid/steel':{max:2,words:'鉄 ＋ 酸素 → 酸化鉄',why:'metal'},
+ 'oxid/mg':{max:2,reaction:'mgo',initial:{Mg:4,O2:2,MgO:0},step:1,words:'マグネシウム ＋ 酸素 → 酸化マグネシウム',why:'metal'},
+ 'oxid/cu':{max:2,reaction:'cuo',initial:{Cu:4,O2:2,CuO:0},step:1,words:'銅 ＋ 酸素 → 酸化銅',why:'metal'},
+ 'oxid/candle':{max:2,words:'ロウ ＋ 酸素 → 二酸化炭素 ＋ 水',why:'candle'},
+ reduce:{max:3,reaction:'cuoc',initial:{CuO:4,C:2,Cu:0,CO2:0},step:1,words:'酸化銅 ＋ 炭素 → 銅 ＋ 二酸化炭素',why:'reduce'},
+ 'heat/kairo':{max:2,words:'鉄 ＋ 酸素 → 酸化鉄（鉄粉が酸化されるときに熱が出る）',why:'kairo'},
+ 'heat/nh3':{max:2,words:'アンモニアが発生する',why:'endo'},
+ 'heat/citric':{max:2,words:'二酸化炭素が発生する',why:'endo'}
+};
+const keyFor=(mode,sub)=>mode==='oxid'||mode==='heat'?mode+'/'+(typeof sub==='object'?sub[mode]:sub):mode;
+const experiments=Object.fromEntries(Object.entries(definitions).map(([key,e])=>{const [mode,sub]=key.split('/');return [key,{...e,name:sub?subs[mode][sub]:modes[mode],situations:spec.situations[key]}];}));
+const tests=Object.fromEntries(Object.entries(spec.tests).map(([key,rows])=>[key,rows.map(([id,button,target,result,meaning])=>({id,button,target,result,meaning}))]));
+function countsAt(mode,sub,n){
+ const key=keyFor(mode,sub),e=experiments[key];
+ if(!e||!Number.isInteger(n)||n<0||n>e.max)throw Error('目盛りを確かめてください');
+ if(!e.reaction)return {};
+ const r=window.ChemModel.REACTIONS[e.reaction],extent=(mode==='reduce'?Math.min(n,2):n)*e.step,out={...e.initial};
+ r.left.forEach((id,i)=>out[id]-=r.coeff[i]*extent);r.right.forEach((id,i)=>out[id]+=r.coeff[r.left.length+i]*extent);return out;
+}
+function particleLayout(mode,sub,n,width,k=1){
+ const key=keyFor(mode,sub),counts=countsAt(mode,sub,n),places=[];
+ const add=(id,name,top,bottom,rows)=>{
+  const slots=[];
+  for(const [sid,capacity,cols,y,dy] of rows){
+   const cell=(width-24)/cols,bb=window.ChemModel.atomBounds(sid);
+   const scale=Math.min(.92,(cell-12)/((bb.x1-bb.x0)*15*k),34/((bb.y1-bb.y0)*15*k));
+   for(let i=0;i<counts[sid];i++)slots.push({id:sid,index:i,x:12+cell*(i%cols+.5),y:y+Math.floor(i/cols)*dy,scale});
+  }
+  places.push({id,name,top,bottom,slots});
+ };
+ if(key==='fes'){
+  add('unreacted','まだ反応していない鉄と硫黄',0,170,[['Fe',6,6,65,0],['S',6,6,120,0]]);
+  add('product','できた硫化鉄',178,360,[['FeS',6,3,240,70]]);
+ }else if(key==='reduce'){
+  add('solid','試験管の中の固体',0,235,[['CuO',4,4,65,0],['C',2,2,125,0],['Cu',4,4,185,0]]);
+  add('gas','出てきた気体',243,360,[['CO2',2,2,310,0]]);
+ }else if(experiments[key].reaction){
+  const metal=key==='oxid/mg'?'Mg':'Cu',oxide=metal==='Mg'?'MgO':'CuO';
+  add('metal',window.ChemModel.SUBST[metal].name,0,88,[[metal,4,4,57,0]]);
+  add('oxygen','空気中の酸素',96,184,[['O2',2,2,153,0]]);
+  add('product','できた'+window.ChemModel.SUBST[oxide].name,192,360,[[oxide,4,2,250,70]]);
+ }
+ return {width,height:360,places};
+}
+window.ChangeModel={modes,subs,experiments,tests,rules:spec.rules,why:spec.why,situations:spec.situations,keyFor,countsAt,particleLayout};
+})();
+
+</script>
+<script id="mass-model">
+(function(){
+'use strict';
+const C=window.ChemModel,t=(C.ATOM.H.r+C.ATOM.Cl.r)*.82;
+C.SUBST.HCl={name:'塩化水素（塩酸）',formula:'HCl',atoms:[{el:'H',x:-t/2,y:0},{el:'Cl',x:t/2,y:0}],kind:'化合物',particle:null};
+C.REACTIONS.nahco3hcl={name:'炭酸水素ナトリウムとうすい塩酸',group:'気体が発生する',left:['NaHCO3','HCl'],right:['NaCl','CO2','H2O'],coeff:[1,1,1,1,1]};
+const METALS={
+ cu:{name:'銅',sample:'銅の粉末',oxide:'酸化銅',colorName:'黒色',atom:'Cu',product:'CuO',ratio:[4,1],masses:[40,80,120,160,200],reaction:'cuo'},
+ mg:{name:'マグネシウム',sample:'マグネシウム',oxide:'酸化マグネシウム',colorName:'白色',atom:'Mg',product:'MgO',ratio:[3,2],masses:[30,60,90,120,150],reaction:'mgo'}
+};
+const PROGRESS=[0,0.6,0.8,1,1,1],PROGRESS_TENTHS=[0,6,8,10,10,10];
+const oxygenFull=(metal,m)=>m*METALS[metal].ratio[1]/METALS[metal].ratio[0];
+const oxideFull=(metal,m)=>m+oxygenFull(metal,m);
+const massAt=(metal,m,n)=>m+oxygenFull(metal,m)*PROGRESS_TENTHS[n]/10;
+const steady=(metal,m,n)=>n>=1&&massAt(metal,m,n)===massAt(metal,m,n-1);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const ratioOf=(a,b)=>{const d=gcd(a,b);return [a/d,b/d];};
+const fmt2=v=>(v/100).toFixed(2);
+const CONSERVE={gas:{max:3,totals:[800,800,800,795],situations:[
+ '密閉できる容器に、炭酸水素ナトリウムと、うすい塩酸を入れた小さな容器を入れて、ふたをしめた。全体の質量をはかる。',
+ 'ふたをしめたまま、炭酸水素ナトリウムとうすい塩酸を混ぜる。二酸化炭素が発生する。',
+ '反応が終わった。ふたをしめたまま全体の質量をはかると、反応の前と変わらない。',
+ 'ふたをあけると、二酸化炭素が容器の外へ逃げる。もう一度はかると、質量は小さくなった。'],rows:[
+ {name:'反応の前（ふたをしめた）',at:0,value:800},
+ {name:'反応のあと（ふたをしめたまま）',at:2,value:800},
+ {name:'ふたをあけたあと',at:3,value:795}]},
+ ppt:{max:2,totals:[1100,null,1100],situations:[
+ 'うすい硫酸と、うすい塩化バリウム水溶液を、別々の容器に入れた。容器ごと全体の質量をはかる。',
+ '2 つの水溶液を混ぜる。硫酸バリウムの白い沈殿ができる。',
+ '空になった容器もいっしょにのせて全体の質量をはかると、反応の前と変わらない。'],rows:[{name:'反応の前',at:0,value:1100},{name:'反応のあと',at:2,value:1100}]}
+};
+const escaped=()=> (CONSERVE.gas.totals[0]-CONSERVE.gas.totals[3])/10;
+function gasCounts(n){return [
+ {inside:{NaHCO3:2,HCl:2},outside:{}},
+ {inside:{NaHCO3:1,HCl:1,NaCl:1,CO2:1,H2O:1},outside:{}},
+ {inside:{NaCl:2,CO2:2,H2O:2},outside:{}},
+ {inside:{NaCl:2,H2O:2},outside:{CO2:2}}
+][n];}
+const ELEMENTS=['Na','H','C','O','Cl'];
+function gasAtoms(n){return Object.fromEntries(Object.entries(gasCounts(n)).map(([place,counts])=>{const out=Object.fromEntries(ELEMENTS.map(el=>[el,0]));for(const [id,count] of Object.entries(counts))for(const [el,num] of Object.entries(C.countAtoms(id)))out[el]+=num*count;return [place,out];}));}
+const metalParticles=n=>({reacted:PROGRESS_TENTHS[n],usedO2:PROGRESS_TENTHS[n]/2});
+const rules={
+ law:'化学変化の前後で、その化学変化に関係している物質全体の質量は変わらない。これを質量保存の法則という。',
+ ratio:'金属と結びつく酸素の質量と、金属の質量の比は、つねに一定になる。銅：酸素 ＝ 4：1、マグネシウム：酸素 ＝ 3：2。',
+ limit:'一定の質量の金属と結びつく酸素の質量には限度があり、その限度の質量は金属の質量に比例する。'
+};
+const why={
+ closed:'ふたをしめたままなら、発生した二酸化炭素は容器の外へ逃げない。化学変化の前後で、物質をつくる原子の組み合わせは変わるが、原子の種類と数は変わらないので、全体の質量は変わらない。',
+ open:'ふたをあけると質量が小さくなるのは、発生した二酸化炭素が容器の外へ逃げたから。逃げた二酸化炭素の質量も合わせれば、全体の質量は反応の前と変わらない。',
+ ppt:'気体が発生しないので、ふたのない容器でも、反応の前後で全体の質量は変わらない。',
+ metal:'加熱をくり返しても質量が増えなくなるのは、一定の質量の金属と結びつく酸素の質量には限度があるから。皿の中の物質の質量が大きくなった分が、結びついた酸素の質量。',
+ cu:'銅の粉末は、ステンレス皿にできるだけうすく広げて加熱する。'
+};
+const notes={
+ 'note-law':'化学変化の前後で、その化学変化に関係している物質全体の質量は変わらない。これを質量保存の法則という。気体が発生する変化では、発生した気体の質量も合わせてはからないと、全体の質量は等しくならない。',
+ 'note-atom':'化学変化の前後で、物質をつくる原子の組み合わせは変わるが、原子の種類と数は変わらない。だから、物質全体の質量も変わらない。',
+ 'note-ratio':'金属の質量と、できた酸化物の質量は比例する。金属の質量と、結びついた酸素の質量も比例する。グラフは原点を通る直線になる。',
+ 'note-calc':'比を使って求める例：マグネシウム 2.1 g と結びつく酸素の質量を x g とすると、3：2 ＝ 2.1：x より x ＝ 1.4 g。できる酸化マグネシウムは 2.1 ＋ 1.4 ＝ 3.5 g。'
+};
+const lawRows=[
+ ['row-closed','炭酸水素ナトリウムとうすい塩酸（気体が発生する）','ふたをしめたまま、全体をはかる','変わらない','発生した二酸化炭素が容器の外へ逃げない'],
+ ['row-open','上と同じ','ふたをあけてから、全体をはかる','小さくなる','二酸化炭素が容器の外へ逃げる'],
+ ['row-ppt','うすい硫酸とうすい塩化バリウム水溶液（沈殿ができる）','ふたのない容器ごと、全体をはかる','変わらない','気体が発生しない'],
+ ['row-metal','金属を空気中で加熱する','皿の中の物質をはかる','大きくなる','空気中の酸素が結びつく。金属の質量 ＋ 結びついた酸素の質量 ＝ 酸化物の質量']
+];
+const ratioRows=[
+ ['row-cu','銅','4：1','銅：酸化銅 ＝ 4：5','銅 0.4 g → 酸化銅 0.5 g','cuo'],
+ ['row-mg','マグネシウム','3：2','マグネシウム：酸化マグネシウム ＝ 3：5','マグネシウム 0.6 g → 酸化マグネシウム 1.0 g','mgo']
+];
+const words={gas:'炭酸水素ナトリウム ＋ 塩酸 → 塩化ナトリウム ＋ 二酸化炭素 ＋ 水',ppt:'硫酸 ＋ 塩化バリウム → 塩酸 ＋ 硫酸バリウム',cu:'銅 ＋ 酸素 → 酸化銅',mg:'マグネシウム ＋ 酸素 → 酸化マグネシウム'};
+const copy={
+ intro:['化学変化の前後で、その化学変化に関係している物質全体の質量は変わらない（質量保存の法則）。','金属と結びつく酸素の質量と金属の質量の比は、つねに一定になる。'],
+ gasAtom:'容器の中の原子の種類と数が変わらなければ、全体の質量も変わらない。',gasEscaped:'二酸化炭素の原子が容器の外へ出た分だけ、容器の中の質量は小さくなった。',gasNote:'粒子の数はこの図のめやす。うすい塩酸の水は描いていない。',
+ pptAtom:'物質をつくる原子の組み合わせは変わるが、原子が新しくできたり、なくなったりはしない。',pptNote:'この変化は言葉の式で表す（この教材の約束）。',
+ massSum:'金属の質量 ＋ 結びついた酸素の質量 ＝ 酸化物の質量',metalNote:'粒子の数はこの図のめやす（金属の質量によらず 10 個で描く）。',
+ recHint:'質量が増えなくなるまで加熱をくり返す',empty:'質量が増えなくなったら「グラフに記録する」を押す',
+ footer:['ふたをあけたあとの質量（79.5 g）、沈殿の実験の質量（110.0 g）、加熱の回数ごとの途中の質量、粒子の数は、この教材のめやす。','装置の形と器具の並べ方、容器の中での混ぜ方はこの教材の図。容器に入れる物質の量や濃さは教科書によって違うので書かない。','原子のモデルの色・大きさはこの教材の約束で、輪の中の元素記号で原子の種類を表す。分子をつくらない物質は原子 1 個か 1 組を代表として描く。','沈殿ができる変化は化学式で表さず、言葉の式で表す。']
+};
+const modes={gas:'気体が発生する変化',ppt:'沈殿ができる変化',metal:'金属と酸素'};
+const views={times:'加熱の回数と質量',oxide:'金属の質量と酸化物の質量',oxygen:'金属の質量と結びついた酸素の質量',model:'粒子のモデル'};
+function situation(s){if(s.mode!=='metal')return CONSERVE[s.mode].situations[s.n];const z=METALS[s.metal],x=massAt(s.metal,s.m,s.n);if(s.n===0)return `${z.sample} ${fmt2(s.m)} g をステンレス皿にのせた。加熱する前。`;return `${s.n} 回目の加熱のあと。皿の中の物質の質量は ${fmt2(x)} g。`+(steady(s.metal,s.m,s.n)?'前の回と変わらない（質量が増えなくなった）。':`前の回より ${fmt2(x-massAt(s.metal,s.m,s.n-1))} g 大きい。`);}
+const maxFor=mode=>mode==='metal'?5:CONSERVE[mode].max;
+const fmt1=v=>(v/10).toFixed(1);
+const reading=s=>s.mode==='metal'?fmt2(massAt(s.metal,s.m,s.n))+' g':s.n===1?'—':fmt1(CONSERVE[s.mode].totals[s.n])+' g';
+const escapedText=()=>`容器の外へ逃げた二酸化炭素の質量 ＝ ${fmt1(CONSERVE.gas.totals[0])} − ${fmt1(CONSERVE.gas.totals[3])} ＝ ${escaped().toFixed(1)} g`;
+const result=(metal,m)=>({metal,m,oxide:oxideFull(metal,m),oxygen:oxygenFull(metal,m)});
+const labels={
+ "container": "密閉できる容器",
+ "lid": "ふた",
+ "bicarbonate": "炭酸水素ナトリウム",
+ "diluteHCl": "うすい塩酸",
+ "gasFormed": "二酸化炭素が発生する",
+ "lidClosed": "ふたはしめたまま",
+ "sameBefore": "反応の前と同じ",
+ "smallerBefore": "反応の前より小さい",
+ "carbonDioxide": "二酸化炭素",
+ "diluteAcid": "うすい硫酸",
+ "diluteBarium": "うすい塩化バリウム水溶液",
+ "precipitate": "硫酸バリウムの白い沈殿",
+ "burner": "ガスバーナー",
+ "beforeHeating": "加熱する前",
+ "dish": "ステンレス皿",
+ "dishMass": "皿の中の物質の質量",
+ "tare": "皿の質量は引いてある",
+ "samePrevious": "前の回と同じ",
+ "largerPrevious": "前の回より大きい",
+ "inside": "容器の中",
+ "outside": "容器の外",
+ "sulfuric": "硫酸",
+ "barium": "塩化バリウム",
+ "hydrochloric": "塩酸",
+ "bariumSulfate": "硫酸バリウム",
+ "whitePrecipitate": "白い沈殿",
+ "onDish": "ステンレス皿の上",
+ "airOxygen": "空気中の酸素",
+ "axisDish": "皿の中の物質の質量〔g〕",
+ "axisOxygen": "結びついた酸素の質量〔g〕",
+ "axisOxide": "酸化物の質量〔g〕",
+ "axisHeating": "加熱の回数〔回〕",
+ "axisMetal": "金属の質量〔g〕",
+ "now": "いま"
+};
+const heatingLabel=n=>`${n} 回目の加熱`;
+const particleSummary=(metal,n)=>`${METALS[metal].name}の原子 10 個のうち ${metalParticles(n).reacted} 個が酸素と結びついた`;
+window.MassModel={labels,heatingLabel,particleSummary,METALS,PROGRESS,oxygenFull,oxideFull,massAt,steady,ratioOf,fmt2,fmt1,CONSERVE,escaped,gasCounts,gasAtoms,ELEMENTS,metalParticles,rules,why,notes,lawRows,ratioRows,words,copy,modes,views,situation,maxFor,reading,escapedText,result};
+})();
+</script>
+<script id="excess-model">
+(function(){
+'use strict';
+const METALS={
+ cu:{name:'銅',sample:'銅の粉末',oxide:'酸化銅',colorName:'黒色',atom:'Cu',product:'CuO',ratio:[4,1],masses:[40,80,120,160,200],reaction:'cuo'},
+ mg:{name:'マグネシウム',sample:'マグネシウム',oxide:'酸化マグネシウム',colorName:'白色',atom:'Mg',product:'MgO',ratio:[3,2],masses:[30,60,90,120,150],reaction:'mgo'}
+};
+const PROGRESS_TENTHS=[0,6,8,10,10,10];
+const oxygenFull=(metal,m)=>m*METALS[metal].ratio[1]/METALS[metal].ratio[0];
+const oxideFull=(metal,m)=>m+oxygenFull(metal,m);
+const massAt=(metal,m,n)=>m+oxygenFull(metal,m)*PROGRESS_TENTHS[n]/10;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const ratioOf=(a,b)=>{const d=gcd(a,b);return [a/d,b/d];};
+const fmt2=v=>(v/100).toFixed(2);
+const fmt1=v=>(v/10).toFixed(1);
+function part(metal,m,n){const before=m,after=massAt(metal,m,n),full=oxideFull(metal,m),oxygen=after-before,reacted=oxygen*METALS[metal].ratio[0]/METALS[metal].ratio[1],unreacted=before-reacted;return {before,after,full,oxygen,reacted,unreacted,oxide:reacted+oxygen,percent:PROGRESS_TENTHS[n]*10};}
+const MIX={cu:[40,80,120,160,200],mg:[30,60,90,120,150]};
+function mix(cu,mg){const total=cu+mg,oxideCu=cu*5/4,oxideMg=mg*5/3,oxygenCu=cu/4,oxygenMg=mg*2/3;return {total,oxideCu,oxideMg,after:oxideCu+oxideMg,oxygenCu,oxygenMg,oxygen:oxygenCu+oxygenMg};}
+function mixSolve(total,after){const cu=(8*total-12*(after-total))/5;return {cu,mg:total-cu};}
+const CUOC={cuo:[40,80,120],carbon:[0,3,6,9,12,15],unit:{cuo:80,c:6,cu:64,co2:22}};
+function cuoc(cuo,c){const before=cuo+c,limitC=cuo*3/40,reactC=Math.min(c,limitC),reactCuO=reactC*40/3,cu=reactC*32/3,co2=reactC*11/3,leftCuO=cuo-reactCuO,leftC=c-reactC,solid=cu+leftCuO+leftC,state=c===0?'none':c<limitC?'cuoLeft':c===limitC?'exact':'cLeft';return {before,limitC,reactC,reactCuO,cu,co2,leftCuO,leftC,solid,state};}
+function cuocParticles(cuo,c){const CuO=cuo/20,C=c/3,k=Math.min(CuO/2,C);return {CuO,C,k,Cu:2*k,CO2:k,leftCuO:CuO-2*k,leftC:C-k};}
+const GAS={per:{m:10,co2:5},cap:{1:14,2:28},base:{1:600,2:700},step:2,max:60};
+function gas(acid,m){const cap=GAS.cap[acid],limitM=cap*2,reactM=Math.min(m,limitM),co2=reactM/2,leftM=m-reactM,before=GAS.base[acid]+m,after=before-co2,state=m===0?'none':m<limitM?'acidLeft':m===limitM?'exact':'bicarbLeft';return {limitM,cap,co2,reactM,leftM,before,after,state};}
+const modes={part:'加熱が不十分なとき',mix:'銅とマグネシウムの混合物',cuoc:'酸化銅と炭素',gas:'炭酸水素ナトリウムとクエン酸'};
+const initial={mode:'part',metal:'cu',m:80,n:1,cu:80,mg:120,cuo:80,ci:1,acid:1,gi:5,gv:{part:'graph',cuoc:'solid',gas:'co2'}};
+function result(s){return s.mode==='part'?part(s.metal,s.m,s.n):s.mode==='mix'?mix(s.cu,s.mg):s.mode==='cuoc'?cuoc(s.cuo,CUOC.carbon[s.ci]):gas(s.acid,s.gi*GAS.step);}
+function situation(s){const r=result(s),f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1;
+ if(s.mode==='part'){const z=METALS[s.metal];if(!s.n)return `${z.sample} ${f(s.m)} g をステンレス皿にのせた。加熱する前。`;return `${s.n} 回目の加熱のあと。皿の中の物質の質量は ${f(r.after)} g。`+(s.n<3?`完全に酸素と結びついたときの質量（${f(r.full)} g）より小さいので、酸素と結びついていない${z.name}が残っている。`:`${z.name} ${f(s.m)} g が完全に酸素と結びついたときの質量になった。酸素と結びついていない${z.name}は残っていない。`);}
+ if(s.mode==='mix')return `銅の粉末 ${f(s.cu)} g とマグネシウム ${f(s.mg)} g を混ぜた ${f(r.total)} g を、完全に酸素と結びつくまで加熱した。加熱後の質量は ${f(r.after)} g。`;
+ if(s.mode==='cuoc'){if(r.state==='none')return `炭素を混ぜていない。酸化銅 ${f(s.cuo)} g はそのまま残る。`;const a=`酸化銅 ${f(s.cuo)} g と炭素の粉末 ${f(CUOC.carbon[s.ci])} g を混ぜて、一方が完全に反応するまで加熱した。`;return a+(r.state==='cuoLeft'?`炭素はすべて反応し、酸化銅が ${f(r.leftCuO)} g 残った。反応後の固体は ${f(r.solid)} g。`:r.state==='exact'?`酸化銅と炭素がちょうど反応し、どちらも残らなかった。反応後の固体は銅だけで ${f(r.solid)} g。`:`酸化銅はすべて反応し、炭素が ${f(r.leftC)} g 残った。反応後の固体は ${f(r.solid)} g。`);}
+ if(r.state==='none')return 'クエン酸水溶液だけ。炭酸水素ナトリウムを加えていない。';const a=`クエン酸水溶液に炭酸水素ナトリウム ${f(s.gi*GAS.step)} g を加えた。`;return a+(r.state==='acidLeft'?`炭酸水素ナトリウムはすべて反応し、二酸化炭素が ${f(r.co2)} g 発生した。クエン酸はまだ残っている。`:r.state==='exact'?`炭酸水素ナトリウムとクエン酸がちょうど反応し、二酸化炭素が ${f(r.co2)} g 発生した。どちらも残っていない。`:`クエン酸はすべて反応し、二酸化炭素が ${f(r.co2)} g 発生した。炭酸水素ナトリウムが ${f(r.leftM)} g、反応しないで残った。`);
+}
+function steps(s){const r=result(s),f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1;
+ if(s.mode==='part'){if(!s.n)return ['加熱すると、ここに求め方が出る。'];const z=METALS[s.metal];return [
+ `結びついた酸素の質量 ＝ 加熱後の質量 − 加熱する前の質量 ＝ ${f(r.after)} − ${f(s.m)} ＝ ${f(r.oxygen)} g`,
+ `酸素と結びついた${z.name}の質量：${z.name}：酸素 ＝ ${s.metal==='cu'?'4：1':'3：2'} だから ${f(r.oxygen)} × ${s.metal==='cu'?'4':'3 ÷ 2'} ＝ ${f(r.reacted)} g`,
+ `酸素と結びついていない${z.name}の質量 ＝ ${f(s.m)} − ${f(r.reacted)} ＝ ${f(r.unreacted)} g`,
+ `酸素と結びついた${z.name}の割合 ＝ ${f(r.reacted)} ÷ ${f(s.m)} × 100 ＝ ${r.percent} %`];}
+ if(s.mode==='mix'){const solved=mixSolve(r.total,r.after);const a=[
+ `酸化銅の質量 ＝ ${f(s.cu)} × 5 ÷ 4 ＝ ${f(r.oxideCu)} g（銅：酸化銅 ＝ 4：5）`,
+ `酸化マグネシウムの質量 ＝ ${f(s.mg)} × 5 ÷ 3 ＝ ${f(r.oxideMg)} g（マグネシウム：酸化マグネシウム ＝ 3：5）`,
+ `加熱後の質量 ＝ ${f(r.oxideCu)} ＋ ${f(r.oxideMg)} ＝ ${f(r.after)} g`,
+ `結びついた酸素の質量 ＝ ${f(r.after)} − ${f(r.total)} ＝ ${f(r.oxygen)} g`,
+ `銅を x g とすると、マグネシウムは（${f(r.total)} − x）g。結びついた酸素の質量について x ÷ 4 ＋（${f(r.total)} − x）× 2 ÷ 3 ＝ ${f(r.oxygen)}`,
+ `これを解くと x ＝ ${f(solved.cu)}。銅は ${f(solved.cu)} g、マグネシウムは ${f(solved.mg)} g。`];a.headingAt=3;a.heading='混合物の質量と加熱後の質量だけがわかっているとき';return a;}
+ if(s.mode==='cuoc'){if(r.state==='none')return ['炭素を混ぜると、ここに求め方が出る。'];const c=f(CUOC.carbon[s.ci]),cuo=f(s.cuo),lim=f(r.limitC),left=f(r.state==='cuoLeft'?r.leftCuO:r.leftC);return [
+ `発生した二酸化炭素の質量 ＝ 酸化銅 ＋ 炭素 − 反応後の固体 ＝ ${cuo} ＋ ${c} − ${f(r.solid)} ＝ ${f(r.co2)} g`,
+ s.cuo===80?'酸化銅 8.0 g とちょうど反応する炭素は 0.6 g。':`酸化銅 ${cuo} g とちょうど反応する炭素 ＝ 0.6 × ${cuo} ÷ 8.0 ＝ ${lim} g。`,
+ r.state==='cuoLeft'?`炭素 ${c} g は ${lim} g より少ないので、酸化銅が残る。反応した酸化銅 ＝ 8.0 × ${c} ÷ 0.6 ＝ ${f(r.reactCuO)} g、残った酸化銅 ＝ ${cuo} − ${f(r.reactCuO)} ＝ ${left} g。`:r.state==='exact'?`炭素 ${c} g は ${lim} g と同じなので、どちらも残らない。`:`炭素 ${c} g は ${lim} g より多いので、炭素が残る。残った炭素 ＝ ${c} − ${lim} ＝ ${left} g。`,
+ r.state==='cuoLeft'?`できた銅の質量 ＝ 6.4 × ${c} ÷ 0.6 ＝ ${f(r.cu)} g。`:s.cuo===80?'できた銅の質量は 6.4 g。':`できた銅の質量 ＝ 6.4 × ${cuo} ÷ 8.0 ＝ ${f(r.cu)} g。`,
+ r.state==='cuoLeft'?`確かめ：反応後の固体 ＝ 銅 ＋ 残った酸化銅 ＝ ${f(r.cu)} ＋ ${left} ＝ ${f(r.solid)} g。`:r.state==='exact'?`確かめ：反応後の固体は銅だけで ${f(r.solid)} g。`:`確かめ：反応後の固体 ＝ 銅 ＋ 残った炭素 ＝ ${f(r.cu)} ＋ ${left} ＝ ${f(r.solid)} g。`];}
+ if(r.state==='none')return ['炭酸水素ナトリウムを加えると、ここに求め方が出る。'];const m=f(s.gi*GAS.step),lim=f(r.limitM);return [
+ `発生した二酸化炭素の質量 ＝ 反応の前の全体の質量 − 反応のあとの全体の質量 ＝ ${f(r.before)} − ${f(r.after)} ＝ ${f(r.co2)} g`,
+ `下の表から、炭酸水素ナトリウム 1.0 g あたり二酸化炭素 0.5 g。二酸化炭素は ${f(r.cap)} g より多くならない。`,
+ `二酸化炭素が ${f(r.cap)} g になる炭酸水素ナトリウムの質量 ＝ 1.0 × ${f(r.cap)} ÷ 0.5 ＝ ${lim} g。`,
+ r.state==='acidLeft'?`加えた ${m} g は ${lim} g より少ないので、すべて反応する。`:r.state==='exact'?`加えた ${m} g は ${lim} g と同じなので、どちらも残らない。`:`加えた ${m} g は ${lim} g より多いので、残った炭酸水素ナトリウム ＝ ${m} − ${lim} ＝ ${f(r.leftM)} g。`];
+}
+const rules={
+ part:['増えた質量は、結びついた酸素の質量。','銅：酸素 ＝ 4：1、マグネシウム：酸素 ＝ 3：2 の比は、加熱の途中でも、酸素と結びついた分について成り立つ。'],
+ mix:['混ぜても、銅は 銅：酸素 ＝ 4：1、マグネシウムは マグネシウム：酸素 ＝ 3：2 で、それぞれ酸素と結びつく。','加熱後の質量 ＝ 酸化銅の質量 ＋ 酸化マグネシウムの質量。'],
+ cuoc:['酸化銅 8.0 g と炭素 0.6 g がちょうど反応して、銅 6.4 g と二酸化炭素 2.2 g ができる（この教材の設定）。','炭素がこれより少ないと酸化銅が残り、多いと炭素が残る。','酸化銅の質量 ＋ 炭素の質量 ＝ 反応後の固体の質量 ＋ 発生した二酸化炭素の質量。'],
+ gas:['発生する二酸化炭素の質量は、はじめは加えた炭酸水素ナトリウムの質量に比例する。','クエン酸がすべて反応すると、炭酸水素ナトリウムをそれ以上加えても、二酸化炭素はふえない。','同じ濃さのクエン酸水溶液を 2 倍にすると、発生する二酸化炭素の限度も 2 倍になる。']};
+const why={
+ part:'加熱が不十分だと、金属の一部は酸素と結びつかないで残る。酸素と結びついた分だけを見れば、金属と酸素の質量の比は変わらないので、結びついた酸素の質量から、酸素と結びついた金属の質量がわかる。',
+ mix:'同じ質量でも、結びつく酸素の質量は、銅（4：1）よりマグネシウム（3：2）の方が大きい。だから、混合物の質量と加熱後の質量がわかれば、銅とマグネシウムがそれぞれ何 g だったかが決まる。',
+ cuoc:'酸化銅 8.0 g は、銅 6.4 g と酸素 1.6 g が結びついたもの（銅：酸素 ＝ 4：1）。炭素 0.6 g がこの酸素 1.6 g をうばって、二酸化炭素 2.2 g になる。炭素が足りないと、酸素をうばわれない酸化銅が残る。炭素が多いと、うばう酸素がなくなって炭素が残る。',
+ gas:'グラフが折れ曲がる所で、炭酸水素ナトリウムとクエン酸がちょうど反応している。そこから先で二酸化炭素がふえないのは、クエン酸がすべて反応してしまったから。'};
+const notes={
+ 'note-limit':'一方がすべて反応すると、もう一方がどれだけ残っていても、それ以上は反応しない。グラフが折れ曲がる所が、ちょうど反応する量。',
+ 'note-conserve':'どの変化でも、反応の前の質量の合計と、反応のあとの質量の合計は等しい（質量保存の法則）。外へ出た気体の質量は、前後の質量の差で求める。',
+ 'note-ratio':'入試では、質量の関係は表やグラフで与えられる。まず表やグラフから、ちょうど反応する量と質量の比を読みとる。'};
+const howRows=[
+ ['row-part','加熱が不十分なとき','金属の質量と、加熱後の質量','増えた質量 ＝ 結びついた酸素 → 質量の比で、酸素と結びついた金属 → 残りが、酸素と結びついていない金属'],
+ ['row-mix','銅とマグネシウムの混合物','混合物の質量と、完全に酸素と結びついたあとの質量','増えた質量 ＝ 結びついた酸素の合計 → 銅を x g として、銅に結びつく酸素 ＋ マグネシウムに結びつく酸素 ＝ 増えた質量'],
+ ['row-cuoc','酸化銅と炭素','混ぜた質量と、反応後の固体の質量','前後の差 ＝ 発生した二酸化炭素 → 反応後の固体がいちばん小さい所が、ちょうど反応する量 → 多い方の残りを求める'],
+ ['row-gas','炭酸水素ナトリウムとクエン酸','加えた質量と、発生した二酸化炭素の質量','はじめの比例から 1.0 g あたりの二酸化炭素 → ふえなくなった質量が限度 → 限度になる炭酸水素ナトリウムの質量 → それより多い分が残る']];
+const ratioRows=[
+ ['row-cu','銅と酸素','銅：酸素 ＝ 4：1（銅：酸化銅 ＝ 4：5）','cuo'],
+ ['row-mg','マグネシウムと酸素','マグネシウム：酸素 ＝ 3：2（マグネシウム：酸化マグネシウム ＝ 3：5）','mgo'],
+ ['row-cuoc','酸化銅と炭素','酸化銅 8.0 g ＋ 炭素 0.6 g → 銅 6.4 g ＋ 二酸化炭素 2.2 g（この教材の設定）','cuoc'],
+ ['row-gas','炭酸水素ナトリウムとクエン酸','炭酸水素ナトリウム 1.0 g → 二酸化炭素 0.5 g。クエン酸水溶液 10 cm³ では 1.4 g まで（この教材の設定）','—（言葉で表す）']];
+const footer=[
+ '酸化銅と炭素の質量は、酸化銅 8.0 g と炭素 0.6 g がちょうど反応して銅 6.4 g と二酸化炭素 2.2 g ができる設定で計算している。',
+ '炭酸水素ナトリウムとクエン酸の質量は、炭酸水素ナトリウム 1.0 g から二酸化炭素 0.5 g が発生し、クエン酸水溶液 10 cm³ では 1.4 g までとする設定で計算している。全体の質量（60.0 g・70.0 g）はめやす。',
+ '加熱の回数ごとの途中の質量と、粒子の数は、この教材のめやす。','装置の形はこの教材の図。','原子のモデルの色・大きさはこの教材の約束で、輪の中の元素記号で原子の種類を表す。分子をつくらない物質は原子 1 個か 1 組を代表として描く。'];
+const controls={
+ part:{label:'加熱の回数',max:5,key:'n',play:'加熱をくり返す',reduced:'1 回加熱する',delay:1500},
+ cuoc:{label:'混ぜる炭素の質量',max:5,key:'ci',play:'炭素を 0.3 g ずつふやす',reduced:'0.3 g ふやす',delay:1200},
+ gas:{label:'加える炭酸水素ナトリウムの質量',max:30,key:'gi',play:'0.2 g ずつ加える',reduced:'0.2 g 加える',delay:300}};
+const views={part:[['graph','金属の質量と加熱後の質量'],['model','粒子のモデル']],cuoc:[['solid','炭素と反応後の固体'],['cuo','炭素と残った酸化銅'],['co2','炭素と二酸化炭素'],['model','粒子のモデル']],gas:[['co2','炭酸水素ナトリウムと二酸化炭素'],['left','炭酸水素ナトリウムと残った質量']]};
+const labels={dishMass:'皿の中の物質の質量',tare:'皿の質量は引いてある',solid:'反応後の試験管の中の固体',gasAfter:'反応のあとの全体の質量',acid:'クエン酸水溶液',leftBicarb:'残った炭酸水素ナトリウム',before:'反応の前',after:'反応のあと',air:'空気中の酸素',onDish:'皿の中',exact:'ちょうど反応',graphLine:'線は、完全に酸素と結びついたときの質量',modelNote:'粒子の数はこの図のめやす。',partModelNote:'粒子の数はこの図のめやす（金属の質量によらず 10 個で描く）。'};
+function selected(s){if(s.mode==='part')return `${METALS[s.metal].name} ${fmt2(s.m)} g・${s.n} 回`;if(s.mode==='mix')return `銅 ${fmt2(s.cu)} g・マグネシウム ${fmt2(s.mg)} g`;if(s.mode==='cuoc')return `酸化銅 ${fmt1(s.cuo)} g・炭素 ${fmt1(CUOC.carbon[s.ci])} g`;return `クエン酸水溶液 ${s.acid*10} cm³・炭酸水素ナトリウム ${fmt1(s.gi*GAS.step)} g`;}
+function stepValue(s){return s.mode==='part'?`${s.n} 回`:fmt1(s.mode==='cuoc'?CUOC.carbon[s.ci]:s.gi*GAS.step)+' g';}
+function table(s){const z=METALS[s.metal],r=result(s),f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1;let head,rows,current=-1;
+ if(s.mode==='part'){head=['加熱の回数',...PROGRESS_TENTHS.map((_,i)=>i+' 回')];rows=[['皿の中の物質の質量','after'],['結びついた酸素','oxygen'],['酸素と結びついていない'+z.name,'unreacted']].map(([name,key])=>[name,...PROGRESS_TENTHS.map((_,n)=>n>s.n?'—':f(part(s.metal,s.m,n)[key])+' g')]);current=s.n;}
+ if(s.mode==='mix'){head=['','銅','マグネシウム','合わせて'];rows=[['加熱する前',s.cu,s.mg,r.total],['加熱したあと（酸化物）',r.oxideCu,r.oxideMg,r.after],['結びついた酸素',r.oxygenCu,r.oxygenMg,r.oxygen]].map(([name,...v])=>[name,...v.map(x=>f(x)+' g')]);}
+ if(s.mode==='cuoc'){head=['混ぜた炭素',...CUOC.carbon.map(x=>f(x)+' g')];rows=[['反応後の固体','solid'],['できた銅','cu'],['残った酸化銅','leftCuO'],['残った炭素','leftC'],['発生した二酸化炭素','co2']].map(([name,key])=>[name,...CUOC.carbon.map(c=>f(cuoc(s.cuo,c)[key])+' g')]);current=s.ci;}
+ if(s.mode==='gas'){head=['加えた炭酸水素ナトリウム',...[10,20,30,40,50,60].map(x=>f(x)+' g')];rows=[['発生した二酸化炭素','co2'],['反応しないで残った炭酸水素ナトリウム','leftM']].map(([name,key])=>[name,...[10,20,30,40,50,60].map(m=>f(gas(s.acid,m)[key])+' g')]);current=[10,20,30,40,50,60].indexOf(s.gi*GAS.step);}
+ return {id:s.mode+'-table',head,rows,current};
+}
+function subContent(s){const z=METALS[s.metal];if(s.mode==='part')return {equations:[z.reaction],words:`${z.name} ＋ 酸素 → ${z.oxide}`,notes:['金属の質量 ＋ 結びついた酸素の質量 ＝ 皿の中の物質の質量（加熱の途中でも）',...(s.gv.part==='model'?[labels.partModelNote]:[])]};if(s.mode==='mix')return {equations:['cuo','mgo'],words:'',notes:['混ぜても、それぞれの金属が自分の比で酸素と結びつく。']};if(s.mode==='cuoc')return {equations:['cuoc'],words:'酸化銅 ＋ 炭素 → 銅 ＋ 二酸化炭素',notes:s.gv.cuoc==='model'?[labels.modelNote]:[]};return {equations:[],words:'',notes:['炭酸水素ナトリウムとクエン酸が反応すると、二酸化炭素が発生する。','この変化は化学反応式で表さない（この教材の約束）。']};}
+function bars(s){const r=result(s),f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1,seg=(id,name,value,kind,left=false,gas=false,gap=0)=>({id,name,value,kind,left,gas,gap,label:name+' '+f(value)+' g'});let before,after,brackets=[],max;
+ if(s.mode==='part'){const z=METALS[s.metal];max=250;before={title:'加熱する前',total:s.m,segs:[seg('metal',z.name,s.m,s.metal)]};after=s.n?{title:`${s.n} 回目の加熱のあと`,total:r.after,segs:[seg('unreacted','酸素と結びついていない'+z.name,r.unreacted,s.metal,true),seg('reacted','酸素と結びついた'+z.name,r.reacted,s.metal),seg('oxygen','結びついた酸素',r.oxygen,'oxygen')]}:null;if(r.oxide)brackets=[{start:r.unreacted,value:r.oxide,label:z.oxide+' '+f(r.oxide)+' g'}];}
+ if(s.mode==='mix'){max=500;before={title:'加熱する前',total:r.total,segs:[seg('cu','銅',s.cu,'cu'),seg('mg','マグネシウム',s.mg,'mg',false,false,r.oxygenCu)]};after={title:'加熱したあと',total:r.after,segs:[seg('cu','銅',s.cu,'cu'),seg('oxygenCu','銅に結びついた酸素',r.oxygenCu,'oxygen'),seg('mg','マグネシウム',s.mg,'mg'),seg('oxygenMg','マグネシウムに結びついた酸素',r.oxygenMg,'oxygen')]};brackets=[{start:0,value:r.oxideCu,label:'酸化銅 '+f(r.oxideCu)+' g'},{start:r.oxideCu,value:r.oxideMg,label:'酸化マグネシウム '+f(r.oxideMg)+' g'}];}
+ if(s.mode==='cuoc'){max=135;before={title:'反応の前',total:r.before,segs:[seg('cuo','酸化銅',s.cuo,'cuo'),seg('c','炭素',CUOC.carbon[s.ci],'c')]};after={title:'反応のあと',total:r.before,segs:[seg('cu','できた銅',r.cu,'cu'),seg('leftCuO','残った酸化銅',r.leftCuO,'cuo',true),seg('leftC','残った炭素',r.leftC,'c',true),seg('co2','発生した二酸化炭素',r.co2,'gas',false,true)]};brackets=[{start:0,value:r.solid,label:'反応後の固体 '+f(r.solid)+' g'}];}
+ if(s.mode==='gas'){max=60;before={title:'加えた炭酸水素ナトリウム',total:s.gi*GAS.step,segs:[seg('reactedBicarb','反応した分',r.reactM,'oxygen'),seg('leftBicarb','反応しないで残った炭酸水素ナトリウム',r.leftM,'white',true)]};after={title:'発生した二酸化炭素',total:r.co2,segs:[seg('co2','二酸化炭素',r.co2,'gas',false,true)]};}
+ return {max,before,after,brackets,format:f,cap:s.mode==='gas'?{value:r.cap,label:`クエン酸水溶液 ${s.acid*10} cm³ では ${f(r.cap)} g まで`}:null};
+}
+function reading(s){const r=result(s);return (s.mode==='part'||s.mode==='mix'?fmt2(r.after):fmt1(s.mode==='cuoc'?r.solid:r.after))+' g';}
+function graphData(s){const r=result(s),v=s.gv[s.mode],f=s.mode==='part'||s.mode==='mix'?fmt2:fmt1;
+ if(s.mode==='part'||s.mode==='mix')return {maxX:200,maxY:250,stepX:40,stepY:50,xLabel:'金属の質量（g）',yLabel:s.mode==='part'?'加熱後の質量（g）':'酸化物の質量（g）',formatTick:x=>(x/100).toFixed(1),series:['cu','mg'].map(metal=>({name:METALS[metal].name,dash:metal==='mg',points:[[0,0],[METALS[metal].masses[4],oxideFull(metal,METALS[metal].masses[4])]]})),current:s.mode==='part'?[[s.m,r.after,'current']]:[[s.cu,r.oxideCu,'cu'],[s.mg,r.oxideMg,'mg']],annotation:s.mode==='part'?labels.graphLine:`加熱後の質量 ＝ ${f(r.oxideCu)} ＋ ${f(r.oxideMg)} ＝ ${f(r.after)} g`,remaining:s.mode==='part'&&s.n>0&&s.n<3?{x:s.m,y:r.after,full:r.full,label:'まだ結びつく酸素 '+f(r.full-r.after)+' g'}:null};
+ if(s.mode==='cuoc'){const key={solid:'solid',cuo:'leftCuO',co2:'co2'}[v],yLabel={solid:'反応後の固体の質量（g）',cuo:'反応せずに残った酸化銅の質量（g）',co2:'発生した二酸化炭素の質量（g）'}[v],maxY=v==='co2'?40:s.cuo*5/4;return {maxX:15,maxY,stepX:3,stepY:maxY/5,xLabel:'混ぜた炭素の質量（g）',yLabel,formatTick:fmt1,series:[{points:CUOC.carbon.map(c=>[c,cuoc(s.cuo,c)[key]]),dots:v==='solid'}],current:[[CUOC.carbon[s.ci],r[key],'current']],exact:{x:r.limitC,y:cuoc(s.cuo,r.limitC)[key],label:labels.exact}};}
+ const key=v==='co2'?'co2':'leftM';return {maxX:60,maxY:v==='co2'?30:40,stepX:10,stepY:v==='co2'?5:10,xLabel:'加えた炭酸水素ナトリウムの質量（g）',yLabel:v==='co2'?'発生した二酸化炭素の質量（g）':'反応しないで残った炭酸水素ナトリウムの質量（g）',formatTick:fmt1,series:[{points:[[0,0],[r.limitM,gas(s.acid,r.limitM)[key]],[60,gas(s.acid,60)[key]]],dots:false}],dots:v==='co2'?[10,20,30,40,50,60].map(m=>[m,gas(s.acid,m).co2]):[],current:[[s.gi*GAS.step,r[key],'current']],exact:{x:r.limitM,y:gas(s.acid,r.limitM)[key],label:f(r.limitM)+' g'}};
+}
+function particleSummary(s){if(s.mode==='part')return [`${METALS[s.metal].name}の原子 10 個のうち ${PROGRESS_TENTHS[s.n]} 個が酸素と結びついた（${PROGRESS_TENTHS[s.n]*10} %）`];const p=cuocParticles(s.cuo,CUOC.carbon[s.ci]);return [`酸化銅 ${p.CuO} 組・炭素 ${p.C} 個 → 銅 ${p.Cu} 個・二酸化炭素 ${p.CO2} 個`,...(p.leftCuO?[`酸化銅が ${p.leftCuO} 組残る`]:[]),...(p.leftC?[`炭素が ${p.leftC} 個残る`]:[])];}
+const ui={modeGroups:[['金属と酸素',['part','mix']],['一方が残る変化',['cuoc','gas']]],metal:'金属',mass:'金属の質量',cu:'銅の粉末',mg:'マグネシウム',cuo:'酸化銅',acid:'クエン酸水溶液',acidValues:{1:'10 cm³',2:'同じ濃さで 20 cm³'},stop:'止める',mixGraph:'金属の質量と酸化物の質量'};
+window.ExcessModel={METALS,PROGRESS_TENTHS,oxygenFull,oxideFull,massAt,ratioOf,fmt2,fmt1,part,MIX,mix,mixSolve,CUOC,cuoc,cuocParticles,GAS,gas,situation,steps,rules,why,notes,howRows,ratioRows,footer,modes,initial,result,controls,views,labels,selected,stepValue,table,subContent,bars,reading,graphData,particleSummary,ui};
+})();
+
+</script>
+<script id="matome-main">
+(() => {
+'use strict';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const NAV=window.UNIT_NAV;
+const CH=Object.fromEntries(NAV.slice(1).map(([label,href])=>[label[0],[label.slice(2),href]]));
+const {ATOM,SUBST,REACTIONS,countAtoms,balance,equation,chemTokens,chemHTML,equationHTML}=window.ChemModel;
+  const TEXT_MIN = 11, NARROW = 440, NARROW4 = 600;
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, t, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(t).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const L = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < L - 8 || x > R + 8) return null;
+      return w > R - L ? x + L - left : x + Math.max(0, L - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const L = logicalW(), w = cv.clientWidth || L; k = Math.min(2, Math.max(1, TEXT_MIN * L / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+function text(c,s,x,y,size=13,align='center',col=css('--ink'),num=false){
+ s=String(s);c.textBaseline='middle';c.fillStyle=col;
+ if(num||!/\d/.test(s)){c.font=`500 ${size}px ${css(num?'--font-num':'--font-body')}`;c.textAlign=align;c.fillText(s,x,y);return;}
+ const runs=s.split(/(\d+(?:\.\d+)?)/).filter(Boolean).map(s=>{const font=`500 ${size}px ${css(/^\d/.test(s)?'--font-num':'--font-body')}`;c.font=font;return {s,font,w:c.measureText(s).width};});
+ const width=runs.reduce((a,r)=>a+r.w,0);let at=x-(align==='center'?width/2:align==='right'?width:0);c.textAlign='left';
+ for(const r of runs){c.font=r.font;c.fillText(r.s,at,y);at+=r.w;}
+}
+function line(c,x,y,xx,yy){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
+function wrap(c,s,x,y,width,size=12){c.font=`500 ${size}px ${css('--font-body')}`;let row='',n=0;const lh=size*(c.kScale||1)*1.6;for(const ch of s){if(c.measureText(row+ch).width>width&&row&&!'。、）」'.includes(ch)){text(c,row,x,y+n*lh,size);n++;row='';}row+=ch;}if(row)text(c,row,x,y+n++*lh,size);return n*lh;}
+function chem(c,s,x,y,size=22,coefficient=1){const k=c.kScale||1,tokens=chemTokens(s);if(coefficient!==1)tokens.unshift({s:String(coefficient),sub:false,coefficient:true});const tt=tokens.map(t=>{const font=`700 ${t.sub?size*.68:size}px ${css(t.sub||t.coefficient?'--font-num':'--font-body')}`;c.font=font;return {...t,font,width:c.measureText(t.s).width};});let at=x-tt.reduce((a,t)=>a+t.width,0)/2;c.textAlign='left';c.textBaseline='middle';c.fillStyle=css('--ink');const marks=[];for(const t of tt){c.font=t.font;const ty=y+(t.sub?size*.3*k:0);c.fillText(t.s,at,ty);marks.push({...t,x:at+t.width/2,y:ty});at+=t.width;}return marks;}
+function drawAtom(c,el,x,y,r){const a=ATOM[el],radius=r*a.r*(c.kScale||1);c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fillStyle=a.fill;c.fill();c.strokeStyle='#17202a';c.lineWidth=1.2;c.stroke();c.font=`700 ${Math.min(14,r*.85)}px ${css('--font-body')}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=a.ink;c.fillText(el,x,y);}
+function substAtoms(c,id,x,y,scale=1){const k=c.kScale||1;return SUBST[id].atoms.map(a=>({el:a.el,x:x+a.x*15*scale*k,y:y+a.y*15*scale*k,r:15*scale}));}
+function drawSubst(c,id,x,y,scale=1){const atoms=substAtoms(c,id,x,y,scale);atoms.forEach(a=>drawAtom(c,a.el,a.x,a.y,a.r));return atoms;}
+const KEYS=['ア','イ','ウ','エ'];
+const C=window.ChemModel,D=window.DecompModel,H=window.ChangeModel,M=window.MassModel,E=window.ExcessModel;
+const f1=v=>(v/10).toFixed(1),f2=v=>(v/100).toFixed(2);
+const fixtureResults=[];
+function fixture(name,a,b){const ok=JSON.stringify(a)===JSON.stringify(b);fixtureResults.push({name,ok});if(!ok)console.error('モデルと仕様の不一致',name,a,b);}
+const water=D.countsAt('water',3),soda=D.countsAt('nahco3',2),silver=REACTIONS.ag2o.coeff;
+const carbons=[0,3,6,9,12,15],cuoc=carbons.map(c=>E.cuoc(120,c));
+const mixture=E.mix(120,60),solved=E.mixSolve(180,250);
+fixture('水の分解',[water.H2,water.O2],[6,3]);
+fixture('炭酸水素ナトリウムの分解',[soda.Na2CO3,soda.CO2,soda.H2O],[2,2,2]);
+fixture('水の調べ方',D.tests.water.map(t=>t.result),['気体が燃える','線香が激しく燃える','水素の体積は酸素の約 2 倍（体積の比 水素：酸素＝2：1）']);
+fixture('分類と分子',['H2','CO2','Cu','CuO'].map(id=>[SUBST[id].kind,SUBST[id].particle]),[['単体',true],['化合物',true],['単体',false],['化合物',false]]);
+fixture('分解生成物の分類',['Na2CO3','CO2','H2O','H2','O2'].map(id=>SUBST[id].kind),['化合物','化合物','化合物','単体','単体']);
+fixture('酸化銀の係数',silver,[2,4,1]);fixture('水素の燃焼の係数',REACTIONS.h2o2.coeff,[2,1,2]);fixture('鉄と硫黄の係数',REACTIONS.fes.coeff,[1,1,1]);
+const fesHcl=H.tests.fes.find(t=>t.id==='hcl'),steelHcl=H.tests['oxid/steel'].find(t=>t.id==='hcl'),steelMass=H.tests['oxid/steel'].find(t=>t.id==='mass');
+fixture('鉄と硫黄の塩酸',fesHcl.result,'A はにおいのない気体（水素）が発生する。B はゆで卵のくさったようなにおいの気体（硫化水素）が発生する');
+fixture('スチールウールの塩酸',steelHcl.result,'加熱前は水素が発生する。加熱後は気体が発生しない');
+fixture('スチールウールの質量',steelMass.result,'加熱したあとの方が質量が大きい');
+fixture('鉄と硫黄の発熱',H.experiments.fes.situations[2],'反応が始まったところで加熱をやめた。加熱をやめても、熱が出て反応が続く。');
+fixture('化学かいろ',H.experiments['heat/kairo'].situations,['ビーカーに鉄粉と活性炭を入れた。温度計で、はじめの温度をはかる。','食塩水を数滴加えて、ガラス棒でかき混ぜる。','温度が上がった。']);
+fixture('酸化銅の質量',M.oxideFull('cu',320),400);fixture('マグネシウムと酸素',M.oxygenFull('mg',240),160);fixture('密閉と質量',M.CONSERVE.gas.totals.slice(0,3),[800,800,800]);
+fixture('酸化銅と炭素・固体',cuoc.map(r=>r.solid),[120,112,104,96,99,102]);
+fixture('酸化銅と炭素・二酸化炭素',cuoc.map(r=>r.co2),[0,11,22,33,33,33]);
+fixture('炭素1.5 g',[cuoc[5].cu,cuoc[5].leftC],[96,6]);
+fixture('混合物',[mixture.after,mixture.oxygen,solved.cu],[250,70,120]);
+// 係数の候補は原子の数から照合する。誤答にも登録済みの化学式だけを使う。
+const waterEquations=[[2,1,2],[1,1,1],[2,1,1],[1,1,2]];
+const fesEquations=[[2,1,1],[1,1,1],[1,2,1],[1,1,2]];
+for(const [id,rows] of [['h2o2',waterEquations],['fes',fesEquations]])rows.forEach((n,i)=>fixture(id+'候補'+i,balance(id,n).balanced,JSON.stringify(n)===JSON.stringify(REACTIONS[id].coeff)));
+// 図3の候補。銀は原子で、酸素は結びついた分子／ばらばらの原子を描き分ける。
+const atomOptions=[{ag:2,o2:1,o:0},{ag:4,o2:0,o:2},{ag:4,o2:2,o:0},{ag:4,o2:1,o:0}];
+const atomOK=atomOptions.findIndex(p=>p.ag===silver[1]&&p.o2===silver[2]&&p.o===0);
+const graphOptions=[[[0,0],[cuoc[3].limitC/10,cuoc[3].co2/10],[1.5,cuoc[5].co2/10]],[[0,0],[1.5,5.5]],[[0,0],[.6,2.2],[1.5,2.2]],[[0,0],[.9,3.3],[1.5,1.1]]];
+const graphOK=graphOptions.findIndex(points=>carbons.every((v,i)=>{const x=v/10;let j=points.findIndex((p,k)=>k>0&&x<=p[0]);if(j<0)j=points.length-1;const a=points[j-1],b=points[j];return Math.abs(a[1]+(x-a[0])*(b[1]-a[1])/(b[0]-a[0])-cuoc[i].co2/10)<1e-8;}));
+const SPEC=[
+  {
+    "title": "物質の分解",
+    "ch": [
+      1
+    ],
+    "qs": [
+      {
+        "explain": "1 種類の物質が 2 種類以上の別の物質に分かれる化学変化が分解。加熱による分解が熱分解、電流を流して起こす分解（実験2）が電気分解。",
+        "q": "実験1・2 はどちらも、1 種類の物質が 2 種類以上の別の物質に分かれる化学変化である。このうち、実験1 のように加熱によって起こるものを何というか。",
+        "choices": [
+          "電気分解",
+          "熱分解",
+          "燃焼",
+          "還元"
+        ],
+        "answer": 1
+      },
+      {
+        "explain": "水の電気分解では、陰極（電源の−極につなぐ方）側に水素、陽極（＋極につなぐ方）側に酸素がたまり、水素の体積は酸素の約 2 倍になる。体積が約 2 倍の P 側が水素なので、P は−極につないだ電極。",
+        "q": "実験2 で、電極 P 側にたまった気体の名前と、電極 P をつないだ電源の極の組み合わせはどれか。",
+        "choices": [
+          "酸素・電源の＋極",
+          "酸素・電源の−極",
+          "水素・電源の＋極",
+          "水素・電源の−極"
+        ],
+        "answer": 3
+      },
+      {
+        "explain": "実験1 でできるのは炭酸ナトリウム Na₂CO₃・二酸化炭素 CO₂・水 H₂O で、どれも 2 種類以上の原子でできた化合物。実験2 でできるのは水素 H₂ と酸素 O₂ で、どちらも 1 種類の原子だけでできた単体。",
+        "q": "実験1 でできた 3 種類の物質と、実験2 でできた 2 種類の物質について、正しいものはどれか。",
+        "choices": [
+          "実験1 でできた物質はすべて化合物で、実験2 でできた物質はすべて単体である",
+          "実験1 でできた物質はすべて単体で、実験2 でできた物質はすべて化合物である",
+          "どちらの実験でできた物質も、すべて化合物である",
+          "どちらの実験でできた物質も、すべて単体である"
+        ],
+        "answer": 0
+      },
+      {
+        "explain": "P 側の気体は水素。式から、水分子 2 個が分解すると水素分子 2 個と酸素分子 1 個ができる。水素分子 6 個はその 3 倍なので、分解した水分子は 6 個、Q 側の酸素分子は 3 個。分子の数の比 2：1 は、体積の比（約 2 倍）と同じ。",
+        "q": "実験2 の化学変化は 2H₂O → 2H₂ ＋ O₂ と表せる。電極 P 側にたまった気体の分子が 6 個できたとき、分解した水分子の数と、電極 Q 側にできた気体の分子の数の組み合わせはどれか。",
+        "choices": [
+          "水分子 3 個・Q 側 3 個",
+          "水分子 6 個・Q 側 6 個",
+          "水分子 6 個・Q 側 3 個",
+          "水分子 12 個・Q 側 6 個"
+        ],
+        "answer": 2
+      },
+      {
+        "model": "できた水が加熱している部分に流れて、試験管が割れるのを防ぐため。",
+        "explain": "加熱するとできた水が試験管の口につく。口が上がっていると、この水が加熱している部分へ流れ、試験管が割れることがある。",
+        "q": "実験1 で、試験管 A の口を底より少し下げて加熱するのはなぜか。",
+        "choices": [
+          "発生した気体が、試験管の口から空気中へ逃げないようにするため",
+          "できた水が加熱している部分に流れて、試験管が割れるのを防ぐため",
+          "炭酸水素ナトリウムに、炎の熱が伝わりやすくするため",
+          "集めた気体に、空気が混ざらないようにするため"
+        ],
+        "answer": 1
+      }
+    ],
+    "lead": "〔実験1〕図1 のように、炭酸水素ナトリウムを試験管 A に入れて加熱し、出てきた気体を試験管に集めた。加熱後、試験管 A の口の内側には液体がつき、底には白い固体が残った。集めた気体・口についた液体・加熱前後の固体を調べると、表1 のようになった。〔実験2〕図2 のように、水酸化ナトリウムを少しとかした水に電流を流すと、電極 P 側と電極 Q 側にそれぞれ気体がたまった。電極 P 側にたまった気体の体積は、電極 Q 側の約 2 倍だった。"
+  },
+  {
+    "title": "原子・分子と化学反応式",
+    "ch": [
+      2
+    ],
+    "qs": [
+      {
+        "explain": "1 種類の原子だけでできている物質が単体、2 種類以上の原子が組み合わさってできている物質が化合物。イ（二酸化炭素）とエ（酸化銅）は化合物。",
+        "q": "図1 のア（水素）やウ（銅）のように、1 種類の原子だけでできている物質を何というか。",
+        "choices": [
+          "化合物",
+          "混合物",
+          "単体",
+          "酸化物"
+        ],
+        "answer": 2
+      },
+      {
+        "explain": "化合物はイ（二酸化炭素）とエ（酸化銅）。二酸化炭素は、炭素原子 1 個と酸素原子 2 個が結びついた分子でできている。酸化銅は分子をつくらず、銅原子と酸素原子が 1：1 の数の割合で集まっている（図は 1 組で代表させている）。アの水素は分子をつくるが単体、ウの銅は分子をつくらない単体。",
+        "q": "図1 のア〜エのうち、化合物で、分子をつくる物質はどれか。",
+        "choices": [
+          "図1 のア",
+          "図1 のイ",
+          "図1 のウ",
+          "図1 のエ"
+        ],
+        "answer": 1,
+        "noKey": true
+      },
+      {
+        "explain": "化学変化の前後で、原子の種類と数は変わらない。左側は銀原子 4 個・酸素原子 2 個。酸素は原子 2 個が結びついた分子になるので、右側は銀原子 4 個と酸素分子 1 個。アは銀原子が 2 個足りない、イは酸素が分子になっていない、ウは酸素原子が 2 個多い。",
+        "q": "図2 の X に入るモデルとして正しいものを、図3 のア〜エから選べ。",
+        "choices": [
+          "図3 のア",
+          "図3 のイ",
+          "図3 のウ",
+          "図3 のエ"
+        ],
+        "answer": 3,
+        "noKey": true
+      },
+      {
+        "explain": "矢印の左右で、原子の種類と数が同じになる式を選ぶ。アは左も右も水素原子 4 個・酸素原子 2 個。イとウは酸素原子が左 2 個・右 1 個、エは水素原子が左 2 個・右 4 個で合わない。",
+        "q": "水素 H₂ が燃えると、酸素 O₂ と結びついて水 H₂O ができる。この化学変化の化学反応式はどれか。",
+        "choices": [
+          "2H₂ ＋ O₂ → 2H₂O",
+          "H₂ ＋ O₂ → H₂O",
+          "2H₂ ＋ O₂ → H₂O",
+          "H₂ ＋ O₂ → 2H₂O"
+        ],
+        "answer": 0
+      },
+      {
+        "model": "酸素分子 1 個には酸素原子が 2 個必要だが、酸化銀 1 個ぶんにふくまれる酸素原子は 1 個だから。",
+        "explain": "酸化銀 Ag₂O の 1 個ぶんは、銀原子 2 個と酸素原子 1 個。酸素は原子 2 個が結びついた分子 O₂ なので、酸素原子が 2 個、つまり酸化銀が 2 個ぶん必要になる。このとき銀原子は 4 個できる。",
+        "q": "図2 の化学変化で、酸素分子が 1 個できるためには、酸化銀が 2 個ぶん必要である。その理由はどれか。",
+        "choices": [
+          "銀原子は、4 個集まらないと銀にならないから",
+          "酸化銀 1 個ぶんには、銀原子が 1 個しかふくまれていないから",
+          "酸素分子 1 個には酸素原子が 2 個必要だが、酸化銀 1 個ぶんにふくまれる酸素原子は 1 個だから",
+          "加熱すると、酸化銀の数が 2 倍にふえるから"
+        ],
+        "answer": 2
+      }
+    ],
+    "lead": "物質は原子でできていて、原子の記号（元素記号）を使って表すことができる。図1 のア〜エは、4 種類の物質を原子のモデルで表したものである。図2 は、酸化銀を加熱したときの化学変化を、原子のモデルで表そうとしたもので、X にはまだ何もかいていない。図3 のア〜エは、X に入るモデルの候補である。"
+  },
+  {
+    "title": "いろいろな化学変化",
+    "ch": [
+      3
+    ],
+    "qs": [
+      {
+        "explain": "熱が発生してまわりの温度が上がる反応が発熱反応、まわりから熱を吸収して温度が下がる反応が吸熱反応。実験3 は化学かいろと同じしくみで、鉄粉が酸化されるときに熱が出る（化学エネルギーが熱エネルギーに変わる）。",
+        "q": "実験3 のように、化学変化のときに熱が発生して、まわりの温度が上がる反応を何というか。",
+        "choices": [
+          "発熱反応",
+          "吸熱反応",
+          "熱分解",
+          "還元"
+        ],
+        "answer": 0
+      },
+      {
+        "explain": "鉄をうすい塩酸に入れると、においのない気体（水素）が発生する（Y）。実験1 でできた酸化鉄は、うすい塩酸に入れても気体が発生しない（X）。実験2 でできた硫化鉄は、ゆで卵のくさったようなにおいの気体（硫化水素）が発生する（Z）。",
+        "q": "表1 の X〜Z のうち、実験2 で加熱したあとの物質はどれか。また、その物質の名前は何か。",
+        "choices": [
+          "X・酸化鉄",
+          "X・硫化鉄",
+          "Z・硫化鉄",
+          "Z・酸化鉄"
+        ],
+        "answer": 2
+      },
+      {
+        "explain": "硫化鉄は鉄原子と硫黄原子が 1：1 の数の割合で結びついている。イは左も右も鉄原子 1 個・硫黄原子 1 個。アは鉄原子、ウは硫黄原子が左に 1 個多く、エは右の原子が 2 個ずつで合わない。",
+        "q": "実験2 で、鉄 Fe と硫黄 S が結びついて硫化鉄 FeS ができる化学変化の化学反応式はどれか。",
+        "choices": [
+          "2Fe ＋ S → FeS",
+          "Fe ＋ S → FeS",
+          "Fe ＋ 2S → FeS",
+          "Fe ＋ S → 2FeS"
+        ],
+        "answer": 1
+      },
+      {
+        "explain": "実験1 は燃焼で、熱や光を出しながら激しく酸化される。実験2 は、加熱をやめても反応が続いた。鉄と硫黄が結びつくときに熱が出て、その熱で反応が進むからである。実験3 は温度が上がった。どれも熱が発生している。",
+        "q": "実験1〜3 のうち、化学変化にともなって熱が発生しているものを、すべて選んだものはどれか。",
+        "choices": [
+          "実験3 だけ",
+          "実験1 と実験3",
+          "実験2 と実験3",
+          "実験1・実験2・実験3"
+        ],
+        "answer": 3
+      },
+      {
+        "model": "鉄が空気中の酸素と結びつき、結びついた酸素の質量の分だけ質量が大きくなったから。",
+        "explain": "スチールウール（鉄）は、燃えるときに空気中の酸素と結びついて酸化鉄になる。結びついた酸素の質量の分だけ、質量が大きくなる。原子の数や 1 個の質量は変わらない。",
+        "q": "実験1 で、加熱したあとの物質の質量が、加熱する前のスチールウールより大きくなったのはなぜか。",
+        "choices": [
+          "鉄が空気中の酸素と結びつき、結びついた酸素の質量の分だけ大きくなったから",
+          "加熱によって、鉄の原子の数がふえたから",
+          "ガスバーナーの炎の熱が、質量として加わったから",
+          "加熱によって、鉄の原子 1 個 1 個が重くなったから"
+        ],
+        "answer": 0
+      }
+    ],
+    "lead": "鉄を使って、次の実験を行った。〔実験1〕図1 のように、スチールウール（鉄）をガスバーナーで加熱すると、赤くなって燃えた。加熱したあとの物質の質量は、加熱する前のスチールウールより大きくなっていた。〔実験2〕図2 のように、鉄粉と硫黄の粉末の混合物を試験管に入れ、混合物の上部を加熱した。反応が始まったところで加熱をやめたが、反応は続いて全体に進んだ。〔実験3〕図3 のように、鉄粉と活性炭を入れたビーカーに食塩水を数滴加えてかき混ぜると、温度が上がった。〔実験4〕加熱する前のスチールウール、実験1 で加熱したあとの物質、実験2 で加熱したあとの物質を、それぞれうすい塩酸に入れた。表1 は、その結果を物質 X・Y・Z としてまとめたものである。"
+  },
+  {
+    "title": "質量保存と質量の比",
+    "ch": [
+      4
+    ],
+    "qs": [
+      {
+        "explain": "化学変化の前後で物質全体の質量が変わらないことを、質量保存の法則という。気体が発生しても、容器を密閉していれば全体の質量は 80.0 g のまま。",
+        "q": "実験1 のように、化学変化の前後で、物質全体の質量は変わらない。このことを何の法則というか。",
+        "choices": [
+          "オームの法則",
+          "慣性の法則",
+          "作用・反作用の法則",
+          "質量保存の法則"
+        ],
+        "answer": 3
+      },
+      {
+        "explain": "グラフから、マグネシウム 1.50 g と結びつく酸素は 1.00 g。酸化マグネシウムの質量は 1.50 ＋ 1.00 ＝ 2.50 g なので、1.50：2.50 ＝ 3：5。3：2 はマグネシウムと酸素の比。",
+        "q": "図2 から、マグネシウムの質量と、できる酸化マグネシウムの質量の比（マグネシウム：酸化マグネシウム）を求めるとどうなるか。",
+        "choices": [
+          "3：2",
+          "3：5",
+          "5：3",
+          "2：5"
+        ],
+        "answer": 1
+      },
+      {
+        "explain": "グラフから、銅 2.00 g と結びつく酸素は 0.50 g で、銅：酸素 ＝ 4：1。銅 3.20 g と結びつく酸素は 3.20 ÷ 4 ＝ 0.80 g。酸化銅は 3.20 ＋ 0.80 ＝ 4.00 g。0.80 g は結びつく酸素の質量。",
+        "q": "銅の粉末 3.20 g を、質量が増えなくなるまで加熱すると、酸化銅は何 g できるか。",
+        "choices": [
+          "0.80 g",
+          "3.60 g",
+          "4.00 g",
+          "4.80 g"
+        ],
+        "answer": 2
+      },
+      {
+        "explain": "銅：酸素 ＝ 4：1 なので、銅は 0.60 × 4 ＝ 2.40 g。マグネシウム：酸素 ＝ 3：2 なので、マグネシウム 2.40 g と結びつく酸素は 2.40 × 2 ÷ 3 ＝ 1.60 g。",
+        "q": "ある質量の銅の粉末を、質量が増えなくなるまで加熱すると、酸素 0.60 g と結びついた。これと同じ質量のマグネシウムの粉末を、質量が増えなくなるまで加熱すると、結びつく酸素は何 g か。",
+        "choices": [
+          "0.60 g",
+          "0.90 g",
+          "1.20 g",
+          "1.60 g"
+        ],
+        "answer": 3
+      },
+      {
+        "model": "化学変化の前後で、原子の組み合わせは変わるが、原子の種類と数は変わらないから。",
+        "explain": "化学変化では、原子の組み合わせが変わるだけで、原子がなくなったり、新しくできたりしない。原子の種類と数が同じなので、全体の質量も変わらない。発生した二酸化炭素にも質量があり、ふたをあけると外へ逃げた分だけ小さくなる。",
+        "q": "実験1 で、反応の前後で全体の質量が変わらなかった理由を、原子に着目して説明したものはどれか。",
+        "choices": [
+          "化学変化の前後で、原子の組み合わせは変わるが、原子の種類と数は変わらないから",
+          "化学変化の前後で、原子の種類は変わるが、原子の数は変わらないから",
+          "発生した気体には、質量がないから",
+          "発生した気体が、すべて液体にとけてしまうから"
+        ],
+        "answer": 0
+      }
+    ],
+    "lead": "〔実験1〕図1 のように、密閉できる容器に炭酸水素ナトリウムとうすい塩酸を別々に入れ、ふたをしめて全体の質量をはかると 80.0 g だった。ふたをしめたまま 2 つを混ぜ合わせると、気体が発生した。反応が終わってから、ふたをしめたまま全体の質量をはかると 80.0 g だった。〔実験2〕銅の粉末とマグネシウムの粉末を、それぞれ質量を変えてステンレス皿にのせ、質量が増えなくなるまでくり返し加熱した。図2 は、金属の質量と、結びついた酸素の質量の関係を表したグラフである。"
+  },
+  {
+    "title": "過不足の計算",
+    "ch": [
+      5
+    ],
+    "qs": [
+      {
+        "explain": "酸化物が酸素をうばわれる化学変化が還元。このとき炭素は、酸化銅からうばった酸素と結びついて二酸化炭素になる（酸化される）。還元と酸化は同時に起こる。",
+        "q": "実験1 で、酸化銅は酸素をうばわれて銅になった。このように、酸化物が酸素をうばわれる化学変化を何というか。",
+        "choices": [
+          "酸化",
+          "還元",
+          "燃焼",
+          "分解"
+        ],
+        "answer": 1
+      },
+      {
+        "explain": "発生した二酸化炭素の質量 ＝（酸化銅 12.0 g ＋ 炭素の質量）− 反応後の固体の質量。炭素 0.3・0.6・0.9・1.2・1.5 g のとき、1.1・2.2・3.3・3.3・3.3 g。0.9 g までは炭素の質量に比例して増え、そのあとは 3.3 g のまま。",
+        "q": "表1 をもとに、炭素の粉末の質量と、発生した二酸化炭素の質量の関係を表したグラフを、図2 のア〜エから選べ。",
+        "choices": [
+          "図2 のア",
+          "図2 のイ",
+          "図2 のウ",
+          "図2 のエ"
+        ],
+        "answer": 0,
+        "noKey": true
+      },
+      {
+        "model": "酸化銅 12.0 g がすべて反応してなくなり、それ以上反応する酸化銅がないから。",
+        "explain": "酸化銅 12.0 g とちょうど反応する炭素は 0.9 g。炭素をそれより多くしても、反応する相手の酸化銅が残っていないので、二酸化炭素は 3.3 g より多くならない。多くした分の炭素は、反応しないで残る。",
+        "q": "炭素の粉末を 0.9 g より多くしても、発生する二酸化炭素の質量が増えないのはなぜか。",
+        "choices": [
+          "炭素がすべて反応して、なくなったから",
+          "試験管の中の酸素が、すべてなくなったから",
+          "石灰水に、二酸化炭素がとけきれなくなったから",
+          "酸化銅がすべて反応して、なくなったから"
+        ],
+        "answer": 3
+      },
+      {
+        "explain": "酸化銅 12.0 g とちょうど反応する炭素は 0.9 g で、このとき固体は銅だけ 9.6 g になる。炭素 1.5 g では、酸化銅はすべて銅 9.6 g になり、炭素が 1.5 − 0.9 ＝ 0.6 g 反応しないで残る。9.6 ＋ 0.6 ＝ 10.2 g で表1 と合う。",
+        "q": "炭素の粉末を 1.5 g にしたとき、反応後の試験管の中の固体 10.2 g にふくまれる物質と、その質量の組み合わせはどれか。",
+        "choices": [
+          "銅 8.7 g・炭素 1.5 g",
+          "銅 8.7 g・酸化銅 1.5 g",
+          "銅 9.6 g・炭素 0.6 g",
+          "銅 9.6 g・酸化銅 0.6 g"
+        ],
+        "answer": 2
+      },
+      {
+        "explain": "混合物と結びついた酸素は 2.50 − 1.80 ＝ 0.70 g。表2 から、銅 0.80 g と結びつく酸素は 0.20 g（銅の質量の 4 分の 1）、マグネシウム 0.60 g と結びつく酸素は 0.40 g（マグネシウムの質量の 3 分の 2）。銅を x g とすると、x ÷ 4 ＋（1.80 − x）× 2 ÷ 3 ＝ 0.70 より x ＝ 1.20。確かめ：銅 1.20 g と結びつく酸素 0.30 g ＋ マグネシウム 0.60 g と結びつく酸素 0.40 g ＝ 0.70 g。",
+        "q": "表2 から、混合物 1.80 g にふくまれていた銅の粉末は何 g か。",
+        "choices": [
+          "0.60 g",
+          "0.70 g",
+          "0.90 g",
+          "1.20 g"
+        ],
+        "answer": 3
+      }
+    ],
+    "lead": "〔実験1〕図1 のように、酸化銅の粉末 12.0 g と炭素の粉末を混ぜて試験管に入れ、加熱した。気体が発生して、石灰水が白くにごった。気体が発生しなくなってから加熱をやめ、試験管の中に残った固体の質量をはかった。炭素の粉末の質量を変えて同じ操作を行うと、表1 のようになった。ただし、酸化銅と炭素のどちらか一方が完全に反応するまで加熱し、試験管の中では、酸化銅と炭素の反応だけが起こったものとする。〔実験2〕銅の粉末とマグネシウムの粉末を混ぜた混合物を、ステンレス皿にのせ、完全に酸素と結びつくまで加熱した。表2 は、その結果と、銅だけ・マグネシウムだけを同じように加熱したときの結果である。"
+  }
+];
+const positions=['イエアウイ','ウイエアウ','アウイエア','エイウエア','イアエウエ'];
+const expectedAnswers=[
+ ['熱分解',SUBST.H2.name+'・電源の−極',`実験1 でできた物質はすべて${SUBST.Na2CO3.kind}で、実験2 でできた物質はすべて${SUBST.H2.kind}である`,`水分子 ${REACTIONS.water.coeff[0]*3} 個・Q 側 ${water.O2} 個`,SPEC[0].qs[4].choices[1]],
+ [SUBST.H2.kind,'図1 の'+KEYS[['H2','CO2','Cu','CuO'].findIndex(id=>SUBST[id].kind==='化合物'&&SUBST[id].particle===true)],'図3 の'+KEYS[atomOK],equation('h2o2',REACTIONS.h2o2.coeff),SPEC[1].qs[4].choices[2]],
+ [H.rules.heat.includes('熱を出してまわりの温度が上がる')?'発熱反応':'',fesHcl.result.includes('B はゆで卵')?'Z・硫化鉄':'',equation('fes',REACTIONS.fes.coeff),H.experiments.fes.situations[2].includes('熱が出て')&&H.experiments['heat/kairo'].situations[2]==='温度が上がった。'?'実験1・実験2・実験3':'',steelMass.meaning==='結びついた酸素の質量の分だけ大きくなった'?SPEC[2].qs[4].choices[0]:''],
+ [M.rules.law.includes('質量')?'質量保存の法則':'',M.ratioOf(150,M.oxideFull('mg',150)).join('：'),f2(M.oxideFull('cu',320))+' g',f2(M.oxygenFull('mg',60*M.METALS.cu.ratio[0]))+' g',SPEC[3].qs[4].choices[0]],
+ [H.rules.reduce.includes('酸素をうばわれる化学変化を還元')?'還元':'','図2 の'+KEYS[graphOK],cuoc[5].leftCuO===0?'酸化銅がすべて反応して、なくなったから':'',`銅 ${f1(cuoc[5].cu)} g・炭素 ${f1(cuoc[5].leftC)} g`,f2(solved.cu)+' g']
+];
+const put=(ok,wrong,pos)=>{const a=[...wrong];a.splice(pos,0,ok);if(new Set(a).size!==4)console.error('選択肢が重複',a);return a;};
+const numText=s=>s.split(/(<[^>]*>)/g).map(t=>t.startsWith('<')?t:t.replace(/[₀-₉]+|\d+(?:\.\d+)?(?:\s(?:g|℃))?/g,'<span class="n">$&</span>')).join('');
+const fig=(id,no,cap,label,cls='')=>`<figure class="fig ${cls}"><figcaption>図${no}<span>${cap}</span></figcaption><canvas id="${id}" width="760" height="540" role="img" aria-label="${label}"></canvas></figure>`;
+const table=(id,cap,body,cls='')=>`<div class="tblwrap" id="${id}"><p>${cap}</p><table class="qt ${cls}">${body}</table></div>`;
+const t1=()=>table('t1','表1　調べた結果',`<tr><th scope="col">調べたもの</th><th scope="col">調べ方</th><th scope="col">結果</th></tr><tr><th scope="row">集めた気体</th><td>石灰水を入れてふる</td><td>白くにごった</td></tr><tr><th scope="row">試験管 A の口についた液体</th><td>塩化コバルト紙をつける</td><td>青色から赤色（桃色）に変わった</td></tr><tr><th scope="row">加熱前の固体と加熱後の固体</th><td>水にとかしてフェノールフタレイン溶液を加える</td><td>${D.tests.nahco3.find(t=>t.id==='pp').result}</td></tr>`,'texttable');
+const t3=()=>table('t3','表1　うすい塩酸に入れた結果',`<tr><th scope="col">物質</th><th scope="col">結果</th></tr><tr id="t3-X"><th scope="row">X</th><td>気体は発生しなかった</td></tr><tr id="t3-Y"><th scope="row">Y</th><td>においのない気体が発生した</td></tr><tr id="t3-Z"><th scope="row">Z</th><td>ゆで卵のくさったようなにおいの気体が発生した</td></tr>`,'texttable');
+const t5=()=>table('t5a','表1　酸化銅 12.0 g と炭素',`<tr><th class="corner" scope="row">炭素の粉末の質量〔g〕</th>${carbons.slice(1).map((v,i)=>`<td id="t5a-c-${i+1}">${f1(v)}</td>`).join('')}</tr><tr><th class="corner" scope="row">反応後の試験管の中の固体の質量〔g〕</th>${cuoc.slice(1).map((r,i)=>`<td id="t5a-solid-${i+1}" data-hl-with="t5a-c-${i+1}">${f1(r.solid)}</td>`).join('')}</tr>`,'numtable')+
+ table('t5b','表2　加熱前後の質量',`<tr><th scope="col">物質</th><th scope="col">加熱前の質量〔g〕</th><th scope="col">加熱後の質量〔g〕</th></tr><tr><th scope="row">銅 → 酸化銅</th><td>${f2(80)}</td><td>${f2(M.oxideFull('cu',80))}</td></tr><tr><th scope="row">マグネシウム → 酸化マグネシウム</th><td>${f2(60)}</td><td>${f2(M.oxideFull('mg',60))}</td></tr><tr id="t5b-mix"><th scope="row">混合物</th><td>${f2(mixture.total)}</td><td>${f2(mixture.after)}</td></tr>`,'numtable');
+const figures=[
+ fig('g1a',1,'炭酸水素ナトリウムの加熱','口を少し下げた試験管 A とガスバーナー、水そうと集めた気体')+fig('g1b',2,'水に電流を流す','電極 P と Q にたまった気体。P 側の体積は Q 側の約 2 倍'),
+ fig('g2a',1,'4 種類の物質','ア 水素、イ 二酸化炭素、ウ 銅、エ 酸化銅の原子のモデル')+fig('g2b',2,'酸化銀を加熱する','酸化銀 2 個ぶんのモデルから、点線の枠 X への矢印')+fig('g2c',3,'X に入るモデルの候補','ア〜エの銀と酸素のモデル'),
+ fig('g3a',1,'〜 図3　鉄を使った実験','図1 スチールウールの加熱、図2 鉄と硫黄、図3 ビーカーと温度計'),
+ fig('g4a',1,'ふたをしめて質量をはかる','密閉できる容器と電子てんびん 80.0 g','figm')+fig('g4b',2,'金属の質量と結びついた酸素の質量','銅は実線と丸、マグネシウムは破線と四角。どちらも原点を通る直線'),
+ fig('g5a',1,'酸化銅と炭素を加熱する','試験管、ガスバーナー、ゴム管、ガラス管、石灰水')+fig('g5b',2,'二酸化炭素の質量のグラフ','ア〜エのグラフ。横軸は炭素の質量、縦軸は発生した二酸化炭素の質量')
+];
+const focuses=[
+ [['g1a','heatedTubeBurner'],['g1b','gases'],['el','t1'],['g1b','gases'],['g1a','droplets']],
+ [['g2a','p02'],['g2a','p1'],['g2c','p3'],null,['g2b','left']],
+ [['g3a','thermometer'],['el','t3-Z'],['g3a','fes'],['g3a','all'],['g3a','steel']],
+ [['g4a','scale'],['g4b','mgPoint'],['g4b','cu'],['g4b','both'],['g4a','container']],
+ [['g5a','heatedTube'],['g5b','p0'],['g5b','bend'],['el','t5a-solid-5'],['el','t5b-mix']]
+];
+// 文と選択肢の順は設計案そのまま。モデルから作った正解も案と一字ずつ照合。
+const alsoFocus={'0:2':[['g1b','gases']],'1:2':[['g2b','left']],'4:1':[['el','t5a']],'4:2':[['el','t5a-solid-3']],'4:3':[['el','t5a-solid-3']]};
+const DAIMON=SPEC.map((d,i)=>({...d,figs:figures[i],tables:[t1,()=>'',t3,()=>'',t5][i],qs:d.qs.map((q,j)=>{
+ const answer=KEYS.indexOf(positions[i][j]),ok=expectedAnswers[i][j];
+ fixture('大問'+(i+1)+'問'+(j+1)+' 正解の文',ok,q.choices[answer]);
+ return {...q,answer,choices:put(ok,q.choices.filter((_,k)=>k!==answer),answer),...(focuses[i][j]?{focus:focuses[i][j]}:{}),...(alsoFocus[i+':'+j]?{alsoFocus:alsoFocus[i+':'+j]}:{})};})}));
+// 各章の線・器具の形を用いた静止図。色は物の色、炎、温度計の上がった部分に限る。
+const GEOMETRY={};
+const material={ink:'#17202a',white:'#ffffff',black:'#202124',silver:'#d8dadd',iron:'#8e949c',sulfur:'#f0cf45',copper:'#b8733d'};
+Object.defineProperty(material,'water',{get(){return css('--paper').toLowerCase()==='#0f1620'?'#283a4d':'#e5e9ed';}});
+function path(c,points,close=false,fill=null){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function box(c,x,y,w,h,fill=null){if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h);}c.strokeRect(x,y,w,h);}
+function circle(c,x,y,r,fill=null){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function ink(c){c.strokeStyle=css('--ink');c.lineWidth=1.5;}
+function flame(c,x,y,w,h,col){c.save();c.strokeStyle=col;c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-w,y-h*.25,x-w*.25,y-h*.6,x,y-h);c.bezierCurveTo(x+w*.25,y-h*.6,x+w,y-h*.25,x,y);c.fill();c.restore();}
+function tube(c,x,y,w,h,fill,level=.6,inverted=false){
+ c.save();ink(c);c.beginPath();if(inverted){c.moveTo(x,y+h);c.lineTo(x,y+w/2);c.arc(x+w/2,y+w/2,w/2,Math.PI,Math.PI*2);c.lineTo(x+w,y+h);}else{c.moveTo(x,y);c.lineTo(x,y+h-w/2);c.arc(x+w/2,y+h-w/2,w/2,Math.PI,0,true);c.lineTo(x+w,y);}
+ c.save();c.clip();c.fillStyle=fill;c.fillRect(x,y+h*(1-level),w,h*level);c.restore();c.stroke();if(level>0&&level<1){c.strokeStyle=css('--ink');c.lineWidth=.8;line(c,x+2,y+h*(1-level),x+w-2,y+h*(1-level));}c.restore();
+}
+function burner(c,x,y,on=true,height=44){ink(c);box(c,x-10,y-39,20,39,css('--map'));box(c,x-25,y,50,9,css('--panel'));if(on)flame(c,x,y-42,14,height,css('--warm'));}
+function stand(c,ax,ay){ink(c);line(c,ax+123,ay-45,ax+123,ay+125);line(c,ax+75,ay+125,ax+157,ay+125);line(c,ax+123,ay-8,ax+151,ay+8);}
+function horizontalTube(c,ax,ay,len,angle,stopper=true){c.save();c.translate(ax,ay);c.rotate(angle);ink(c);c.lineWidth=2;c.beginPath();c.moveTo(len,-22);c.lineTo(22,-22);c.arc(22,0,22,-Math.PI/2,Math.PI/2,true);c.lineTo(len,22);c.stroke();if(stopper)box(c,len-5,-24,14,48,css('--muted'));c.restore();}
+function hatch(c,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();ink(c);for(let i=-h;i<w;i+=9)line(c,x+i,y+h,x+i+h,y);c.restore();}
+function mixtureDraw(c,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=material.iron;c.fillRect(x,y,w,h);c.strokeStyle=material.ink;for(let i=0;i<24;i++)circle(c,x+4+(i*23)%(w-8),y+4+(i*17)%Math.max(1,h-8),2,material.sulfur);c.restore();}
+
+function drawDecompHeat(c,w,h){const experiments=D.experiments,mode='nahco3',n=1,elapsed=1,playing=false,hid=()=>false;let mainParts={};
+function drawHeat(c,w,h){
+ const narrow=w===420,done=n===experiments[mode].max&&!playing;
+ const ax=narrow?40:70,ay=narrow?95:105,len=250,angle=.14;
+ const mouth={x:ax+Math.cos(angle)*len,y:ay+Math.sin(angle)*len};
+ const bath={x:narrow?60:423,y:narrow?430:238,w:narrow?330:305,h:104};
+ const first={x:bath.x+52,y:bath.y-80},gas={x:bath.x+192,y:bath.y-88};
+ const waterY=bath.y+24,gasHeight=elapsed/experiments[mode].max*92;
+ ink(c);
+ // スタンドと、口が底より低い試験管。
+ mainParts.stand={x:ax+105,y:ay-45,w:35,h:173};
+ line(c,ax+123,ay-45,ax+123,ay+125);line(c,ax+75,ay+125,ax+157,ay+125);line(c,ax+123,ay-8,ax+151,ay+8);
+ c.save();c.translate(ax,ay);c.rotate(angle);c.strokeStyle=css('--ink');c.lineWidth=2;
+ c.beginPath();c.moveTo(len,-22);c.lineTo(22,-22);c.arc(22,0,22,-Math.PI/2,Math.PI/2,true);c.lineTo(len,22);c.stroke();
+ const powder=mode==='ag2o'?(n===0?material.black:material.silver):material.white;
+ c.strokeStyle=material.ink;path(c,[[10,8],[80,7],[100,16],[25,19],[10,15]],true,powder);
+ if(mode==='ag2o'&&n===1){for(let i=0;i<7;i++)circle(c,20+i*10,12+(i%2)*3,2.4,material.black);}
+ if(mode==='nahco3'&&elapsed>0){c.strokeStyle=css('--ink');for(let i=0;i<3;i++)circle(c,185+i*17,12-i%2*5,3,material.water);}
+ box(c,len-5,-24,14,48,css('--muted'));c.restore();
+ mainParts.heatedTube={x:ax,y:ay-25,w:len+20,h:85};mainParts.powder={x:ax+8,y:ay+8,w:95,h:28};mainParts.droplets={x:ax+180,y:ay+25,w:60,h:20};
+ text(c,'試験管 A',narrow?200:mouth.x-10,35,14);ink(c);line(c,mouth.x-10,52,mouth.x-5,mouth.y-29);
+ // ガスバーナーだけに warm を使う。
+ const bx=ax+45,by=ay+132;
+ box(c,bx-10,by-39,20,39,css('--map'));box(c,bx-25,by,50,9,css('--panel'));
+ if(!done&&(elapsed>0||playing))flame(c,bx,by-42,14,43,css('--warm'));
+ text(c,'ガスバーナー',bx+3,by+34,13);
+ mainParts.burner={x:bx-28,y:by-90,w:56,h:101};
+ // 水そうと、使わない 1 本目・集める 2 本目以降。
+ ink(c);c.fillStyle=material.water;c.fillRect(bath.x,waterY,bath.w,bath.h-24);path(c,[[bath.x,bath.y],[bath.x,bath.y+bath.h],[bath.x+bath.w,bath.y+bath.h],[bath.x+bath.w,bath.y]]);line(c,bath.x,waterY,bath.x+bath.w,waterY);
+ tube(c,first.x,first.y,42,155,material.water,elapsed>0?.7:1,true);
+ tube(c,gas.x,gas.y,48,163,material.water,1-gasHeight/163,true);
+ if(hid('note'))text(c,'1 本目',first.x+21,narrow?287:85,11);else if(narrow)wrap(c,'1 本目（中の空気が多い。使わない）',first.x+21,287,125,11);else{text(c,'1 本目（中の空気が多い。',first.x+21,85,11);text(c,'使わない）',first.x+21,104,11);}
+ text(c,'2 本目以降',gas.x+24,narrow?gas.y-34:85,12);text(c,'集めた気体',gas.x+24,narrow?gas.y-13:104,12);
+ text(c,'水そう',bath.x+bath.w/2,bath.y+bath.h+23,13);
+ // 終わりは、先端を水面より上へ引き上げた状態。
+ // ガラス管は水そうのふちの上を越えて、水そうの中で下へ（壁を通さない）。
+ const bendX=bath.x+bath.w-16;
+ const tip={x:done?bendX:gas.x+24,y:done?waterY-18:waterY+41};
+ const route=done?[[mouth.x+8,mouth.y],[bendX,mouth.y],[tip.x,tip.y]]:[[mouth.x+8,mouth.y],[bendX,mouth.y],[bendX,waterY+54],[tip.x,waterY+54],[tip.x,tip.y]];
+ c.strokeStyle=css('--ink');c.lineWidth=4;path(c,route);
+ c.strokeStyle=css('--map');c.lineWidth=1.3;path(c,route);
+ ink(c);if(elapsed>0&&!done){for(let i=0;i<3;i++)circle(c,tip.x,tip.y-12-i*10,2);}
+ mainParts.deliveryTube={tipX:tip.x,tipY:tip.y,waterY,lifted:done};mainParts.firstTube={x:first.x,y:first.y,w:42,h:155};mainParts.gasTube={x:gas.x,y:gas.y,w:48,h:163};mainParts.bath=bath;
+ if(done&&!hid('note'))wrap(c,'ガラス管を水から出してから火を消す',w/2,narrow?620:382,w-40,14);
+}
+drawHeat(c,w,h);GEOMETRY.g1a=mainParts;}
+
+function drawElectrolysis(c,w,h){const elapsed=water.H2/2,n=3,hid=()=>false;let mainParts={};
+function drawWater(c,w,h){
+ const narrow=w===420,xs=narrow?[112,282]:[285,475],top=75,bottom=narrow?298:267,tw=54;
+ const tank={x:narrow?48:170,y:narrow?222:204,w:narrow?324:420,h:94};
+ const waterY=tank.y+20;
+ ink(c);c.fillStyle=material.water;c.fillRect(tank.x,waterY,tank.w,tank.h-20);path(c,[[tank.x,tank.y],[tank.x,tank.y+tank.h],[tank.x+tank.w,tank.y+tank.h],[tank.x+tank.w,tank.y]]);line(c,tank.x,waterY,tank.x+tank.w,waterY);
+ for(let i=0;i<2;i++){
+  const x=xs[i]-tw/2,gh=elapsed*(i===0?38:19);
+  tube(c,x,top,tw,bottom-top,material.water,1-gh/(bottom-top),true);
+  c.strokeStyle=css('--muted');c.lineWidth=.8;for(let j=1;j<=6;j++)line(c,x+tw-9,top+20+j*19,x+tw,top+20+j*19);
+  c.strokeStyle=css('--ink');c.lineWidth=5;line(c,xs[i],bottom+5,xs[i],bottom-33);
+  if(elapsed>0){c.lineWidth=1;for(let j=0;j<3;j++)circle(c,xs[i]+(j%2?8:-7),bottom-48-j*16,2.3);}
+  // 導線の右に 2 行で（導線が字を横切らないように）。
+  text(c,i===0?'P':'Q',xs[i]+16,narrow?334:307,15);
+  mainParts[i===0?'cathodeTube':'anodeTube']={x,y:top,w:tw,h:bottom-top,gasHeight:gh};
+ }
+ const power={x:w/2-62,y:narrow?415:345,w:124,h:40};
+ ink(c);path(c,[[xs[0],bottom+5],[xs[0],narrow?393:335],[power.x+20,narrow?393:335],[power.x+20,power.y]]);path(c,[[xs[1],bottom+5],[xs[1],narrow?393:335],[power.x+104,narrow?393:335],[power.x+104,power.y]]);
+ box(c,power.x,power.y,power.w,power.h,css('--panel'));text(c,'電源装置',w/2,power.y+27,12);
+ wrap(c,'水に少し水酸化ナトリウムをとかしたもの',w/2,narrow?487:407,w-36,13);
+ mainParts.power=power;mainParts.bath=tank;
+}
+drawWater(c,w,h);GEOMETRY.g1b=mainParts;}
+
+function rotatedBox(x,y,a,x0,y0,x1,y1){const pts=[[x0,y0],[x0,y1],[x1,y0],[x1,y1]].map(([u,v])=>[x+u*Math.cos(a)-v*Math.sin(a),y+u*Math.sin(a)+v*Math.cos(a)]);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return {x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};}
+function drawReduction(c,w,h){const state={n:1},playing=false,elapsed=1;let mainParts={},focusParts={};
+function drawReduce(c,w){
+ const narrow=w===420,n=state.n,ax=narrow?38:55,ay=narrow?100:110,len=250,angle=.14;
+ const mouth={x:ax+Math.cos(angle)*len,y:ay+Math.sin(angle)*len};
+ const receiver={x:narrow?285:630,y:narrow?425:210,w:50,h:155};
+ const waterY=receiver.y+65,tip={x:receiver.x+25,y:n===3?receiver.y-35:waterY+55};
+ stand(c,ax,ay);horizontalTube(c,ax,ay,len,angle);
+ c.save();c.translate(ax,ay);c.rotate(angle);ink(c);path(c,[[10,8],[80,7],[100,16],[25,19],[10,15]],true,n>=2?material.copper:material.black);c.restore();
+ wrap(c,n>=2?'赤色の固体':'酸化銅と炭素の粉末の混合物（黒色）',narrow?210:220,35,narrow?365:370,13);
+ burner(c,ax+45,ay+132,n===1||n===2,74);text(c,'ガスバーナー',ax+45,ay+175,12);
+ tube(c,receiver.x,receiver.y,receiver.w,receiver.h,n>=1?material.white:material.water,.58);
+ // n=1 のにごりは半透明の白を重ねる。
+ if(n===1){c.save();c.globalAlpha=.65;c.fillStyle=material.water;c.fillRect(receiver.x+2,waterY+2,receiver.w-4,65);c.restore();}
+ const rubber={x:narrow?340:485,y:narrow?290:155};
+ ink(c);c.lineWidth=3;path(c,[[mouth.x+10,mouth.y],[rubber.x,rubber.y-35]]);
+ c.lineWidth=6;line(c,rubber.x,rubber.y-35,rubber.x,rubber.y+35);
+ c.lineWidth=3;path(c,[[rubber.x,rubber.y+35],[rubber.x,narrow?385:185],[tip.x,narrow?385:185],[tip.x,tip.y]]);
+ ink(c);box(c,rubber.x-13,rubber.y-10,26,20,css('--map'));if(n===3){line(c,rubber.x-13,rubber.y-9,rubber.x+13,rubber.y+9);line(c,rubber.x-13,rubber.y+9,rubber.x+13,rubber.y-9);}else{line(c,rubber.x-7,rubber.y-6,rubber.x-7,rubber.y+6);line(c,rubber.x+7,rubber.y-6,rubber.x+7,rubber.y+6);}
+ text(c,'ゴム管',narrow?245:490,rubber.y-42,12);text(c,'ピンチコック',narrow?235:425,rubber.y+4,12);
+ text(c,'ガラス管',narrow?220:585,narrow?385:155,12);text(c,'石灰水',receiver.x+25,receiver.y+receiver.h+25,14);
+ if(n===1){ink(c);for(let i=0;i<5;i++)circle(c,tip.x+(i%2?8:-8),waterY+12+(i*12+(playing?elapsed*16:0))%48,3);}
+ if(n===3){
+  if(narrow){text(c,'①',receiver.x-25,receiver.y-25,19);text(c,'②',ax+45,ay+95,19);text(c,'③',rubber.x+35,rubber.y,19);}
+  else {text(c,'① ガラス管を石灰水から抜く',590,55,12);text(c,'② 火を消す',ax+65,ay+210,12);text(c,'③ ピンチコックでゴム管を閉じる',540,395,12);line(c,535,377,rubber.x+16,rubber.y+15);}
+ }
+ focusParts={heatedTube:rotatedBox(ax,ay,angle,0,-24,len+9,24),burner:{x:ax+13,y:ay+10,w:64,h:142},pinchcock:{x:rubber.x-21,y:rubber.y-18,w:42,h:36},glass:{x:tip.x-22,y:tip.y-30,w:44,h:60},limewater:{x:receiver.x-8,y:receiver.y-8,w:receiver.w+16,h:receiver.h+16}};
+ mainParts={heatedTube:{x:ax,y:ay,angle},burner:{on:n===1||n===2},rubber,pinchcock:{closed:n===3},deliveryTube:{tipY:tip.y,waterY,lifted:n===3},limewater:receiver};
+}
+drawReduce(c,w);GEOMETRY.g5a=focusParts;}
+
+function panelAt(W,i,ph){const cols=W===760?4:2;return {x:(i%cols)*190,y:Math.floor(i/cols)*ph,w:190,h:ph};}
+function atomPanels(c,W,H){for(let i=0;i<4;i++){const p=panelAt(W,i,210),cx=p.x+95;ink(c);text(c,KEYS[i],cx,p.y+22,16);drawSubst(c,['H2','CO2','Cu','CuO'][i],cx,p.y+103,1.05);text(c,SUBST[['H2','CO2','Cu','CuO'][i]].name,cx,p.y+176,14);}}
+function silverDiagram(c,W,H){
+ ink(c);const small=W<600,left=small?W/2:175,y=small?65:110;
+ for(let i=0;i<silver[0];i++)drawSubst(c,'Ag2O',left+(i-.5)*145,y,.9);
+ if(small){arrow(c,W/2,120,W/2,178);c.setLineDash([6,4]);box(c,75,208,W-150,95);c.setLineDash([]);text(c,'X',W/2,255,24);}
+ else{arrow(c,355,110,430,110);c.setLineDash([6,4]);box(c,465,48,260,126);c.setLineDash([]);text(c,'X',595,110,24);}
+ GEOMETRY.g2b={left:small?{x:15,y:24,w:W-30,h:80}:{x:22,y:50,w:305,h:125}};
+}
+function silverOptions(c,W,H){atomOptions.forEach((o,i)=>{const p=panelAt(W,i,260),cx=p.x+95;ink(c);text(c,KEYS[i],cx,p.y+20,16);
+ for(let j=0;j<o.ag;j++)drawSubst(c,'Ag',cx+(j%2-.5)*58,p.y+76+Math.floor(j/2)*48,.95);
+ for(let j=0;j<o.o2;j++)drawSubst(c,'O2',cx+(j-(o.o2-1)/2)*75,p.y+203,.85);
+ for(let j=0;j<o.o;j++)drawAtom(c,'O',cx+(j-(o.o-1)/2)*83,p.y+203,15*.85);
+ });}
+function arrow(c,x,y,xx,yy){ink(c);line(c,x,y,xx,yy);const a=Math.atan2(yy-y,xx-x);line(c,xx,yy,xx-8*Math.cos(a-.4),yy-8*Math.sin(a-.4));line(c,xx,yy,xx-8*Math.cos(a+.4),yy-8*Math.sin(a+.4));}
+function steelPanel(c){
+ // henka のスチールウール・はさみ・バーナー。
+ ink(c);text(c,'図1',170,24,16);text(c,'スチールウール（鉄）',170,58,14);
+ path(c,[[196,162],[278,96],[288,102],[204,177]],true,css('--map'));
+ for(let i=0;i<20;i++){ink(c);circle(c,138+(i*17)%64,164+(i*13)%30,7,material.iron);}
+ burner(c,145,307,true,86);text(c,'ガスバーナー',170,346,13);
+}
+function fesPanel(c){
+ // henka の B：口を右上に向け、混合物の上部を加熱。
+ ink(c);text(c,'図2',170,24,16);text(c,'鉄粉と硫黄の粉末の混合物',170,58,13);
+ const bx=215,by=96,angle=.85,hit={x:bx-Math.sin(angle)*78,y:by+Math.cos(angle)*78};
+ burner(c,hit.x+7,hit.y+102,true,44);
+ c.save();c.translate(bx,by);c.rotate(angle);tube(c,-24,0,48,175,css('--map'),0);mixtureDraw(c,-20,112,40,54);hatch(c,-20,78,40,34);c.restore();
+ ink(c);line(c,bx+8,by+16,bx+70,by+16);line(c,bx+70,by-20,bx+70,by+190);line(c,bx+35,by+190,bx+100,by+190);
+ text(c,'混合物の上部を加熱する',170,346,13);
+}
+function kairoPanel(c){
+ // henka のビーカー・ガラス棒・目盛りの数値を出さない温度計。
+ ink(c);text(c,'図3',170,24,16);text(c,'鉄粉・活性炭・食塩水',170,58,13);
+ const cx=142,top=202,bottom=top+120,thermoX=187,initialY=top-25,liquidY=initialY-56;
+ path(c,[[cx-65,top],[cx-65,bottom],[cx+65,bottom],[cx+65,top]]);
+ for(let i=0;i<30;i++){ink(c);circle(c,cx-53+(i*17)%106,bottom-15-(i%3)*7,3,i%2?material.iron:material.black);}
+ line(c,cx-40,bottom-18,cx+5,top-75);line(c,cx-35,bottom-18,cx+10,top-75);
+ box(c,thermoX-7,92,14,220,css('--map'));circle(c,thermoX,top+108,11,css('--muted'));
+ c.fillStyle=css('--muted');c.fillRect(thermoX-4,liquidY,8,top+105-liquidY);
+ c.fillStyle=css('--warm');c.fillRect(thermoX-4,liquidY,8,initialY-liquidY);
+ ink(c);line(c,thermoX-17,initialY,thermoX+29,initialY);text(c,'はじめの温度',272,initialY,11);text(c,'温度計',thermoX,76,12);
+ text(c,'ビーカー',145,346,13);
+}
+const EXP_PH=380;
+function experimentPanel(W,i){return {x:W===1020?i*340:0,y:W===1020?0:i*EXP_PH,w:340,h:EXP_PH};}
+function drawExperiments(c,W,H){[steelPanel,fesPanel,kairoPanel].forEach((draw,i)=>{const p=experimentPanel(W,i);c.save();c.translate(p.x,p.y);draw(c);c.restore();});}
+function drawBottle(c,W,H){
+ // shitsuryo の密閉できる容器と電子てんびん。反応前の形。
+ const x=W/2,base=300;
+ ink(c);box(c,x-115,base,230,9,css('--panel'));path(c,[[x-100,base+18],[x+100,base+18],[x+112,base+100],[x-112,base+100]],true,css('--panel'));
+ box(c,x-83,base+46,166,42,css('--map'));text(c,(M.CONSERVE.gas.totals[0]/10).toFixed(1)+' g',x,base+67,25,'center',css('--ink'),true);
+ c.save();c.translate(x,base);path(c,[[-58,0],[-64,-138],[-30,-167],[-20,-180],[20,-180],[30,-167],[64,-138],[58,0]],true);
+ c.strokeStyle=material.ink;path(c,[[-50,-8],[-46,-21],[-10,-18],[12,-8]],true,material.white);tube(c,22,-112,22,102,material.water,.62);
+ ink(c);box(c,-24,-189,48,10,css('--panel'));c.restore();
+ text(c,'密閉できる容器',x,36,14);text(c,'ふた',x+95,99,13);ink(c);line(c,x+25,base-184,x+74,103);
+ text(c,'炭酸水素',64,213,12);text(c,'ナトリウム',64,234,12);line(c,x-45,base-18,70,249);
+ text(c,'うすい塩酸',W-64,196,12);line(c,x+34,base-75,W-70,214);
+ GEOMETRY.g4a={scale:{x:x-120,y:base-5,w:240,h:110},container:{x:x-67,y:base-195,w:134,h:200}};
+}
+function drawMassGraph(c,W,H){
+ const a={x:63,y:70,w:W-88,h:260},xy=(m,o)=>[a.x+m/2*a.w,a.y+a.h-o*a.h];
+ ink(c);text(c,'結びついた酸素の質量〔g〕',W/2,23,12);
+ c.strokeStyle=css('--line');c.lineWidth=.7;
+ for(let i=0;i<=10;i++){const x=a.x+i*a.w/10;line(c,x,a.y,x,a.y+a.h);const y=a.y+i*a.h/10;line(c,a.x,y,a.x+a.w,y);}
+ ink(c);line(c,a.x,a.y,a.x,a.y+a.h);line(c,a.x,a.y+a.h,a.x+a.w,a.y+a.h);
+ for(let i=0;i<=4;i++)text(c,(i*.5).toFixed(1),a.x+i*a.w/4,a.y+a.h+21,11,'center',css('--ink'),true);
+ for(let i=0;i<=5;i++)text(c,(i*.2).toFixed(1),a.x-10,a.y+a.h-i*a.h/5,11,'right',css('--ink'),true);
+ text(c,'金属の質量〔g〕',W/2,H-16,12);
+ for(const metal of ['cu','mg']){
+  const z=M.METALS[metal];ink(c);c.lineWidth=2;c.setLineDash(metal==='mg'?[7,5]:[]);const end=xy(z.masses.at(-1)/100,M.oxygenFull(metal,z.masses.at(-1))/100);line(c,a.x,a.y+a.h,...end);c.setLineDash([]);
+  z.masses.forEach(v=>{const [x,y]=xy(v/100,M.oxygenFull(metal,v)/100);if(metal==='cu'){c.fillStyle=css('--ink');circle(c,x,y,3.2,css('--ink'));}else{c.fillStyle=css('--ink');c.fillRect(x-3,y-3,6,6);}});
+ }
+ text(c,'銅',W-52,xy(2,.5)[1]+20,13);text(c,'マグネシウム',W*.64,48,13);
+ const mg=xy(1.5,M.oxygenFull('mg',150)/100);
+ GEOMETRY.g4b={plot:{...a},mgPoint:{x:mg[0]-12,y:mg[1]-12,w:24,h:24},cu:{x:a.x-6,y:xy(2,.5)[1]-10,w:a.w+12,h:a.h/2+20}};
+}
+const GRAPH_PH=320;
+function drawGasGraphs(c,W,H){graphOptions.forEach((points,i)=>{
+ const p=panelAt(W,i,GRAPH_PH),x0=p.x+42,y0=p.y+92,pw=132,ph=150,xy=(x,y)=>[x0+x/1.5*pw,y0+ph-y/6*ph];
+ ink(c);text(c,KEYS[i],p.x+95,p.y+18,16);text(c,'発生した二酸化炭素の',p.x+95,p.y+46,11);text(c,'質量〔g〕',p.x+95,p.y+65,11);
+ c.strokeStyle=css('--line');c.lineWidth=.7;
+ for(let j=0;j<=5;j++){const x=x0+j*pw/5;line(c,x,y0,x,y0+ph);}for(let j=0;j<=6;j++){const y=y0+j*ph/6;line(c,x0,y,x0+pw,y);}
+ ink(c);line(c,x0,y0,x0,y0+ph);line(c,x0,y0+ph,x0+pw,y0+ph);
+ for(let j=0;j<=5;j++)text(c,(j*.3).toFixed(1),x0+j*pw/5,y0+ph+20,11,'center',css('--ink'),true);
+ for(let j=0;j<=6;j++)text(c,String(j),x0-9,y0+ph-j*ph/6,11,'right',css('--ink'),true);
+ c.lineWidth=2;path(c,points.map(([x,y])=>xy(x,y)));text(c,'炭素の質量〔g〕',p.x+105,p.y+294,12);
+ });}
+const FIGS={},FIG_DEFS={
+ g1a:{lw:cv=>cv.clientWidth<560?420:760,lh:cv=>cv.clientWidth<560?650:410,draw:drawDecompHeat},
+ g1b:{lw:cv=>cv.clientWidth<560?420:760,lh:cv=>cv.clientWidth<560?530:435,draw:drawElectrolysis},
+ g2a:{four:true,ph:210,draw:atomPanels},
+ g2b:{lw:cv=>cv.clientWidth<600?380:760,lh:cv=>cv.clientWidth<600?340:230,draw:silverDiagram},
+ g2c:{four:true,ph:260,draw:silverOptions},
+ g3a:{lw:cv=>cv.clientWidth<600?340:1020,lh:cv=>cv.clientWidth<600?EXP_PH*3:EXP_PH,draw:drawExperiments},
+ g4a:{lw:()=>420,lh:()=>430,draw:drawBottle},
+ g4b:{lw:cv=>cv.clientWidth<560?380:600,lh:()=>390,draw:drawMassGraph},
+ g5a:{lw:cv=>cv.clientWidth<560?420:760,lh:cv=>cv.clientWidth<560?650:430,draw:drawReduction},
+ g5b:{four:true,ph:GRAPH_PH,draw:drawGasGraphs}
+};
+for(const d of Object.values(FIG_DEFS))if(d.four){d.lw=cv=>cv.clientWidth>0&&cv.clientWidth<NARROW4?380:760;d.lh=cv=>d.ph*(d.lw(cv)===760?1:2);}
+function hlRect(c,x,y,w,h){c.save();c.strokeStyle=css('--focus');c.fillStyle=css('--focus');c.lineWidth=3;c.setLineDash([8,6]);c.globalAlpha=.12;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeRect(x,y,w,h);c.restore();}
+function markBox(c,b){if(!b)throw Error('focusの部品がありません');hlRect(c,b.x,b.y,b.w,b.h);}
+function apparatusFocus(id,parts){return c=>parts.forEach(key=>markBox(c,GEOMETRY[id][key]));}
+function expFocus(c,W,i){const p=experimentPanel(W,i);hlRect(c,p.x+7,p.y+66,p.w-14,p.h-82);}
+const FOCUS={
+ g1a:{heatedTubeBurner:apparatusFocus('g1a',['heatedTube','burner']),droplets:apparatusFocus('g1a',['droplets'])},
+ g1b:{gases:apparatusFocus('g1b',['cathodeTube','anodeTube'])},
+ g2a:{p02:(c,W)=>[0,2].forEach(i=>{const p=panelAt(W,i,210);markBox(c,{x:p.x+5,y:p.y+5,w:180,h:200});}),p1:(c,W)=>{const p=panelAt(W,1,210);markBox(c,{x:p.x+5,y:p.y+5,w:180,h:200});}},
+ g2b:{left:apparatusFocus('g2b',['left'])},
+ g3a:{thermometer:(c,W)=>{const p=experimentPanel(W,2);hlRect(c,p.x+168,p.y+84,38,245);},fes:(c,W)=>expFocus(c,W,1),all:(c,W)=>[0,1,2].forEach(i=>expFocus(c,W,i)),steel:(c,W)=>{const p=experimentPanel(W,0);hlRect(c,p.x+123,p.y+146,94,66);}},
+ g4a:{scale:apparatusFocus('g4a',['scale']),container:apparatusFocus('g4a',['container'])},
+ g4b:{mgPoint:apparatusFocus('g4b',['mgPoint']),cu:apparatusFocus('g4b',['cu']),both:apparatusFocus('g4b',['plot'])},
+ g5a:{heatedTube:apparatusFocus('g5a',['heatedTube'])},
+ g5b:{bend:(c,W)=>{const p=panelAt(W,0,GRAPH_PH);hlRect(c,p.x+42+.9/1.5*132-13,p.y+92+150-3.3/6*150-13,26,26);}}
+};
+function setupFigs(){for(const [id,d]of Object.entries(FIG_DEFS)){const cv=document.getElementById(id),ctx=cv.getContext('2d');FIGS[id]={cv,ctx,...d,fit:fitCanvas(cv,ctx,()=>d.lw(cv))};}}
+function renderFig(id){const f=FIGS[id],W=f.lw(f.cv),H=f.lh(f.cv),cw=Math.round(W*2),ch=Math.round(H*2);if(f.cv.width!==cw)f.cv.width=cw;if(f.cv.height!==ch)f.cv.height=ch;f.fit();f.ctx.setTransform(2,0,0,2,0,0);f.ctx.clearRect(0,0,W,H);f.draw(f.ctx,W,H);
+ for(const target of focus?[focus,...(focus.also||[])]:[]){if(target.fig!==id)continue;const special=FOCUS[id]?.[target.key];if(special)special(f.ctx,W,H);else if(f.four){const p=panelAt(W,+target.key.slice(1),f.ph);hlRect(f.ctx,p.x+5,p.y+5,p.w-10,p.h-10);}else throw Error('focusがありません '+id+':'+target.key);}}
+const renderAllFigs=()=>Object.keys(FIGS).forEach(renderFig);
+let focus=null;
+  // ---------- 描画とふるまい（電流の総まとめと同じ） ----------
+  const picked = DAIMON.map(d => d.qs.map(() => null));
+  const root = document.getElementById('daimon'), board = document.getElementById('board');
+  const chLink = (n) => { const [name, href] = CH[n]; return `<a href="${href}">${n}章「${name}」</a>`; };
+  root.innerHTML = DAIMON.map((d, i) => `<section class="daimon" id="d${i + 1}" aria-labelledby="d${i + 1}-h">
+    <h2 id="d${i + 1}-h"><span class="num">大問${i + 1}</span>${d.title}<small>${d.ch.map(n => n + '章').join('・')}</small></h2>
+    <p class="lead">${numText(d.lead)}</p>${d.figs}${d.tables() ? `<div class="tables">${d.tables()}</div>` : ''}
+    <ol class="qs" data-d="${i}"></ol>
+    <div class="dfoot"><span>得点 <span class="score" id="s${i}"></span></span><span>動かして確かめる → ${d.ch.map(chLink).join('・')}</span><button type="button" class="qbtn retry" data-retry="${i}">やり直す</button></div>
+  </section>`).join('');
+
+  function renderQs(i) {
+    const d = DAIMON[i], el = root.querySelector(`ol.qs[data-d="${i}"]`);
+    el.innerHTML = d.qs.map((q, j) => {
+      const p = picked[i][j], long = q.choices.some(c => c.length > 22);
+      const choices = q.choices.map((c, k) => { const mark = p === null ? '' : k === q.answer ? 'ok' : k === p ? 'ng' : ''; return `<button type="button" data-pick="${i}:${j}:${k}" data-mark="${mark}"${p === null ? '' : ' disabled'}>${q.noKey ? '' : `<span class="k">${KEYS[k]}</span>`}<span>${numText(c)}</span></button>`; }).join('');
+      const ex = p === null ? '' : `<div class="explain"><div class="verdict ${p === q.answer ? 'ok' : 'ng'}">${p === q.answer ? '正解' : `ちがう。正解は ${q.noKey ? q.choices[q.answer] : KEYS[q.answer]}`}</div><div><strong>考え方：</strong>${numText(q.explain)}</div>${q.model ? `<div class="model"><strong>記述で答えるなら：</strong>${numText(q.model)}</div>` : ''}${q.focus ? `<button type="button" class="qbtn focus" data-focus="${i}:${j}">${q.focus[0] === 'el' ? '表で確かめる' : '図で確かめる'}</button>` : ''}</div>`;
+      return `<li class="sq"><div class="q"><span class="qn">(${j + 1})</span>${numText(q.q)}</div><div class="choices${long ? ' long' : ''}" role="group" aria-label="(${j + 1}) の選択肢">${choices}</div>${ex}</li>`;
+    }).join('');
+  }
+  const scoreOf = (i) => picked[i].filter((p, j) => p === DAIMON[i].qs[j].answer).length;
+  function renderBoard() {
+    const total = DAIMON.reduce((s, d, i) => s + scoreOf(i), 0), n = DAIMON.reduce((s, d) => s + d.qs.length, 0);
+    board.innerHTML = `<tr><th>大問</th><th>内容</th><th style="text-align:right">得点</th></tr>` +
+      DAIMON.map((d, i) => `<tr><td class="n">${i + 1}</td><td><a href="#d${i + 1}">${d.title}</a></td><td class="s">${scoreOf(i)} / ${d.qs.length}</td></tr>`).join('') +
+      `<tr class="total"><td></td><td>合計</td><td class="s">${total} / ${n}</td></tr>`;
+    DAIMON.forEach((d, i) => { document.getElementById('s' + i).textContent = `${scoreOf(i)} / ${d.qs.length}（${picked[i].filter(p => p !== null).length} 問解答）`; });
+  }
+  function clearFocus(i) {
+    if (!focus || (i !== undefined && focus.d !== i)) return;
+    const old=focus;focus=null;for(const f of [old,...(old.also||[])]){
+    if (f.fig === 'el') { const e = document.getElementById(f.key); if (e) { e.classList.remove('hl'); const linked = document.getElementById(e.dataset.hlWith); if (linked) linked.classList.remove('hl'); } } else renderFig(f.fig); }
+  }
+  root.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.pick) { const [i, j, k] = b.dataset.pick.split(':').map(Number); picked[i][j] = k; renderQs(i); renderBoard(); }
+    else if (b.dataset.retry !== undefined) { const i = +b.dataset.retry; picked[i] = picked[i].map(() => null); clearFocus(i); renderQs(i); renderBoard(); }
+    else if (b.dataset.focus) {
+      const [i, j] = b.dataset.focus.split(':').map(Number), [fig, key] = DAIMON[i].qs[j].focus;
+      clearFocus();
+      focus = { fig, key, d: i, also:(DAIMON[i].qs[j].alsoFocus||[]).map(([fig,key])=>({fig,key})) };
+      for(const related of focus.also){if(related.fig==='el'){const e=document.getElementById(related.key);e.classList.add('hl');const linked=document.getElementById(e.dataset.hlWith);if(linked)linked.classList.add('hl');}else renderFig(related.fig);}
+      let target;
+      if (fig === 'el') { target = document.getElementById(key); target.classList.add('hl'); const linked = document.getElementById(target.dataset.hlWith); if (linked) linked.classList.add('hl'); }
+      else { renderFig(fig); target = FIGS[fig].cv; }
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    }
+  });
+  document.getElementById('retry-all').addEventListener('click', () => { picked.forEach((p, i) => { picked[i] = p.map(() => null); renderQs(i); }); clearFocus(); renderBoard(); });
+
+  document.getElementById('crumbs').innerHTML = NAV.map(([label, href]) => href ? `<a href="${href}">${label}</a>` : `<span>${label}</span>`).join('');
+  DAIMON.forEach((d, i) => renderQs(i));
+  renderBoard();
+  setupFigs();
+  renderAllFigs();
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; renderAllFigs(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAllFigs);
+  if (document.fonts) document.fonts.ready.then(renderAllFigs);
+})();
+
+</script>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

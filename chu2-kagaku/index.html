@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>中2 理科 化学変化と原子・分子｜動かして確かめる教材</title>
+<meta name="description" content="中学2年理科「化学変化と原子・分子」を、実験の装置と原子・分子のモデルを動かして確かめる無料の教材。物質の分解から過不足の計算までの5章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu2-kagaku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中2 理科 化学変化と原子・分子">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="中2 理科 化学変化と原子・分子｜動かして確かめる教材">
+<meta property="og:description" content="中学2年理科「化学変化と原子・分子」を、実験の装置と原子・分子のモデルを動かして確かめる無料の教材。物質の分解から過不足の計算までの5章と、入試形式の総まとめ。ログイン不要・広告なし。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu2-kagaku/">
+<meta property="og:image" content="https://rikasimlab.github.io/chu2-kagaku/ogp/mokuji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+
+:root { --paper:#eef1f4;--map:#f7f9fa;--panel:#ffffff;--ink:#17202a;--muted:#5f6b78;--line:#cfd6dd;--focus:#2a5d8f;--cell:#e1e9f0;
+/* 共通チェックの互換用定義。描画・装飾には参照しない。 */
+--warm:#d6451e;--cool:#1f63b3;
+--font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; }
+* { box-sizing:border-box; } body { margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6; }
+.app { max-width:1120px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px; }
+nav.crumbs {display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;} a {color:var(--focus);} nav.crumbs a {text-decoration:none;} .todo,.hint {color:var(--muted);}
+header {display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;} .cartouche {max-width:100%;padding:12px 16px;background:var(--panel);border:1.5px solid var(--ink);}
+.cartouche h1 {margin:0;font-size:clamp(21px,2.8vw,28px);line-height:1.4;} .cartouche p {margin:4px 0 0;font-size:13px;color:var(--muted);} .intro {flex:1 1 330px;min-width:0;} h2 {margin:0 0 8px;font-size:20px;} .intro p {margin:0;color:var(--muted);font-size:14px;} h3 {font-size:14px;margin:0 0 6px;}
+p {margin:0 0 8px;} .num {font-family:var(--font-num);font-variant-numeric:tabular-nums;} sub {line-height:0;}
+.controls {padding:12px 16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px;} .seg,.actions {display:flex;flex-wrap:wrap;gap:6px;}
+button {font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:34px;padding:5px 12px;cursor:pointer;max-width:100%;}
+button[aria-pressed="true"] {border-color:var(--focus);background:var(--cell);font-weight:700;} button:focus-visible,a:focus-visible {outline:2px solid var(--focus);outline-offset:2px;} button:disabled {opacity:.4;cursor:default;} .go {border:2px solid var(--ink);font-weight:700;}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;}.panel {background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0;} figure {margin:0;} figcaption {font-weight:700;font-size:14px;margin-bottom:8px;} figcaption span {font-weight:400;color:var(--muted);} canvas {display:block;width:100%;height:auto;} .wide {grid-column:1/-1;}
+.hint {font-size:13px;} .tw {overflow-x:auto;max-width:100%;} table.rt {width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:14px;} table.rt th,table.rt td {padding:8px;border-bottom:1px solid var(--line);text-align:left;} table.rt thead th {font-size:12px;color:var(--muted);} .on {background:var(--cell);font-weight:700;} .tabs {display:flex;border-bottom:1px solid var(--line);margin-bottom:12px;} .tabs button {border:0;border-bottom:2px solid var(--ink);font-weight:700;} .tabpanel {display:grid;gap:12px;} .rules,.why {font-size:14px;} .why {border-left:3px solid var(--focus);padding-left:12px;} .why strong {display:block;}
+#amounts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:12px 0;} .amount {display:flex;align-items:center;gap:6px;min-width:0;border-bottom:1px solid var(--line);padding:7px 0;} .select-sub {flex:1;text-align:left;padding:5px;min-width:0;} .step {min-width:34px;padding:4px;} output {min-width:22px;text-align:center;} .side-tag {font-size:12px;color:var(--muted);display:block;} #equation {font-size:clamp(18px,3vw,28px);font-weight:700;color:var(--focus);overflow-wrap:anywhere;margin:10px 0;} #status {font-weight:700;color:var(--focus);} #steps {padding-left:0;list-style:none;font-size:14px;margin:14px 0;} #steps li {padding:6px 10px;border-left:3px solid transparent;} #steps li[aria-current="step"] {border-left-color:var(--focus);background:var(--cell);font-weight:700;} .reference {min-width:0;} .reference h2 {margin-top:12px;} #symbol-table td {min-width:76px;} footer {font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+@media(max-width:700px) {.grid {grid-template-columns:1fr;}#amounts {grid-template-columns:1fr;}.app {padding-inline:12px;}.panel {padding:8px;} }
+@media(pointer: coarse) {button,nav.crumbs a,[role="tab"] {min-height:44px;min-width:44px;}nav.crumbs a {display:inline-flex;align-items:center;}.step {width:44px;}.ch h2 a {display:inline-flex;align-items:center;min-height:44px;} }
+@media(prefers-reduced-motion: reduce) { * {scroll-behavior:auto;} }
+  .chapters { list-style: none; margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .ch { position: relative; display: grid; grid-template-columns: 3em 1fr auto; column-gap: 14px; align-items: baseline; padding: 18px 4px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .ch .num { font-family: var(--font-num); font-weight: 600; font-size: 22px; line-height: 1; color: var(--ink); }
+  .ch h2 { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .ch h2 a { color: var(--focus); text-decoration: none; }
+  .ch h2 a::after { content: ""; position: absolute; inset: 0; }
+  .ch:hover h2 a { text-decoration: underline; text-underline-offset: .18em; }
+  .ch h2 a:focus-visible { outline: none; }
+  .ch h2 a:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ch .sum { margin: 4px 0 0; font-size: 14.5px; }
+  .ch .kw { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .ch .state { font-size: 14px; white-space: nowrap; color: var(--muted); }
+  .ch .state.open { color: var(--focus); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+  .ch.todo .num, .ch.todo h2 { color: var(--muted); }
+  .note { margin: 20px 0 0; font-size: 13px; color: var(--muted); max-width: 46em; }
+  @media (max-width: 520px) {
+    .hero { height: 240px; }
+    .ch { grid-template-columns: 2.4em 1fr; row-gap: 6px; }
+    .ch .state { grid-column: 2; justify-self: start; }
+  }
+
+.app {max-width:880px;display:block;} .hero {display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.2fr);align-items:start;border:1.5px solid var(--ink);background:var(--map);padding:14px;gap:12px;} .hero .cartouche {position:static;} .hero h1 {font-size:28px;} .hero canvas {width:100%;height:auto;align-self:center;} .lead {font-size:15px;margin:16px 0 0;}.ch .sum {margin-top:4px;} .ch .kw {margin-top:4px;} .ch {min-width:0;} .ch>div {min-width:0;}
+@media(max-width:650px){.hero {display:flex;flex-direction:column;height:auto;}.hero .cartouche {width:100%;}.hero canvas {width:100%;}.hero h1 {font-size:25px;}}
+
+  .up { margin: 0 0 10px; font-size: 14px; }
+  .up a { color: var(--focus); text-underline-offset: .18em; }
+  @media (pointer: coarse) { .up a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <p class="up"><a href="../">← 全単元の目次</a></p><div class="hero"><div class="cartouche"><h1>中2 化学変化と原子・分子</h1><p>粒子のモデルで、変化の前後を比べる。</p></div><canvas id="map" width="420" height="300" aria-label="水分子 2 個が水素分子 2 個と酸素分子 1 個に組みかわり、また水に戻る"></canvas></div><p class="lead">物質は原子からできている。化学変化では原子の組み合わせが変わるだけで、原子の種類と数は変わらない。だから全体の質量も変わらない——粒子のモデルと実験の数値で確かめる。</p>
+  <p class="lead"><strong>無料・ログイン不要・広告なし。</strong><a href="../about.html">この教材について（出典・作者）</a></p><ol class="chapters"><li class="ch"><span class="num">1</span><div><h2><a href="bunkai.html">物質の分解</a></h2><p class="sum">炭酸水素ナトリウムや酸化銀を加熱すると、別の物質に分かれる。水に電流を流すと、水素と酸素に分かれる。</p><p class="kw">熱分解・電気分解・石灰水・塩化コバルト紙</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">2</span><div><h2><a href="hannoshiki.html">原子・分子と化学反応式</a></h2><p class="sum">物質を原子・分子のモデルと化学式で表し、矢印の左右で原子の種類と数をそろえて化学反応式をつくる。</p><p class="kw">原子・分子・元素記号・化学式・単体と化合物・係数</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">3</span><div><h2><a href="henka.html">いろいろな化学変化</a></h2><p class="sum">鉄と硫黄が結びつく変化、酸化と燃焼、酸化銅の還元、化学変化と熱の出入り。</p><p class="kw">酸化・燃焼・還元・発熱反応・吸熱反応</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">4</span><div><h2><a href="shitsuryo.html">質量保存と質量の比</a></h2><p class="sum">化学変化の前後で全体の質量は変わらない。金属と結びつく酸素の質量の比は決まっている。</p><p class="kw">質量保存の法則・銅と酸素・マグネシウムと酸素</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">5</span><div><h2><a href="kafusoku.html">過不足・未反応の計算</a></h2><p class="sum">一方があまるとき、混合物のとき、加熱が足りないときに、できる物質の質量を求める。</p><p class="kw">過不足・未反応・混合物</p></div><span class="state open">開く</span></li>
+<li class="ch"><span class="num">総</span><div><h2><a href="matome.html">総まとめ（入試形式）</a></h2><p class="sum">高校入試と同じ「文章・図・表・小問」の大問 5 つ。1〜5章をまたいで、用語 → 読み取り → 計算 → 理由の順に解く</p></div><span class="state open">開く</span></li></ol><p class="note">原子のモデルの色・大きさはこの教材の約束。輪の中の元素記号で原子の種類を表す。</p></div>
+<script id="chem-model">
+// ===== 原子・物質・反応のモデル（1・3章で写す節） =====
+(function () {
+'use strict';
+const ATOM = Object.fromEntries(Object.entries({H:['#ffffff','#17202a',.72],O:['#cfd5dc','#17202a',1],C:['#4b5058','#ffffff',1],N:['#e9ecef','#17202a',1],Na:['#dfe3d6','#17202a',1],Cl:['#e6eddc','#17202a',1],Fe:['#8e949c','#17202a',1],S:['#f0cf45','#17202a',1],Mg:['#bfc4ca','#17202a',1],Cu:['#b8733d','#ffffff',1],Ag:['#e8eaed','#17202a',1]}).map(([el,[fill,ink,r]])=>[el,{fill,ink,r}]));
+// 座標は通常の原子の半径を 1 とした値。接する中心の間隔は半径の和 × 0.82。
+const A=(el,x,y)=>({el,x,y}),d=1.64,h=1.72*.82;
+const pair=(a,b)=>{const t=(ATOM[a].r+ATOM[b].r)*.82;return [A(a,-t/2,0),A(b,t/2,0)];};
+const carbonate=[A('C',0,0),A('O',0,-d),A('O',-d*Math.sqrt(3)/2,d/2),A('O',d*Math.sqrt(3)/2,d/2)];
+const SUBST={};
+function subst(id,name,atoms,kind,particle){SUBST[id]={name,formula:id,atoms,kind,particle};}
+subst('H2','水素',pair('H','H'),'単体',true);
+subst('O2','酸素',pair('O','O'),'単体',true);
+subst('N2','窒素',pair('N','N'),'単体',true);
+subst('H2O','水',[A('O',0,-.35),A('H',-h*.8,-.35+h*.6),A('H',h*.8,-.35+h*.6)],'化合物',true);
+subst('CO2','二酸化炭素',[A('O',-d,0),A('C',0,0),A('O',d,0)],'化合物',true);
+subst('NH3','アンモニア',[A('N',0,-.5),A('H',-h*.866,-.5+h*.5),A('H',0,-.5+h),A('H',h*.866,-.5+h*.5)],'化合物',true);
+for(const [id,name] of [['Cu','銅'],['Fe','鉄'],['Mg','マグネシウム'],['Ag','銀'],['C','炭素'],['S','硫黄']])subst(id,name,[A(id,0,0)],'単体',false);
+subst('NaCl','塩化ナトリウム',pair('Na','Cl'),'化合物',false);
+subst('CuO','酸化銅',pair('Cu','O'),'化合物',false);
+subst('MgO','酸化マグネシウム',pair('Mg','O'),'化合物',null);
+subst('Ag2O','酸化銀',[A('Ag',-d,0),A('O',0,0),A('Ag',d,0)],'化合物',null);
+subst('FeS','硫化鉄',pair('Fe','S'),'化合物',null);
+subst('NaHCO3','炭酸水素ナトリウム',[A('Na',-d*Math.sqrt(3)/2-d,d/2),A('H',0,-d-h),...carbonate],'化合物',null);
+subst('Na2CO3','炭酸ナトリウム',[A('Na',-d*Math.sqrt(3)/2-d,d/2),...carbonate,A('Na',d*Math.sqrt(3)/2+d,d/2)],'化合物',null);
+const REACTIONS={
+water:{name:'水の電気分解',group:'分解',left:['H2O'],right:['H2','O2'],coeff:[2,2,1]},
+nahco3:{name:'炭酸水素ナトリウムの熱分解',group:'分解',left:['NaHCO3'],right:['Na2CO3','CO2','H2O'],coeff:[2,1,1,1]},
+ag2o:{name:'酸化銀の熱分解',group:'分解',left:['Ag2O'],right:['Ag','O2'],coeff:[2,4,1]},
+h2o2:{name:'水素と酸素が結びつく',group:'物質どうしが結びつく',left:['H2','O2'],right:['H2O'],coeff:[2,1,2]},
+fes:{name:'鉄と硫黄が結びつく',group:'物質どうしが結びつく',left:['Fe','S'],right:['FeS'],coeff:[1,1,1]},
+mgo:{name:'マグネシウムと酸素が結びつく',group:'物質どうしが結びつく',left:['Mg','O2'],right:['MgO'],coeff:[2,1,2]},
+cuo:{name:'銅と酸素が結びつく',group:'物質どうしが結びつく',left:['Cu','O2'],right:['CuO'],coeff:[2,1,2]},
+cuoc:{name:'酸化銅と炭素',group:'酸化物から酸素をうばう',left:['CuO','C'],right:['Cu','CO2'],coeff:[2,1,2,1]}
+};
+function countAtoms(formula){const out={},parts=[...formula.matchAll(/([A-Z][a-z]?)(\d*)/g)];if(parts.map(m=>m[0]).join('')!==formula||!parts.length)throw Error('化学式を読めません');for(const m of parts)out[m[1]]=(out[m[1]]||0)+(Number(m[2])||1);return out;}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function balance(reactionId,counts){const r=REACTIONS[reactionId];if(!r)throw Error('変化を選んでください');const ids=[...r.left,...r.right];if(counts.length!==ids.length||counts.some(n=>!Number.isInteger(n)||n<1))throw Error('個数を確かめてください');const left={},right={};ids.forEach((id,i)=>{const side=i<r.left.length?left:right;for(const [el,n] of Object.entries(countAtoms(id)))side[el]=(side[el]||0)+n*counts[i];});const elements=[...new Set([...Object.keys(left),...Object.keys(right)])];const rows=elements.map(el=>({el,left:left[el]||0,right:right[el]||0,diff:(left[el]||0)-(right[el]||0)}));const balanced=rows.every(v=>v.diff===0),ratio=counts[0]/r.coeff[0],sameRatio=counts.every((n,i)=>n===r.coeff[i]*ratio),divisor=counts.reduce(gcd);return {left,right,rows,balanced,sameRatio,divisor,reducible:balanced&&sameRatio&&divisor>1,correct:balanced&&counts.every((n,i)=>n===r.coeff[i])};}
+const unicode=s=>s.replace(/\d/g,n=>'₀₁₂₃₄₅₆₇₈₉'[Number(n)]);
+function equation(reactionId,counts){const r=REACTIONS[reactionId];let i=0;const side=ids=>ids.map(id=>{const n=counts[i++];return (n===1?'':n)+unicode(id);}).join(' ＋ ');return side(r.left)+' → '+side(r.right);}
+// 化学式だけを渡す。係数は別にして、右下の数字にしない。
+function chemTokens(s){return [...s.matchAll(/[A-Z][a-z]?|\d+/g)].map(m=>({s:m[0],sub:/^\d/.test(m[0])}));}
+function chemHTML(s){return chemTokens(s).map(t=>t.sub?'<sub class="num">'+t.s+'</sub>':t.s).join('');}
+function termHTML(id,n){return (n===1?'':'<span class="num">'+n+'</span>')+chemHTML(id);}
+function equationHTML(id,counts){const r=REACTIONS[id];let i=0;const side=ids=>ids.map(s=>termHTML(s,counts[i++])).join(' ＋ ');return side(r.left)+' → '+side(r.right);}
+function atomBounds(id){const a=SUBST[id].atoms;return {x0:Math.min(...a.map(p=>p.x-ATOM[p.el].r)),x1:Math.max(...a.map(p=>p.x+ATOM[p.el].r)),y0:Math.min(...a.map(p=>p.y-ATOM[p.el].r)),y1:Math.max(...a.map(p=>p.y+ATOM[p.el].r))};}
+window.ChemModel={ATOM,SUBST,REACTIONS,countAtoms,balance,equation,chemTokens,chemHTML,termHTML,equationHTML,atomBounds};
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+// ===== 共通の描画（1・3章で写す節） =====
+const {ATOM,SUBST,REACTIONS,countAtoms,balance,equation,chemTokens,chemHTML,termHTML,equationHTML,atomBounds}=window.ChemModel;
+const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TEXT_MIN=11;
+function text(c,s,x,y,size=13,align='center',col=css('--ink'),num=false){c.font=`500 ${size}px ${css(num?'--font-num':'--font-body')}`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y);}
+function line(c,x,y,xx,yy){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
+function wrap(c,s,x,y,width,size=12){c.font=`500 ${size}px ${css('--font-body')}`;let row='',n=0;const lh=size*(c.kScale||1)*1.6;for(const ch of s){if(c.measureText(row+ch).width>width&&row){text(c,row,x,y+n*lh,size);n++;row='';}row+=ch;}if(row)text(c,row,x,y+n++*lh,size);return n*lh;}
+function chem(c,s,x,y,size=22,coefficient=1){const k=c.kScale||1,tokens=chemTokens(s);if(coefficient!==1)tokens.unshift({s:String(coefficient),sub:false,coefficient:true});const tt=tokens.map(t=>{const font=`700 ${t.sub?size*.68:size}px ${css(t.sub||t.coefficient?'--font-num':'--font-body')}`;c.font=font;return {...t,font,width:c.measureText(t.s).width};});let at=x-tt.reduce((a,t)=>a+t.width,0)/2;c.textAlign='left';c.textBaseline='middle';c.fillStyle=css('--ink');const marks=[];for(const t of tt){c.font=t.font;const ty=y+(t.sub?size*.3*k:0);c.fillText(t.s,at,ty);marks.push({...t,x:at+t.width/2,y:ty});at+=t.width;}return marks;}
+function drawAtom(c,el,x,y,r){const a=ATOM[el],radius=r*a.r*(c.kScale||1);c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fillStyle=a.fill;c.fill();c.strokeStyle='#17202a';c.lineWidth=1.2;c.stroke();c.font=`700 ${Math.min(14,r*.85)}px ${css('--font-body')}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=a.ink;c.fillText(el,x,y);}
+function substAtoms(c,id,x,y,scale=1){const k=c.kScale||1;return SUBST[id].atoms.map(a=>({el:a.el,x:x+a.x*15*scale*k,y:y+a.y*15*scale*k,r:15*scale}));}
+function drawSubst(c,id,x,y,scale=1){const atoms=substAtoms(c,id,x,y,scale);atoms.forEach(a=>drawAtom(c,a.el,a.x,a.y,a.r));return atoms;}
+function prepare(cv,c,w,h){const dpr=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=css('--map');c.fillRect(0,0,w,h);}
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+// ===== 目次：水の組みかえだけをくり返す =====
+const cv=$('map'),ctx=cv.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)'),fit=fitCanvas(cv,ctx,()=>420);
+let frame=0,elapsed=0,last=0;
+function positions(){const k=ctx.kScale||1;
+ const source=[...substAtoms(ctx,'H2O',110,125),...substAtoms(ctx,'H2O',300,125)];
+ const target=[...substAtoms(ctx,'H2',80,210),...substAtoms(ctx,'H2',205,210),...substAtoms(ctx,'O2',335,210)];
+ const remaining=target.slice();return source.map((a,i)=>{const j=remaining.findIndex(b=>b.el===a.el);return {from:a,to:remaining.splice(j,1)[0],i,k};});}
+function draw(){fit();prepare(cv,ctx,420,300);text(ctx,'原子の種類と数は変わらない',210,20,13);chem(ctx,'H2O',210,53,21,2);
+ const pairs=positions();
+ if(motion.matches){drawSubst(ctx,'H2O',110,106);drawSubst(ctx,'H2O',300,106);text(ctx,'↓',210,157,26);drawSubst(ctx,'H2',80,210);drawSubst(ctx,'H2',205,210);drawSubst(ctx,'O2',335,210);}
+ else {const t=(elapsed%10000)/10000,forward=t<.5,p=forward?t*2:(1-t)*2;const u=Math.max(0,Math.min(1,(p-.2)/.6)),ease=u*u*(3-2*u);pairs.forEach(({from:a,to:b,i,k})=>{const spread=Math.sin(Math.PI*ease)*23*k;drawAtom(ctx,a.el,a.x+(b.x-a.x)*ease+Math.cos(i*2.4)*spread,a.y+(b.y-a.y)*ease+Math.sin(i*2.4)*spread,15);});text(ctx,forward?'↓':'↑',210,166,26);}
+ chem(ctx,'H2',151,267,21,2);text(ctx,'＋',230,267,21);chem(ctx,'O2',296,267,21);}
+function tick(t){if(last)elapsed+=Math.min(100,t-last);last=t;draw();if(!motion.matches&&!document.hidden)frame=requestAnimationFrame(tick);}
+function sync(){cancelAnimationFrame(frame);last=0;draw();if(!motion.matches&&!document.hidden)frame=requestAnimationFrame(tick);}
+motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);new ResizeObserver(draw).observe(cv.parentElement);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);sync();
+window.ChemIndex={snapshot:()=>({elapsed,reduced:motion.matches})};
+
+})();
+</script>
+</body>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

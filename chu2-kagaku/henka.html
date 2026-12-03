@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>いろいろな化学変化｜中2 理科 化学変化と原子・分子</title>
+<meta name="description" content="鉄と硫黄が結びつく変化、酸化と燃焼、酸化銅の還元、化学変化と熱（発熱反応・吸熱反応）。中2理科「化学変化と原子・分子」3章。">
+<link rel="canonical" href="https://rikasimlab.github.io/chu2-kagaku/henka.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="中2 理科 化学変化と原子・分子">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="いろいろな化学変化｜中2 理科 化学変化と原子・分子">
+<meta property="og:description" content="鉄と硫黄が結びつく変化、酸化と燃焼、酸化銅の還元、化学変化と熱（発熱反応・吸熱反応）。中2理科「化学変化と原子・分子」3章。">
+<meta property="og:url" content="https://rikasimlab.github.io/chu2-kagaku/henka.html">
+<meta property="og:image" content="https://rikasimlab.github.io/chu2-kagaku/ogp/henka.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+
+:root { --paper:#eef1f4;--map:#f7f9fa;--panel:#ffffff;--ink:#17202a;--muted:#5f6b78;--line:#cfd6dd;--focus:#2a5d8f;--cell:#e1e9f0;
+/* 問題の正誤表示用。原子の色には使わない。 */
+--warm:#d6451e;--cool:#1f63b3;
+--font-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; } }
+:root[data-theme="dark"] { --paper:#0f1620;--map:#121b26;--panel:#17222e;--ink:#e7eaee;--muted:#98a5b3;--line:#2a3744;--focus:#7fb3ff;--cell:#263748;color-scheme:dark; }
+* { box-sizing:border-box; } body { margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6; }
+.app { max-width:1120px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px; }
+nav.crumbs {display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;} a {color:var(--focus);} nav.crumbs a {text-decoration:none;} .todo,.hint {color:var(--muted);}
+header {display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start;} .cartouche {max-width:100%;padding:12px 16px;background:var(--panel);border:1.5px solid var(--ink);}
+.cartouche h1 {margin:0;font-size:clamp(21px,2.8vw,28px);line-height:1.4;} .cartouche p {margin:4px 0 0;font-size:13px;color:var(--muted);} .intro {flex:1 1 330px;min-width:0;} h2 {margin:0 0 8px;font-size:20px;} .intro p {margin:0;color:var(--muted);font-size:14px;} h3 {font-size:14px;margin:0 0 6px;}
+p {margin:0 0 8px;} .num {font-family:var(--font-num);font-variant-numeric:tabular-nums;} sub {line-height:0;}
+.controls {padding:12px 16px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px;} .seg,.actions {display:flex;flex-wrap:wrap;gap:6px;}
+button {font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:34px;padding:5px 12px;cursor:pointer;max-width:100%;}
+button[aria-pressed="true"] {border-color:var(--focus);background:var(--cell);font-weight:700;} button:focus-visible,a:focus-visible {outline:2px solid var(--focus);outline-offset:2px;} button:disabled {opacity:.4;cursor:default;} .go {border:2px solid var(--ink);font-weight:700;}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;}.panel {background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0;} figure {margin:0;} figcaption {font-weight:700;font-size:14px;margin-bottom:8px;} figcaption span {font-weight:400;color:var(--muted);} canvas {display:block;width:100%;height:auto;} .wide {grid-column:1/-1;}
+.hint {font-size:13px;} .tw {overflow-x:auto;max-width:100%;} table.rt {width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-size:14px;} table.rt th,table.rt td {padding:8px;border-bottom:1px solid var(--line);text-align:left;} table.rt thead th {font-size:12px;color:var(--muted);} .on {background:var(--cell);font-weight:700;} .tabs {display:flex;border-bottom:1px solid var(--line);margin-bottom:12px;} .tabs button {border:0;border-bottom:2px solid var(--ink);font-weight:700;} .tabpanel {display:grid;gap:12px;} .rules,.why {font-size:14px;} .why {border-left:3px solid var(--focus);padding-left:12px;} .why strong {display:block;}
+#amounts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:12px 0;} .amount {display:flex;align-items:center;gap:6px;min-width:0;border-bottom:1px solid var(--line);padding:7px 0;} .select-sub {flex:1;text-align:left;padding:5px;min-width:0;} .step {min-width:34px;padding:4px;} output {min-width:22px;text-align:center;} .side-tag {font-size:12px;color:var(--muted);display:block;} #equation {font-size:clamp(18px,3vw,28px);font-weight:700;color:var(--focus);overflow-wrap:anywhere;margin:10px 0;} #status {font-weight:700;color:var(--focus);} #steps {padding-left:0;list-style:none;font-size:14px;margin:14px 0;} #steps li {padding:6px 10px;border-left:3px solid transparent;} #steps li[aria-current="step"] {border-left-color:var(--focus);background:var(--cell);font-weight:700;} .reference {min-width:0;} .reference h2 {margin-top:12px;} #symbol-table td {min-width:76px;} footer {font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+@media(max-width:700px) {.grid {grid-template-columns:1fr;}#amounts {grid-template-columns:1fr;}.app {padding-inline:12px;}.panel {padding:8px;} }
+@media(pointer: coarse) {button,nav.crumbs a,[role="tab"] {min-height:44px;min-width:44px;}nav.crumbs a {display:inline-flex;align-items:center;}.step {width:44px;}.ch h2 a {display:inline-flex;align-items:center;min-height:44px;} }
+@media(prefers-reduced-motion: reduce) { * {scroll-behavior:auto;} }
+
+.stepper {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}.srow {display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 250px;}.srow input {width:100%;min-width:40px;accent-color:var(--focus);} .srow .step {flex:none;} .srow output {min-width:4em;white-space:nowrap;} .stepper label {font-size:14px;}
+#tests {margin-top:16px;border-top:1px solid var(--line);padding-top:12px;}#test-buttons {margin-bottom:8px;}#test-hint {margin:6px 0;}#equation {font-size:clamp(18px,2.2vw,23px);}#word-equation {font-size:14px;}#rec-results {padding-left:20px;margin:0;font-size:14px;}#rec-results li {margin:0 0 10px;}#rec-state-table th {width:5em;}#result-table {min-width:700px;}#result-table th:first-child {width:15%;}#result-table td:last-child {width:46%;}#count-table td {white-space:nowrap;}#count-table td:first-child {white-space:normal;}#term-table th {min-width:6em;}#note-life {font-size:14px;}#record-empty {font-size:14px;color:var(--muted);}
+@media(max-width:560px) {.stepper label {flex-basis:100%;}.srow {flex-basis:100%;}#test-buttons button {text-align:left;} }
+@media(pointer:coarse) {input[type=range] {min-height:44px;} }
+  .tabs button { font: 700 13px var(--font-body); padding: 8px 12px; background: none; color: var(--muted); border: 0; border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .tabpanel[hidden] { display: none; }
+  .hl { outline: 3px dashed var(--focus); outline-offset: 4px; background: var(--focus-soft); }
+  tr.hl { outline-offset: -3px; }
+  .quiz { gap: 10px; }
+  .qnav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 600 12px var(--font-num); color: var(--muted); cursor: pointer; padding: 0; }
+  .dot[aria-current="true"] { border-color: var(--ink); color: var(--ink); border-width: 2px; }
+  .dot.ok { background: var(--cool); border-color: var(--cool); color: #fff; }
+  .dot.ng { background: var(--warm); border-color: var(--warm); color: #fff; }
+  .dot:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .freq { margin: 0 0 -8px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .fnote { margin: 0; font-size: 11px; color: var(--muted); }
+  .q { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.5; }
+  .choices { display: grid; gap: 6px; }
+  .choices button { text-align: left; font: inherit; font-size: 14px; line-height: 1.4; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+  .choices button .k { font-family: var(--font-num); color: var(--muted); flex: none; }
+  .choices button img { display: block; width: 150px; max-width: 100%; height: auto; border: 1px solid var(--line); }
+  .choices button:focus-visible { outline: 2px solid var(--focus); }
+  .choices button:disabled { cursor: default; }
+  .choices button[data-mark="ok"] { border-color: var(--cool); background: var(--cool-soft); }
+  .choices button[data-mark="ng"] { border-color: var(--warm); background: var(--warm-soft); }
+  .choices button[data-mark="ok"] .k, .choices button[data-mark="ng"] .k { color: inherit; font-weight: 600; }
+  .choices.pics { grid-template-columns: 1fr 1fr; }
+  .explain { margin: 0; padding: 10px 12px; background: var(--cell); font-size: 13px; display: grid; gap: 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--cool); }
+  .verdict.ng { color: var(--warm); }
+  .qbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; min-height: 36px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .qbtn:focus-visible { outline: 2px solid var(--focus); }
+  .qbtn:disabled { opacity: .35; cursor: default; }
+  .qbtn.focus { border-color: var(--focus); color: var(--focus); justify-self: start; }
+  .qfoot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .qfoot .score { margin-left: auto; }
+  .levels { display: flex; gap: 14px; border-bottom: 1px solid var(--line); }
+  .levels button { font: inherit; font-size: 13px; font-weight: 700; padding: 2px 0 6px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; display: flex; gap: 5px; align-items: baseline; }
+  .levels button small { font: 600 11px var(--font-num); color: var(--muted); }
+  .levels button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .levels button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .ldesc { margin: -6px 0 0; font-size: 12px; color: var(--muted); }
+
+:root {--focus-soft:rgba(42,93,143,.12);--cool-soft:#e6eef9;--warm-soft:#fae9e4;}
+@media (prefers-color-scheme: dark) {:root:not([data-theme="light"]) {--focus-soft:rgba(127,179,255,.12);--cool-soft:#1f3344;--warm-soft:#3a2620;}}
+:root[data-theme="dark"] {--focus-soft:rgba(127,179,255,.12);--cool-soft:#1f3344;--warm-soft:#3a2620;}
+.dot {min-width:28px;min-height:28px;}
+.choices.pics {grid-template-columns:repeat(2,minmax(0,1fr));}
+.choices button > span:last-child {min-width:0;overflow-wrap:anywhere;}
+.choices button:disabled {opacity:1;}
+.levels {gap:12px;flex-wrap:wrap;}
+@media(pointer: coarse) {.dot {width:44px;height:44px;}.choices button,.qbtn,.levels button {min-height:44px;}.tabs button {min-height:44px;padding-inline:16px;}}
+
+  .qt { border-collapse: collapse; margin: 8px 0; font-size: 12px; font-weight: 400; width: 100%; border-top: 2px solid var(--ink); }
+  .qt th, .qt td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: center; }
+  .qt th { color: var(--muted); font-weight: 600; }
+  .qt td { font-family: var(--font-body); }
+.qt {table-layout:fixed;overflow-wrap:anywhere;} .qt th:first-child {width:3em;}
+[hidden] {display:none !important;} #main-description {margin-top:12px;font-size:14px;} #finish-steps {font-size:14px;padding-left:24px;} #sub-note {font-size:14px;} .reference table {min-width:620px;} .rise {color:var(--warm);} .fall {color:var(--cool);} #sub-modes {border-top:1px solid var(--line);padding-top:10px;} #rec-rules p {margin:0;}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="crumbs" aria-label="章の一覧"><a href="./">← 目次</a><a href="bunkai.html">1 物質の分解</a><a href="hannoshiki.html">2 原子・分子と化学反応式</a><span aria-current="page">3 いろいろな化学変化</span><a href="shitsuryo.html">4 質量保存と質量の比</a><a href="kafusoku.html">5 過不足・未反応の計算</a></nav>
+<header><div class="cartouche"><p>中2 化学変化と原子・分子</p><h1><span class="num">3</span>章 いろいろな化学変化</h1></div><div class="intro"><h2>結びつく・酸素と結びつく・酸素をうばわれる・熱が出入りする</h2><p>物質どうしが結びつくと、もとの物質とは性質のちがう別の物質ができる。酸素と結びつく変化を酸化、酸化物が酸素をうばわれる変化を還元という。化学変化には熱の出入りがともなう。</p></div></header>
+<section class="controls" aria-label="実験と時間"><div class="seg" id="modes"></div><div class="seg" id="sub-modes" hidden></div><div class="stepper"><label for="n" id="time-label">実験の進み（めやす）</label><span class="srow"><button class="step num" id="n-dn" aria-label="目盛りを戻す">−</button><input type="range" id="n" min="0" max="3" step="1" value="0"><button class="step num" id="n-up" aria-label="目盛りを進める">＋</button><output id="n-out" class="num" for="n">0 / 3</output></span><button class="go" id="play">動かす</button><button id="reset">はじめに戻す</button></div></section>
+<main class="grid">
+<section class="panel wide" id="experiment-panel"><figure><figcaption id="main-caption">実験の装置とようす</figcaption><canvas id="main" width="760" height="400" aria-label="化学変化の実験装置"></canvas><p id="main-description"></p><ol id="finish-steps" hidden><li>ガラス管を石灰水から抜く</li><li>火を消す</li><li>ピンチコックでゴム管を閉じる</li></ol></figure><section id="tests"><h3>確かめる</h3><div class="seg" id="test-buttons"></div><p class="hint" id="test-hint">反応が終わってから調べる</p><canvas id="test" width="760" height="220" aria-label="確かめるための器具と結果"></canvas><p id="test-live" class="hint" role="status" aria-live="polite"></p></section></section>
+<figure class="panel" id="particle-panel"><figcaption id="sub-caption">粒子のモデル <span>場所ごとに見る</span></figcaption><canvas id="sub" width="480" height="360" aria-label="化学変化のモデル"></canvas><div id="equation" aria-label="化学反応式"></div><p id="word-equation"></p><p class="hint" id="particle-note">数はこの図のめやす。どの目盛りでも、変化した物質の原子の種類と数は、できた物質の原子の種類と数と同じ</p><div class="tw" id="count-wrap"><table class="rt" id="count-table"><thead><tr><th scope="col">物質</th><th scope="col">化学式</th><th scope="col">はじめ</th><th scope="col">いま</th></tr></thead><tbody></tbody></table></div><div id="sub-note"></div></figure>
+<aside class="panel"><div class="tabs" role="tablist" aria-label="学習の記録"><button id="tab-rec" role="tab" aria-selected="true" aria-controls="panel-rec">記録</button><button id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz">問題</button></div><div id="panel-rec" class="tabpanel" role="tabpanel" aria-labelledby="tab-rec"><section><h3>いまのようす</h3><table class="rt" id="rec-state-table"><tbody><tr><th>実験</th><td id="rec-name"></td></tr><tr><th>目盛り</th><td id="rec-n" class="num"></td></tr><tr><th>ようす</th><td id="rec-state"></td></tr></tbody></table></section><section><h3>調べた結果</h3><p id="record-empty">まだ調べていない</p><ul id="rec-results"></ul></section><section class="rules" id="rec-rules"><h3>決まり</h3><p id="rules-text"></p></section><section id="rec-why"><h3>なぜ</h3><div class="why" id="why-text"></div></section></div><div id="panel-quiz" class="tabpanel quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></div></aside>
+</main>
+<section class="reference"><h2>化学変化の種類</h2><div class="tw"><table class="rt" id="sum-table"><thead><tr><th>種類</th><th>どんな変化か</th><th>例</th></tr></thead><tbody>
+<tr id="row-fes"><th>物質どうしが結びつく化学変化</th><td>2 種類以上の物質が結びついて、もとの物質とは性質のちがう別の物質ができる</td><td>鉄 ＋ 硫黄 → 硫化鉄<br><span data-equation="fes"></span></td></tr>
+<tr id="row-oxid"><th>酸化</th><td>物質が酸素と結びつく。できた物質を酸化物という</td><td><span data-equation="cuo"></span><br><span data-equation="mgo"></span></td></tr>
+<tr id="row-burn"><th>燃焼</th><td>物質が熱や光を出しながら激しく酸化される</td><td>炭素の燃焼 <span data-equation="co2"></span><br>水素の燃焼 <span data-equation="h2o2"></span></td></tr>
+<tr id="row-reduce"><th>還元</th><td>酸化物が酸素をうばわれる。酸化と同時に起こる</td><td><span data-equation="cuoc"></span></td></tr>
+<tr id="row-exo"><th>発熱反応</th><td>熱を出して、まわりの温度が上がる</td><td>鉄粉の酸化（化学かいろ）、燃焼</td></tr>
+<tr id="row-endo"><th>吸熱反応</th><td>まわりの熱を吸収して、まわりの温度が下がる</td><td>塩化アンモニウムと水酸化バリウム、炭酸水素ナトリウムとクエン酸</td></tr>
+</tbody></table></div></section>
+<section class="reference"><h2>酸化される物質と、できる物質</h2><div class="tw"><table class="rt" id="oxid-table"><thead><tr><th>酸化される物質</th><th>できる物質</th><th>式</th></tr></thead><tbody>
+<tr id="ox-steel"><th>スチールウール（鉄）</th><td>酸化鉄（黒色）</td><td>鉄 ＋ 酸素 → 酸化鉄</td></tr>
+<tr id="ox-mg"><th>マグネシウム</th><td>酸化マグネシウム（白色）</td><td data-equation="mgo"></td></tr>
+<tr id="ox-cu"><th>銅</th><td>酸化銅（黒色）</td><td data-equation="cuo"></td></tr>
+<tr id="ox-c"><th>炭素</th><td>二酸化炭素</td><td data-equation="co2"></td></tr>
+<tr id="ox-h"><th>水素</th><td>水</td><td data-equation="h2o2"></td></tr>
+<tr id="ox-candle"><th>ろうそくのロウ</th><td>二酸化炭素と水</td><td>ロウ ＋ 酸素 → 二酸化炭素 ＋ 水</td></tr>
+</tbody></table></div><div id="note-oxid"><p>金属がさびるのも酸化である。酸化には、燃焼のように激しく進むものだけでなく、さびのようにおだやかに進むものもある。</p><p>砂糖を燃やしたときも、二酸化炭素と水蒸気が発生して空気中へ出ていくので、残った物質の質量は小さくなる。</p></div></section>
+<section class="reference" id="note-reduce"><h2>還元の補足</h2><p>炭素のかわりに水素やエタノールを使っても、酸化銅を還元できる。</p><p>火をつけたマグネシウムを二酸化炭素の中に入れると、マグネシウムは二酸化炭素から酸素をうばって燃え続け、酸化マグネシウムと炭素ができる。</p><p>鉄鉱石から鉄を取り出すのにも、還元が利用されている。</p></section>
+<section class="reference"><h2>熱の出入り</h2><div class="tw"><table class="rt" id="heat-table"><thead><tr><th>化学変化</th><th>温度</th><th>反応の名前</th></tr></thead><tbody>
+<tr id="ht-kairo"><th>鉄粉と活性炭に食塩水を加える（化学かいろ）</th><td class="rise">上がる</td><td>発熱反応</td></tr>
+<tr id="ht-burn"><th>エタノールなどの燃焼</th><td class="rise">上がる</td><td>発熱反応</td></tr>
+<tr id="ht-cao"><th>酸化カルシウムに水を加える</th><td class="rise">上がる</td><td>発熱反応</td></tr>
+<tr id="ht-nh3"><th>塩化アンモニウムと水酸化バリウムを混ぜる</th><td class="fall">下がる</td><td>吸熱反応</td></tr>
+<tr id="ht-citric"><th>クエン酸の水溶液に炭酸水素ナトリウムを加える</th><td class="fall">下がる</td><td>吸熱反応</td></tr>
+</tbody></table></div><p id="note-energy">発熱反応では化学エネルギーが熱エネルギーに変わり、吸熱反応では熱エネルギーが化学エネルギーに変わる。</p></section>
+<footer>粒子の数・目盛り・装置の形と器具の並べ方はこの教材の図（めやす）。原子のモデルの色・大きさはこの教材の約束で、輪の中の元素記号で原子の種類を表す。分子をつくらない物質は原子 1 個か 1 組を代表として描く。硫化鉄の色は図で示していない（斜線）。酸化鉄は化学式で表さず言葉の式で表す。物質の量・温度の数値は教科書によって違うので書かない。</footer>
+</div>
+<script id="chem-model">
+// ===== 原子・物質・反応のモデル（1・3章で写す節） =====
+(function () {
+'use strict';
+const ATOM = Object.fromEntries(Object.entries({H:['#ffffff','#17202a',.72],O:['#cfd5dc','#17202a',1],C:['#4b5058','#ffffff',1],N:['#e9ecef','#17202a',1],Na:['#dfe3d6','#17202a',1],Cl:['#e6eddc','#17202a',1],Fe:['#8e949c','#17202a',1],S:['#f0cf45','#17202a',1],Mg:['#bfc4ca','#17202a',1],Cu:['#b8733d','#ffffff',1],Ag:['#e8eaed','#17202a',1]}).map(([el,[fill,ink,r]])=>[el,{fill,ink,r}]));
+// 座標は通常の原子の半径を 1 とした値。接する中心の間隔は半径の和 × 0.82。
+const A=(el,x,y)=>({el,x,y}),d=1.64,h=1.72*.82;
+const pair=(a,b)=>{const t=(ATOM[a].r+ATOM[b].r)*.82;return [A(a,-t/2,0),A(b,t/2,0)];};
+const carbonate=[A('C',0,0),A('O',0,-d),A('O',-d*Math.sqrt(3)/2,d/2),A('O',d*Math.sqrt(3)/2,d/2)];
+const SUBST={};
+function subst(id,name,atoms,kind,particle){SUBST[id]={name,formula:id,atoms,kind,particle};}
+subst('H2','水素',pair('H','H'),'単体',true);
+subst('O2','酸素',pair('O','O'),'単体',true);
+subst('N2','窒素',pair('N','N'),'単体',true);
+subst('H2O','水',[A('O',0,-.35),A('H',-h*.8,-.35+h*.6),A('H',h*.8,-.35+h*.6)],'化合物',true);
+subst('CO2','二酸化炭素',[A('O',-d,0),A('C',0,0),A('O',d,0)],'化合物',true);
+subst('NH3','アンモニア',[A('N',0,-.5),A('H',-h*.866,-.5+h*.5),A('H',0,-.5+h),A('H',h*.866,-.5+h*.5)],'化合物',true);
+for(const [id,name] of [['Cu','銅'],['Fe','鉄'],['Mg','マグネシウム'],['Ag','銀'],['C','炭素'],['S','硫黄']])subst(id,name,[A(id,0,0)],'単体',false);
+subst('NaCl','塩化ナトリウム',pair('Na','Cl'),'化合物',false);
+subst('CuO','酸化銅',pair('Cu','O'),'化合物',false);
+subst('MgO','酸化マグネシウム',pair('Mg','O'),'化合物',null);
+subst('Ag2O','酸化銀',[A('Ag',-d,0),A('O',0,0),A('Ag',d,0)],'化合物',null);
+subst('FeS','硫化鉄',pair('Fe','S'),'化合物',null);
+subst('NaHCO3','炭酸水素ナトリウム',[A('Na',-d*Math.sqrt(3)/2-d,d/2),A('H',0,-d-h),...carbonate],'化合物',null);
+subst('Na2CO3','炭酸ナトリウム',[A('Na',-d*Math.sqrt(3)/2-d,d/2),...carbonate,A('Na',d*Math.sqrt(3)/2+d,d/2)],'化合物',null);
+const REACTIONS={
+water:{name:'水の電気分解',group:'分解',left:['H2O'],right:['H2','O2'],coeff:[2,2,1]},
+nahco3:{name:'炭酸水素ナトリウムの熱分解',group:'分解',left:['NaHCO3'],right:['Na2CO3','CO2','H2O'],coeff:[2,1,1,1]},
+ag2o:{name:'酸化銀の熱分解',group:'分解',left:['Ag2O'],right:['Ag','O2'],coeff:[2,4,1]},
+h2o2:{name:'水素と酸素が結びつく',group:'物質どうしが結びつく',left:['H2','O2'],right:['H2O'],coeff:[2,1,2]},
+fes:{name:'鉄と硫黄が結びつく',group:'物質どうしが結びつく',left:['Fe','S'],right:['FeS'],coeff:[1,1,1]},
+mgo:{name:'マグネシウムと酸素が結びつく',group:'物質どうしが結びつく',left:['Mg','O2'],right:['MgO'],coeff:[2,1,2]},
+cuo:{name:'銅と酸素が結びつく',group:'物質どうしが結びつく',left:['Cu','O2'],right:['CuO'],coeff:[2,1,2]},
+co2:{name:'炭素と酸素が結びつく',group:'物質どうしが結びつく',left:['C','O2'],right:['CO2'],coeff:[1,1,1]},
+cuoc:{name:'酸化銅と炭素',group:'酸化物から酸素をうばう',left:['CuO','C'],right:['Cu','CO2'],coeff:[2,1,2,1]}
+};
+function countAtoms(formula){const out={},parts=[...formula.matchAll(/([A-Z][a-z]?)(\d*)/g)];if(parts.map(m=>m[0]).join('')!==formula||!parts.length)throw Error('化学式を読めません');for(const m of parts)out[m[1]]=(out[m[1]]||0)+(Number(m[2])||1);return out;}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function balance(reactionId,counts){const r=REACTIONS[reactionId];if(!r)throw Error('変化を選んでください');const ids=[...r.left,...r.right];if(counts.length!==ids.length||counts.some(n=>!Number.isInteger(n)||n<1))throw Error('個数を確かめてください');const left={},right={};ids.forEach((id,i)=>{const side=i<r.left.length?left:right;for(const [el,n] of Object.entries(countAtoms(id)))side[el]=(side[el]||0)+n*counts[i];});const elements=[...new Set([...Object.keys(left),...Object.keys(right)])];const rows=elements.map(el=>({el,left:left[el]||0,right:right[el]||0,diff:(left[el]||0)-(right[el]||0)}));const balanced=rows.every(v=>v.diff===0),ratio=counts[0]/r.coeff[0],sameRatio=counts.every((n,i)=>n===r.coeff[i]*ratio),divisor=counts.reduce(gcd);return {left,right,rows,balanced,sameRatio,divisor,reducible:balanced&&sameRatio&&divisor>1,correct:balanced&&counts.every((n,i)=>n===r.coeff[i])};}
+const unicode=s=>s.replace(/\d/g,n=>'₀₁₂₃₄₅₆₇₈₉'[Number(n)]);
+function equation(reactionId,counts){const r=REACTIONS[reactionId];let i=0;const side=ids=>ids.map(id=>{const n=counts[i++];return (n===1?'':n)+unicode(id);}).join(' ＋ ');return side(r.left)+' → '+side(r.right);}
+// 化学式だけを渡す。係数は別にして、右下の数字にしない。
+function chemTokens(s){return [...s.matchAll(/[A-Z][a-z]?|\d+/g)].map(m=>({s:m[0],sub:/^\d/.test(m[0])}));}
+function chemHTML(s){return chemTokens(s).map(t=>t.sub?'<sub class="num">'+t.s+'</sub>':t.s).join('');}
+function termHTML(id,n){return (n===1?'':'<span class="num">'+n+'</span>')+chemHTML(id);}
+function equationHTML(id,counts){const r=REACTIONS[id];let i=0;const side=ids=>ids.map(s=>termHTML(s,counts[i++])).join(' ＋ ');return side(r.left)+' → '+side(r.right);}
+function atomBounds(id){const a=SUBST[id].atoms;return {x0:Math.min(...a.map(p=>p.x-ATOM[p.el].r)),x1:Math.max(...a.map(p=>p.x+ATOM[p.el].r)),y0:Math.min(...a.map(p=>p.y-ATOM[p.el].r)),y1:Math.max(...a.map(p=>p.y+ATOM[p.el].r))};}
+window.ChemModel={ATOM,SUBST,REACTIONS,countAtoms,balance,equation,chemTokens,chemHTML,termHTML,equationHTML,atomBounds};
+})();
+
+</script>
+<script id="change-model">
+(function(){
+'use strict';
+const spec={
+ "situations": {
+  "fes": [
+   "鉄粉と硫黄の粉末をよく混ぜ、2 本の試験管 A・B に分けた。A はそのままにし、B を加熱する。",
+   "試験管 B の混合物の上部を加熱する。",
+   "反応が始まったところで加熱をやめた。加熱をやめても、熱が出て反応が続く。",
+   "反応が全体に進んで終わった。試験管 B の中は、鉄とも硫黄ともちがう物質（硫化鉄）になった。"
+  ],
+  "oxid/steel": [
+   "スチールウール（鉄）。加熱する前。",
+   "加熱すると、赤くなって燃える。",
+   "黒色の酸化鉄になった。"
+  ],
+  "oxid/mg": [
+   "マグネシウム。加熱する前。",
+   "加熱すると、熱や光を出しながら激しく酸素と結びつく（燃焼）。",
+   "白色の酸化マグネシウムになった。"
+  ],
+  "oxid/cu": [
+   "銅の粉末。加熱する前。",
+   "加熱すると、空気中の酸素と結びついていく。",
+   "黒色の酸化銅になった。"
+  ],
+  "oxid/candle": [
+   "ろうそく。火をつける前。",
+   "燃えている。ロウにふくまれる炭素や水素が、それぞれ酸素と結びつく。",
+   "火を消したあと。残ったろうそくの質量は、火をつける前より小さい。"
+  ],
+  "reduce": [
+   "黒色の酸化銅と炭素の粉末をよく混ぜて試験管に入れた。ガラス管の先は石灰水の中。",
+   "加熱すると気体が出てきて、石灰水が白くにごる。",
+   "反応が終わり、試験管の中に赤色の固体が残った。",
+   "① ガラス管を石灰水から抜く → ② 火を消す → ③ ピンチコックでゴム管を閉じる。この順で終わりにする。"
+  ],
+  "heat/kairo": [
+   "ビーカーに鉄粉と活性炭を入れた。温度計で、はじめの温度をはかる。",
+   "食塩水を数滴加えて、ガラス棒でかき混ぜる。",
+   "温度が上がった。"
+  ],
+  "heat/nh3": [
+   "ビーカーに塩化アンモニウムと水酸化バリウムを入れる。温度計で、はじめの温度をはかる。",
+   "ガラス棒でかき混ぜる。アンモニアが発生する。",
+   "温度が下がった。"
+  ],
+  "heat/citric": [
+   "ビーカーにクエン酸の水溶液を入れた。温度計で、はじめの温度をはかる。",
+   "炭酸水素ナトリウムを加える。二酸化炭素が発生する。",
+   "温度が下がった。"
+  ]
+ },
+ "tests": {
+  "fes": [
+   [
+    "magnet",
+    "磁石を近づける",
+    "試験管 A（加熱していない混合物）と B（加熱後の物質）",
+    "磁石に強く引きつけられるのは、加熱していない A の方",
+    "A には鉄がそのまま混ざっている。B は鉄とは性質のちがう物質になった"
+   ],
+   [
+    "hcl",
+    "うすい塩酸を加える",
+    "A の中の物質と B の中の物質",
+    "A はにおいのない気体（水素）が発生する。B はゆで卵のくさったようなにおいの気体（硫化水素）が発生する",
+    "A は鉄が塩酸と反応した。B は鉄とは別の物質（硫化鉄）になっている"
+   ]
+  ],
+  "oxid/steel": [
+   [
+    "current",
+    "電流が流れるか調べる",
+    "加熱前（鉄）と加熱後（酸化鉄）",
+    "加熱前は電流を通す。加熱後は電流を通さない",
+    "加熱後は鉄とは別の物質（酸化鉄）"
+   ],
+   [
+    "hcl",
+    "うすい塩酸に入れる",
+    "加熱前（鉄）と加熱後（酸化鉄）",
+    "加熱前は水素が発生する。加熱後は気体が発生しない",
+    "加熱後は鉄とは別の物質（酸化鉄）"
+   ],
+   [
+    "mass",
+    "質量をくらべる",
+    "加熱する前と加熱したあと",
+    "加熱したあとの方が質量が大きい",
+    "結びついた酸素の質量の分だけ大きくなった"
+   ]
+  ],
+  "oxid/mg": [
+   [
+    "look",
+    "色を見る",
+    "加熱したあとの固体",
+    "白色の固体",
+    "酸化マグネシウムができた"
+   ],
+   [
+    "mass",
+    "質量をくらべる",
+    "加熱する前と加熱したあと",
+    "加熱したあとの方が質量が大きい",
+    "結びついた酸素の質量の分だけ大きくなった"
+   ]
+  ],
+  "oxid/cu": [
+   [
+    "look",
+    "色を見る",
+    "加熱したあとの固体",
+    "黒色の固体",
+    "酸化銅ができた"
+   ],
+   [
+    "mass",
+    "質量をくらべる",
+    "加熱する前と加熱したあと",
+    "加熱したあとの方が質量が大きい",
+    "結びついた酸素の質量の分だけ大きくなった"
+   ]
+  ],
+  "oxid/candle": [
+   [
+    "lime",
+    "石灰水を入れてふる",
+    "ろうそくを燃やしたあとの集気びん",
+    "白くにごる",
+    "二酸化炭素ができた"
+   ],
+   [
+    "mass",
+    "質量をくらべる",
+    "火をつける前と火を消したあとのろうそく",
+    "火を消したあとの方が質量が小さい",
+    "できた二酸化炭素と水が空気中へ出ていった"
+   ]
+  ],
+  "reduce": [
+   [
+    "lime",
+    "石灰水のようすを見る",
+    "ガラス管の先を入れていた石灰水",
+    "白くにごる",
+    "二酸化炭素ができた"
+   ],
+   [
+    "look",
+    "固体の色を見る",
+    "加熱する前と加熱したあとの試験管の中の固体",
+    "加熱する前は黒色、加熱したあとは赤色",
+    "黒色の酸化銅が赤色の銅になった"
+   ],
+   [
+    "rub",
+    "薬さじで強くこする",
+    "加熱したあとの赤色の固体",
+    "金属光沢が見られる",
+    "銅（金属）ができた"
+   ]
+  ]
+ },
+ "rules": {
+  "fes": "2 種類以上の物質が結びつくと、もとの物質とは性質のちがう別の 1 種類の物質ができる。鉄と硫黄が結びつくと、硫化鉄ができる。",
+  "oxid": "物質が酸素と結びつくことを酸化といい、できた物質を酸化物という。物質が熱や光を出しながら激しく酸化されることを燃焼という。",
+  "reduce": "酸化物が酸素をうばわれる化学変化を還元という。還元が起こるときは、酸化も同時に起こる。酸化銅は還元されて銅になり、炭素は酸化されて二酸化炭素になる。",
+  "heat": "化学変化には熱の出入りがともなう。熱を出してまわりの温度が上がる反応を発熱反応、まわりの熱を吸収して温度が下がる反応を吸熱反応という。"
+ },
+ "why": {
+  "fes": "加熱をやめても反応が続くのは、鉄と硫黄が結びつくときに熱が出て、その熱で反応が続くから。硫黄を使う実験では有害な気体が発生することもあるので、理科室の換気をよくする。",
+  "metal": "加熱したあとの質量が大きくなるのは、結びついた酸素の質量の分だけ大きくなるから。",
+  "candle": "ろうそくの質量が小さくなるのは、ロウにふくまれる炭素や水素が酸素と結びついてできた二酸化炭素と水が、空気中へ出ていくから。",
+  "reduce": "火を消したあとピンチコックでゴム管を閉じるのは、試験管に空気が入って、熱い銅が再び酸素と結びつくのを防ぐため。",
+  "kairo": "化学かいろは、鉄粉が酸化されるときに出る熱を利用している。",
+  "endo": "まわりから熱を吸収する反応なので、まわりの温度が下がる。"
+ }
+};
+const modes={fes:'鉄と硫黄',oxid:'酸化と燃焼',reduce:'酸化銅の還元',heat:'化学変化と熱'};
+const subs={oxid:{steel:'スチールウール（鉄）',mg:'マグネシウム',cu:'銅',candle:'ろうそく'},heat:{kairo:'鉄粉と活性炭（化学かいろ）',nh3:'塩化アンモニウムと水酸化バリウム',citric:'炭酸水素ナトリウムとクエン酸'}};
+const definitions={
+ fes:{max:3,reaction:'fes',initial:{Fe:6,S:6,FeS:0},step:2,words:'鉄 ＋ 硫黄 → 硫化鉄',why:'fes'},
+ 'oxid/steel':{max:2,words:'鉄 ＋ 酸素 → 酸化鉄',why:'metal'},
+ 'oxid/mg':{max:2,reaction:'mgo',initial:{Mg:4,O2:2,MgO:0},step:1,words:'マグネシウム ＋ 酸素 → 酸化マグネシウム',why:'metal'},
+ 'oxid/cu':{max:2,reaction:'cuo',initial:{Cu:4,O2:2,CuO:0},step:1,words:'銅 ＋ 酸素 → 酸化銅',why:'metal'},
+ 'oxid/candle':{max:2,words:'ロウ ＋ 酸素 → 二酸化炭素 ＋ 水',why:'candle'},
+ reduce:{max:3,reaction:'cuoc',initial:{CuO:4,C:2,Cu:0,CO2:0},step:1,words:'酸化銅 ＋ 炭素 → 銅 ＋ 二酸化炭素',why:'reduce'},
+ 'heat/kairo':{max:2,words:'鉄 ＋ 酸素 → 酸化鉄（鉄粉が酸化されるときに熱が出る）',why:'kairo'},
+ 'heat/nh3':{max:2,words:'アンモニアが発生する',why:'endo'},
+ 'heat/citric':{max:2,words:'二酸化炭素が発生する',why:'endo'}
+};
+const keyFor=(mode,sub)=>mode==='oxid'||mode==='heat'?mode+'/'+(typeof sub==='object'?sub[mode]:sub):mode;
+const experiments=Object.fromEntries(Object.entries(definitions).map(([key,e])=>{const [mode,sub]=key.split('/');return [key,{...e,name:sub?subs[mode][sub]:modes[mode],situations:spec.situations[key]}];}));
+const tests=Object.fromEntries(Object.entries(spec.tests).map(([key,rows])=>[key,rows.map(([id,button,target,result,meaning])=>({id,button,target,result,meaning}))]));
+function countsAt(mode,sub,n){
+ const key=keyFor(mode,sub),e=experiments[key];
+ if(!e||!Number.isInteger(n)||n<0||n>e.max)throw Error('目盛りを確かめてください');
+ if(!e.reaction)return {};
+ const r=window.ChemModel.REACTIONS[e.reaction],extent=(mode==='reduce'?Math.min(n,2):n)*e.step,out={...e.initial};
+ r.left.forEach((id,i)=>out[id]-=r.coeff[i]*extent);r.right.forEach((id,i)=>out[id]+=r.coeff[r.left.length+i]*extent);return out;
+}
+function particleLayout(mode,sub,n,width,k=1){
+ const key=keyFor(mode,sub),counts=countsAt(mode,sub,n),places=[];
+ const add=(id,name,top,bottom,rows)=>{
+  const slots=[];
+  for(const [sid,capacity,cols,y,dy] of rows){
+   const cell=(width-24)/cols,bb=window.ChemModel.atomBounds(sid);
+   const scale=Math.min(.92,(cell-12)/((bb.x1-bb.x0)*15*k),34/((bb.y1-bb.y0)*15*k));
+   for(let i=0;i<counts[sid];i++)slots.push({id:sid,index:i,x:12+cell*(i%cols+.5),y:y+Math.floor(i/cols)*dy,scale});
+  }
+  places.push({id,name,top,bottom,slots});
+ };
+ if(key==='fes'){
+  add('unreacted','まだ反応していない鉄と硫黄',0,170,[['Fe',6,6,65,0],['S',6,6,120,0]]);
+  add('product','できた硫化鉄',178,360,[['FeS',6,3,240,70]]);
+ }else if(key==='reduce'){
+  add('solid','試験管の中の固体',0,235,[['CuO',4,4,65,0],['C',2,2,125,0],['Cu',4,4,185,0]]);
+  add('gas','出てきた気体',243,360,[['CO2',2,2,310,0]]);
+ }else if(experiments[key].reaction){
+  const metal=key==='oxid/mg'?'Mg':'Cu',oxide=metal==='Mg'?'MgO':'CuO';
+  add('metal',window.ChemModel.SUBST[metal].name,0,88,[[metal,4,4,57,0]]);
+  add('oxygen','空気中の酸素',96,184,[['O2',2,2,153,0]]);
+  add('product','できた'+window.ChemModel.SUBST[oxide].name,192,360,[[oxide,4,2,250,70]]);
+ }
+ return {width,height:360,places};
+}
+window.ChangeModel={modes,subs,experiments,tests,rules:spec.rules,why:spec.why,situations:spec.situations,keyFor,countsAt,particleLayout};
+})();
+
+</script>
+<script id="change-view">
+(function(){
+'use strict';
+const {ATOM,SUBST,REACTIONS,countAtoms,balance,equation,chemTokens,chemHTML,termHTML,equationHTML,atomBounds}=window.ChemModel;
+const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const TEXT_MIN=11;
+function text(c,s,x,y,size=13,align='center',col=css('--ink'),num=false){c.font=`500 ${size}px ${css(num?'--font-num':'--font-body')}`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y);}
+function line(c,x,y,xx,yy){c.beginPath();c.moveTo(x,y);c.lineTo(xx,yy);c.stroke();}
+function wrap(c,s,x,y,width,size=12){c.font=`500 ${size}px ${css('--font-body')}`;let row='',n=0;const lh=size*(c.kScale||1)*1.6;for(const ch of s){if(c.measureText(row+ch).width>width&&row&&!'。、）」'.includes(ch)){text(c,row,x,y+n*lh,size);n++;row='';}row+=ch;}if(row)text(c,row,x,y+n++*lh,size);return n*lh;}
+function chem(c,s,x,y,size=22,coefficient=1){const k=c.kScale||1,tokens=chemTokens(s);if(coefficient!==1)tokens.unshift({s:String(coefficient),sub:false,coefficient:true});const tt=tokens.map(t=>{const font=`700 ${t.sub?size*.68:size}px ${css(t.sub||t.coefficient?'--font-num':'--font-body')}`;c.font=font;return {...t,font,width:c.measureText(t.s).width};});let at=x-tt.reduce((a,t)=>a+t.width,0)/2;c.textAlign='left';c.textBaseline='middle';c.fillStyle=css('--ink');const marks=[];for(const t of tt){c.font=t.font;const ty=y+(t.sub?size*.3*k:0);c.fillText(t.s,at,ty);marks.push({...t,x:at+t.width/2,y:ty});at+=t.width;}return marks;}
+function drawAtom(c,el,x,y,r){const a=ATOM[el],radius=r*a.r*(c.kScale||1);c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fillStyle=a.fill;c.fill();c.strokeStyle='#17202a';c.lineWidth=1.2;c.stroke();c.font=`700 ${Math.min(14,r*.85)}px ${css('--font-body')}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=a.ink;c.fillText(el,x,y);}
+function substAtoms(c,id,x,y,scale=1){const k=c.kScale||1;return SUBST[id].atoms.map(a=>({el:a.el,x:x+a.x*15*scale*k,y:y+a.y*15*scale*k,r:15*scale}));}
+function drawSubst(c,id,x,y,scale=1){const atoms=substAtoms(c,id,x,y,scale);atoms.forEach(a=>drawAtom(c,a.el,a.x,a.y,a.r));return atoms;}
+function prepare(cv,c,w,h){const dpr=Math.min(3,window.devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=css('--map');c.fillRect(0,0,w,h);}
+  function fitCanvas(cv, ctx, logicalW) {
+    const P = CanvasRenderingContext2D.prototype, fd = Object.getOwnPropertyDescriptor(P, 'font'), ld = Object.getOwnPropertyDescriptor(P, 'lineWidth');
+    let k = 1;
+    Object.defineProperty(ctx, 'font', { configurable: true, get() { return fd.get.call(this); }, set(v) { fd.set.call(this, k === 1 ? v : v.replace(/([\d.]+)px/, (_, n) => (n * k).toFixed(1) + 'px')); } });
+    Object.defineProperty(ctx, 'lineWidth', { configurable: true, get() { return ld.get.call(this); }, set(v) { ld.set.call(this, v * (1 + (k - 1) / 2)); } });
+    const inside = (c, text, x) => {
+      const m = c.getTransform(); if (m.b || m.c) return x;
+      const w = c.measureText(text).width, a = c.textAlign, left = a === 'right' || a === 'end' ? x - w : a === 'center' ? x - w / 2 : x;
+      const Lm = -m.e / m.a + 4, R = (cv.width - m.e) / m.a - 4;
+      if (x < Lm - 8 || x > R + 8) return null;
+      return w > R - Lm ? x + Lm - left : x + Math.max(0, Lm - left) - Math.max(0, left + w - R);
+    };
+    ctx.fillText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.fillText.call(this, t, x2, y, mw); };
+    ctx.strokeText = function (t, x, y, mw) { const x2 = inside(this, t, x); if (x2 !== null) P.strokeText.call(this, t, x2, y, mw); };
+    const update = () => { const Lw = logicalW(), w = cv.clientWidth || Lw; k = Math.min(2, Math.max(1, TEXT_MIN * Lw / (11 * w))); ctx.kScale = k; };
+    update(); return update;
+  }
+
+function path(c,points,close=false,fill=null){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath();if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function box(c,x,y,w,h,fill=null){if(fill){c.fillStyle=fill;c.fillRect(x,y,w,h);}c.strokeRect(x,y,w,h);}
+function circle(c,x,y,r,fill=null){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}c.stroke();}
+function ink(c){c.strokeStyle=css('--ink');c.lineWidth=1.5;}
+function flame(c,x,y,w,h,col){c.save();c.strokeStyle=col;c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x-w,y-h*.25,x-w*.25,y-h*.6,x,y-h);c.bezierCurveTo(x+w*.25,y-h*.6,x+w,y-h*.25,x,y);c.fill();c.restore();}
+function tube(c,x,y,w,h,fill,level=.6,inverted=false){
+ c.save();ink(c);
+ // 形を切り抜き、水面を水平に保つ。
+ c.beginPath();if(inverted){c.moveTo(x,y+h);c.lineTo(x,y+w/2);c.arc(x+w/2,y+w/2,w/2,Math.PI,Math.PI*2);c.lineTo(x+w,y+h);}else{c.moveTo(x,y);c.lineTo(x,y+h-w/2);c.arc(x+w/2,y+h-w/2,w/2,Math.PI,0,true);c.lineTo(x+w,y);}
+ c.save();c.clip();c.fillStyle=fill;c.fillRect(x,y+h*(1-level),w,h*level);c.restore();c.stroke();
+ if(level>0&&level<1){c.strokeStyle=css('--ink');c.lineWidth=.8;line(c,x+2,y+h*(1-level),x+w-2,y+h*(1-level));}c.restore();
+}
+const {modes,subs,experiments,tests,rules,why,keyFor,countsAt,particleLayout}=window.ChangeModel;
+const state={mode:'fes',sub:{oxid:'steel',heat:'kairo'},n:0,tests:{}};
+const mc=$('main'),mx=mc.getContext('2d'),tc=$('test'),tx=tc.getContext('2d'),sc=$('sub'),sx=sc.getContext('2d');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let playing=false,raf=0,lastNow=null,elapsed=0,selectedTest=null,mainParts={},testParts={},subPlaces=[];
+let hide=[],focus=null,focusParts={},revealTarget=null,revealDone=null;
+const hid=id=>hide.includes(id);
+function focusBox(c,b){c.save();c.globalAlpha=.12;c.fillStyle=css('--focus');c.fillRect(b.x,b.y,b.w,b.h);c.globalAlpha=1;c.strokeStyle=css('--focus');c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(b.x,b.y,b.w,b.h);c.restore();}
+function drawFocus(c,kind,w,h){
+ if(kind==='parts'){for(const name of focus?.parts||[]){const b=focusParts[name];if(b)focusBox(c,b);}}
+ else if(focus?.[kind]?.includes('all'))focusBox(c,{x:4,y:4,w:w-8,h:h-8});
+}
+// 回転した試験管の四隅から、軸に平行な枠を求める（既存の mainParts は変えない）。
+function rotatedBox(x,y,angle,left,top,right,bottom,pad=8){
+ const points=[[left,top],[right,top],[right,bottom],[left,bottom]].map(([a,b])=>({x:x+a*Math.cos(angle)-b*Math.sin(angle),y:y+a*Math.sin(angle)+b*Math.cos(angle)}));
+ const x0=Math.min(...points.map(p=>p.x))-pad,y0=Math.min(...points.map(p=>p.y))-pad;
+ return {x:x0,y:y0,w:Math.max(...points.map(p=>p.x))+pad-x0,h:Math.max(...points.map(p=>p.y))+pad-y0};
+}
+let referenceOriginals=null,referenceMasked=false;
+let maskedView=[];
+function restoreView(){for(const [el,html] of maskedView)el.innerHTML=html;maskedView=[];}
+function maskReference(){
+ if(hid('ref')){
+  if(!referenceOriginals)referenceOriginals=[...document.querySelectorAll('#sum-table tbody td, #oxid-table tbody td, #heat-table tbody td, #note-oxid p, #note-reduce p, #note-energy')].map(el=>({el,html:el.innerHTML,cls:el.getAttribute('class')}));
+  for(const {el} of referenceOriginals){el.textContent='？';el.classList.remove('rise');el.classList.remove('fall');}
+  referenceMasked=true;
+ }else if(referenceMasked){
+  for(const {el,html,cls} of referenceOriginals){el.innerHTML=html;if(cls===null)el.removeAttribute('class');else el.setAttribute('class',cls);}
+  referenceMasked=false;
+ }
+}
+function maskView(){
+ // 原文を保存してから伏せる。次の render の先頭で戻し、その状態の原文を生成する。
+ const cover=(el,html)=>{maskedView.push([el,el.innerHTML]);el.innerHTML=html;};
+ if(hid('sub')){
+  cover($('equation'),'？');cover($('word-equation'),'？');
+  if(exp().reaction)cover($('count-table').querySelector('tbody'),'<tr><td colspan="4">？</td></tr>');
+  cover($('sub-note'),'');
+ }else if(hid('eq'))cover($('equation'),'？');
+ if(hid('result'))$('test-live').textContent='';
+ maskReference();
+}
+const fitMain=fitCanvas(mc,mx,()=>mc.clientWidth<560?420:760),fitTest=fitCanvas(tc,tx,()=>tc.clientWidth<560?420:760),fitSub=fitCanvas(sc,sx,()=>sc.clientWidth<440?340:480);
+const material={ink:'#17202a',white:'#ffffff',black:'#202124',silver:'#d8dadd',blue:'#5782cf',pink:'#ed9dbb',pale:'#f7dce7',red:'#d65a91',iron:'#8e949c',sulfur:'#f0cf45',magnesium:'#bfc4ca',copper:'#b8733d',candle:'#f5f5f0',bulb:'#f2c230'};
+Object.defineProperty(material,'water',{get(){return css('--paper').trim().toLowerCase()==='#0f1620'?'#283a4d':'#e5e9ed';}});
+const key=()=>keyFor(state.mode,state.sub),exp=()=>experiments[key()],testList=()=>tests[key()]||[];
+function arrow(c,x,y,xx,yy,col=css('--ink'),width=1.5){c.save();c.strokeStyle=col;c.lineWidth=width;line(c,x,y,xx,yy);const a=Math.atan2(yy-y,xx-x);path(c,[[xx-10*Math.cos(a-.45),yy-10*Math.sin(a-.45)],[xx,yy],[xx-10*Math.cos(a+.45),yy-10*Math.sin(a+.45)]]);c.restore();}
+function hatch(c,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();ink(c);for(let i=-h;i<w;i+=9)line(c,x+i,y+h,x+i+h,y);c.restore();}
+function mixture(c,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=material.iron;c.fillRect(x,y,w,h);c.strokeStyle=material.ink;for(let i=0;i<24;i++)circle(c,x+4+(i*23)%(w-8),y+4+(i*17)%Math.max(1,h-8),2,material.sulfur);c.restore();}
+function burner(c,x,y,on,animate=false,height=44){ink(c);box(c,x-10,y-39,20,39,css('--map'));box(c,x-25,y,50,9,css('--panel'));if(on)flame(c,x,y-42,14,height+(animate&&playing&&!motion.matches?Math.sin(elapsed*18)*4:0),css('--warm'));}
+function stand(c,ax,ay){ink(c);line(c,ax+123,ay-45,ax+123,ay+125);line(c,ax+75,ay+125,ax+157,ay+125);line(c,ax+123,ay-8,ax+151,ay+8);}
+function horizontalTube(c,ax,ay,len,angle,stopper=true){c.save();c.translate(ax,ay);c.rotate(angle);ink(c);c.lineWidth=2;c.beginPath();c.moveTo(len,-22);c.lineTo(22,-22);c.arc(22,0,22,-Math.PI/2,Math.PI/2,true);c.lineTo(len,22);c.stroke();if(stopper)box(c,len-5,-24,14,48,css('--muted'));c.restore();}
+function drawFes(c,w){
+ const narrow=w===420,n=state.n,ax=narrow?92:170,ay=narrow?55:90,by=narrow?340:100,bx=narrow?210:525;
+ ink(c);tube(c,ax-24,ay,48,175,css('--map'),0);mixture(c,ax-20,ay+83,40,83);text(c,'A',ax,ay-25,16);text(c,'A そのまま（加熱しない）',ax,narrow?260:300,13);
+ // B は底を左下、口を右上にして、混合物の上端を加熱する。
+ const angle=.85,powderTop=78;
+ // バーナーの炎は試験管の外から当てるので、試験管より先に描く（中に描かれて見えないように）。
+ const hit={x:bx-Math.sin(angle)*powderTop,y:by+Math.cos(angle)*powderTop};
+ burner(c,hit.x+7,hit.y+102,n===1,true,44);
+ c.save();c.translate(bx,by);c.rotate(angle);tube(c,-24,0,48,175,css('--map'),0);
+ const extent=n===3?1:n===2?.55+(playing&&!motion.matches?.45*(elapsed-2):0):0,reactH=88*extent;
+ if(reactH<88){c.save();c.beginPath();c.rect(-20,powderTop+reactH,40,88-reactH);c.clip();mixture(c,-20,powderTop,40,88);c.restore();}
+ if(reactH)hatch(c,-20,powderTop,40,reactH);
+ if(n===2){c.strokeStyle=css('--warm');c.lineWidth=5;line(c,-20,powderTop+reactH,20,powderTop+reactH);}c.restore();
+ ink(c);line(c,bx+8,by+16,bx+70,by+16);line(c,bx+70,by-20,bx+70,by+190);line(c,bx+35,by+190,bx+100,by+190);
+ text(c,'B',bx,by-28,16);text(c,'B 加熱する',bx,narrow?570:335,13);
+ if(n===1)wrap(c,'混合物の上部を加熱する',narrow?210:525,narrow?605:375,narrow?360:350,13);
+ if(n===2)wrap(c,'熱が出て反応が続く',narrow?210:525,narrow?605:375,360,13);
+ if(n===3){const mid={x:bx-Math.sin(angle)*122,y:by+Math.cos(angle)*122};ink(c);if(narrow){line(c,58,494,mid.x-14,mid.y+14);text(c,'硫化鉄',48,508,14);}else{line(c,372,mid.y,mid.x-18,mid.y);text(c,'硫化鉄',340,mid.y,14);}}
+ wrap(c,'鉄粉と硫黄の粉末の混合物',narrow?210:225,narrow?292:350,narrow?370:390,13);
+ focusParts={tubeA:{x:ax-32,y:ay-8,w:64,h:191},tubeB:rotatedBox(bx,by,angle,-24,0,24,175),burner:{x:hit.x-25,y:hit.y+8,w:64,h:114}};
+ mainParts={tubeA:{x:ax-24,y:ay,w:48,h:175},tubeB:{x:bx,y:by,angle},mixtureTop:hit,burner:{on:n===1},reactionFront:{active:n===2,hatch:true}};
+}
+function drawOxid(c,w){
+ const narrow=w===420,n=state.n,sub=state.sub.oxid,cx=w/2,base=narrow?365:310,top=narrow?150:115;
+ ink(c);
+ if(sub==='candle'){
+  const height=n===2?95:150,y=base-height;
+  box(c,cx-32,y,64,height,material.candle);line(c,cx,y,cx,y-12);box(c,cx-85,base,170,12,css('--panel'));
+  if(n===1){flame(c,cx,y-10,15,50+(playing&&!motion.matches?Math.sin(elapsed*18)*4:0),css('--warm'));arrow(c,cx-35,y-25,cx-75,60);arrow(c,cx+35,y-25,cx+75,60);text(c,'二酸化炭素',cx-85,35,13);text(c,'水（水蒸気）',cx+85,35,13);}
+  text(c,'ろうそく',cx,base+40,14);focusParts={substance:{x:cx-42,y:y-70,w:84,h:height+80}};mainParts={candle:{height},burner:{on:n===1}};return;
+ }
+ if(sub==='cu'){
+  const y=top+60;path(c,[[cx-90,y],[cx-65,y+24],[cx+65,y+24],[cx+90,y]]);line(c,cx-100,y+30,cx+100,y+30);
+  for(let i=-90;i<=90;i+=12){line(c,cx+i,y+26,cx+i+8,y+34);}line(c,cx-65,y+32,cx-90,base);line(c,cx+65,y+32,cx+90,base);line(c,cx,y+32,cx,base);
+  for(let i=0;i<36;i++){ink(c);circle(c,cx-62+(i*19)%124,y+5+(i%3)*4,3.7,n===2||n===1&&i%2?material.black:material.copper);}
+  burner(c,cx,base,n===1,true,base-y-78);
+  text(c,n===2?'酸化銅（黒色）':'銅の粉末',cx,top-5,15);
+ }else{
+  const y=top+65;
+  path(c,[[cx+28,y-14],[cx+110,y-80],[cx+120,y-74],[cx+36,y+1]],true,css('--map'));
+  if(sub==='steel'){
+   for(let i=0;i<20;i++){ink(c);circle(c,cx-32+(i*17)%64,y-12+(i*13)%30,7,n===2?material.black:n===1&&i%3===0?css('--warm'):material.iron);}
+   text(c,n===2?'酸化鉄（黒色）':'スチールウール（鉄）',cx,top-35,15);
+  }else{
+   if(n===2){path(c,[[cx-34,y+10],[cx-23,y-12],[cx+22,y-9],[cx+37,y+15]],true,material.white);}
+   else {path(c,[[cx-40,y+8],[cx+28,y-9],[cx+32,y+2],[cx-37,y+19]],true,material.magnesium);}
+   if(n===1){c.strokeStyle=css('--warm');for(let i=0;i<9;i++){const a=Math.PI*.5+i*Math.PI/8;line(c,cx-34+Math.cos(a)*23,y+12+Math.sin(a)*23,cx-34+Math.cos(a)*43,y+12+Math.sin(a)*43);}text(c,'熱や光を出す',cx,base+45,14);}
+   text(c,n===2?'酸化マグネシウム（白色）':'マグネシウム',cx,top-35,15);
+  }
+  burner(c,cx-25,base,n===1,true,base-y-42);
+ }
+ if(sub!=='mg'||n!==1)text(c,'ガスバーナー',cx,base+45,13);
+ focusParts={substance:{x:cx-(sub==='cu'?78:85),y:top+20,w:sub==='cu'?156:130,h:110},burner:{x:cx-(sub==='cu'?32:57),y:top+58,w:64,h:base-top-40}};
+ mainParts={burner:{on:n===1},substance:{id:sub,finished:n===2}};
+}
+function drawReduce(c,w){
+ const narrow=w===420,n=state.n,ax=narrow?38:55,ay=narrow?100:110,len=250,angle=.14;
+ const mouth={x:ax+Math.cos(angle)*len,y:ay+Math.sin(angle)*len};
+ const receiver={x:narrow?285:630,y:narrow?425:210,w:50,h:155};
+ const waterY=receiver.y+65,tip={x:receiver.x+25,y:n===3?receiver.y-35:waterY+55};
+ stand(c,ax,ay);horizontalTube(c,ax,ay,len,angle);
+ c.save();c.translate(ax,ay);c.rotate(angle);ink(c);path(c,[[10,8],[80,7],[100,16],[25,19],[10,15]],true,n>=2?material.copper:material.black);c.restore();
+ wrap(c,n>=2?'赤色の固体':'酸化銅と炭素の粉末の混合物（黒色）',narrow?210:220,35,narrow?365:370,13);
+ burner(c,ax+45,ay+132,n===1||n===2,false,74);text(c,'ガスバーナー',ax+45,ay+175,12);
+ tube(c,receiver.x,receiver.y,receiver.w,receiver.h,n>=1?material.white:material.water,.58);
+ // n=1 のにごりは半透明の白を重ねる。
+ if(n===1){c.save();c.globalAlpha=.65;c.fillStyle=material.water;c.fillRect(receiver.x+2,waterY+2,receiver.w-4,65);c.restore();}
+ const rubber={x:narrow?340:485,y:narrow?290:155};
+ ink(c);c.lineWidth=3;path(c,[[mouth.x+10,mouth.y],[rubber.x,rubber.y-35]]);
+ c.lineWidth=6;line(c,rubber.x,rubber.y-35,rubber.x,rubber.y+35);
+ c.lineWidth=3;path(c,[[rubber.x,rubber.y+35],[rubber.x,narrow?385:185],[tip.x,narrow?385:185],[tip.x,tip.y]]);
+ ink(c);box(c,rubber.x-13,rubber.y-10,26,20,css('--map'));if(n===3){line(c,rubber.x-13,rubber.y-9,rubber.x+13,rubber.y+9);line(c,rubber.x-13,rubber.y+9,rubber.x+13,rubber.y-9);}else{line(c,rubber.x-7,rubber.y-6,rubber.x-7,rubber.y+6);line(c,rubber.x+7,rubber.y-6,rubber.x+7,rubber.y+6);}
+ text(c,'ゴム管',narrow?245:490,rubber.y-42,12);text(c,'ピンチコック',narrow?235:425,rubber.y+4,12);
+ text(c,'ガラス管',narrow?220:585,narrow?385:155,12);text(c,'石灰水',receiver.x+25,receiver.y+receiver.h+25,14);
+ if(n===1){ink(c);for(let i=0;i<5;i++)circle(c,tip.x+(i%2?8:-8),waterY+12+(i*12+(playing?elapsed*16:0))%48,3);}
+ if(n===3){
+  if(narrow){text(c,'①',receiver.x-25,receiver.y-25,19);text(c,'②',ax+45,ay+95,19);text(c,'③',rubber.x+35,rubber.y,19);}
+  else {text(c,'① ガラス管を石灰水から抜く',590,55,12);text(c,'② 火を消す',ax+65,ay+210,12);text(c,'③ ピンチコックでゴム管を閉じる',540,395,12);line(c,535,377,rubber.x+16,rubber.y+15);}
+ }
+ focusParts={heatedTube:rotatedBox(ax,ay,angle,0,-24,len+9,24),burner:{x:ax+13,y:ay+10,w:64,h:142},pinchcock:{x:rubber.x-21,y:rubber.y-18,w:42,h:36},glass:{x:tip.x-22,y:tip.y-30,w:44,h:60},limewater:{x:receiver.x-8,y:receiver.y-8,w:receiver.w+16,h:receiver.h+16}};
+ mainParts={heatedTube:{x:ax,y:ay,angle},burner:{on:n===1||n===2},rubber,pinchcock:{closed:n===3},deliveryTube:{tipY:tip.y,waterY,lifted:n===3},limewater:receiver};
+}
+function drawThermal(c,w){
+ const narrow=w===420,n=state.n,sub=state.sub.heat,exo=sub==='kairo',cx=narrow?170:330,top=narrow?225:155,bottom=top+140;
+ const thermoX=cx+45,initialY=top-25,progress=playing?Math.min(elapsed,2):n,delta=(exo?-1:1)*progress*28,liquidY=initialY+delta;
+ ink(c);c.fillStyle=sub==='citric'?material.water:css('--map');c.fillRect(cx-72,top+55,144,82);path(c,[[cx-75,top],[cx-75,bottom],[cx+75,bottom],[cx+75,top]]);
+ if(sub==='kairo'){for(let i=0;i<30;i++){ink(c);circle(c,cx-63+(i*17)%126,bottom-15-(i%3)*7,3,i%2?material.iron:material.black);}}
+ else if(sub==='nh3'){hatch(c,cx-65,bottom-25,130,20);}
+ line(c,cx-40,bottom-18,cx+5,top-75);line(c,cx-35,bottom-18,cx+10,top-75);
+ box(c,thermoX-7,top-120,14,220,css('--map'));circle(c,thermoX,top+108,11,css('--muted'));
+ c.fillStyle=css('--muted');c.fillRect(thermoX-4,liquidY,8,top+105-liquidY);
+ if(n||playing){if(exo){c.fillStyle=css('--warm');c.fillRect(thermoX-4,liquidY,8,initialY-liquidY);}else{c.strokeStyle=css('--cool');c.lineWidth=3;box(c,thermoX-6,initialY,12,liquidY-initialY);}}
+ ink(c);line(c,thermoX-17,initialY,thermoX+18,initialY);text(c,'はじめの温度',narrow?315:520,initialY,12);text(c,'温度計',thermoX,top-145,13);
+ if(n>=1){const col=css(exo?'--warm':'--cool'),left=cx-110,right=cx+110,yy=top+85;
+  arrow(c,exo?cx-78:left,yy,exo?left:cx-78,yy,col,3);arrow(c,exo?cx+78:right,yy,exo?right:cx+78,yy,col,3);
+  text(c,exo?'熱を出す':'熱を吸収する',cx,bottom+40,14,'center',col);
+  if(n===2)text(c,exo?'温度が上がる':'温度が下がる',cx,narrow?bottom+80:bottom+75,14,'center',col);
+  if(sub!=='kairo'){text(c,sub==='nh3'?'アンモニア':'二酸化炭素',narrow?95:190,top-38,13);if(sub==='citric'){ink(c);for(let i=0;i<5;i++)circle(c,cx-48+(i*23)%95,top+70+(i%2)*17,4);}}
+ }
+ if(n===0)text(c,'ビーカー',cx,bottom+40,14);
+ if(sub==='kairo'&&n===1){text(c,'食塩水',narrow?80:180,top-40,13);ink(c);for(let i=0;i<3;i++)circle(c,cx-45,top-20+i*16,2,material.water);}
+ focusParts={beaker:{x:cx-83,y:top-8,w:166,h:156},thermometer:{x:thermoX-19,y:top-128,w:38,h:255}};
+ mainParts={beaker:{x:cx-75,y:top,w:150,h:140},thermometer:{initialY,liquidY,numbers:false},heat:{outward:exo,active:n>=1}};
+}
+function drawMain(){
+ const w=mc.clientWidth<560?420:760,narrow=w===420,h=narrow?({fes:650,oxid:470,reduce:650,heat:520}[state.mode]):state.mode==='reduce'?430:410;
+ prepare(mc,mx,w,h);fitMain();mainParts={};focusParts={};ink(mx);
+ if(state.mode==='fes')drawFes(mx,w);else if(state.mode==='oxid')drawOxid(mx,w);else if(state.mode==='reduce')drawReduce(mx,w);else drawThermal(mx,w);
+ $('finish-steps').hidden=!(state.mode==='reduce'&&state.n===3&&narrow);
+ drawFocus(mx,'parts',w,h);
+}
+function drawTest(){
+ if(state.mode==='heat')return;
+ const w=tc.clientWidth<560?420:760,narrow=w===420,h=narrow?340:220;
+ prepare(tc,tx,w,h);fitTest();ink(tx);testParts={};
+ if(hid('result')){text(tx,'？',w/2,h/2,36);drawFocus(tx,'test',w,h);return;}
+ const t=testList().find(t=>t.id===selectedTest);
+ if(!t){wrap(tx,state.n<exp().max?'反応が終わってから調べる':'ボタンを押して確かめる',w/2,h/2,w-40,14);drawFocus(tx,'test',w,h);return;}
+ text(tx,t.button,w/2,22,14);
+ const x1=w*.28,x2=w*.72,top=narrow?80:55,base=narrow?210:148,cx=w/2;
+ const label=(s,x)=>text(tx,s,x,base+18,12);
+ if(t.id==='mass'){
+  const shorter=state.sub.oxid==='candle',before=narrow?88:60,after=shorter?before*.58:before*1.42;
+  ink(tx);box(tx,x1-25,base-before,50,before,css('--cell'));box(tx,x2-25,base-after,50,after,css('--cell'));
+  label('前',x1);label('後',x2);text(tx,shorter?'小さい':'大きい',x2,base-after-18,13);testParts.bars={before,after};
+ }else if(t.id==='current'){
+  for(const [i,x] of [x1,x2].entries()){
+   ink(tx);path(tx,[[x-15,top+15],[x-55,top+15],[x-55,base-12],[x-7,base-12]]);path(tx,[[x+2,base-12],[x+55,base-12],[x+55,top+15],[x+15,top+15]]);
+   circle(tx,x,top+15,16,i===0?material.bulb:css('--map'));path(tx,[[x-9,top+20],[x,top+10],[x+9,top+20]]);
+   line(tx,x-7,base-21,x-7,base-3);line(tx,x+2,base-26,x+2,base+2);box(tx,x+40,top+40,30,18,i===0?material.iron:material.black);
+   label(i===0?'加熱前（鉄）':'加熱後（酸化鉄）',x);
+  }
+ }else if(t.id==='magnet'){
+  for(const [i,x] of [x1,x2].entries()){
+   ink(tx);path(tx,[[x+23,top+20],[x+50,top+20],[x+50,top+58],[x+40,top+58],[x+40,top+30],[x+23,top+30]],true,css('--map'));
+   if(i===0){mixture(tx,x-52,base-45,38,25);for(let j=0;j<5;j++){ink(tx);circle(tx,x-12+j*6,base-47-j*8,2,material.iron);}arrow(tx,x-25,base-64,x+11,top+43);}
+   else hatch(tx,x-48,base-45,55,25);
+   label(i===0?'A':'B',x);
+  }
+ }else if(t.id==='hcl'){
+  const fes=state.mode==='fes';
+  for(const [i,x] of [x1,x2].entries()){
+   tube(tx,x-21,top,42,base-top,material.water,.6);
+   if(fes&&i===1)hatch(tx,x-15,base-25,30,15);else if(fes)mixture(tx,x-15,base-25,30,15);else {ink(tx);box(tx,x-15,base-25,30,15,i===0?material.iron:material.black);}
+   if(fes||i===0){ink(tx);for(let j=0;j<4;j++)circle(tx,x-8+(j%2)*16,base-38-j*11,3);}
+   label(fes?(i===0?'A':'B'):(i===0?'加熱前':'加熱後'),x);
+  }
+ }else if(t.id==='lime'){
+  if(state.mode==='oxid'){ink(tx);path(tx,[[cx-22,top],[cx-22,top+20],[cx-46,top+20],[cx-46,base],[cx+46,base],[cx+46,top+20],[cx+22,top+20],[cx+22,top]],false);box(tx,cx-44,base-42,88,40,material.white);}
+  else tube(tx,cx-24,top,48,base-top,material.white,.6);
+  label('石灰水',cx);
+ }else if(t.id==='look'){
+  const compare=state.mode==='reduce';
+  for(const [i,x] of (compare?[x1,x2]:[cx]).entries()){
+   ink(tx);const fill=compare?(i?material.copper:material.black):state.sub.oxid==='mg'?material.white:material.black;
+   path(tx,[[x-45,base-12],[x-33,top+25],[x+22,top+20],[x+45,base-12]],true,fill);label(compare?(i?'加熱後':'加熱前'):'加熱後',x);
+  }
+ }else if(t.id==='rub'){
+  ink(tx);path(tx,[[cx-50,base-10],[cx-25,base-55],[cx+34,base-45],[cx+50,base-8]],true,material.copper);
+  path(tx,[[cx+6,base-42],[cx+70,top+4],[cx+78,top+14],[cx+16,base-34]],true,material.silver);
+  tx.strokeStyle=material.white;tx.lineWidth=3;line(tx,cx-22,base-22,cx+15,base-35);line(tx,cx-17,base-13,cx+28,base-28);
+ }
+ wrap(tx,t.result,w/2,narrow?254:185,w-38,narrow?11:13);testParts.id=t.id;drawFocus(tx,'test',w,h);
+}
+function drawSub(){
+ const w=sc.clientWidth<440?340:480,h=360,n=state.n;
+ prepare(sc,sx,w,h);fitSub();ink(sx);subPlaces=[];
+ if(hid('sub')){text(sx,'？',w/2,h/2,36);drawFocus(sx,'sub',w,h);return;}
+ if(exp().reaction){
+  const layout=particleLayout(state.mode,state.sub,n,w,sx.kScale||1);subPlaces=layout.places;
+  for(const p of layout.places){sx.strokeStyle=css('--line');box(sx,1,p.top+1,w-2,p.bottom-p.top-2);text(sx,p.name,w/2,p.top+20,12);p.slots.forEach(s=>drawSubst(sx,s.id,s.x,s.y,s.scale));}
+ }else if(state.mode==='oxid'){
+  const steel=state.sub.oxid==='steel',leftY=85,rightY=260;
+  sx.save();sx.globalAlpha=n===2?.35:1;
+  if(steel){[w*.24,w*.50,w*.76].forEach(x=>drawSubst(sx,'Fe',x,leftY,.92));[w*.34,w*.66].forEach(x=>drawSubst(sx,'O2',x,leftY+52,.87));}
+  else {ink(sx);box(sx,22,36,w-44,57,css('--map'));text(sx,'ロウ',w/2,54,14);text(sx,'炭素や水素をふくむ',w/2,78,11);drawSubst(sx,'O2',w/2,133,.95);}
+  sx.restore();arrow(sx,w/2,171,w/2,206);
+  sx.save();sx.globalAlpha=n===0?.25:1;
+  if(steel){ink(sx);box(sx,22,rightY-28,w-44,85,css('--map'));text(sx,'酸化鉄',w/2,rightY-1,16);text(sx,'鉄と酸素が結びついた物質',w/2,rightY+28,11);}
+  else {drawSubst(sx,'CO2',w*.28,rightY,1);drawSubst(sx,'H2O',w*.72,rightY,1);text(sx,'二酸化炭素',w*.28,rightY+50,12);text(sx,'水',w*.72,rightY+50,12);}
+  sx.restore();
+ }else{
+  const exo=state.sub.heat==='kairo',col=css(exo?'--warm':'--cool'),bw=(w-70)/2;
+  ink(sx);box(sx,12,20,bw,65,css('--map'));box(sx,w-12-bw,20,bw,65,css('--map'));
+  wrap(sx,'ビーカーの中の物質',12+bw/2,40,bw-12,12);text(sx,'まわり',w-12-bw/2,52,13);
+  sx.save();sx.globalAlpha=n===0?.25:1;
+  arrow(sx,exo?bw+17:w-bw-17,53,exo?w-bw-17:bw+17,53,col,4);
+  text(sx,exo?'熱を出す':'熱を吸収する',w/2,115,14,'center',col);
+  text(sx,exo?'化学エネルギー → 熱エネルギー':'熱エネルギー → 化学エネルギー',w/2,155,12);
+  wrap(sx,exo?'まわりの温度が上がる ＝ 発熱反応':'まわりの温度が下がる ＝ 吸熱反応',w/2,190,w-30,12);sx.restore();
+  const names=[['kairo','鉄粉と活性炭','▲ 上がる'],['nh3','塩化アンモニウムと水酸化バリウム','▼ 下がる'],['citric','炭酸水素ナトリウムとクエン酸','▼ 下がる']];
+  names.forEach(([id,name,direction],i)=>{const y=246+i*40;sx.strokeStyle=css('--line');line(sx,12,y-15,w-12,y-15);sx.font=`${state.sub.heat===id?700:500} 11px ${css('--font-body')}`;sx.textAlign='left';sx.fillStyle=css('--ink');sx.fillText(name,14,y);text(sx,direction,w-48,y+17,11,'center',css(id==='kairo'?'--warm':'--cool'));});
+ }
+ drawFocus(sx,'sub',w,h);
+}
+function stop(){revealTarget=null;revealDone=null;playing=false;cancelAnimationFrame(raf);raf=0;lastNow=null;elapsed=state.n;}
+function clearResults(){state.tests={};selectedTest=null;}
+function reset(){stop();state.n=0;elapsed=0;clearResults();render();}
+function setN(value){stop();state.n=Math.max(0,Math.min(exp().max,Math.round(value)));elapsed=state.n;if(state.n<exp().max)clearResults();render();}
+function chooseMode(mode){stop();state.mode=mode;state.n=0;elapsed=0;clearResults();render();}
+function chooseSub(sub){stop();state.sub[state.mode]=sub;state.n=0;elapsed=0;clearResults();render();}
+function togglePlay(){
+ if(motion.matches){if(state.n<exp().max)setN(state.n+1);return;}
+ if(playing){stop();render();return;}
+ if(state.n>=exp().max)return;
+ playing=true;elapsed=state.n;lastNow=null;syncControls();raf=requestAnimationFrame(tick);
+}
+function tick(now){
+ if(!playing)return;
+ if(lastNow!==null)elapsed=Math.min(revealTarget??exp().max,elapsed+Math.min(now-lastNow,100)/1500);lastNow=now;
+ const mark=Math.floor(elapsed);
+ if(mark!==state.n){state.n=mark;render();}else drawMain();
+ if(elapsed>=(revealTarget??exp().max)){const done=revealDone;stop();if(done)done();else render();return;}raf=requestAnimationFrame(tick);
+}
+function syncControls(){
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===state.mode)));
+ document.querySelectorAll('[data-sub]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sub===state.sub[state.mode])));
+ $('n').max=exp().max;$('n').value=state.n;$('n-out').textContent=state.n+' / '+exp().max;
+ $('n-dn').disabled=state.n===0;$('n-up').disabled=state.n===exp().max;
+ $('play').textContent=motion.matches?'1 目盛り進める':playing?'止める':'動かす';$('play').disabled=state.n===exp().max&&!playing;
+}
+function render(){
+ restoreView();
+ const e=exp(),k=key();
+ // ボタンを作り直すのは実験の切りかえ時だけ。キーボードのフォーカスを保つ。
+ if($('sub-modes').dataset.key!==state.mode){$('sub-modes').innerHTML=Object.entries(subs[state.mode]||{}).map(([id,name])=>`<button data-sub="${id}" aria-pressed="false">${name}</button>`).join('');$('sub-modes').dataset.key=state.mode;}
+ $('sub-modes').hidden=!subs[state.mode];
+ if($('test-buttons').dataset.key!==k){$('test-buttons').innerHTML=testList().map(t=>`<button data-test="${t.id}" aria-pressed="false">${t.button}</button>`).join('');$('test-buttons').dataset.key=k;}
+ $('tests').hidden=state.mode==='heat';document.querySelectorAll('[data-test]').forEach(b=>{b.disabled=state.n!==e.max||hid('result');b.setAttribute('aria-pressed',String(b.dataset.test===selectedTest));});
+ $('test-hint').textContent=state.n<e.max?'反応が終わってから調べる':'ボタンを押して確かめる';
+ const selected=testList().find(t=>t.id===selectedTest);$('test-live').textContent=selected?selected.result:'';
+ $('main-description').textContent=e.situations[state.n];$('rec-name').textContent=e.name;$('rec-n').textContent=state.n;$('rec-state').textContent=e.situations[state.n];
+ $('rules-text').textContent=rules[state.mode];$('why-text').textContent=why[e.why];
+ $('record-empty').hidden=Object.keys(state.tests).length>0;$('record-empty').textContent=state.mode==='heat'?'温度の変化は「いまのようす」で見る':'まだ調べていない';
+ $('rec-results').innerHTML=Object.values(state.tests).map(t=>`<li data-record="${t.id}">${t.target} → ${t.result} → ${t.meaning}</li>`).join('');
+ const isParticle=!!e.reaction;$('equation').hidden=!isParticle;$('particle-note').hidden=!isParticle;$('count-wrap').hidden=!isParticle;
+ $('equation').innerHTML=isParticle?equationHTML(e.reaction,REACTIONS[e.reaction].coeff):'';$('word-equation').textContent=e.words;
+ $('sub-caption').textContent=isParticle?'粒子のモデル　場所ごとに見る':state.mode==='heat'?'熱の出入りのモデル':'言葉のモデル';
+ const counts=countsAt(state.mode,state.sub,state.n);
+ $('count-table').querySelector('tbody').innerHTML=isParticle?Object.keys(e.initial).map(id=>`<tr><th>${SUBST[id].name}</th><td>${chemHTML(id)}</td><td class="num">${e.initial[id]} 個</td><td class="num">${counts[id]} 個</td></tr>`).join(''):'';
+ const notes=k==='reduce'?['酸化銅 → 銅：還元された（酸素をうばわれた）','炭素 → 二酸化炭素：酸化された（酸素と結びついた）']:k==='oxid/mg'?['マグネシウムは酸化されて、酸化物の酸化マグネシウムになった']:k==='oxid/cu'?['銅は酸化されて、酸化物の酸化銅になった']:k==='oxid/steel'?['酸化鉄は化学式で表さず、言葉の式で表す（この教材の約束）']:k==='oxid/candle'?['ロウの化学式は扱わないので、粒子の数は合わせていない']:[];
+ $('sub-note').innerHTML=notes.map(s=>'<p>'+s+'</p>').join('');
+ document.querySelectorAll('.reference .on').forEach(el=>el.classList.remove('on'));
+ const rowIds=state.mode==='oxid'?['row-oxid','row-burn','ox-'+state.sub.oxid]:state.mode==='heat'?['row-'+(state.sub.heat==='kairo'?'exo':'endo'),'ht-'+state.sub.heat]:['row-'+state.mode];if(!hid('ref'))rowIds.forEach(id=>$(id).classList.add('on'));
+ maskView();syncControls();drawMain();drawTest();drawSub();
+}
+$('modes').innerHTML=Object.entries(modes).map(([id,name])=>`<button data-mode="${id}" aria-pressed="false">${name}</button>`).join('');
+$('modes').addEventListener('click',event=>{const b=event.target.closest('[data-mode]');if(b)chooseMode(b.dataset.mode);});
+$('sub-modes').addEventListener('click',event=>{const b=event.target.closest('[data-sub]');if(b)chooseSub(b.dataset.sub);});
+$('test-buttons').addEventListener('click',event=>{const b=event.target.closest('[data-test]');if(!b||b.disabled||state.n!==exp().max||hid('result'))return;const t=testList().find(t=>t.id===b.dataset.test);state.tests[t.id]=t;selectedTest=t.id;render();});
+$('n').addEventListener('input',event=>setN(Number(event.target.value)));$('n-dn').addEventListener('click',()=>setN(state.n-1));$('n-up').addEventListener('click',()=>setN(state.n+1));$('reset').addEventListener('click',reset);$('play').addEventListener('click',togglePlay);
+for(const el of document.querySelectorAll('[data-equation]')){const id=el.dataset.equation;el.innerHTML=equationHTML(id,REACTIONS[id].coeff);}
+window.addEventListener('resize',()=>{drawMain();drawTest();drawSub();});motion.addEventListener('change',()=>{stop();render();});
+window.ChangeView={snapshot:()=>({mode:state.mode,sub:{...state.sub},key:key(),n:state.n,tests:{...state.tests},recorded:Object.keys(state.tests),selectedTest,playing,elapsed,reduced:motion.matches,counts:countsAt(state.mode,state.sub,state.n),mainParts,testParts,subPlaces})};
+render();if(document.fonts)document.fonts.ready.then(()=>{drawMain();drawTest();drawSub();});
+
+function createQuiz(M,D){
+ const {SUBST,REACTIONS,balance,equationHTML}=M,{tests,rules,why,situations,experiments,countsAt}=D;
+ const list=[],positions={easy:[1,3,0,2,1,0,3],std:[2,0,3,1,2,3,0],hard:[3,1,0,2,1,2,0]};
+ const check=(ok,label)=>{if(!ok)console.error('問題の前提がずれています：'+label);};
+ const has=(s,words,label)=>check(words.every(w=>String(s).includes(w)),label);
+ const test=(mode,id)=>{const t=tests[mode]?.find(t=>t.id===id);check(!!t,mode+' '+id);return t||{result:'',meaning:''};};
+ const one=[true,false,false,false];
+ function add(level,setup,q,values,valid,explain,focus,reveal,freq=false){
+  check(values.length===4&&valid.filter(Boolean).length===1,q);
+  const source=valid.indexOf(true),answer=positions[level][list.filter(q=>q.level===level).length];
+  const choices=values.filter((_,i)=>i!==source);choices.splice(answer,0,values[source]);
+  check(new Set(choices).size===4,q+'（選択肢の重なり）');
+  list.push({level,setup,q,choices,answer,explain,focus,...(reveal?{reveal}:{}),...(freq?{freq:true}:{})});
+ }
+ const fesName=REACTIONS.fes.right.map(id=>SUBST[id].name).join('');check(fesName==='硫化鉄','鉄と硫黄でできる物質');
+ has(why.kairo,['鉄粉が酸化される'],'化学かいろの理由');has(experiments['heat/kairo'].words,['鉄粉が酸化される'],'化学かいろの言葉の式');
+ const kairoSubstance=why.kairo.match(/は、(.+?)が酸化される/)?.[1];check(kairoSubstance==='鉄粉','酸化される物質');
+ const mgColor=test('oxid/mg','look').result.replace(/の固体$/,''),cuColor=test('oxid/cu','look').result.replace(/の固体$/,'');
+ check(mgColor==='白色'&&cuColor==='黒色','酸化物の色');const oxideColors=`酸化マグネシウムは${mgColor}・酸化銅は${cuColor}`;
+ has(rules.oxid,['燃焼という'],'燃焼の定義');const burnName=rules.oxid.match(/ことを([^。]+)という。$/)?.[1];check(burnName==='燃焼','燃焼の名前');
+ const lime=test('reduce','lime'),rub=test('reduce','rub');has(lime.meaning,['二酸化炭素ができた'],'石灰水の意味');check(REACTIONS.cuoc.right.includes('CO2'),'還元でできる気体');
+ const gasName=lime.meaning.replace(/ができた$/,'');check(gasName===SUBST.CO2.name,'石灰水とモデルの一致');check(rub.result==='金属光沢が見られる','こする結果');
+ has(rules.heat,['吸熱反応','温度が下がる'],'吸熱の定義');has(situations['heat/nh3'][2],['下がった'],'温度');
+ const endoName=rules.heat.match(/温度が下がる反応を([^。]+)という/)?.[1];check(endoName==='吸熱反応','吸熱の名前');
+ const magnet=test('fes','magnet'),hcl=test('fes','hcl');has(magnet.result,['A の方'],'磁石');has(hcl.result,['B はゆで卵のくさったようなにおい'],'塩酸');
+ const fesPair=`① ${magnet.result.match(/([AB]) の方/)?.[1]}・② ${hcl.result.match(/([AB]) はゆで卵/)?.[1]}`;
+ const fesReason=why.fes.match(/のは、([^。]+)/)?.[1];check(fesReason==='鉄と硫黄が結びつくときに熱が出て、その熱で反応が続くから','反応が続く理由');
+ const mgCoeffs=[[2,1,2],[1,1,1],[1,1,2],[2,1,1]],cuCoeffs=[[2,1,2,1],[1,1,1,1],[2,1,1,1],[2,2,2,1]];
+ for(const [id,rows] of [['mgo',mgCoeffs],['cuoc',cuCoeffs]])rows.forEach((v,i)=>check(i===0?balance(id,v).correct:balance(id,v).balanced===false,'式の正誤 '+id+' '+i));
+ const mass=test('oxid/steel','mass');has(mass.meaning,['結びついた酸素の質量の分だけ大きくなった'],'質量の意味');has(why.metal,['結びついた酸素の質量の分だけ大きくなる'],'質量の理由');
+ const metalReason='鉄が空気中の酸素と結びつき、'+mass.meaning+'から';
+ has(rules.reduce,['酸化銅は還元されて','炭素は酸化されて','酸化も同時に起こる'],'還元と酸化');
+ const reduced=rules.reduce.match(/酸化銅は(.+?)されて/)?.[1],oxidized=rules.reduce.match(/炭素は(.+?)されて/)?.[1];
+ const reducePair=`酸化銅は${reduced}され、炭素は${oxidized}された`;
+ has(situations['heat/citric'].join(''),['二酸化炭素が発生する','温度が下がった'],'クエン酸');has(situations['heat/nh3'].join(''),['アンモニアが発生する'],'アンモニアの実験');
+ const citricGas=situations['heat/citric'][1].match(/。(.+?)が発生する/)?.[1],citricDirection=situations['heat/citric'][2].replace(/った。$/,'る');
+ const citricPair=citricGas+'が発生し、'+citricDirection;
+ const operations=[...situations.reduce[3].matchAll(/[①②③] ([^→。]+)/g)].map(m=>m[1].trim());
+ check(JSON.stringify(operations)===JSON.stringify(['ガラス管を石灰水から抜く','火を消す','ピンチコックでゴム管を閉じる']),'終了の操作順');
+ const finishOrder=operations.map(s=>s.includes('抜く')?'b':s.includes('火を消す')?'a':s.includes('ピンチコック')?'c':'?').join(' → ');
+ const reduceReason=why.reduce.match(/のは、([^。]+)/)?.[1];check(reduceReason==='試験管に空気が入って、熱い銅が再び酸素と結びつくのを防ぐため','ピンチコックの理由');
+ const counts=countsAt('reduce',null,2);check(counts.Cu===4&&counts.CO2===2,'できる粒子の数');
+ const countAnswer=`銅原子 ${counts.Cu} 個・二酸化炭素分子 ${counts.CO2} 個`;
+ has(why.candle,['ロウにふくまれる炭素や水素が酸素と結びついてできた二酸化炭素と水が、空気中へ出ていくから'],'ろうそくの理由');
+ has(test('oxid/candle','mass').meaning,['できた二酸化炭素と水が空気中へ出ていった'],'ろうそくの質量');has(test('oxid/candle','mass').result,['質量が小さい'],'ろうそくの結果');
+ const candleReason=why.candle.match(/のは、([^。]+)/)?.[1]?.replace('出ていくから','出ていったから');
+ const splitResult=id=>{const m=test('oxid/steel',id).result.match(/^加熱前は(.+)。加熱後は(.+)$/);check(!!m,'加熱前後の結果 '+id);return m?.slice(1)||['',''];};
+ const current=splitResult('current'),acid=splitResult('hcl');
+ check(JSON.stringify(current)===JSON.stringify(['電流を通す','電流を通さない'])&&JSON.stringify(acid)===JSON.stringify(['水素が発生する','気体が発生しない']),'表の結果');
+ const steelRows=[['X',current[1],acid[1]],['Y',current[0],acid[0]]];
+ const steelTable='<table class="qt"><thead><tr><th scope="col">物質</th><th scope="col">電流</th><th scope="col">うすい塩酸に入れたとき</th></tr></thead><tbody>'+steelRows.map(([id,c,h])=>`<tr><th scope="row">${id}</th><td>${c}</td><td>${h}</td></tr>`).join('')+'</tbody></table>';
+ const steelMatches=steelRows.filter(([,c,h])=>c===current[1]&&h===acid[1]);check(steelMatches.length===1,'加熱後の行は1つ');
+ const steelName=test('oxid/steel','current').meaning.match(/（(.+)）/)?.[1];check(steelName==='酸化鉄','加熱後の物質');const steelAnswer=steelMatches[0]?.[0]+'・'+steelName;
+ const energy=String($('note-energy').textContent||''),energyPart=energy.match(/吸熱反応では([^。]+)/)?.[1];has(energy,['吸熱反応では熱エネルギーが化学エネルギーに変わる'],'エネルギー');
+ const energyAnswer=endoName+'・'+energyPart;
+ check(!REACTIONS.fes.left.includes('O2')&&REACTIONS.mgo.left.includes('O2'),'酸素と結びつく物質');
+ const oxidFlags=[REACTIONS.fes.left.includes('O2'),REACTIONS.mgo.left.includes('O2'),rules.reduce.includes('炭素は酸化されて'),why.kairo.includes('鉄粉が酸化される')];
+ const oxidAnswer=['a','b','c','d'].filter((_,i)=>oxidFlags[i]).join('・');check(oxidAnswer==='b・c・d','酸化のまとめ');
+ add("easy",{"mode":"fes","n":0,"hide":["sub","ref"]},"鉄粉と硫黄の粉末の混合物を加熱すると、鉄と硫黄が結びついて、鉄とも硫黄ともちがう物質ができる。この物質は何か。",[fesName,"酸化鉄","硫化水素","硫化銅"],one,"試験管 B と、下の表の「物質どうしが結びつく化学変化」の行を見る。鉄と硫黄が結びついて、硫化鉄ができる。",{"parts":["tubeB"],"el":["row-fes"]},{"n":3},false);
+ add("easy",{"mode":"heat","sub":"kairo","n":0,"hide":["sub","ref"]},"鉄粉と活性炭を入れたビーカーに食塩水を数滴加えてかき混ぜると、温度が上がる。化学かいろは、このとき何が酸化されて出る熱を利用しているか。",[kairoSubstance,"活性炭","食塩","水"],one,"ビーカーと温度計、下の表の化学かいろの行を見る。鉄粉が酸化されるときに出る熱で、温度が上がる。",{"parts":["beaker","thermometer"],"el":["ht-kairo"]},{"n":2},false);
+ add("easy",{"mode":"oxid","sub":"mg","n":0,"hide":["ref"]},"マグネシウムと銅の粉末を、それぞれ空気中で加熱した。できた酸化物の色の組み合わせはどれか。",[oxideColors,"酸化マグネシウムは黒色・酸化銅は白色","どちらも白色","どちらも黒色"],one,"加熱したあとの固体と、下の表のマグネシウム・銅の行を見る。酸化マグネシウムは白色、酸化銅は黒色。",{"parts":["substance"],"el":["ox-mg","ox-cu"]},{"n":2,"test":"look"},false);
+ add("easy",{"mode":"oxid","sub":"steel","n":1,"hide":["ref"]},"スチールウールを加熱すると、赤くなって燃える。このように、物質が熱や光を出しながら激しく酸化されることを何というか。",[burnName,"還元","分解","吸熱反応"],one,"スチールウールと、下の表の「燃焼」の行を見る。物質が熱や光を出しながら激しく酸化されることを燃焼という。",{"parts":["substance"],"el":["row-burn"]},null,false);
+ add("easy",{"mode":"reduce","n":1,"hide":["sub","ref"]},"酸化銅と炭素の粉末の混合物を加熱すると、気体が出てきて石灰水が白くにごった。出てきた気体は何か。",[gasName,"酸素","水素","水蒸気"],one,"石灰水と、確かめの図を見る。石灰水が白くにごったので、二酸化炭素ができたことがわかる。",{"parts":["limewater"],"test":["all"]},{"n":3,"test":"lime"},false);
+ add("easy",{"mode":"reduce","n":3,"hide":["result"]},"酸化銅と炭素の粉末の混合物を加熱したあと、試験管に残った赤色の固体を薬さじで強くこすると、どうなるか。",[rub.result,"黒色に変わる","白くにごる","気体が発生する"],one,"試験管に残った固体と、確かめの図を見る。赤色の固体を薬さじで強くこすると、金属光沢が見られる。",{"parts":["heatedTube"],"test":["all"]},{"test":"rub"},false);
+ add("easy",{"mode":"heat","sub":"nh3","n":2,"hide":["sub","ref"]},"塩化アンモニウムと水酸化バリウムをビーカーに入れてかき混ぜると、温度が下がった。このように、まわりの熱を吸収して温度が下がる反応を何というか。",[endoName,"発熱反応","燃焼","還元"],one,"温度計と、下の表の「吸熱反応」の行を見る。まわりの熱を吸収して温度が下がる反応を吸熱反応という。",{"parts":["thermometer"],"el":["row-endo","ht-nh3"]},null,false);
+ add("std",{"mode":"fes","n":3,"hide":["result"]},"鉄粉と硫黄の粉末の混合物を 2 本の試験管 A・B に分け、B だけを加熱した。反応が終わったあと、A・B に磁石を近づけた。また、A・B の中の物質にうすい塩酸を加えた。① 磁石に強く引きつけられる方と、② ゆで卵のくさったようなにおいの気体が発生する方の組み合わせはどれか。",[fesPair,"① A・② A","① B・② A","① B・② B"],one,"試験管 A・B と、確かめの図を見る。A は鉄がそのまま混ざっているので磁石に強く引きつけられ、うすい塩酸を加えるとにおいのない気体（水素）が発生する。B は鉄とは別の物質（硫化鉄）になっていて、ゆで卵のくさったようなにおいの気体（硫化水素）が発生する。",{"parts":["tubeA","tubeB"],"test":["all"]},{"test":"hcl"},false);
+ add("std",{"mode":"fes","n":1},"混合物の上部を加熱し、反応が始まったところで加熱をやめた。それでも反応は続き、全体に進んだ。加熱をやめても反応が続くのはなぜか。",[fesReason,"鉄と硫黄が結びつくときに、まわりの熱を吸収するから","試験管の中の酸素が、鉄と結びつくから","硫黄が気体になって、試験管の外へ出ていくから"],one,"試験管 B の、加熱をやめても反応が続くようすを見る。記述で答えるなら：鉄と硫黄が結びつくときに熱が出て、その熱で反応が続くから。",{"parts":["tubeB"]},{"n":2},false);
+ add("std",{"mode":"oxid","sub":"mg","n":0,"hide":["eq","ref"]},"マグネシウム Mg を加熱すると、空気中の酸素 O₂ と結びついて酸化マグネシウム MgO ができる。この化学変化の化学反応式はどれか。",mgCoeffs.map(v=>equationHTML('mgo',v)),mgCoeffs.map(v=>balance('mgo',v).correct),"化学反応式と数の表、粒子のモデルを見る。変化した物質の原子の種類と数は、できた物質の原子の種類と数と同じ。",{"el":["equation","count-table"],"sub":["all"]},{"n":2},true);
+ add("std",{"mode":"oxid","sub":"steel","n":2,"hide":["result"]},"スチールウールを空気中で加熱すると、加熱したあとの物質の質量は、加熱する前のスチールウールより大きくなった。その理由はどれか。",[metalReason,"加熱によって、鉄の原子の数がふえたから","加熱によって、鉄の原子 1 個の質量が大きくなったから","鉄にふくまれていた酸素が、空気中へ出ていったから"],one,"スチールウールと、確かめの図の前後の質量を見る。記述で答えるなら：鉄が空気中の酸素と結びつき、結びついた酸素の質量の分だけ大きくなったから。",{"parts":["substance"],"test":["all"]},{"test":"mass"},false);
+ add("std",{"mode":"reduce","n":2,"hide":["sub","ref"]},"酸化銅と炭素の粉末の混合物を加熱すると、銅と二酸化炭素ができた。このとき、酸化銅と炭素に起こった化学変化の組み合わせはどれか。",[reducePair,"酸化銅は酸化され、炭素は還元された","酸化銅も炭素も還元された","酸化銅も炭素も酸化された"],one,"横の図と、下の表の「還元」の行を見る。酸化銅は還元されて銅になり、炭素は酸化されて二酸化炭素になる。",{"sub":["all"],"el":["row-reduce"]},null,false);
+ add("std",{"mode":"reduce","n":0,"hide":["eq","ref"]},"酸化銅 CuO と炭素 C の混合物を加熱すると、銅 Cu と二酸化炭素 CO₂ ができる。この化学変化の化学反応式はどれか。",cuCoeffs.map(v=>equationHTML('cuoc',v)),cuCoeffs.map(v=>balance('cuoc',v).correct),"化学反応式と数の表、粒子のモデルを見る。変化した物質の原子の種類と数は、できた物質の原子の種類と数と同じ。",{"el":["equation","count-table"],"sub":["all"]},{"n":2},true);
+ add("std",{"mode":"heat","sub":"citric","n":0,"hide":["sub","ref"]},"クエン酸の水溶液に炭酸水素ナトリウムを加えた。このとき発生する気体と、温度の変化の組み合わせはどれか。",[citricPair,"二酸化炭素が発生し、温度が上がる","アンモニアが発生し、温度が下がる","アンモニアが発生し、温度が上がる"],one,"ビーカーと温度計、下の表のクエン酸の行を見る。二酸化炭素が発生し、温度が下がる。",{"parts":["beaker","thermometer"],"el":["ht-citric"]},{"n":2},false);
+ add("hard",{"mode":"reduce","n":2},"反応が終わったので、加熱をやめる。次の a〜c の操作を行う順として正しいものはどれか。<div>a ガスバーナーの火を消す</div><div>b ガラス管を石灰水から抜く</div><div>c ピンチコックでゴム管を閉じる</div>",[finishOrder,"a → b → c","b → c → a","c → a → b"],one,"図の ①②③ を見る。① ガラス管を石灰水から抜く → ② 火を消す → ③ ピンチコックでゴム管を閉じる順。③ は、試験管に空気が入って、熱い銅が再び酸素と結びつくのを防ぐため。",{"parts":["glass","burner","pinchcock"]},{"n":3},false);
+ add("hard",{"mode":"reduce","n":3},"火を消したあと、ピンチコックでゴム管を閉じる。その理由はどれか。",[reduceReason,"発生した二酸化炭素が、空気中へ出ていくのを防ぐため","試験管の中の熱が、外へ逃げるのを防ぐため","残った炭素の粉末が、ゴム管を通って外へ出るのを防ぐため"],one,"ピンチコックと、試験管の中の固体を見る。記述で答えるなら：試験管に空気が入り、熱い銅が再び酸素と結びつくのを防ぐため。",{"parts":["pinchcock","heatedTube"]},null,false);
+ add("hard",{"mode":"reduce","n":0},"酸化銅と炭素の化学変化は "+equationHTML('cuoc',REACTIONS.cuoc.coeff)+" と表せる。酸化銅 4 個ぶん（CuO が 4 つ）と炭素原子 2 個がすべて反応すると、銅原子と二酸化炭素分子はそれぞれ何個できるか。",[countAnswer,"銅原子 4 個・二酸化炭素分子 1 個","銅原子 2 個・二酸化炭素分子 1 個","銅原子 2 個・二酸化炭素分子 2 個"],one,"粒子のモデルと数の表を見る。酸化銅 4 個ぶんと炭素原子 2 個が反応すると、銅原子 4 個と二酸化炭素分子 2 個ができる。",{"sub":["all"],"el":["count-table"]},{"n":2},true);
+ add("hard",{"mode":"oxid","sub":"candle","n":2,"hide":["result","sub","ref"]},"スチールウールを加熱すると質量は大きくなったが、ろうそくを燃やすと、残ったろうそくの質量は火をつける前より小さくなった。ろうそくの質量が小さくなった理由はどれか。",[candleReason,"ロウにふくまれていた酸素が、空気中へ出ていったから","ろうそくが燃えるときは、酸素と結びつく変化が起こらないから","ロウが還元されて、酸素をうばわれたから"],one,"ろうそくと、確かめの図の前後の質量、下の表のろうそくの行を見る。記述で答えるなら：ロウが燃えてできた二酸化炭素と水（水蒸気）が、空気中へ出ていったから。",{"parts":["substance"],"test":["all"],"el":["ox-candle"]},{"test":"mass"},false);
+ add("hard",{"mode":"oxid","sub":"steel","n":0,"hide":["sub","ref"]},"物質 X・Y は、加熱する前のスチールウールと、加熱したあとの物質のどちらかである。それぞれについて、電流が流れるかを調べ、また、うすい塩酸に入れたときのようすを調べると、表のようになった。"+steelTable+"加熱したあとの物質と、その名前の組み合わせはどれか。",[steelAnswer,"Y・酸化鉄","X・硫化鉄","Y・硫化鉄"],one,"確かめの図と、下の表のスチールウールの行を見る。加熱したあとの物質は鉄とは別の物質（酸化鉄）で、電流を通さず、うすい塩酸に入れても気体が発生しない。",{"test":["all"],"el":["ox-steel"]},{"n":2,"test":"current"},false);
+ add("hard",{"mode":"heat","sub":"citric","n":2,"hide":["sub","ref"]},"クエン酸の水溶液に炭酸水素ナトリウムを加えると、温度が下がった。この反応の名前と、このときのエネルギーの移り変わりの組み合わせはどれか。",[energyAnswer,"吸熱反応・化学エネルギーが熱エネルギーに変わる","発熱反応・熱エネルギーが化学エネルギーに変わる","発熱反応・化学エネルギーが熱エネルギーに変わる"],one,"温度計と横の図、下の熱の出入りの説明を見る。温度が下がるのは、まわりの熱を吸収する吸熱反応で、吸熱反応では熱エネルギーが化学エネルギーに変わる。",{"sub":["all"],"el":["note-energy"],"parts":["thermometer"]},null,false);
+ add("hard",{"mode":"reduce","n":2,"hide":["sub","ref"]},"次の a〜d のうち、物質が酸素と結びつく変化（酸化）が起こっているものを、すべて選んだものはどれか。<div>a 鉄と硫黄が結びついて硫化鉄ができる</div><div>b マグネシウムを加熱すると酸化マグネシウムができる</div><div>c 酸化銅と炭素の混合物を加熱すると銅と二酸化炭素ができる</div><div>d 化学かいろの中で鉄粉があたたかくなる</div>",[oxidAnswer,"b・c","b・d","a・b・c・d"],one,"下の化学変化の種類の表と、横の図を見る。a は酸素ではなく硫黄と結びつく変化で、b はマグネシウムが酸化される変化。c は酸化銅が還元されると同時に炭素が酸化され、d は鉄粉が酸化されるときに熱が出る。",{"el":["sum-table"],"sub":["all"]},null,false);
+ return list;
+}
+const QUIZ=createQuiz(window.ChemModel,window.ChangeModel);
+const KEYS=['ア','イ','ウ','エ'];
+const LEVELS=[['easy','イージー','できた物質・色・用語の一問一答（入試の小問1〜2の型）'],['std','スタンダード','確かめの結果・理由・化学反応式（入試の標準的な小問の型）'],['hard','ハード','操作の順と理由・表・粒子の数・エネルギー（正答率が下がる小問の型）']];
+const FREQ_NOTE='<p class="fnote">よく出る：10 都府県の公立高校入試 29 回（2024〜2026 年）のうち 14 回に出た内容（化学反応式）</p>';
+const txt=v=>typeof v==='function'?v():v;
+const quizEl=$('panel-quiz');
+const quiz={level:'easy',i:{easy:0,std:0,hard:0},picked:QUIZ.map(()=>null)};
+const levelList=()=>QUIZ.map((q,k)=>[q,k]).filter(([q])=>q.level===quiz.level);
+const currentQ=()=>levelList()[quiz.i[quiz.level]];
+function clearFocus(){focus=null;document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));}
+function applySetup(s={}){
+ stop();state.mode=s.mode||'fes';if(s.sub&&subs[state.mode])state.sub[state.mode]=s.sub;
+ state.n=s.n??0;elapsed=state.n;selectedTest=s.test||null;state.tests={};hide=(s.hide||[]).slice();render();
+}
+function showFocus(q){
+ clearFocus();
+ const finish=()=>{
+  focus=q.focus;render();(focus.el||[]).forEach(id=>$(id)?.classList.add('hl'));
+  const to=focus.parts?.length?'main':focus.test?.length?'test':focus.sub?.length?'sub':focus.el?.[0];
+  if(to)$(to).scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'center'});
+ };
+ // reveal のない問では、操作中の状態を保って伏せ字だけを外す。
+ if(!q.reveal){stop();hide=[];finish();return;}
+ const target={...q.setup,...q.reveal,hide:q.reveal.hide||[]},start=q.setup.n??0;
+ const e=experiments[keyFor(target.mode||'fes',target.sub||state.sub)];
+ const end=q.reveal.n??(target.test?e.max:target.n??0);
+ const done=()=>{if(target.test){state.n=e.max;elapsed=state.n;}selectedTest=target.test||null;finish();};
+ if(q.reveal.n!==undefined&&end>start&&!motion.matches){
+  applySetup({...target,n:start,test:null});revealTarget=end;revealDone=done;playing=true;lastNow=null;render();raf=requestAnimationFrame(tick);
+ }else{applySetup({...target,n:end});done();}
+}
+  function renderQuiz(){
+    const list=levelList(),n=list.length,i=quiz.i[quiz.level],[q,qi]=list[i],picked=quiz.picked[qi];
+    const answered=list.filter(([,k])=>quiz.picked[k]!==null).length,correct=list.filter(([qq,k])=>quiz.picked[k]===qq.answer).length;
+    const levels=LEVELS.map(([id,name])=>{const c=QUIZ.filter((qq,k)=>qq.level===id&&quiz.picked[k]===qq.answer).length,m=QUIZ.filter(qq=>qq.level===id).length;return `<button type="button" role="tab" data-level="${id}" aria-selected="${id===quiz.level}">${name}<small>${c}/${m}</small></button>`;}).join('');
+    const dots=list.map(([qq,k],j)=>{const p=quiz.picked[k],cls=p===null?'':p===qq.answer?'ok':'ng';return `<button type="button" class="dot ${cls}" data-go="${j}" aria-current="${j===i}" aria-label="問${j+1}">${j+1}</button>`;}).join('');
+    const choices=q.choices.map((c,k)=>{const mark=picked===null?'':k===q.answer?'ok':k===picked?'ng':'';return `<button type="button" data-pick="${k}" data-mark="${mark}"${picked===null?'':' disabled'}${q.pics?` aria-label="${KEYS[k]}"`:''}><span class="k">${KEYS[k]}</span><span>${c}</span></button>`;}).join('');
+    const explain=picked===null?'':`<div class="explain"><div class="verdict ${picked===q.answer?'ok':'ng'}">${picked===q.answer?'正解':`ちがう。正解は ${KEYS[q.answer]}`}</div><div><strong>図のどこを見るか：</strong>${q.explain}</div><button type="button" class="qbtn focus" data-focus="1">図をこの状態にして見る</button></div>`;
+    quizEl.innerHTML=`<div class="levels" role="tablist" aria-label="難易度">${levels}</div><p class="ldesc">${LEVELS.find(l=>l[0]===quiz.level)[2]}</p><div class="qnav"><span>問 ${i+1} / ${n}</span><div class="dots">${dots}</div></div>${q.freq?'<p class="freq">よく出る</p>':''}<div class="q">${txt(q.q)}</div><div class="choices${q.pics?' pics':''}">${choices}</div>${explain}<div class="qfoot"><button type="button" class="qbtn" data-step="-1"${i===0?' disabled':''}>← 前</button><button type="button" class="qbtn" data-step="1"${i===n-1?' disabled':''}>次 →</button><span class="score">${answered} 問中 ${correct} 問正解</span><button type="button" class="qbtn" data-retry="1"${answered?'':' disabled'}>やり直す</button></div>${list.some(([qq])=>qq.freq)?FREQ_NOTE:''}`;
+  }
+  function goQuestion(j){const list=levelList();quiz.i[quiz.level]=Math.max(0,Math.min(list.length-1,j));clearFocus();applySetup(currentQ()[0].setup);renderQuiz();}
+  quizEl.addEventListener('click',ev=>{
+    const b=ev.target.closest('button');if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(d.pick!==undefined){quiz.picked[currentQ()[1]]=+d.pick;renderQuiz();}
+    else if(d.level){quiz.level=d.level;goQuestion(quiz.i[quiz.level]);}
+    else if(d.go!==undefined)goQuestion(+d.go);
+    else if(d.step!==undefined)goQuestion(quiz.i[quiz.level]+ +d.step);
+    else if(d.retry){levelList().forEach(([,k])=>{quiz.picked[k]=null;});goQuestion(0);}
+    else if(d.focus)showFocus(currentQ()[0]);
+  });
+
+let saved=null;
+const tabs=[['tab-rec','panel-rec'],['tab-quiz','panel-quiz']];
+tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>{
+ tabs.forEach(([t2,p2])=>{$(t2).setAttribute('aria-selected',String(t2===t));$(p2).hidden=p2!==p;});
+ if(p==='panel-quiz'){
+  if(!saved)saved={mode:state.mode,sub:{...state.sub},n:state.n,test:selectedTest,tests:{...state.tests}};
+  goQuestion(quiz.i[quiz.level]);
+ }else{
+  clearFocus();
+  if(saved){const restore=saved;saved=null;stop();state.mode=restore.mode;state.sub={...restore.sub};state.n=restore.n;elapsed=state.n;selectedTest=restore.test;state.tests={...restore.tests};hide=[];render();}
+  else render();
+ }
+}));
+window.ChangeView.quizState=()=>({hide:[...hide],focus:focus?JSON.parse(JSON.stringify(focus)):null,focusParts:JSON.parse(JSON.stringify(focusParts)),level:quiz.level,index:quiz.i[quiz.level],revealTarget});
+renderQuiz();
+
+})();
+</script>
+</body>
+</html>
+
+<script data-goatcounter="https://rikasimlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
